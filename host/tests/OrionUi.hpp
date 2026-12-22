@@ -71,6 +71,15 @@ public:
     }
   }
 
+  void click(float x, float y) {
+    ui_->handleEvent(platform::MouseMoved{.x = x, .y = y});
+    for (const bool down : {true, false}) {
+      ui_->handleEvent(
+          platform::MouseButtonChanged{.button = platform::MouseButton::Left, .down = down});
+      frame();
+    }
+  }
+
 private:
   static constexpr platform::GamepadId Pad = 1;
 

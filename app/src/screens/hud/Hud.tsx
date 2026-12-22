@@ -2,12 +2,17 @@ import { openScreen, send, useSetting } from "../../contract/game";
 import { useQuery, useQueryPart } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Key } from "../../parts/Prompt";
+import { Dangers } from "./Dangers";
+import { FarmBubble } from "./FarmBubble";
 import { FieldStatus } from "./FieldStatus";
 import { Minimap } from "./Minimap";
+import { PartnerBubble } from "./PartnerBubble";
+import { ShopJob } from "./ShopJob";
 import "../../styles/hud.css";
+import "../../styles/over-field.css";
 
 /** What the pointer reaches in the field, where no window takes it. */
-export const HUD_BUTTONS = ["menu-button", "care-badge"] as const;
+export const HUD_BUTTONS = ["menu-button", "care-badge", "shop-job-rules"] as const;
 
 function Buttons() {
   const menu = useText("hud.menu");
@@ -45,11 +50,15 @@ export function Hud() {
   const fade = useQuery("field.fade") ?? 0;
   return (
     <div className="hud">
+      <FarmBubble />
+      <PartnerBubble />
       <div className="hud-panels" style={{ opacity: 1 - fade }}>
+        <Dangers />
         {running && <Buttons />}
         {running !== undefined && <Minimap />}
         {running && <FieldStatus />}
       </div>
+      <ShopJob />
       <MapTitle />
     </div>
   );

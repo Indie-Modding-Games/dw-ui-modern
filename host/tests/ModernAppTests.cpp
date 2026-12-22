@@ -84,6 +84,63 @@ TEST_CASE("the menu step opens the pause menu and its cancel closes it") {
   CHECK_FALSE(on.ui->isVisible("pause_menu"));
 }
 
+TEST_CASE("the partner's bubble hangs over its head and stays inside the window") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->setSetting("hud.partner.visible", true);
+  on.ui->setSetting("hud.partner.x", 50.0);
+  on.ui->setSetting("hud.partner.y", 50.0);
+  on.ui->setSetting("hud.need.0.active", true);
+  on.ui->show("hud");
+  on.played.frame();
+  auto bubble = on.ui->elementRect("hud", "bubble");
+  REQUIRE(bubble.has_value());
+  CHECK((bubble->left + bubble->right) / 2.0F == doctest::Approx(640.0F));
+  CHECK(bubble->bottom == doctest::Approx(360.0F).epsilon(0.05));
+
+  on.ui->setSetting("hud.partner.x", 0.0);
+  on.ui->setSetting("hud.partner.revision", 1.0);
+  on.played.frame();
+  bubble = on.ui->elementRect("hud", "bubble");
+  REQUIRE(bubble.has_value());
+  CHECK(bubble->left == doctest::Approx(6.0F));
+}
+
+TEST_CASE("a danger mark comes and goes with the game's") {
+  AppUi on;
+  on.ui->show("hud");
+  on.played.frame();
+  CHECK_FALSE(on.ui->elementRect("hud", "danger").has_value());
+  on.ui->setSetting("hud.danger.3.visible", true);
+  on.ui->setSetting("hud.danger.revision", 1.0);
+  on.played.frame();
+  CHECK(on.ui->elementRect("hud", "danger").has_value());
+  on.ui->setSetting("hud.danger.3.visible", false);
+  on.ui->setSetting("hud.danger.revision", 2.0);
+  on.played.frame();
+  CHECK_FALSE(on.ui->elementRect("hud", "danger").has_value());
+}
+
+TEST_CASE("the shop job's bar shows while the job runs and its button asks for the rules") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->setSetting("shop_job.shown", true);
+  on.ui->setSetting("shop_job.goal", 20.0);
+  on.ui->setSetting("shop_job.tally", 5.0);
+  on.ui->show("hud");
+  on.played.frame();
+  const auto bar = on.ui->elementRect("hud", "job-bar");
+  const auto fill = on.ui->elementRect("hud", "job-fill");
+  REQUIRE(bar.has_value());
+  REQUIRE(fill.has_value());
+  CHECK((fill->right - fill->left) * 4.0F == doctest::Approx(bar->right - bar->left));
+
+  const auto button = on.ui->elementRect("hud", "shop-job-rules");
+  REQUIRE(button.has_value());
+  on.played.click((button->left + button->right) / 2.0F, (button->top + button->bottom) / 2.0F);
+  CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"shop_job_rules"});
+}
+
 TEST_CASE("the title fits in every shape of window") {
   AppUi on;
   on.ui->show("main_menu", true);

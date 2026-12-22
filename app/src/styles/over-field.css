@@ -1,0 +1,129 @@
+.over-field {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.sprite {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.sprite-sheet {
+  position: absolute;
+}
+
+.danger {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #050c1a;
+  border-radius: 15px;
+  background-color: #d8443a;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  transition: transform 700ms ease-in-out;
+}
+.farm-balloon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #3a2a1a;
+  border-radius: 29px;
+  background-color: #fff8e8;
+  transition: transform 900ms ease-in-out;
+}
+.danger.up,
+.farm-balloon.up {
+  transform: translateY(-5px);
+}
+
+.bubble {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    transform 200ms ease-out,
+    opacity 150ms ease-out;
+}
+.bubble.open {
+  opacity: 1;
+  transform: translateY(0px);
+}
+.bubble-frame,
+.bubble-pill,
+.thought-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 3px solid #050c1a;
+  background-color: #f2f0e1;
+}
+.tidy_pill .bubble-frame {
+  border-radius: 32px;
+}
+.balloon_chips .bubble-frame {
+  border-radius: 36px;
+}
+.bubble-pill {
+  left: 64px;
+  top: 14px;
+  height: 44px;
+  border-radius: 22px;
+}
+.bubble-tail {
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 11px;
+  margin-left: -11px;
+}
+.bubble-slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tidy_pill .bubble-slot {
+  border-radius: 10px;
+}
+.tidy_pill.company .bubble-slot.first {
+  background-color: #f7e08a;
+}
+.thought_cloud .bubble-slot {
+  border: 3px solid #050c1a;
+  border-radius: 34px;
+  background-color: #f2f0e1;
+}
+.thought_cloud.company .bubble-slot.first {
+  border-color: #e2483d;
+}
+.thought-dot.far {
+  left: 30px;
+  top: 90px;
+  width: 8px;
+  height: 8px;
+  border-width: 2px;
+  border-radius: 4px;
+}
+.thought-dot.near {
+  left: 36px;
+  top: 76px;
+  width: 12px;
+  height: 12px;
+  border-width: 2px;
+  border-radius: 6px;
+}
+.need-icon {
+  position: relative;
+  flex-shrink: 0;
+}
+.need-part {
+  position: absolute;
+}

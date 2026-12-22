@@ -1,0 +1,131 @@
+.shop-job {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 482px;
+  margin-left: -241px;
+  padding: 8px 10px 6px 10px;
+  border: 1px solid #2e3a4a;
+  border-radius: 12px;
+  background-color: #0d121ae0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #c9d3de;
+}
+.job-head {
+  display: flex;
+  align-items: center;
+}
+.job-title {
+  flex: 1;
+  font-weight: bold;
+  color: #e9eef5;
+}
+.job-customers {
+  color: #9aa8ba;
+}
+.shop-job-rules {
+  display: flex;
+  align-items: center;
+  margin-left: 14px;
+  padding: 0 6px 0 2px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: bold;
+  color: #e9eef5;
+}
+.shop-job-rules .key {
+  margin-right: 4px;
+  line-height: 16px;
+}
+.shop-job-rules:hover {
+  border-color: #f2a93b;
+  background-color: #f2a93b29;
+  color: #ffffff;
+}
+
+.job-bar {
+  position: relative;
+  height: 10px;
+  margin-top: 26px;
+  border-radius: 5px;
+  background-color: #2e3a4a;
+}
+.job-fill {
+  height: 10px;
+  border-radius: 5px;
+  background-color: #f0a73a;
+}
+.job-fill.better {
+  background-color: #5cc8ff;
+}
+.job-fill.joins {
+  background-color: #6fdc6f;
+}
+.job-fill.bonus {
+  background-color: #c58cff;
+}
+.job-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background-color: #ffffff;
+}
+.job-mark.join {
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  margin-left: -2px;
+  background-color: #f2a93b;
+}
+.job-mark.extra {
+  background-color: #c58cff;
+}
+.job-mark-label {
+  position: absolute;
+  left: -120px;
+  top: 20px;
+  width: 240px;
+  line-height: 18px;
+  text-align: center;
+  color: #9aa8ba;
+}
+.join .job-mark-label {
+  top: -20px;
+  font-weight: bold;
+  color: #f2a93b;
+}
+.join.last .job-mark-label {
+  left: -236px;
+  text-align: right;
+}
+.extra .job-mark-label {
+  color: #c58cff;
+}
+.job-mark-icon {
+  position: absolute;
+  left: -10px;
+  top: -26px;
+  width: 22px;
+  height: 22px;
+}
+
+.job-foot {
+  display: flex;
+  justify-content: space-between;
+  height: 20px;
+  margin-top: 26px;
+}
+.job-tally {
+  font-weight: bold;
+  color: #e9eef5;
+}
+.job-next {
+  color: #8d9aab;
+}
+.job-next.joins,
+.job-next.bonus {
+  color: #6fdc6f;
+}
