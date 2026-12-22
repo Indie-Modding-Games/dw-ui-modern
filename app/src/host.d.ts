@@ -1393,7 +1393,7 @@ declare module "@adoriona/orion-host" {
     "screen.online_rooms": { open: boolean; modal: boolean; args: Record<string, never> };
     "screen.online_room": { open: boolean; modal: boolean; args: Record<string, never> };
     "screen.online_status": { open: boolean; modal: boolean; args: Record<string, never> };
-    "host.look": { width: number; height: number; language: string; skin: string; textFont: number };
+    "host.look": { width: number; height: number; unit: number; language: string; skin: string; textFont: number };
     "host.device": string;
     "host.top": string;
     "host.map": string;

@@ -34,6 +34,7 @@
 }
 
 .title {
+  font-weight: bold;
   padding: 0 12px 10px 12px;
   font-size: 30px;
   line-height: 38px;
@@ -100,6 +101,7 @@
 }
 
 .key {
+  font-weight: bold;
   min-width: 18px;
   margin-right: 6px;
   padding: 1px 8px;

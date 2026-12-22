@@ -58,6 +58,7 @@
   width: 246px;
 }
 .minimap-name {
+  font-weight: bold;
   align-self: stretch;
   margin: 0 6px -6px 6px;
   padding: 3px 10px;
@@ -85,6 +86,7 @@
   height: 210px;
 }
 .minimap-north {
+  font-weight: bold;
   position: absolute;
   left: 50%;
   top: 6px;
@@ -112,6 +114,7 @@
   color: #c9d3de;
 }
 .minimap-time {
+  font-weight: bold;
   color: #e6eef6;
 }
 
@@ -134,6 +137,7 @@
   margin-bottom: 6px;
 }
 .field-time {
+  font-weight: bold;
   font-size: 22px;
   color: #f2f5f8;
 }
@@ -172,6 +176,7 @@
   color: #6b7785;
 }
 .need.active {
+  font-weight: bold;
   border-color: #f0a73a;
   background-color: #f0a73a;
   color: #12161c;

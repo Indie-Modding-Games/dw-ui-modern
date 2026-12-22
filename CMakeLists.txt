@@ -49,8 +49,8 @@ if(BUILD_TESTING)
     file(GLOB test_sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/host/tests/*.cpp)
     add_executable(dw_ui_modern_tests ${test_sources})
     target_include_directories(dw_ui_modern_tests PRIVATE host/src ${CMAKE_SOURCE_DIR}/packages/ui_contract/tests)
-    target_link_libraries(dw_ui_modern_tests PRIVATE ui_backend_orion orion_capi dwe::ui_contract dwe::ui_backend
-        dwe_test_ui_packs)
+    target_link_libraries(dw_ui_modern_tests PRIVATE ui_backend_orion orion_capi dwe::ui_answers dwe::ui_contract
+        dwe::ui_backend dwe_test_ui_packs)
     target_compile_definitions(dw_ui_modern_tests PRIVATE
         DWE_GAME_PACK="${CMAKE_SOURCE_DIR}/packages/content/packs/game"
         DW_UI_MODERN_SCHEMA="${CMAKE_CURRENT_SOURCE_DIR}/app/host.schema.json"

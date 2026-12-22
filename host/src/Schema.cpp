@@ -151,6 +151,7 @@ Json host() {
   return objectOf(
       {{"state", objectOf({{"look", objectOf({{"width", number},
                                               {"height", number},
+                                              {"unit", number},
                                               {"language", text},
                                               {"skin", text},
                                               {"textFont", number}})},

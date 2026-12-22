@@ -18,6 +18,7 @@ done
 ln -sfn ../build/node app/node_modules
 # The game's asset ids are lower-case.
 cp "$ORION_DIR/packages/fonts/NotoSans-Regular.ttf" build/fonts/noto_sans.ttf
+cp "$ORION_DIR/packages/fonts/NotoSans-Bold.ttf" build/fonts/noto_sans_bold.ttf
 
 cd app
 # The build writes src/host.d.ts, which the check of the types reads.

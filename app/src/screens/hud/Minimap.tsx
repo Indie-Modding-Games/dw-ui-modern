@@ -1,20 +1,19 @@
 import { useHostState } from "@adoriona/orion-react";
-import type { Answer } from "../../contract/names";
-import { useQuery } from "../../contract/query";
+import { useQuery, useQueryPart } from "../../contract/query";
 import { useText } from "../../contract/text";
-import { useClockTime } from "./clock-time";
+import { ClockTime } from "./ClockTime";
 
 const PICTURE = "host:minimap";
 
-export function Minimap({ clock }: { clock: Answer<"clock.now"> }) {
+export function Minimap() {
   const minimap = useQuery("field.minimap");
   const name = useText(useHostState("host.map") ?? "");
   const north = useText("hud.minimap.north");
-  const day = useText("hud.minimap.day", { day: clock.day });
-  const time = useClockTime(clock);
+  const today = useQueryPart("clock.now", (clock) => clock.day) ?? 0;
+  const day = useText("hud.minimap.day", { day: today });
   if (!minimap?.shown) return null;
   return (
-    <div className={`minimap ${minimap.size} ${minimap.covered ? "o-0" : ""}`}>
+    <div className={`minimap ${minimap.size}`} style={{ opacity: minimap.covered ? 0 : 1 }}>
       {name !== "" && (
         <div className="minimap-name">
           <span>{name}</span>
@@ -28,7 +27,9 @@ export function Minimap({ clock }: { clock: Answer<"clock.now"> }) {
       </div>
       <div className="minimap-clock">
         <span>{day}</span>
-        <span className="minimap-time">{time}</span>
+        <span className="minimap-time">
+          <ClockTime />
+        </span>
       </div>
     </div>
   );

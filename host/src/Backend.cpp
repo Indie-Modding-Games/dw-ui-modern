@@ -117,6 +117,7 @@ void Backend::setLook(const dwe_ui_look& look) {
   Json state = Json::object();
   state.set("width", Json{static_cast<double>(width)})
       .set("height", Json{static_cast<double>(height)})
+      .set("unit", Json{static_cast<double>(unit_)})
       .set("language", Json{std::string_view{look.language}})
       .set("skin", Json{std::string_view{look.skin}})
       .set("textFont", Json{static_cast<double>(look.text_font)});

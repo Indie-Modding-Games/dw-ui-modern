@@ -1,4 +1,4 @@
-import { command, onEvent, type CommandArgs, type EventName } from "@adoriona/orion-host";
+import { command, onEvent, reuse, type CommandArgs, type EventName } from "@adoriona/orion-host";
 import { useCallback, useSyncExternalStore } from "react";
 import type { Answer, Argument, GameEvent, QueryName } from "./names";
 import { AnswerStore, type Notify } from "./store";
@@ -37,7 +37,7 @@ async function ask(name: QueryName, args: string, key: string): Promise<void> {
     const text = JSON.stringify(reply);
     if (text !== question.text) {
       question.text = text;
-      answers.set(key, reply[0]);
+      answers.set(key, reuse(answers.get(key), reply[0]));
     }
   } while (question.again);
   question.asking = false;
@@ -50,11 +50,11 @@ function eventsOf(name: QueryName, on: readonly GameEvent[]): Set<string> {
 
 const NO_EVENTS: readonly GameEvent[] = [];
 
-export function useQueryWith<Name extends QueryName>(
+function useAnswer<Name extends QueryName>(
   name: Name,
   args: readonly Argument[],
-  on: readonly GameEvent[] = NO_EVENTS,
-): Answer<Name> | undefined {
+  on: readonly GameEvent[],
+): [subscribe: (notify: Notify) => () => void, read: () => Answer<Name> | undefined] {
   const text = JSON.stringify(args);
   const key = name + text;
   const subscribe = useCallback(
@@ -73,7 +73,16 @@ export function useQueryWith<Name extends QueryName>(
     },
     [name, text, key, on],
   );
-  return useSyncExternalStore(subscribe, () => answers.get(key)) as Answer<Name> | undefined;
+  return [subscribe, () => answers.get(key) as Answer<Name> | undefined];
+}
+
+export function useQueryWith<Name extends QueryName>(
+  name: Name,
+  args: readonly Argument[],
+  on: readonly GameEvent[] = NO_EVENTS,
+): Answer<Name> | undefined {
+  const [subscribe, read] = useAnswer(name, args, on);
+  return useSyncExternalStore(subscribe, read);
 }
 
 const NO_ARGUMENTS: readonly Argument[] = [];
@@ -83,4 +92,17 @@ export function useQuery<Name extends QueryName>(
   on?: readonly GameEvent[],
 ): Answer<Name> | undefined {
   return useQueryWith(name, NO_ARGUMENTS, on);
+}
+
+/** A part of an answer: the component renders again only when that part changes. */
+export function useQueryPart<Name extends QueryName, Part>(
+  name: Name,
+  part: (answer: Answer<Name>) => Part,
+  on: readonly GameEvent[] = NO_EVENTS,
+): Part | undefined {
+  const [subscribe, read] = useAnswer(name, NO_ARGUMENTS, on);
+  return useSyncExternalStore(subscribe, () => {
+    const answer = read();
+    return answer === undefined ? undefined : part(answer);
+  });
 }

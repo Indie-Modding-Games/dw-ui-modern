@@ -2,7 +2,6 @@ import { command } from "@adoriona/orion-host";
 import { useHostState } from "@adoriona/orion-react";
 import { type ComponentType, useEffect } from "react";
 import type { ScreenName } from "./contract/names";
-import { Ground } from "./parts/Ground";
 import { Hud, HUD_BUTTONS } from "./screens/hud/Hud";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { TitleMenu } from "./screens/title/TitleMenu";
@@ -31,7 +30,6 @@ export function App() {
   }, []);
   return (
     <>
-      <Ground />
       {SCREENS.map(([name, screen]) => (
         <Screen key={name} name={name} of={screen} />
       ))}

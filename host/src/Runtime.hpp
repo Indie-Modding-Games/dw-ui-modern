@@ -19,7 +19,7 @@ struct RuntimeEnd {
 };
 
 // The runtime of the UI. A call it refuses is logged with what it was about; one that broke its
-// limits or its script stays silent after that.
+// limits or crashed stays silent after that.
 class Runtime {
 public:
   [[nodiscard]] static std::expected<Runtime, std::string>

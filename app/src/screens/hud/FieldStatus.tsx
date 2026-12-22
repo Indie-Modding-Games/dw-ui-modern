@@ -1,19 +1,24 @@
 import { useSetting } from "../../contract/game";
 import type { Answer, Row } from "../../contract/names";
-import { useQuery } from "../../contract/query";
+import { useQuery, useQueryPart } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
-import { useClockTime } from "./clock-time";
+import { ClockTime } from "./ClockTime";
 
 type Status = Answer<"partner.status">;
 
-function Clock({ clock }: { clock: Answer<"clock.now"> }) {
-  const time = useClockTime(clock);
-  const date = useText("hud.clock.date", { day: clock.day, year: clock.year });
+function Clock() {
+  const day = useQueryPart("clock.now", (clock) => clock.day) ?? 0;
+  const year = useQueryPart("clock.now", (clock) => clock.year) ?? 0;
+  const date = useText("hud.clock.date", { day, year });
   const digital = useSetting("digital_time") !== false;
   return (
     <div className="field-clock">
-      {digital && <span className="field-time">{time}</span>}
+      {digital && (
+        <span className="field-time">
+          <ClockTime />
+        </span>
+      )}
       <span>{date}</span>
     </div>
   );
@@ -54,12 +59,12 @@ function Need({ need }: { need: Row<"partner.needs"> }) {
   );
 }
 
-export function FieldStatus({ clock }: { clock: Answer<"clock.now"> }) {
+export function FieldStatus() {
   const status = useQuery("partner.status");
   const needs = useQuery("partner.needs") ?? [];
   return (
     <div className="field-status">
-      <Clock clock={clock} />
+      <Clock />
       {status?.meters.map((meter) => (
         <Meter key={meter.id} meter={meter} />
       ))}

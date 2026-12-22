@@ -1,13 +1,10 @@
 import { openScreen, send, useSetting } from "../../contract/game";
-import { useQuery } from "../../contract/query";
+import { useQuery, useQueryPart } from "../../contract/query";
 import { useText } from "../../contract/text";
-import { Ground } from "../../parts/Ground";
 import { Key } from "../../parts/Prompt";
 import { FieldStatus } from "./FieldStatus";
 import { Minimap } from "./Minimap";
 import "../../styles/hud.css";
-
-const FADE_STEP = 5;
 
 /** What the pointer reaches in the field, where no window takes it. */
 export const HUD_BUTTONS = ["menu-button", "care-badge"] as const;
@@ -44,16 +41,14 @@ function MapTitle() {
 }
 
 export function Hud() {
-  const clock = useQuery("clock.now");
+  const running = useQueryPart("clock.now", (clock) => clock.running);
   const fade = useQuery("field.fade") ?? 0;
-  const shown = Math.round(((1 - fade) * 100) / FADE_STEP) * FADE_STEP;
   return (
     <div className="hud">
-      <div className={`hud-panels o-${shown}`}>
-        <Ground />
-        {clock?.running && <Buttons />}
-        {clock && <Minimap clock={clock} />}
-        {clock?.running && <FieldStatus clock={clock} />}
+      <div className="hud-panels" style={{ opacity: 1 - fade }}>
+        {running && <Buttons />}
+        {running !== undefined && <Minimap />}
+        {running && <FieldStatus />}
       </div>
       <MapTitle />
     </div>

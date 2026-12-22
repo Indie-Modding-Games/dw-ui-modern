@@ -44,7 +44,7 @@ void Runtime::check(OrionStatus status, std::string_view what) {
   if (status == ORION_STATUS_OK || stopped_) {
     return;
   }
-  stopped_ = status == ORION_STATUS_LIMIT_EXCEEDED;
+  stopped_ = status == ORION_STATUS_LIMIT_EXCEEDED || status == ORION_STATUS_CRASHED;
   log(*host_, DWE_UI_LOG_ERROR, std::format("{}: {}", what, orion_last_error(get())));
 }
 

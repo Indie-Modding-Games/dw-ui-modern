@@ -30,9 +30,11 @@ focus moved. The host plays the confirm and cancel sounds.
 ## CSS
 
 One CSS pixel is one dp, 720 of them to the height of a 4:3 or wider window. Orion takes a subset of CSS and the build
-names what it refuses. Three habits help:
+names what it refuses. Some habits help:
 
 - Widths include padding and border.
-- There are no inline styles: bars use the classes of `percent.css`.
-- A box with placed children (`position: absolute`) that come and go needs a `<Ground />` inside, see
-  [what we would ask of Orion](orion-requests.md).
+- A value that changes goes in `style`: a bar's width, a panel's opacity. A `transform` moves a box without a new layout.
+- What hangs from a point of the field uses `useHang` (`screens/hud/over-field.ts`), which keeps it on whole pixels.
+- An icon of a sheet is a `Sprite`; one of the packs, with the rect the game gives, is a `PackIcon`.
+- Text is normal or bold. Another weight needs its font file in `vite.config.ts`.
+- What Orion cannot do yet is in [what we would ask of it](orion-requests.md).

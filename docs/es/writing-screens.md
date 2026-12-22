@@ -30,9 +30,12 @@ se movió. Los sonidos de aceptar y cancelar los pone el host.
 ## CSS
 
 Un píxel de CSS es un dp, 720 por el alto de una ventana 4:3 o más ancha. Orion admite una parte de CSS y la compilación
-nombra lo que rechaza. Tres costumbres ayudan:
+nombra lo que rechaza. Algunas costumbres ayudan:
 
 - Los anchos incluyen el relleno y el borde.
-- No hay estilos en línea: las barras usan las clases de `percent.css`.
-- Una caja con hijos colocados (`position: absolute`) que van y vienen necesita un `<Ground />` dentro; ver
-  [lo que le pediríamos a Orion](orion-requests.md).
+- Un valor que cambia va en `style`: el ancho de una barra, la opacidad de un panel. Un `transform` mueve una caja sin
+  rehacer el layout.
+- Lo que cuelga de un punto del campo usa `useHang` (`screens/hud/over-field.ts`), que lo deja en píxeles enteros.
+- Un icono de una hoja es un `Sprite`; uno de los packs, con el rectángulo que da el juego, es un `PackIcon`.
+- El texto es normal o negrita. Otro grosor necesita su archivo de fuente en `vite.config.ts`.
+- Lo que Orion aún no hace está en [lo que le pediríamos](orion-requests.md).

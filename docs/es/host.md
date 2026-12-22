@@ -6,7 +6,7 @@ El host es una biblioteca estática con una entrada, `dwe_ui_backend_entry_orion
 | El motor pide | El host hace |
 |---|---|
 | create | Lee el bundle del pack de UI a una carpeta privada, arranca Orion con el esquema del host y borra la carpeta al final |
-| `set_look` | Fija la vista en dp y la escala; el idioma, la fuente y el skin son el estado `host.look` |
+| `set_look` | Fija la vista en dp y la escala; el tamaño, la escala, el idioma, la fuente y el skin son el estado `host.look` |
 | `settings_changed` | Guarda las claves y, en el update, lee cada una una vez y fija `setting.<nombre>`; un nombre con índice es una lista |
 | `fire_event` | Emite `event.<nombre>` |
 | pantallas | Estado `screen.<nombre>` y `host.top`; una pantalla sin hacer cuenta como abierta y se apunta una vez en el log |
@@ -17,6 +17,9 @@ El host es una biblioteca estática con una entrada, `dwe_ui_backend_entry_orion
 
 Un comando de las pantallas llega al juego por su prefijo: `command.` y `report.` se mandan, `query.` y `action.` se
 responden, y `host.` es del propio host (textos, nombres de teclas, sonidos de menú, abrir y cerrar pantallas).
+
+Si Orion se detiene por un error propio o pasa sus límites, el host lo apunta una vez y la UI se queda como estaba; el
+juego sigue.
 
 ## El esquema
 

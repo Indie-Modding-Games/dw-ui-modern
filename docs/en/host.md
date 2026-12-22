@@ -6,7 +6,7 @@ The host is a static library with one entry, `dwe_ui_backend_entry_orion`. It in
 | The engine asks | The host does |
 |---|---|
 | create | Reads the bundle from the UI pack into a private folder, starts Orion with the host schema, removes the folder at the end |
-| `set_look` | Sets the viewport in dp and the device scale; language, font and skin become the state `host.look` |
+| `set_look` | Sets the viewport in dp and the device scale; size, scale, language, font and skin become the state `host.look` |
 | `settings_changed` | Keeps the keys and, at the update, reads each once and sets `setting.<name>`; a name with an index is one list |
 | `fire_event` | Emits `event.<name>` |
 | screens | State `screen.<name>` and `host.top`; an unbuilt screen counts as open and is logged once |
@@ -17,6 +17,9 @@ The host is a static library with one entry, `dwe_ui_backend_entry_orion`. It in
 
 A command of the screens reaches the game by its prefix: `command.` and `report.` are sent, `query.` and `action.` are
 answered, `host.` is the host's own (texts, key names, menu sounds, opening and closing screens).
+
+If Orion stops on an error of its own or breaks its limits, the host logs it once and the UI stays as it was; the game
+goes on.
 
 ## The schema
 

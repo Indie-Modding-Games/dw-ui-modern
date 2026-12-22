@@ -26,10 +26,13 @@ private:
   std::string manifest_ = appFile("orion.json");
   std::string app_ = appFile("app.js");
   std::string font_ = appFile("fonts/noto_sans.ttf");
-  dwe::test_support::StandInBasePacks packs_{DWE_GAME_PACK,
-                                             {{"ui/addons/modern/app/orion.json", manifest_},
-                                              {"ui/addons/modern/app/app.js", app_},
-                                              {"ui/addons/modern/app/fonts/noto_sans.ttf", font_}}};
+  std::string bold_ = appFile("fonts/noto_sans_bold.ttf");
+  dwe::test_support::StandInBasePacks packs_{
+      DWE_GAME_PACK,
+      {{"ui/addons/modern/app/orion.json", manifest_},
+       {"ui/addons/modern/app/app.js", app_},
+       {"ui/addons/modern/app/fonts/noto_sans.ttf", font_},
+       {"ui/addons/modern/app/fonts/noto_sans_bold.ttf", bold_}}};
 };
 
 struct AppUi {

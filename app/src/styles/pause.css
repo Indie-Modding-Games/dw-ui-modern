@@ -10,6 +10,7 @@
   gap: 5px;
 }
 .date-number {
+  font-weight: bold;
   color: #e9eef5;
 }
 .group {
@@ -81,6 +82,7 @@
   margin-bottom: 8px;
 }
 .tab {
+  font-weight: bold;
   position: relative;
   flex: 1;
   height: 40px;
@@ -139,6 +141,7 @@
   align-items: center;
 }
 .option-value {
+  font-weight: bold;
   min-width: 124px;
   text-align: center;
   color: #c9d3de;
@@ -218,6 +221,7 @@
   flex: 1;
 }
 .option-tag {
+  font-weight: bold;
   margin: 2px 12px 0 0;
   padding: 0 8px;
   border-radius: 4px;
@@ -255,6 +259,11 @@
   color: #9aa8ba;
 }
 
+.question {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e9eef5;
+}
 .reset-question {
   display: flex;
   flex-direction: column;

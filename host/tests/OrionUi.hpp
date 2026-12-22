@@ -4,6 +4,7 @@
 #include <InputState.hpp>
 #include <OpenTestUi.hpp>
 #include <PlatformEvents.hpp>
+#include <ScriptAnswers.hpp>
 #include <StandInBasePacks.hpp>
 #include <Ui.hpp>
 #include <UiTableBackend.hpp>
@@ -32,9 +33,11 @@ inline constexpr double Tick = 1.0 / 60.0;
 
 // A UI of this backend over a pack that holds its files.
 inline std::unique_ptr<ui::Ui> openOrion(const dwe::test_support::StandInBasePacks& packs) {
-  auto made = ui::createUi(dwe::contract::descOver(packs.files()),
-                           ui::tableBackend(&dwe_ui_backend_entry_orion, {},
-                                            {.choice = "orion", .folder = std::string{UiFolder}}));
+  ui::UiDesc desc = dwe::contract::descOver(packs.files());
+  desc.answers = &dwe::ui_answers::scriptAnswers;
+  auto made =
+      ui::createUi(desc, ui::tableBackend(&dwe_ui_backend_entry_orion, {},
+                                          {.choice = "orion", .folder = std::string{UiFolder}}));
   REQUIRE_MESSAGE(made.has_value(), made.error().message);
   return std::move(*made);
 }
