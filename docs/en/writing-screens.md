@@ -1,0 +1,38 @@
+# Writing screens
+
+A screen is a component in `app/src/screens`, listed in `SCREENS` (`App.tsx`) under its name in the engine's contract.
+The host opens and closes it; it gets `active`, whether it is the screen that takes the input. A screen missing from the
+list still counts as open for the game, and the host logs it once.
+
+## Talking to the game
+
+Everything comes from `app/src/contract`. The names and types are the contract's: `host.schema.json` is generated from
+it, and `host.d.ts` from that, so a wrong name does not compile.
+
+| Hook or call | What it does |
+|---|---|
+| `useSetting(name)` | A value the game publishes. A name with an index (`player.card.<n>.icon`) is one list. |
+| `useQuery(name)`, `useQueryWith(name, args)` | An answer, asked again when the game says it changed. |
+| `useText(key, values)` | A text in the player's language. |
+| `usePrompt(action)` | The key or button of an action, on the device in use. |
+| `send(name, value)`, `act(name, ...args)` | A command, or an action with arguments. |
+| `useStep(listener)` | The menu steps Orion has no action for: tabs, menu. |
+| `openScreen`, `closeScreen`, `cue` | Screens and menu sounds. |
+
+Settings arrive in the frame they change. Queries and texts are answered before that frame is drawn, up to
+six rounds of questions, so a new screen opens complete.
+
+## Focus and sounds
+
+`useRows` keeps the focus of a list: it wraps at the ends, starts where it is told and plays the move sound only when the
+focus moved. The host plays the confirm and cancel sounds.
+
+## CSS
+
+One CSS pixel is one dp, 720 of them to the height of a 4:3 or wider window. Orion takes a subset of CSS and the build
+names what it refuses. Three habits help:
+
+- Widths include padding and border.
+- There are no inline styles: bars use the classes of `percent.css`.
+- A box with placed children (`position: absolute`) that come and go needs a `<Ground />` inside, see
+  [what we would ask of Orion](orion-requests.md).

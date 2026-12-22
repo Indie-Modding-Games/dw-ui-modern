@@ -1,0 +1,38 @@
+# Escribir pantallas
+
+Una pantalla es un componente en `app/src/screens`, apuntado en `SCREENS` (`App.tsx`) con su nombre en el contrato del
+motor. El host la abre y la cierra; recibe `active`, si es la pantalla que toma la entrada. Una pantalla que falta en la
+lista sigue contando como abierta para el juego, y el host lo dice una vez en el log.
+
+## Hablar con el juego
+
+Todo sale de `app/src/contract`. Los nombres y los tipos son los del contrato: `host.schema.json` se genera de él y
+`host.d.ts` de ese archivo, así que un nombre mal escrito no compila.
+
+| Hook o llamada | Qué hace |
+|---|---|
+| `useSetting(name)` | Un valor que publica el juego. Un nombre con índice (`player.card.<n>.icon`) es una lista. |
+| `useQuery(name)`, `useQueryWith(name, args)` | Una respuesta, que se vuelve a pedir cuando el juego dice que cambió. |
+| `useText(key, values)` | Un texto en el idioma del jugador. |
+| `usePrompt(action)` | La tecla o el botón de una acción, en el dispositivo en uso. |
+| `send(name, value)`, `act(name, ...args)` | Un comando, o una acción con argumentos. |
+| `useStep(listener)` | Los pasos de menú para los que Orion no tiene acción: pestañas, menú. |
+| `openScreen`, `closeScreen`, `cue` | Pantallas y sonidos de menú. |
+
+Los ajustes llegan en el frame en que cambian. Las consultas y los textos se responden antes de dibujar ese
+frame, hasta seis rondas de preguntas, así que una pantalla nueva sale completa.
+
+## Foco y sonidos
+
+`useRows` lleva el foco de una lista: da la vuelta en los extremos, empieza donde se le dice y suena solo cuando el foco
+se movió. Los sonidos de aceptar y cancelar los pone el host.
+
+## CSS
+
+Un píxel de CSS es un dp, 720 por el alto de una ventana 4:3 o más ancha. Orion admite una parte de CSS y la compilación
+nombra lo que rechaza. Tres costumbres ayudan:
+
+- Los anchos incluyen el relleno y el borde.
+- No hay estilos en línea: las barras usan las clases de `percent.css`.
+- Una caja con hijos colocados (`position: absolute`) que van y vienen necesita un `<Ground />` dentro; ver
+  [lo que le pediríamos a Orion](orion-requests.md).

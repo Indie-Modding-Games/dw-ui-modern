@@ -1,0 +1,57 @@
+import { command, type CommandArgs, type CommandName, type StateKey } from "@adoriona/orion-host";
+import { useHostEvent, useHostState } from "@adoriona/orion-react";
+import { useEffect, useState } from "react";
+import type {
+  ActionName,
+  Argument,
+  Cue,
+  ScreenName,
+  SendName,
+  SendValue,
+  SettingName,
+  SettingValue,
+} from "./names";
+
+export function useSetting<Name extends SettingName>(name: Name): SettingValue<Name> | undefined {
+  return useHostState(`setting.${name}` as StateKey) as SettingValue<Name> | undefined;
+}
+
+export function send<Name extends SendName>(name: Name, value?: SendValue<Name>): void {
+  void command(`command.${name}`, { value: value ?? null } as CommandArgs<`command.${Name}`>);
+}
+
+export function act(name: ActionName, ...args: Argument[]): void {
+  void command(`action.${name}` as CommandName, { args: JSON.stringify(args) } as never);
+}
+
+export function cue(name: Cue): void {
+  void command("host.cue", { cue: name });
+}
+
+export function openScreen(screen: ScreenName, modal = true): void {
+  void command("host.open", { screen, modal });
+}
+
+export function closeScreen(screen: ScreenName): void {
+  void command("host.close", { screen });
+}
+
+export function useStep(listener: (step: string) => void): void {
+  useHostEvent("host.step", ({ step }) => listener(step));
+}
+
+/** The name of the key or button of an action, on the device in use. */
+export function usePrompt(action: string): string {
+  const device = useHostState("host.device");
+  const [label, setLabel] = useState("");
+  useEffect(() => {
+    let left = false;
+    void command("host.prompt", { action }).then((prompt) => {
+      if (!left) setLabel(prompt.label);
+    });
+    return () => {
+      left = true;
+    };
+  }, [action, device]);
+  return label;
+}
