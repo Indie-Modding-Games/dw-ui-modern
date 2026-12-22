@@ -1,0 +1,16 @@
+id: ui_modern
+version: 0.1.0
+layer: base
+priority: 2
+name:
+  en: "Modern UI"
+  es: "Interfaz moderna"
+description:
+  en: "The game's screens as React components, drawn with Orion. The player picks it in the options as another UI."
+  es: "Las pantallas del juego como componentes de React, dibujadas con Orion. El jugador la elige en las opciones como otra interfaz."
+dependencies:
+  - id: game
+    min_version: 0.1.0
+schemas:
+  ui_addon:
+    - ui/addons/*/addon

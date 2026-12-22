@@ -1,0 +1,41 @@
+# Cómo funciona el host
+
+El host es una biblioteca estática con una entrada, `dwe_ui_backend_entry_orion`. Incluye dos headers ajenos:
+`dwe_ui_backend.h`, la interfaz C del motor para backends de UI, y `orion.h`. Todo corre en el hilo de UI del juego.
+
+| El motor pide | El host hace |
+|---|---|
+| create | Lee el bundle del pack de UI a una carpeta privada, arranca Orion con el esquema del host y borra la carpeta al final |
+| `set_look` | Fija la vista en dp y la escala; el idioma, la fuente y el skin son el estado `host.look` |
+| `settings_changed` | Guarda las claves y, en el update, lee cada una una vez y fija `setting.<nombre>`; un nombre con índice es una lista |
+| `fire_event` | Emite `event.<nombre>` |
+| pantallas | Estado `screen.<nombre>` y `host.top`; una pantalla sin hacer cuenta como abierta y se apunta una vez en el log |
+| `tick` | Los pasos de menú son acciones de Orion y el evento `host.step` para las pantallas |
+| `event` | Puntero y rueda |
+| `update` | Corre Orion y responde sus comandos, hasta seis rondas por frame, y luego pinta |
+| `draw_list` | La última lista pintada |
+
+Un comando de las pantallas llega al juego por su prefijo: `command.` y `report.` se mandan, `query.` y `action.` se
+responden, y `host.` es del propio host (textos, nombres de teclas, sonidos de menú, abrir y cerrar pantallas).
+
+## El esquema
+
+`Schema.cpp` convierte la tabla del contrato del motor en el esquema de host de Orion, tanto al arrancar el juego como en
+la herramienta que escribe `app/host.schema.json`. Un test comprueba que el archivo es el que da el contrato.
+
+## Pintar
+
+Orion entrega rectángulos, letras e imágenes en píxeles. `Painter` los convierte en la geometría del motor con colores
+premultiplicados:
+
+- Las letras, las esquinas redondas y el color liso comparten las páginas de un atlas, así que una pantalla cuesta un
+  dibujo por página.
+- Los recortes son rectángulos y se cortan en la CPU, la posición y la textura a la vez.
+- Una lista igual a la anterior conserva su geometría: no se construye ni se sube nada.
+- El minimapa es una imagen `host:minimap` en el layout de CSS; el host dibuja en esa caja su mapa, su marco y sus
+  marcadores.
+
+## Puntero
+
+En una ventana la UI toma todos los clics. Sobre el campo solo toma lo que las pantallas nombran con `host.reach`, y lo
+demás va al juego.

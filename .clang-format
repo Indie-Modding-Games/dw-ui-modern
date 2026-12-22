@@ -1,0 +1,31 @@
+BasedOnStyle: LLVM
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+ColumnLimit: 100
+BreakStringLiterals: false
+CommentPragmas: '^ (NOLINT|IWYU pragma:)'
+ContinuationIndentWidth: 4
+AccessModifierOffset: -2
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: Yes
+BreakBeforeBraces: Attach
+DerivePointerAlignment: false
+PointerAlignment: Left
+IncludeBlocks: Regroup
+# Engine headers first, then third-party libraries, then the standard library.
+IncludeCategories:
+  - Regex: '^<dwe/'
+    Priority: 1
+  # A flat package's public header (apps/docs/architecture/modules.md#exports) is the repository's own, too.
+  - Regex: '^<[A-Z][A-Za-z0-9]*\.hpp>'
+    Priority: 1
+  - Regex: '^<.*\.h(pp)?>'
+    Priority: 2
+  - Regex: '^<'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4
+InsertNewlineAtEOF: true

@@ -1,0 +1,92 @@
+#include <LogRing.hpp>
+
+#include <string>
+#include <variant>
+
+#include "OrionUi.hpp"
+#include "ProbeBundle.hpp"
+
+namespace dw_ui_modern {
+namespace {
+
+std::vector<std::string> saidBy(const std::vector<ui::UiCommand>& commands) {
+  std::vector<std::string> said;
+  for (const ui::UiCommand& command : commands) {
+    REQUIRE(command.name == "bird_action");
+    const auto* text = std::get_if<std::string>(&command.value);
+    REQUIRE(text != nullptr);
+    said.push_back(*text);
+  }
+  return said;
+}
+
+TEST_CASE("the Orion backend sends back a contract setting as a contract command") {
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  made->update();
+  static_cast<void>(made->takeCommands());
+
+  made->setSetting("bird.speaker", std::string{"carrier"});
+  made->update();
+  CHECK(saidBy(made->takeCommands()) == std::vector<std::string>{"carrier"});
+}
+
+TEST_CASE("the Orion backend answers its UI within the same frame") {
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  made->update();
+  const std::vector<std::string> said = saidBy(made->takeCommands());
+  REQUIRE(said.size() == 1);
+  CHECK(said.front().starts_with("true ["));
+}
+
+TEST_CASE("the steps of the player reach the UI while a window is open") {
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  Played played{*made};
+  played.frame();
+  static_cast<void>(made->takeCommands());
+
+  played.push(platform::GamepadAxis::LeftY, 1.0F);
+  CHECK(made->takeCommands().empty());
+  CHECK_FALSE(made->capturesInput());
+
+  made->show("pause_menu", true);
+  played.push(platform::GamepadAxis::LeftY, 1.0F);
+  played.press(platform::GamepadButton::East);
+  CHECK(saidBy(made->takeCommands()) == std::vector<std::string>{"down", "cancel"});
+  CHECK(made->isVisible("pause_menu"));
+  CHECK(made->takeCues() == std::vector<ui::UiCue>{ui::UiCue::Cancel});
+}
+
+TEST_CASE("a screen the UI does not have shows nothing, says so once and closes with cancel") {
+  const auto log = dwe::core::keepLogTail(64);
+  const auto warnings = [&log] {
+    return std::ranges::count_if(
+        log->lines(), [](const std::string& line) { return line.contains("no screen world_map"); });
+  };
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  Played played{*made};
+  played.frame();
+  for (int times = 0; times < 2; ++times) {
+    made->show("world_map", true);
+    played.frame();
+    CHECK(made->hasModal());
+    played.press(platform::GamepadButton::East);
+    CHECK_FALSE(made->hasModal());
+  }
+  CHECK(warnings() == 1);
+}
+
+TEST_CASE("a pack without the UI's files gives no backend and says why") {
+  const dwe::test_support::StandInBasePacks packs{DWE_GAME_PACK};
+  const auto made = ui::createUi(dwe::contract::descOver(packs.files()),
+                                 ui::tableBackend(&dwe_ui_backend_entry_orion, {},
+                                                  {.choice = "orion", .folder = "ui/addons/none"}));
+  REQUIRE_FALSE(made.has_value());
+  CHECK(made.error().message.contains("ui/addons/none/app/ holds no UI"));
+}
+
+} // namespace
+} // namespace dw_ui_modern

@@ -1,0 +1,39 @@
+# How the host works
+
+The host is a static library with one entry, `dwe_ui_backend_entry_orion`. It includes two headers of others:
+`dwe_ui_backend.h`, the engine's C interface for UI backends, and `orion.h`. Everything runs on the game's UI thread.
+
+| The engine asks | The host does |
+|---|---|
+| create | Reads the bundle from the UI pack into a private folder, starts Orion with the host schema, removes the folder at the end |
+| `set_look` | Sets the viewport in dp and the device scale; language, font and skin become the state `host.look` |
+| `settings_changed` | Keeps the keys and, at the update, reads each once and sets `setting.<name>`; a name with an index is one list |
+| `fire_event` | Emits `event.<name>` |
+| screens | State `screen.<name>` and `host.top`; an unbuilt screen counts as open and is logged once |
+| `tick` | Menu steps become Orion's actions, and the event `host.step` for the screens |
+| `event` | Pointer and wheel |
+| `update` | Runs Orion and answers its commands, up to six rounds in a frame, then paints |
+| `draw_list` | The last painted list |
+
+A command of the screens reaches the game by its prefix: `command.` and `report.` are sent, `query.` and `action.` are
+answered, `host.` is the host's own (texts, key names, menu sounds, opening and closing screens).
+
+## The schema
+
+`Schema.cpp` turns the engine's contract table into Orion's host schema, both when the game starts and in the tool that
+writes `app/host.schema.json`. A test checks that the file is the one the contract gives.
+
+## Painting
+
+Orion hands out rects, glyphs and images in pixels. `Painter` turns them into the engine's geometry with premultiplied
+colours:
+
+- Glyphs, rounded corners and flat colour share the pages of one atlas, so a screen takes one draw per page.
+- Clips are rectangles and are cut on the CPU, position and texture alike.
+- A list equal to the last one keeps its geometry: nothing is built or uploaded.
+- The minimap is a `host:minimap` picture in the CSS layout; the host draws its map, frame and markers in that box.
+
+## Pointer
+
+In a window the UI takes every click. Over the field it takes only what the screens name with `host.reach`, so the rest
+goes to the game.

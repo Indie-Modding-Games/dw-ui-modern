@@ -1,0 +1,53 @@
+#pragma once
+
+#include <dwe_ui_backend.h>
+
+#include <map>
+#include <set>
+#include <span>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "Contract.hpp"
+#include "Runtime.hpp"
+#include "Screens.hpp"
+
+namespace dw_ui_modern {
+
+// What passes between the game's tables and the UI's scripts: settings and events one way,
+// commands and questions the other.
+class Bridge {
+public:
+  Bridge(const dwe_ui_host& host, const Contract& contract, Runtime& runtime, Screens& screens);
+
+  void settingsChanged(std::span<const dwe_ui_key> keys);
+  // Reads the settings that changed since the last call and publishes them.
+  void publishSettings();
+  void fireEvent(const dwe_ui_key& event, std::span<const dwe_ui_field> fields);
+  // Does what the scripts asked for; how many there were.
+  std::size_t serve();
+
+private:
+  [[nodiscard]] Json read(const Entry& entry, const dwe_ui_key& key) const;
+  void serve(const OrionCommand& command);
+  void send(const OrionCommand& command, const Entry& entry, const Json& args, bool report);
+  void ask(const OrionCommand& command, const Entry& entry, const Json& args);
+  void act(const OrionCommand& command, const Entry& entry, const Json& args);
+  void serveHost(const OrionCommand& command, std::string_view name, const Json& args);
+  [[nodiscard]] Json texts(const Json& args) const;
+  [[nodiscard]] Json languages() const;
+  [[nodiscard]] Json prompt(const Json& args) const;
+  [[nodiscard]] Json image(const Json& args);
+
+  const dwe_ui_host* host_;
+  const Contract* contract_;
+  Runtime* runtime_;
+  Screens* screens_;
+  std::map<std::uint64_t, dwe_ui_key> changed_;
+  // The values of the settings with a place, by entry and place.
+  std::map<std::uint16_t, std::map<std::string, Json>> placed_;
+  std::vector<dwe_ui_field> rows_;
+};
+
+} // namespace dw_ui_modern

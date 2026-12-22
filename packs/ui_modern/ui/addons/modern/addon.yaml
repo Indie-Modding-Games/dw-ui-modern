@@ -1,0 +1,6 @@
+id: modern
+name: Modern (Orion)
+version: 0.1.0
+ui_api: "0.59"
+type: ui
+backend: orion

@@ -1,0 +1,77 @@
+#pragma once
+
+#include <dwe_ui_backend.h>
+
+#include <expected>
+#include <memory>
+#include <optional>
+#include <span>
+#include <string>
+#include <string_view>
+
+#include "Bridge.hpp"
+#include "Bundle.hpp"
+#include "Contract.hpp"
+#include "Painter.hpp"
+#include "Runtime.hpp"
+#include "Screens.hpp"
+
+namespace dw_ui_modern {
+
+// The pixels of a logical one: a 960x720 design that fits the window, smaller on a narrow one.
+[[nodiscard]] float unitOf(int width, int height, float scale);
+
+// The UI the game runs: Orion with the bundle of a UI pack, over the game's tables.
+class Backend {
+public:
+  [[nodiscard]] static std::expected<std::unique_ptr<Backend>, std::string>
+  create(const dwe_ui_host& host, const dwe_ui_create& config);
+
+  void setLook(const dwe_ui_look& look);
+  [[nodiscard]] bool event(const dwe_ui_event& event);
+  void tick(std::span<const std::uint8_t> steps, std::uint32_t device);
+  void update(double seconds);
+  [[nodiscard]] dwe_ui_draw_list drawList() const;
+  [[nodiscard]] bool capturesInput() const { return captured_ || screens_.topModal(); }
+  void setDirectionsFree(bool free) { directionsFree_ = free; }
+  void setMenu(std::uint32_t screen);
+  void setMenuShut(bool shut) { menuShut_ = shut; }
+  void setMinimap(const dwe_ui_minimap_grid& grid, std::uint32_t mapName);
+  void setMarkers(const dwe_ui_marker& player, const dwe_ui_marker* partner,
+                  std::span<const dwe_ui_marker> enemies, std::span<const dwe_ui_marker> items);
+  void setImage(std::string_view name, const dwe_ui_image& image);
+
+  [[nodiscard]] Screens& screens() { return screens_; }
+  [[nodiscard]] const Screens& screens() const { return screens_; }
+  [[nodiscard]] Bridge& bridge() { return bridge_; }
+  // A box of the runtime in pixels: the field being written, or the first element of a class.
+  [[nodiscard]] std::optional<dwe_ui_rect> editingField() const;
+  [[nodiscard]] std::optional<dwe_ui_rect> boxOf(const char* className) const;
+  [[nodiscard]] std::string_view textOf(const char* className) const;
+
+private:
+  Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime);
+  void step(std::uint8_t step);
+  // Whether the pointer is over what the UI takes: all of it in a window, its buttons in the field.
+  [[nodiscard]] bool pointed() const;
+  [[nodiscard]] dwe_ui_rect pixels(std::span<const float, 4> box) const;
+
+  const dwe_ui_host* host_;
+  Contract contract_;
+  Bundle bundle_;
+  Runtime runtime_;
+  Screens screens_;
+  Bridge bridge_;
+  Painter painter_;
+  float unit_ = 1.0F;
+  Point pointer_;
+  bool pressed_ = false;
+  std::optional<std::uint32_t> menu_;
+  std::optional<std::uint32_t> device_;
+  bool menuShut_ = false;
+  bool directionsFree_ = false;
+  bool captured_ = false;
+  bool repaint_ = true;
+};
+
+} // namespace dw_ui_modern
