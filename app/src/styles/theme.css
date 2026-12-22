@@ -1,0 +1,160 @@
+:root {
+  font-size: 18px;
+  color: #e8edf3;
+}
+
+.gone {
+  display: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #06090dc0;
+}
+.scrim.dark {
+  background-color: #05080cf0;
+}
+
+.panel {
+  width: 482px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 14px 20px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  background-color: #121922f2;
+}
+.panel.gone {
+  display: none;
+}
+
+.title {
+  padding: 0 12px 10px 12px;
+  font-size: 30px;
+  line-height: 38px;
+  color: #e9eef5;
+}
+.title.tight {
+  padding-bottom: 0;
+}
+.rule {
+  height: 1px;
+  margin-bottom: 12px;
+  background-color: #243042;
+}
+
+.entry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  flex-shrink: 0;
+  margin-bottom: 1px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: #c9d3de;
+  background-color: transparent;
+  transition:
+    background-color 100ms ease-out,
+    color 100ms ease-out;
+}
+.entry.short {
+  height: 34px;
+}
+.entry:hover {
+  color: #e8edf3;
+}
+.entry:focus {
+  color: #ffffff;
+  background-color: #f2a93b29;
+}
+.entry:active {
+  background-color: #f2a93b47;
+}
+.entry:disabled {
+  color: #5d6a7c;
+}
+.entry-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 1px;
+  background-color: transparent;
+}
+.entry:focus .entry-mark {
+  background-color: #f2a93b;
+}
+.entry.back {
+  margin-top: 10px;
+  color: #9aa8ba;
+}
+.entry.back:focus {
+  color: #ffffff;
+}
+
+.key {
+  min-width: 18px;
+  margin-right: 6px;
+  padding: 1px 8px;
+  border: 1px solid #5d6a7c;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  color: #e8edf3;
+}
+
+.prompts-rule {
+  height: 1px;
+  margin-top: 14px;
+  background-color: #243042;
+}
+.prompts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  padding-top: 10px;
+  font-size: 14px;
+  color: #9aa8ba;
+}
+.prompt {
+  display: flex;
+  align-items: center;
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 3px;
+  background-color: #2a323d;
+}
+.fill {
+  height: 8px;
+  border-radius: 3px;
+  background-color: #9aa8ba;
+}
+.fill.high {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: #ffd34f;
+}
+.meter .fill {
+  background-color: #6fc3ff;
+}
+.meter .fill.high {
+  background-color: #ffd34f;
+}
+.hp .fill {
+  background-color: #6fd38a;
+}
+.mp .fill {
+  background-color: #b58cff;
+}

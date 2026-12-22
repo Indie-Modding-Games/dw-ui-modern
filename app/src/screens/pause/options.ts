@@ -1,0 +1,218 @@
+import { getState, type StateKey } from "@adoriona/orion-host";
+import { act, send } from "../../contract/game";
+import type { Row, SendName, SettingName } from "../../contract/names";
+import type { TextValues } from "../../contract/text";
+
+export type OptionName = SettingName & SendName;
+export type Value = boolean | number | string;
+
+export interface ValueText {
+  key: string;
+  values?: TextValues;
+}
+
+export interface Option {
+  name: OptionName;
+  kind: string;
+  label: string;
+  help: string;
+  helpPrompt: string;
+  tab: string;
+  /** The values as text, the way the contract lists them. */
+  values: readonly string[];
+  min: number;
+  max: number;
+  /** "" for a choice that has none, which a reset leaves alone. */
+  fallback: string;
+  original: string | null;
+  /** Whether it changes the game, and so says if it plays as the original. */
+  tagged: boolean;
+  /** Whether the game's options hold it, or it is asked with a command of its own. */
+  ofGame: boolean;
+  textOf: (value: string) => ValueText;
+}
+
+export const TABS = ["game", "graphics", "sound", "interface"] as const;
+const YES = "true";
+const yesNo = (value: string): ValueText => ({
+  key: value === YES ? "common.yes" : "common.no",
+});
+
+export function optionOf(row: Row<"options.list">): Option {
+  const { kind, texts } = row;
+  return {
+    name: row.name as OptionName,
+    kind,
+    label: row.label_key,
+    help: row.help_key,
+    helpPrompt: row.help_prompt ?? "",
+    tab: (TABS as readonly string[]).includes(row.tab) ? row.tab : TABS[0],
+    values: row.values,
+    min: row.min ?? 0,
+    max: row.max ?? 0,
+    fallback: row.default,
+    original: row.original,
+    tagged: true,
+    ofGame: true,
+    textOf: (value) => (kind === "list" ? { key: `${texts ?? ""}.${value}` } : yesNo(value)),
+  };
+}
+
+const shown = {
+  helpPrompt: "",
+  values: [],
+  min: 0,
+  max: 0,
+  fallback: "",
+  original: null,
+  tagged: false,
+  ofGame: false,
+};
+
+export const MINIMAP_OPTIONS: readonly Option[] = [
+  {
+    ...shown,
+    name: "minimap",
+    kind: "list",
+    label: "pause_menu.minimap_mode",
+    help: "",
+    tab: "",
+    values: ["on", "off"],
+    fallback: "on",
+    textOf: (value) => ({ key: `pause_menu.minimap_mode.${value}` }),
+  },
+  {
+    ...shown,
+    name: "minimap_size",
+    kind: "list",
+    label: "pause_menu.minimap_size",
+    help: "",
+    tab: "",
+    values: ["small", "medium", "large"],
+    fallback: "medium",
+    textOf: (value) => ({ key: `pause_menu.minimap_size.${value}` }),
+  },
+];
+
+const UI_SCALES = ["0.75", "0.9", "1", "1.15", "1.3", "1.5", "1.75", "2"];
+
+const screenMode = (value: string): ValueText => ({
+  key: `pause_menu.display_mode.${value === YES ? "fullscreen" : "window"}`,
+});
+const percent = (value: string): ValueText => ({
+  key: "pause_menu.ui_scale.value",
+  values: { percent: Math.round(Number(value) * 100) },
+});
+
+/** The machine's own choices, which the game's list of options leaves out. */
+export function displayOptions(languages: readonly string[], addons: readonly string[]): Option[] {
+  const options: Option[] = [
+    {
+      ...shown,
+      name: "fullscreen",
+      kind: "list",
+      label: "pause_menu.display_mode",
+      help: "pause_menu.help.display_mode",
+      tab: "graphics",
+      values: ["false", "true"],
+      textOf: screenMode,
+    },
+    {
+      ...shown,
+      name: "vsync",
+      kind: "toggle",
+      label: "pause_menu.vsync",
+      help: "pause_menu.help.vsync",
+      tab: "graphics",
+      fallback: YES,
+      textOf: yesNo,
+    },
+    {
+      ...shown,
+      name: "ui_addon",
+      kind: "list",
+      label: "pause_menu.ui_addon",
+      help: "pause_menu.help.ui_addon",
+      tab: "interface",
+      values: addons,
+      textOf: addonText,
+    },
+    {
+      ...shown,
+      name: "ui_scale",
+      kind: "list",
+      label: "pause_menu.ui_scale",
+      help: "pause_menu.help.ui_scale",
+      tab: "interface",
+      values: UI_SCALES,
+      fallback: "1",
+      textOf: percent,
+    },
+    {
+      ...shown,
+      name: "language",
+      kind: "list",
+      label: "main_menu.language",
+      help: "pause_menu.help.language",
+      tab: "interface",
+      values: languages,
+      textOf: () => ({ key: "language.name" }),
+    },
+  ];
+  return options.filter((option) => option.name !== "ui_addon" || addons.length > 1);
+}
+
+const DEFAULT_ADDON = "default";
+
+function addonText(value: string): ValueText {
+  if (value === DEFAULT_ADDON) return { key: "pause_menu.ui_addon.default" };
+  const names = getState("setting.ui_addon.name.<id>") ?? [];
+  return { key: "", values: { name: names.find((row) => row.at === value)?.value ?? value } };
+}
+
+const settingOf = (option: Option): unknown => getState(`setting.${option.name}` as StateKey);
+
+export const valueOf = (option: Option, published: unknown): string =>
+  String(published ?? option.fallback);
+
+/** A value as the setting types it. */
+function typed(option: Option, value: string): Value {
+  const known = settingOf(option);
+  if (option.kind === "range" || typeof known === "number") return Number(value);
+  if (option.kind === "toggle" || typeof known === "boolean") return value === YES;
+  return value;
+}
+
+function askFor(option: Option, value: string): void {
+  const wanted = typed(option, value);
+  if (option.ofGame) act("options.set", option.name, wanted);
+  else send(option.name, wanted as never);
+}
+
+function rangeStep(option: Option, now: number, step: number, clamp: boolean): number {
+  const next = now + step;
+  if (next > option.max) return now === option.max && !clamp ? option.min : option.max;
+  return Math.max(option.min, next);
+}
+
+/** Asks for the value `step` places away; `clamp` stops a number at its ends. */
+export function change(option: Option, step: number, clamp: boolean): void {
+  const now = valueOf(option, settingOf(option));
+  if (option.kind === "range") {
+    const next = rangeStep(option, Number(now), step, clamp);
+    if (next !== Number(now)) askFor(option, String(next));
+  } else if (option.kind === "toggle") {
+    askFor(option, String(now !== YES));
+  } else if (option.values.length > 0) {
+    const at = Math.max(0, option.values.indexOf(now));
+    askFor(option, option.values.at((at + step) % option.values.length)!);
+  }
+}
+
+export function reset(options: readonly Option[]): void {
+  for (const option of options) {
+    if (option.fallback !== "" && valueOf(option, settingOf(option)) !== option.fallback) {
+      askFor(option, option.fallback);
+    }
+  }
+}
