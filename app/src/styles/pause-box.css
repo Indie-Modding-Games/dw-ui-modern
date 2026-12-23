@@ -25,9 +25,16 @@
 .pause-hint-line {
   display: flex;
   align-items: center;
+  height: 31px;
   padding: 4px 10px;
   border-radius: 8px;
   white-space: pre;
   color: #c9d3de;
   background-color: #121922d9;
+}
+.pause-hint .key {
+  margin-top: 3px;
+}
+.pause-hint-gap {
+  width: 14px;
 }
