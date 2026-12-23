@@ -34,3 +34,5 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
 15. **`image-rendering: pixelated`.** Las imágenes pequeñas del juego se dibujan al triple de su tamaño. *Mientras tanto:*
     se ven algo suaves. Lleva una propiedad en la herramienta de compilación, el
     motor y el modo DOM de la vista previa, una marca por imagen dibujada, un segundo filtro y un campo en la interfaz C.
+16. **El elemento bajo el ratón, vuelto a mirar tras un cambio.** Una página que se abre bajo un ratón quieto no señala
+    nada hasta que se mueve; un navegador sí lo hace. *Mientras tanto:* la fila se ilumina con el primer movimiento.

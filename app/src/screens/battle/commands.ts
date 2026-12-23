@@ -26,6 +26,12 @@ export const QUICK_KEYS: Readonly<Record<number, string>> = {
 
 export const isStance = ({ command }: Command): boolean => STANCES.includes(command);
 
+/** The stances as they stand from left to right; the two in the middle, from above. */
+const OPENING_WALK = [4, 2, 6, 5];
+
+export const openingWalk = (commands: readonly Command[]): string[] =>
+  OPENING_WALK.filter((id) => commands.some(({ command }) => command === id)).map(String);
+
 /** The bar of a battle of orders, from the left; the finisher has its own gauge. */
 export function groupsOf(commands: readonly Command[]) {
   const stances = STANCES.flatMap((id) => commands.filter(({ command }) => command === id));

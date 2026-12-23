@@ -154,13 +154,16 @@
   background-color: #b58cff;
 }
 
-.menu-layer {
+.layer {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
 }
-.menu-layer.covered {
+.layer.idle {
+  pointer-events: none;
+}
+.layer.covered {
   transform: translate(-10000px, 0);
 }

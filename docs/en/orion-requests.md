@@ -31,3 +31,5 @@ needs to know about a game engine. No screen waits for any of them.
 15. **`image-rendering: pixelated`.** The game's small pictures are drawn at three times their size. *Meanwhile:* they are
     a little soft. It takes a property in the build tool, the runtime
     and the preview's DOM mode, a mark per drawn picture, a second sampler and a field in the C interface.
+16. **The hover looked at again after a change.** A page that opens under a mouse at rest shows nothing as hovered until the
+    mouse moves; a browser looks again. *Meanwhile:* the row lights up with the first movement.

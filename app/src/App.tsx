@@ -152,20 +152,33 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
 /** The menus that hide while a page of theirs is over them, so it darkens the world and not the menu. */
 const MENUS: ReadonlySet<ScreenName> = new Set(["partner_menu", "pause_menu"]);
 
-function MenuUnderPages({ children }: { children: ReactNode }) {
-  return <div className={`menu-layer ${useCovered() ? "covered" : ""}`}>{children}</div>;
+/** One screen over the ones before it. Only the one that takes the input is in the mouse's way. */
+function Layer({
+  covers,
+  active,
+  children,
+}: {
+  covers: boolean;
+  active: boolean;
+  children: ReactNode;
+}) {
+  const covered = useCovered() && covers;
+  return (
+    <div className={`layer ${active ? "" : "idle"} ${covered ? "covered" : ""}`}>{children}</div>
+  );
 }
 
 function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
   const open = useHostState(`screen.${name}`)?.open;
   const active = useHostState("host.top") === name;
   if (!open) return null;
-  const shown = (
+  return (
     <Active value={active}>
-      <Shown />
+      <Layer covers={MENUS.has(name)} active={active}>
+        <Shown />
+      </Layer>
     </Active>
   );
-  return MENUS.has(name) ? <MenuUnderPages>{shown}</MenuUnderPages> : shown;
 }
 
 export function App() {

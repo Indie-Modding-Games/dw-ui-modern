@@ -369,6 +369,9 @@
   color: #ffffff;
   background-color: #f2a93b29;
 }
+.slot.favourite:focus {
+  color: #ffd34a;
+}
 .slot.empty:focus,
 .slot.dimmed:focus {
   color: #5d6a7c;

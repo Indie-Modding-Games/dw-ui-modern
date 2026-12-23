@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 import { act, useStep } from "../../contract/game";
 import type { GameEvent } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { type RowFocus, useRows } from "../../parts/use-rows";
-import { type Command, isStance, QUICK_KEYS } from "./commands";
+import { type Command, groupsOf, isStance, openingWalk, QUICK_KEYS } from "./commands";
 
 export const STATE_EVENTS: readonly GameEvent[] = ["battle.phase", "battle.speed", "bag.changed"];
 const INTRO_EVENTS: readonly GameEvent[] = ["battle.phase"];
@@ -18,6 +19,13 @@ export interface Orders {
   focused: Command | undefined;
 }
 
+/** Left and right go along the bar in its order and round it, whatever stands above what. */
+function barWalk(commands: readonly Command[]): string[] {
+  const { stances, others, techniques, flee } = groupsOf(commands);
+  const ids = (some: readonly Command[]) => some.map(({ command }) => String(command));
+  return [...ids([...stances, ...others, ...techniques]), BAG, ...ids(flee ? [flee] : [])];
+}
+
 /** The commands the player can give, and what gives them: the buttons, or a key of their own. */
 export function useOrders(): Orders {
   const state = useQuery("battle.state", STATE_EVENTS);
@@ -29,14 +37,30 @@ export function useOrders(): Orders {
   const picking = phase === "intro" && folder && step !== "anger";
   const fighting = phase === "fight";
   const first = commands.find(({ current }) => current) ?? commands[0];
-  const { row, focused } = useRows(String(first?.command ?? BAG), state?.bag.open !== true);
+  const start = String(first?.command ?? BAG);
+  const here = state?.bag.open !== true;
+  const [walked, setWalked] = useState(start);
+  const { row, focus, focused } = useRows(folder ? walked : start, here);
+  const walk = picking ? openingWalk(commands) : barWalk(commands);
+  const placed = walk.includes(walked);
+  useEffect(() => {
+    if (!folder) return;
+    if (placed) focus(walked);
+    else setWalked(start);
+  }, [folder, placed, walked, here]);
+  // The bar of a battle of orders is walked here, so nothing else in it can take the focus.
+  const place = (id: string) => {
+    const own = row(id);
+    return folder && id !== walked ? { ...own, tabIndex: -1 } : own;
+  };
 
   const give = (command: Command) => {
     if (command.available && (fighting || (picking && isStance(command)))) {
       act("battle.command", command.command);
     }
   };
-  const press = (then: () => void) => () => {
+  const press = (id: string, then: () => void) => () => {
+    setWalked(id);
     if (charging) act("battle.charge");
     else then();
   };
@@ -45,6 +69,10 @@ export function useOrders(): Orders {
   };
   useStep((key) => {
     if (key === "menu") openBag();
+    const way = key === "right" ? 1 : key === "left" ? -1 : 0;
+    if (folder && way !== 0 && here && (fighting || picking)) {
+      setWalked(walk[(walk.indexOf(walked) + way + walk.length) % walk.length] ?? start);
+    }
     const quick = commands.find(({ command }) => QUICK_KEYS[command] === key);
     if (quick) give(quick);
   });
@@ -53,15 +81,15 @@ export function useOrders(): Orders {
     commands,
     bag: { available: state?.bag.available === true },
     button: (command) => {
-      const focus = row(String(command.command));
+      const own = place(String(command.command));
       const reached = !picking || isStance(command);
       return {
-        ...focus,
-        tabIndex: reached ? focus.tabIndex : -1,
-        onClick: press(() => give(command)),
+        ...own,
+        tabIndex: reached ? own.tabIndex : -1,
+        onClick: press(String(command.command), () => give(command)),
       };
     },
-    bagButton: { ...row(BAG), onClick: press(openBag) },
+    bagButton: { ...place(BAG), onClick: press(BAG, openBag) },
     focused: commands.find(({ command }) => String(command) === focused),
   };
 }
