@@ -23,10 +23,10 @@
 }
 .page-tab {
   height: 36px;
-  padding: 0 14px;
+  padding: 0 14px 4px 14px;
   border-bottom: 2px solid transparent;
   border-radius: 0;
-  line-height: 34px;
+  line-height: 30px;
   color: #9aa8ba;
   background-color: transparent;
 }
@@ -183,7 +183,7 @@
   height: 220px;
   display: flex;
   flex-direction: column;
-  padding: 12px 14px 0 14px;
+  padding: 10px 14px 0 14px;
   border-radius: 10px;
   background-color: #1a2330;
 }
@@ -197,7 +197,7 @@
   left: 390px;
 }
 .status-card .card-title {
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 }
 .bar-row {
   display: flex;
@@ -251,13 +251,13 @@
   color: #9aa7b6;
 }
 .tech-row.final-row {
-  margin-bottom: 16px;
+  margin-bottom: 17px;
 }
 .card-title.set {
-  margin: 12px 0;
+  margin: 9px 0 12px 0;
 }
 .card-title.final {
-  margin: 10px 0 12px 0;
+  margin: 8px 0 12px 0;
 }
 .tech-name {
   width: 280px;
@@ -284,7 +284,7 @@
   top: 5px;
 }
 .entry.change {
-  margin-bottom: 1px;
+  margin-bottom: 2px;
 }
 .action-key {
   margin-right: 9px;

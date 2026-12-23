@@ -260,7 +260,7 @@
   flex: none;
   flex-direction: column;
   min-height: 100%;
-  padding: 16px 18px;
+  padding: 20px 18px 16px 18px;
 }
 .option-info.beside .option-help {
   flex: none;
@@ -313,7 +313,7 @@
   align-items: center;
   justify-content: space-around;
   height: 180px;
-  padding: 24px 16px 0 16px;
+  padding: 24px 14px 0 16px;
 }
 .style-name {
   position: absolute;
