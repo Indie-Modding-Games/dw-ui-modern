@@ -27,6 +27,9 @@ Each word is a state with the keys to press after a colon. It opens the screens 
 opens others, the last of them with the input. `build/preview/pairs` gets today's picture, the preview's and what differs. `MODE=dom` lets the browser do
 the drawing.
 
+`SIZE=1600x720 CUT=90,0,0,0` is a phone whose cut-out takes 90 px from the left: left, top, right, bottom.
+Text and buttons must stay clear of it; backgrounds go under it.
+
 To try a screen by hand, run Vite in `app` and open `/?state=care-pause_main`: the arrows, Enter and Esc
 do as in the game, `q` and `e` turn the tabs and `m` is the menu key.
 

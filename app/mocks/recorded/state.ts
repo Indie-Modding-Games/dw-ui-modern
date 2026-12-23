@@ -16,7 +16,19 @@ export async function load<Kind>(file: string, otherwise: Kind): Promise<Kind> {
   return found.ok ? ((await found.json()) as Kind) : otherwise;
 }
 
-/** The state the address names: `?state=partner-partner_open`. */
-export const recording: Recording = address.has("state")
+/** What a cut-out takes from the left, the top, the right and the bottom: `?cut=90,0,0,0`. */
+function cutOut(): Record<string, number> {
+  const taken = parameter("cut", "").split(",").map(Number);
+  const sides = ["left", "top", "right", "bottom"];
+  return Object.fromEntries(sides.map((side, at) => [`safe_area.${side}`, taken[at] || 0]));
+}
+
+const recorded = address.has("state")
   ? await load(`states/${parameter("state", "")}.json`, EMPTY)
   : EMPTY;
+
+/** The state the address names: `?state=partner-partner_open`. */
+export const recording: Recording = {
+  ...recorded,
+  setting: { ...recorded.setting, ...cutOut() },
+};

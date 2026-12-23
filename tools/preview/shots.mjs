@@ -4,7 +4,7 @@
 //   shots.mjs <state[:Key,Key,...]>...
 //
 // Opens on each recorded state the screens the game had open (or those of OPEN=<screen,...>, the last with the input),
-// presses the keys and writes
+// presses the keys, leaves out what CUT=<left,top,right,bottom> covers, and writes
 // build/preview/orion/<state>.png, and build/preview/pairs/<state>.png with today's on the left, the preview's in the
 // middle and what differs on the right. Needs Chrome and ffmpeg. MODE=dom lets the browser draw it instead of Orion.
 import { execFileSync, spawn } from "node:child_process";
@@ -17,6 +17,9 @@ const OUT = `${ROOT}build/preview/`;
 const PORT = process.env.PORT ?? "4519";
 const MODE = process.env.MODE ?? "wasm";
 const [WIDTH, HEIGHT] = (process.env.SIZE ?? "1280x720").split("x").map(Number);
+/** The window the game draws its UI for: below 4:3 it widens until the window is a square. */
+const DESIGN = { width: 960, height: 720, narrowest: 1280 };
+const UNIT = unitOf(WIDTH, HEIGHT);
 const LIMIT_MS = 300_000;
 const START_MS = 60_000;
 const SETTLE_MS = 9000;
@@ -26,7 +29,16 @@ const ANSWER_MS = 10_000;
 
 const states = process.argv.slice(2);
 const OPEN = process.env.OPEN ? `&open=${process.env.OPEN}` : "";
+const CUT = process.env.CUT ? `&cut=${process.env.CUT}` : "";
 const children = [];
+
+function unitOf(width, height) {
+  const widest = DESIGN.width / DESIGN.height;
+  const shape = width / height;
+  if (shape >= widest) return height / DESIGN.height;
+  const narrow = Math.min(1, (widest - shape) / (widest - 1));
+  return width / (DESIGN.width + (DESIGN.narrowest - DESIGN.width) * narrow);
+}
 
 function start(command, args, cwd = ROOT) {
   const child = spawn(command, args, { cwd, stdio: "ignore", timeout: LIMIT_MS });
@@ -90,9 +102,9 @@ async function browser() {
     });
   await call("Runtime.enable");
   await call("Emulation.setDeviceMetricsOverride", {
-    width: WIDTH,
-    height: HEIGHT,
-    deviceScaleFactor: 1,
+    width: Math.round(WIDTH / UNIT),
+    height: Math.round(HEIGHT / UNIT),
+    deviceScaleFactor: UNIT,
     mobile: false,
   });
   return call;
@@ -177,7 +189,7 @@ async function main() {
     const [state, keys = ""] = entry.split(":");
     console.log(state);
     await call("Page.navigate", {
-      url: `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}`,
+      url: `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}`,
     });
     await settled(call);
     for (const key of keys.split(",").filter(Boolean)) await press(call, key);

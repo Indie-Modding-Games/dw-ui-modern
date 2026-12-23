@@ -4,8 +4,6 @@ import { load, parameter } from "./recorded/state";
 const PICTURES = "/pictures";
 const RECOLOURED = /\?palette=(\d+)/;
 const GREYED = /[?&]tone=grey$/;
-/** Lines of the window at a scale of one. */
-const LINES = 720;
 
 const texts = await load<Record<string, string>>("texts.json", {});
 const KEYS: Readonly<Record<string, string>> = {
@@ -50,11 +48,10 @@ const STEPS: Readonly<Record<string, string>> = {
 };
 
 function look() {
-  const unit = innerHeight / LINES;
   return {
-    width: innerWidth / unit,
-    height: LINES,
-    unit,
+    width: innerWidth,
+    height: innerHeight,
+    unit: devicePixelRatio,
     language: "en",
     skin: "modern",
     textFont: 0,
@@ -110,7 +107,14 @@ export default {
     text: ({ key, values }: { key: string; values: { name: string; value: string }[] }) =>
       filled(texts[key] ?? key, new Map(values.map(({ name, value }) => [name, value]))),
     languages: () => ["en", "es"],
-    prompt: ({ action }: { action: string }) => ({ label: KEYS[action] ?? action }),
+    prompt: ({ action }: { action: string }) => ({
+      label: KEYS[action] ?? action,
+      symbol: "",
+      kind: "key",
+      face: "letters",
+      touch: false,
+      position: "",
+    }),
     image,
   },
   start: (host) => {

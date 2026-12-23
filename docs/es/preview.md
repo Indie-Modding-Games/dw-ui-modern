@@ -27,6 +27,9 @@ Cada palabra es un estado con las teclas que se pulsan tras dos puntos. Se abren
 juego; `OPEN=hud,dialog` abre otras, la última con la entrada. En `build/preview/pairs` quedan la imagen de hoy, la de la vista y lo que cambia.
 `MODE=dom` deja que dibuje el navegador.
 
+`SIZE=1600x720 CUT=90,0,0,0` es un móvil cuya muesca ocupa 90 px de la izquierda: izquierda, arriba, derecha, abajo.
+Los textos y los botones no la tocan; los fondos sí pasan por debajo.
+
 Para probar una pantalla a mano, arranca Vite en `app` y abre `/?state=care-pause_main`: las flechas,
 Enter y Esc hacen lo mismo que en el juego, `q` y `e` cambian de pestaña y `m` es la tecla de menú.
 
