@@ -6,7 +6,8 @@ picture is set beside the game's own of that moment.
 ## Record
 
 ```sh
-tools/preview/record.py --game <dwe-game> --content <folder> --packs <UI packs> --prefix care- route.yaml -- --map ...
+tools/preview/record.py --game <dwe-game> --content <folder> --packs <UI packs> \
+  --contract <engine>/packages/content/packs/ui/contract.yaml --prefix care- route.yaml -- --map ...
 tools/preview/content.py --ui <UI packs>/ui_classic <content>/base <content>/game
 ```
 
@@ -18,15 +19,15 @@ it stays in `build/`.
 ## Compare
 
 ```sh
-ORION_DIR=<orion> tools/preview/shots.mjs hud,pause_menu care-pause_main
-ORION_DIR=<orion> tools/preview/shots.mjs partner_menu partner-partner_open:e,ArrowDown
+ORION_DIR=<orion> tools/preview/shots.mjs care-pause_main
+ORION_DIR=<orion> tools/preview/shots.mjs partner-partner_open:e,ArrowDown
 ```
 
-The first word is the screens to open, the last of them with the input. Then come the states, each with the keys to press
-after a colon. `build/preview/pairs` gets today's picture, the preview's and what differs. `MODE=dom` lets the browser do
+Each word is a state with the keys to press after a colon. It opens the screens that were open in the game; `OPEN=hud,dialog`
+opens others, the last of them with the input. `build/preview/pairs` gets today's picture, the preview's and what differs. `MODE=dom` lets the browser do
 the drawing.
 
-To try a screen by hand, run Vite in `app` and open `/?open=hud,pause_menu&state=care-pause_main`: the arrows, Enter and Esc
+To try a screen by hand, run Vite in `app` and open `/?state=care-pause_main`: the arrows, Enter and Esc
 do as in the game, `q` and `e` turn the tabs and `m` is the menu key.
 
 ## What it does not show

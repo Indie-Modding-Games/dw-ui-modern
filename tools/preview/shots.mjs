@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Pictures of the screens in the preview beside the game's own of the same moment.
 //
-//   shots.mjs <screen,...> <state[:Key,Key,...]>...
+//   shots.mjs <state[:Key,Key,...]>...
 //
-// Opens the screens (the last has the input) on each recorded state, presses the keys and writes
+// Opens on each recorded state the screens the game had open (or those of OPEN=<screen,...>, the last with the input),
+// presses the keys and writes
 // build/preview/orion/<state>.png, and build/preview/pairs/<state>.png with today's on the left, the preview's in the
 // middle and what differs on the right. Needs Chrome and ffmpeg. MODE=dom lets the browser draw it instead of Orion.
 import { execFileSync, spawn } from "node:child_process";
@@ -23,7 +24,8 @@ const SAME_MS = 500;
 const KEY_MS = 350;
 const ANSWER_MS = 10_000;
 
-const [screens, ...states] = process.argv.slice(2);
+const states = process.argv.slice(2);
+const OPEN = process.env.OPEN ? `&open=${process.env.OPEN}` : "";
 const children = [];
 
 function start(command, args, cwd = ROOT) {
@@ -173,7 +175,7 @@ async function main() {
     const [state, keys = ""] = entry.split(":");
     console.log(state);
     await call("Page.navigate", {
-      url: `http://localhost:${PORT}/?mode=${MODE}&open=${screens}&state=${state}`,
+      url: `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}`,
     });
     await settled(call);
     for (const key of keys.split(",").filter(Boolean)) await press(call, key);

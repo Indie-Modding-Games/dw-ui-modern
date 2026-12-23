@@ -7,8 +7,11 @@ local LastIndex = 400
 local Holes = 2
 -- The log cuts longer lines.
 local LineLength = 3000
+-- The game leaves out what one call prints past 100 lines.
+local LinesPerTick = 95
 
 local printed = {}
+local lines, written = {}, 0
 local place = 1
 
 local Escapes = { ['"'] = '\\"', ["\\"] = "\\\\", ["\n"] = "\\n", ["\r"] = "\\r", ["\t"] = "\\t" }
@@ -54,10 +57,10 @@ local function note(kind, name, value)
   if printed[key] ~= text and not (printed[key] == nil and text == "null") then
     printed[key] = text
     while #text > LineLength do
-      print("@more " .. text:sub(1, LineLength))
+      lines[#lines + 1] = "@more " .. text:sub(1, LineLength)
       text = text:sub(LineLength + 1)
     end
-    print("@state " .. key .. " " .. text)
+    lines[#lines + 1] = "@state " .. key .. " " .. text
   end
 end
 
@@ -114,9 +117,17 @@ for _, screen in ipairs(Names.screens) do
   end
 end
 
+local function write_lines()
+  for _ = 1, math.min(LinesPerTick, #lines - written) do
+    written = written + 1
+    print(lines[written])
+  end
+end
+
 function on_tick()
   for _ = 1, PerTick do
     work[place]()
     place = place % #work + 1
   end
+  write_lines()
 end

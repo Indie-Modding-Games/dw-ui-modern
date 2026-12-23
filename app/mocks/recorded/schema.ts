@@ -20,8 +20,11 @@ const NOTHING: Readonly<Record<string, unknown>> = { number: 0, string: "", bool
 /** A value the schema takes: what the recording lacks is empty, and what the schema lacks is left out. */
 export function conform(type: Type, value: unknown): unknown {
   if (typeof type === "string") {
-    if (type.endsWith("?")) return value ?? null;
-    return typeof value === type ? value : NOTHING[type];
+    const plain = type.replace("?", "");
+    if (typeof value === plain) return value;
+    // The host spells a value of any kind.
+    if (plain === "string" && value !== undefined && value !== null) return String(value);
+    return type === plain ? NOTHING[plain] : null;
   }
   if (Array.isArray(type)) {
     return Array.isArray(value) ? value.map((item) => conform(type[0] as Type, item)) : [];

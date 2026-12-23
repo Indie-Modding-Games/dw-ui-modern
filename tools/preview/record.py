@@ -3,9 +3,10 @@
 what the game was publishing: build/preview/states/<name>.json and build/preview/today/<name>.png. The preview of the
 screens starts from those states (app/mocks).
 
-  record.py --game <dwe-game> --content <folder> --packs <UI packs> <route.yaml> [--prefix shop-] [-- <game arguments>]
+  record.py --game <dwe-game> --content <folder> --packs <UI packs>
+            --contract <packages/content/packs/ui/contract.yaml> <route.yaml> [--prefix shop-] [-- <game arguments>]
 """
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, itertools, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 import yaml
@@ -14,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RECORDER = Path(__file__).with_name("recorder")
 STATE = re.compile(rb"@state (\w+) (\S+) (.*)$")
 MORE = re.compile(rb"@more (.*)$")
+PLACE = re.compile(r"<\w+>")
+INDEXED = re.compile(r'name: "([^"]+)"\n\s+index: \[([^\]]*)\]')
 SHOT = re.compile(rb"screenshot ([\w-]+): done")
 # Queries with arguments: what they are asked with. The rest are asked with none.
 SLOTS, OPTIONS = 60, 160
@@ -37,10 +40,27 @@ def lua(value):
     return json.dumps(value)
 
 
-def install(folder):
+def spelled(names, contract):
+    """The names with every identifier the contract gives an <id> place; the recorder counts the <n> itself."""
+    sets = {each["name"]: each.get("values", []) for each in yaml.safe_load(contract.read_text())["id_sets"]}
+    places = {}
+    for file in contract.with_suffix("").glob("*.yaml"):
+        for name, index in INDEXED.findall(file.read_text()):
+            places[name] = [place.strip() for place in index.split(",")]
+    for name in names:
+        parts = PLACE.split(name)
+        values = [sets.get(place) or [token] for token, place in zip(PLACE.findall(name), places.get(name, []))]
+        if len(values) < len(parts) - 1:
+            yield name
+            continue
+        for chosen in itertools.product(*values):
+            yield "".join(part + str(token) for part, token in zip(parts, (*chosen, "")))
+
+
+def install(folder, contract):
     schema = json.loads((ROOT / "app/host.schema.json").read_text())["modules"]
     shutil.copytree(RECORDER, folder)
-    names = {"settings": sorted(schema["setting"]["state"]), "screens": sorted(schema["screen"]["state"]),
+    names = {"settings": sorted(spelled(schema["setting"]["state"], contract)), "screens": sorted(schema["screen"]["state"]),
              "queries": [{"name": name, "args": arguments(name, schema)} for name in schema["query"]["commands"]]}
     (folder / "names.lua").write_text("Names = " + lua(names) + "\n")
 
@@ -53,7 +73,7 @@ def display_number():
 
 
 def play(options, folder):
-    install(folder / "data/indie-modding-games/dwe/ui/addons/recorder")
+    install(folder / "data/indie-modding-games/dwe/ui/addons/recorder", options.contract)
     for name in ("config", "cache", "saves", "shots"):
         (folder / name).mkdir()
     if options.saves:
@@ -108,7 +128,7 @@ def keep(options, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("route", type=lambda text: Path(text).resolve())
-    for name in ("game", "content", "packs"):
+    for name in ("game", "content", "packs", "contract"):
         parser.add_argument(f"--{name}", type=lambda text: Path(text).resolve(), required=True)
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
     parser.add_argument("--saves", type=Path)
@@ -129,4 +149,5 @@ def main():
         shutil.rmtree(folder)
 
 
-main()
+if __name__ == "__main__":
+    main()

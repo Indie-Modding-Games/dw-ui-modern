@@ -26,14 +26,19 @@ def flat(prefix, node):
         yield prefix, str(node)
 
 
+def words_of(file):
+    """A text file as it is written: its "yes" is a key, not a truth."""
+    return yaml.load(file.read_text(), yaml.BaseLoader) or {}
+
+
 def texts(packs, language):
     found = {}
     for pack in packs:
         for folder in ("text", "localization"):
             for file in sorted((pack / folder / language).glob("*.yaml")):
-                found.update(flat(file.stem, yaml.safe_load(file.read_text()) or {}))
+                found.update(flat(file.stem, words_of(file)))
         for file in sorted(pack.glob(f"digimon/*/text/{language}.yaml")):
-            found.update(flat(f"digimon.{file.parents[1].name}", yaml.safe_load(file.read_text()) or {}))
+            found[f"species.digimon_names.{file.parents[1].name}"] = words_of(file).get("name", "")
     return found
 
 
