@@ -60,7 +60,7 @@ export function PartnerMenu() {
   });
 
   return (
-    <div className={`scrim ${inBattle ? "battle-bag" : ""}`}>
+    <div className={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
       <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
         {!inBattle && (
           <PageTabs

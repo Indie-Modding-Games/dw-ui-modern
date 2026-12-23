@@ -10,7 +10,6 @@ import "../../styles/list-window.css";
 const CURSOR_TOP = 54;
 const ROW = 54;
 const LISTED: readonly string[] = ["list", "confirm", "choice"];
-const WAITS: readonly string[] = ["greeting", "farewell"];
 
 function Place({ name, cost, affordable }: { name: string; cost: string; affordable: boolean }) {
   return (
@@ -73,7 +72,6 @@ export function BirdTransport() {
         speaker={answers ? player : speaker}
         text={useText(useSetting("bird.line_key") ?? "")}
         chosen={answers ? chosen : undefined}
-        waits={WAITS.includes(phase)}
       />
     </>
   );

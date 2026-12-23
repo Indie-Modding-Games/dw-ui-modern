@@ -134,11 +134,7 @@ export function CardShop() {
   return (
     <>
       {LISTED.includes(phase) && list && <Cards {...list} />}
-      <SpeakerBox
-        speaker={useText(useSetting("card_shop.speaker") ?? "")}
-        text={line}
-        waits={phase === "talk"}
-      />
+      <SpeakerBox speaker={useText(useSetting("card_shop.speaker") ?? "")} text={line} />
       {phase === "confirm" && <YesNoBox text={question} choice={choice} />}
       {phase === "amount" && <OneCard />}
       {phase === "packs" && <PackAmount />}

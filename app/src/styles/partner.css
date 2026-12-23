@@ -529,6 +529,9 @@
   color: #c9d3de;
 }
 
+.scrim.partner {
+  background-color: #05080ca8;
+}
 .scrim.battle-bag {
   align-items: flex-start;
   justify-content: flex-start;

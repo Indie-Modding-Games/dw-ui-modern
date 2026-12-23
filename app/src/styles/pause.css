@@ -44,6 +44,10 @@
   margin: 0 10px;
   background-color: #243042;
 }
+.vital .bar,
+.vital .fill {
+  border-radius: 0;
+}
 .vital-value {
   width: 110px;
   text-align: right;
@@ -60,7 +64,7 @@
   padding-bottom: 8px;
 }
 .quick {
-  margin-top: -7px;
+  margin-top: -8px;
   display: flex;
   gap: 8px;
 }

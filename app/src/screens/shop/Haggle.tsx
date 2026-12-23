@@ -4,14 +4,11 @@ import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Key } from "../../parts/Prompt";
-import { Shade } from "../../parts/Shade";
+import { HaggleShade } from "../../parts/HaggleShade";
 import { useRows } from "../../parts/use-rows";
 import "../../styles/haggle.css";
 import { HaggleCustomer } from "./HaggleCustomer";
 import { HaggleRows, PRICES } from "./HaggleRows";
-
-const DARK = 0.82;
-const CLEAR = 0.25;
 
 function useNextMark(): string {
   const tally = Math.floor(useSetting("shop_haggle.tally") ?? 0);
@@ -66,7 +63,7 @@ export function Haggle() {
   });
   return (
     <>
-      <Shade look="haggle-scrim" from={DARK} to={CLEAR} />
+      <HaggleShade />
       <div className="haggle">
         <Head />
         <div className="haggle-body">

@@ -11,7 +11,6 @@ const ROWS = 3;
 const CURSOR_TOP = 75;
 const ROW = 54;
 const LISTED: readonly string[] = ["list", "confirm", "choice", "amount"];
-const WAITS: readonly string[] = ["greeting", "thanks", "bag_full", "farewell"];
 /** Where the line names what the player offers. */
 const OFFERED = /\{item:pstat=\d+\}/g;
 /** The names of both columns are one text, with a gap between them. */
@@ -108,7 +107,6 @@ function Talk({ phase }: { phase: string }) {
       player={answers}
       text={useText(useSetting("trade.line_key") ?? "").replace(OFFERED, () => offered)}
       chosen={answers ? chosen : undefined}
-      waits={WAITS.includes(phase)}
     />
   );
 }

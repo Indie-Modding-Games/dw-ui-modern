@@ -134,7 +134,7 @@
 }
 .field-clock {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 6px;
 }
@@ -166,7 +166,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  margin: 6px 0 2px 0;
+  margin: 6px 0 5px 0;
 }
 .need {
   width: 32.5%;

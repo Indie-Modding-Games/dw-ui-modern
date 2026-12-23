@@ -106,7 +106,6 @@ function Talk({ phase }: { phase: string }) {
       speaker={answers ? player : speaker}
       text={useText(useSetting("merit_shop.line_key") ?? "", { shopvar })}
       chosen={answers ? chosen : undefined}
-      waits={phase === "greeting"}
     />
   );
 }

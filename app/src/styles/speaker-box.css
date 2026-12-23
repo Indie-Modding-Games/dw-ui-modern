@@ -21,6 +21,10 @@
   height: 39px;
   white-space: pre;
 }
+.counter .spoken-line.plain,
+.keeper .spoken-line.plain {
+  padding-left: 3px;
+}
 .speaker-name {
   font-weight: bold;
   color: #f0a73a;
@@ -35,6 +39,7 @@
   line-height: 33px;
 }
 .answer-bar.selected {
+  height: 42px;
   padding-top: 0;
   border: 0 solid #b5b5b5;
   border-top-width: 3px;
@@ -47,9 +52,4 @@
   height: 30px;
   margin-top: 4px;
   line-height: 24px;
-}
-.speaker-wait {
-  position: absolute;
-  right: 12px;
-  bottom: 6px;
 }

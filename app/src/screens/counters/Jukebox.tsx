@@ -5,7 +5,6 @@ import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListW
 import { SpeakerBox } from "../../parts/SpeakerBox";
 
 const SHAPE: ListShape = { look: "songs", shown: LIST_ROWS, cursorTop: 51, row: 54, track: 270 };
-const WAITS: readonly string[] = ["greeting", "farewell"];
 /** Where the line names the song that was chosen. */
 const CHOSEN_SONG = /\{bgm:pstat=\d+\}/g;
 
@@ -54,11 +53,7 @@ export function Jukebox() {
   return (
     <>
       {phase === "list" && <Songs />}
-      <SpeakerBox
-        speaker={useText(useSetting("jukebox.speaker") ?? "")}
-        text={line}
-        waits={WAITS.includes(phase)}
-      />
+      <SpeakerBox speaker={useText(useSetting("jukebox.speaker") ?? "")} text={line} />
     </>
   );
 }

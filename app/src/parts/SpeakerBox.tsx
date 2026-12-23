@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 import "../styles/speaker-box.css";
-import { Key } from "./Prompt";
 
 /** The original's bar is as wide as the letters of the longest answer. */
 const LETTER = 36;
-const BAR_ENDS = 6;
+const BAR_ENDS = 12;
 
 const linesOf = (text: string): string[] => text.split("\n").filter((line) => line !== "");
 
@@ -36,8 +35,6 @@ interface SpeakerBoxProps {
   hugs?: boolean;
   /** The player is who speaks. */
   player?: boolean;
-  /** The talk goes on with the confirm key. */
-  waits?: boolean;
   look?: string;
   children?: ReactNode;
 }
@@ -45,7 +42,7 @@ interface SpeakerBoxProps {
 /** What the people of a counter say; the game moves the answers. */
 export function SpeakerBox(props: SpeakerBoxProps) {
   const { speaker, text, chosen, look = "", children } = props;
-  const { hugs = false, player = false, waits = false } = props;
+  const { hugs = false, player = false } = props;
   const lines = linesOf(text);
   return (
     <div className={`speaker-box ${look}`}>
@@ -54,7 +51,7 @@ export function SpeakerBox(props: SpeakerBoxProps) {
       )}
       {chosen === undefined || lines.length === 0 ? (
         lines.map((line, at) => (
-          <span key={at} className="spoken-line">
+          <span key={at} className="spoken-line plain">
             {line}
           </span>
         ))
@@ -62,11 +59,6 @@ export function SpeakerBox(props: SpeakerBoxProps) {
         <Answers answers={lines} chosen={chosen} hugs={hugs} />
       )}
       {children}
-      {waits && (
-        <div className="speaker-wait">
-          <Key action="confirm" />
-        </div>
-      )}
     </div>
   );
 }

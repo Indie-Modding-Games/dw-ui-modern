@@ -1,3 +1,4 @@
+import { HaggleShade } from "../../parts/HaggleShade";
 import type { ReactNode } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
@@ -89,7 +90,8 @@ export function JobRules() {
     if (step === "cancel" || step === "menu") close();
   });
   return (
-    <div className="scrim">
+    <div className="scrim bare">
+      <HaggleShade />
       <div className={`panel rules-panel ${improved ? "" : "original"}`}>
         <div className="rules-head">
           <span className="rules-title">{useText(`${TEXTS}.title`)}</span>

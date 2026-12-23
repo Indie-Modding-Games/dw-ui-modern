@@ -51,13 +51,21 @@
   position: absolute;
   right: 12px;
   bottom: 6px;
+  animation: story-prompt-breathe 900ms ease-in-out infinite alternate;
+}
+@keyframes story-prompt-breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
 }
 .story-prompt .key {
   height: 24px;
   margin: 0;
   padding: 0 6px;
   border-color: #8a96a8;
-  color: #9aa8ba;
   border-radius: 5px;
   line-height: 22px;
   background-color: #1a1f27c0;

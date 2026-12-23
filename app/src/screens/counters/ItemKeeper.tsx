@@ -14,7 +14,6 @@ const KEPT: ListShape = { look: "kept", shown: ROWS, cursorTop: 102, row: 57.75,
 const BAG: ListShape = { ...KEPT, look: "kept bag" };
 const BAG_SIDE = 1;
 const WINDOWS: readonly string[] = ["windows", "description"];
-const WAITS: readonly string[] = ["ask", "farewell"];
 /** What each key moves, in the words of the keeper. */
 const HELP = [
   { action: "confirm", before: "item_keeper.help.use", after: "item_keeper.help.one", ink: "one" },
@@ -148,11 +147,11 @@ export function ItemKeeper() {
       {windows && <Kept active={side !== BAG_SIDE} />}
       {windows && <Bag active={side === BAG_SIDE} />}
       <SpeakerBox
+        look="keeper"
         speaker={useText(useSetting("item_keeper.speaker") ?? "")}
         text={windows ? "" : said}
         chosen={answering ? chosen : undefined}
         hugs
-        waits={WAITS.includes(phase)}
       >
         {windows && HELP.map((help) => <HelpLine key={help.ink} {...help} />)}
       </SpeakerBox>

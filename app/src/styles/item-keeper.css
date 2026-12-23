@@ -27,9 +27,9 @@
   top: 63px;
   width: 309px;
   height: 33px;
-  border: 3px solid #020202;
-  border-right-color: #6987a0;
-  border-bottom-color: #6987a0;
+  border: 3px solid #6987a0;
+  border-right-color: #020202;
+  border-bottom-color: #020202;
 }
 .kept-head.second {
   left: 318px;

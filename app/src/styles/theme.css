@@ -1,5 +1,6 @@
 :root {
   font-size: 18px;
+  line-height: 1.2;
   color: #e8edf3;
 }
 
@@ -14,6 +15,9 @@
   align-items: center;
   justify-content: center;
   background-color: #06090dc0;
+}
+.scrim.bare {
+  background-color: transparent;
 }
 .scrim.dark {
   background-color: #05080cf0;
