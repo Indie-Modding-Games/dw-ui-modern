@@ -1,7 +1,6 @@
-import { command } from "@adoriona/orion-host";
 import { useHostState } from "@adoriona/orion-react";
 import { useEffect } from "react";
-import { useSetting, useStep } from "../../contract/game";
+import { tell, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useTexts } from "../../contract/text";
 import { boldWidth } from "../../parts/text-width";
@@ -39,7 +38,7 @@ function useMeasuredNames(): void {
     .map((row, at) => `${ids.text(row)}\t${boldWidth(names[at]!).toFixed(3)}\t${names[at]}`)
     .join("\n");
   useEffect(() => {
-    if (ready) void command("report.world_map.names", { value: report });
+    if (ready) tell("report.world_map.names", { value: report });
   }, [ready, report]);
 }
 
@@ -48,9 +47,9 @@ export function WorldMap() {
   const { width = 1, height = 0 } = useHostState("host.look") ?? {};
   const touch = useHostState("host.device") === "touch";
   useEffect(() => {
-    void command("report.world_map.look", { value: LOOK });
-    void command("report.world_map.panels", { value: PANELS });
-    void command("report.world_map.fingers", { value: "own" });
+    tell("report.world_map.look", { value: LOOK });
+    tell("report.world_map.panels", { value: PANELS });
+    tell("report.world_map.fingers", { value: "own" });
   }, []);
   const upright = height > width;
   useMeasuredNames();

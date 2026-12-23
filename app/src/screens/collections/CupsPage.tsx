@@ -1,6 +1,5 @@
-import { command } from "@adoriona/orion-host";
 import { useEffect, useState } from "react";
-import { cue, send, useSetting, useStep } from "../../contract/game";
+import { cue, send, tell, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Key } from "../../parts/Prompt";
 import { useCursor } from "../../parts/use-cursor";
@@ -9,8 +8,7 @@ import { CUP_FILTERS, type Cup } from "./cups";
 
 const ROWS = 8;
 
-const askFilter = (filter: string) =>
-  void command("report.collections.cup_filter", { value: filter });
+const askFilter = (filter: string) => tell("report.collections.cup_filter", { value: filter });
 
 function CupRow({ cup, at, onPick }: { cup: Cup; at: boolean; onPick: () => void }) {
   const day = useText(cup.day === "" ? "" : `collections.${cup.day}`);

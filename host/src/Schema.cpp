@@ -1,6 +1,9 @@
 #include "Schema.hpp"
 
+#include <algorithm>
+#include <array>
 #include <initializer_list>
+#include <string_view>
 #include <utility>
 
 namespace dw_ui_modern {
@@ -33,6 +36,14 @@ std::string typeName(std::uint8_t kind) {
   default:
     return "string";
   }
+}
+
+// Commands whose value the contract calls text and the game only takes as a number.
+constexpr std::array<std::string_view, 1> NumberCommands{"choose_slot"};
+
+std::string sentType(const Entry& entry) {
+  return std::ranges::contains(NumberCommands, entry.name()) ? "number"
+                                                             : typeName(entry.desc->value_kind);
 }
 
 Json fieldsType(const Contract& contract, std::uint16_t first, std::uint16_t count);
@@ -106,7 +117,7 @@ Json sent(const Contract& contract, std::initializer_list<std::uint8_t> kinds) {
       if (kind == DWE_UI_K_OPTION && contract.find(DWE_UI_K_COMMAND, entry->name()) != nullptr) {
         continue;
       }
-      Json args = objectOf({{"value", Json{typeName(entry->desc->value_kind) + "?"}}});
+      Json args = objectOf({{"value", Json{sentType(*entry) + "?"}}});
       if (entry->indexed()) {
         args.set("at", listOf(Json{"string"}));
       }

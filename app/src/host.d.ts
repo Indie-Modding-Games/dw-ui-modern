@@ -1815,7 +1815,7 @@ declare module "@adoriona/orion-host" {
     "command.versus": { args: { value: string | null }; result: boolean };
     "command.title_options": { args: { value: string | null }; result: boolean };
     "command.title_skin_picker": { args: { value: string | null }; result: boolean };
-    "command.choose_slot": { args: { value: string | null }; result: boolean };
+    "command.choose_slot": { args: { value: number | null }; result: boolean };
     "command.play_without_saving": { args: { value: boolean | null }; result: boolean };
     "command.slots_back": { args: { value: boolean | null }; result: boolean };
     "command.new_game_mode": { args: { value: string | null }; result: boolean };

@@ -1,8 +1,8 @@
-import { command } from "@adoriona/orion-host";
 import { useHostState } from "@adoriona/orion-react";
 import { type ComponentType, type ReactNode, useEffect } from "react";
 import { Active } from "./contract/active";
 import { useCovered } from "./contract/covered";
+import { tell } from "./contract/game";
 import type { ScreenName } from "./contract/names";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { CareAchievements } from "./screens/care/CareAchievements";
@@ -170,7 +170,7 @@ function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
 
 export function App() {
   useEffect(() => {
-    void command("host.ready", { screens: SCREENS.map(([name]) => name) });
+    tell("host.ready", { screens: SCREENS.map(([name]) => name) });
   }, []);
   return (
     <>

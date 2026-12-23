@@ -1,5 +1,5 @@
-import { command } from "@adoriona/orion-host";
 import { useEffect } from "react";
+import { tell } from "../../contract/game";
 import { useText, useTexts } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
 import { CollectionCard } from "../../parts/Collection";
@@ -13,8 +13,8 @@ const SECRET_NAME = "???";
 
 /** Asks the game to turn the medal at the cursor, as long as the card shows it. */
 function useFigure(figure: number): void {
-  useEffect(() => void command("report.collections.medal", { value: figure }), [figure]);
-  useEffect(() => () => void command("report.collections.medal", { value: NO_FIGURE }), []);
+  useEffect(() => tell("report.collections.medal", { value: figure }), [figure]);
+  useEffect(() => () => tell("report.collections.medal", { value: NO_FIGURE }), []);
 }
 
 function MedalArt({ medal, turning }: { medal: Medal; turning: boolean }) {

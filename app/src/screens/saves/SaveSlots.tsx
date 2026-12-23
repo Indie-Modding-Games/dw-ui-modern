@@ -23,8 +23,7 @@ function leave(): void {
 
 function choose(slot: number): void {
   taken = slot;
-  // The contract says text, but the game only takes a number.
-  send("choose_slot", slot as unknown as string);
+  send("choose_slot", slot);
 }
 
 function playWithoutSaving(): void {

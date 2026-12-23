@@ -13,28 +13,33 @@ import type {
   SettingValue,
 } from "./names";
 
+/** Tells the game something. What the host refuses is a mistake of the screen, so it goes to the log. */
+export function tell<Name extends CommandName>(name: Name, args: CommandArgs<Name>): void {
+  command(name, args).catch((reason: unknown) => console.warn(String(reason)));
+}
+
 export function useSetting<Name extends SettingName>(name: Name): SettingValue<Name> | undefined {
   return useHostState(`setting.${name}` as StateKey) as SettingValue<Name> | undefined;
 }
 
 export function send<Name extends SendName>(name: Name, value?: SendValue<Name>): void {
-  void command(`command.${name}`, { value: value ?? null } as CommandArgs<`command.${Name}`>);
+  tell(`command.${name}`, { value: value ?? null } as CommandArgs<`command.${Name}`>);
 }
 
 export function act(name: ActionName, ...args: Argument[]): void {
-  void command(`action.${name}` as CommandName, { args: JSON.stringify(args) } as never);
+  tell(`action.${name}` as CommandName, { args: JSON.stringify(args) } as never);
 }
 
 export function cue(name: Cue): void {
-  void command("host.cue", { cue: name });
+  tell("host.cue", { cue: name });
 }
 
 export function openScreen(screen: ScreenName, modal = true): void {
-  void command("host.open", { screen, modal });
+  tell("host.open", { screen, modal });
 }
 
 export function closeScreen(screen: ScreenName): void {
-  void command("host.close", { screen });
+  tell("host.close", { screen });
 }
 
 /** A menu step, while the screen around takes the input. */
