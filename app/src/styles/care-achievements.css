@@ -55,11 +55,9 @@
   background-color: #f2a93b33;
 }
 .care-ribbon {
-  width: 20px;
-  margin-right: 12px;
-}
-.faint .ribbon {
-  opacity: 0.25;
+  width: 23px;
+  height: 36px;
+  margin-right: 10px;
 }
 .care-name {
   flex: 1;

@@ -38,10 +38,10 @@
 }
 @keyframes care-hint-nudge {
   from {
-    transform: translate(-3px, 0);
+    transform: translate(-3px, 0) rotate(90deg);
   }
   to {
-    transform: translate(5px, 0);
+    transform: translate(5px, 0) rotate(90deg);
   }
 }
 .carer-level {

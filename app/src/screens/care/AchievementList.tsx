@@ -7,14 +7,14 @@ import { Progress } from "./CareCard";
 import type { CareRow } from "./overview";
 
 const ROWS = 8;
-const ROW_RIBBON = 32;
+const ROW_RIBBON = 36;
 
 function EntryRow(props: { entry: CareRow; at: boolean; onPick: () => void }) {
   const { entry, at, onPick } = props;
   const look = entry.held ? "held" : entry.news ? "" : "locked";
   return (
     <div className={`care-row ${look} ${at ? "at" : ""}`} onClick={onPick}>
-      <div className={`care-ribbon ${entry.held ? "" : "faint"}`}>
+      <div className="care-ribbon">
         <Ribbon height={ROW_RIBBON} held={entry.held} won={entry.held} />
       </div>
       <span className="care-name">{entry.name}</span>

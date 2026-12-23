@@ -16,7 +16,7 @@ export function CareCard({ entry }: { entry: CareEntry }) {
   return (
     <CollectionCard
       art={
-        <div className={`card-art care-art ${entry.held ? "" : "faint"}`}>
+        <div className="card-art care-art">
           <Ribbon height={CARD_RIBBON} held={entry.held} won={entry.held} />
         </div>
       }
