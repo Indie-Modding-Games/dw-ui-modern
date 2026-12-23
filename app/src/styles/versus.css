@@ -1,0 +1,94 @@
+.versus-scrim {
+  align-items: flex-start;
+}
+.versus-scrim .panel {
+  margin-top: 180px;
+}
+.entry.dimmed {
+  opacity: 0.5;
+}
+.versus-scrim p {
+  line-height: 21.6px;
+}
+.versus-about {
+  margin-top: 10px;
+}
+.versus-label {
+  margin-top: 10px;
+}
+
+.versus-scrim .versus-code,
+.versus-scrim .versus-typed {
+  margin: 4px 0 4px 18px;
+  font-size: 44px;
+  line-height: 53px;
+}
+.versus-scrim .versus-typed {
+  font-size: 26px;
+  line-height: 31px;
+}
+.versus-warning {
+  color: #ffb070;
+}
+
+.versus-value-label {
+  width: 150px;
+}
+.versus-value .arrow {
+  top: 1px;
+}
+.versus-value .arrow.left {
+  margin: 0 6px 0 18px;
+}
+.versus-value .arrow.right {
+  margin-left: 6px;
+}
+.versus-value-text {
+  width: 160px;
+  text-align: center;
+}
+
+.versus-top {
+  font-size: 20px;
+  text-align: center;
+}
+.versus-fighter {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0;
+}
+.versus-fighter-name {
+  margin-bottom: 2px;
+  font-size: 20px;
+}
+.versus-bar {
+  flex: none;
+  height: 12px;
+  margin: 1px 0;
+  border: 1px solid #d0d0d0;
+  border-radius: 0;
+  background-color: #00000080;
+}
+.versus-bar .fill {
+  height: 10px;
+  border-radius: 0;
+}
+.versus-life .fill {
+  background-color: #50d060;
+}
+.versus-power .fill {
+  background-color: #5080e0;
+}
+.versus-finisher {
+  height: 6px;
+}
+.versus-finisher .fill {
+  height: 4px;
+  background-color: #e0c040;
+}
+.versus-numbers {
+  font-size: 16px;
+}
+.versus-log {
+  font-size: 15px;
+}

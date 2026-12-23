@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-50 of 68 are done.
+51 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ nothing yet and says so once in the log.
 | `jukebox` | The music | done |
 | `curling_hud` | The score of the ice game | done |
 | `tamer_look` | How the player looks | done |
-| `versus` | Two players: teams and results | next |
+| `versus` | Two players: teams and results | done |
 | `online_hub` | The way in to online play | next |
 | `online_rooms` | The rooms | next |
 | `online_room` | A room | next |

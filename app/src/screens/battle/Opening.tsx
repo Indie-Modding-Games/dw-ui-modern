@@ -46,6 +46,20 @@ function Anger({ marks, look, scale }: AngerProps) {
     ));
 }
 
+/** The sign that flies in from both sides and bursts. */
+export function Banner({ pieces }: { pieces: readonly Piece[] }) {
+  return (
+    <div className="banner">
+      {pieces.map((piece, at) => (
+        <BannerShadow key={at} of={piece} />
+      ))}
+      {pieces.map((piece, at) => (
+        <BannerPiece key={at} of={piece} />
+      ))}
+    </div>
+  );
+}
+
 /** Who picks the fight, and the banner that flies in from both sides and bursts. */
 export function Opening() {
   const intro = useQuery("battle.intro", EVENTS);
@@ -59,14 +73,7 @@ export function Opening() {
           <Anger marks={intro.flee} look="flee" scale={scale} />
         </>
       )}
-      <div className="banner">
-        {intro.pieces.map((piece, at) => (
-          <BannerShadow key={at} of={piece} />
-        ))}
-        {intro.pieces.map((piece, at) => (
-          <BannerPiece key={at} of={piece} />
-        ))}
-      </div>
+      <Banner pieces={intro.pieces} />
     </>
   );
 }

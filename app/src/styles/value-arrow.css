@@ -1,0 +1,64 @@
+.arrow {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+}
+.arrow-lines {
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+.arrow-lines.left {
+  transform: scaleX(-1);
+}
+.key.arrow-key {
+  width: 36px;
+  height: 21px;
+  padding: 0 2px;
+}
+.arrow-key .arrow-lines {
+  top: -5px;
+  transform: scale(0.6);
+}
+.arrow-key .arrow-lines.left {
+  transform: scale(-0.6, 0.6);
+}
+.arrow-key .arrow-line {
+  background-color: #e8edf3;
+}
+.arrow:hover {
+  background-color: #ffffff14;
+}
+.arrow.ended {
+  opacity: 0.3;
+}
+.arrow-line {
+  position: absolute;
+  height: 3.3px;
+  border-radius: 1.6px;
+  background-color: #9aa8ba;
+}
+.arrow:hover .arrow-line {
+  background-color: #e9eef5;
+}
+.entry:focus .arrow-line,
+.entry.at .arrow-line {
+  background-color: #f2a93b;
+}
+.arrow-line.shaft {
+  left: 6.4px;
+  top: 13.4px;
+  width: 17.3px;
+}
+.arrow-line.upper,
+.arrow-line.lower {
+  left: 14.4px;
+  top: 10.9px;
+  width: 10.3px;
+  transform: rotate(45deg);
+}
+.arrow-line.lower {
+  top: 15.8px;
+  transform: rotate(-45deg);
+}

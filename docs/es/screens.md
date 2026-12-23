@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 50 de 68.
+Van 51 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Van 50 de 68.
 | `jukebox` | La música | hecha |
 | `curling_hud` | El marcador del juego de hielo | hecha |
 | `tamer_look` | El aspecto del jugador | hecha |
-| `versus` | Dos jugadores: equipos y resultados | siguiente |
+| `versus` | Dos jugadores: equipos y resultados | hecha |
 | `online_hub` | La entrada al juego en línea | siguiente |
 | `online_rooms` | Las salas | siguiente |
 | `online_room` | Una sala | siguiente |

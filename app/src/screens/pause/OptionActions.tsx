@@ -1,8 +1,10 @@
+import { useHostState } from "@adoriona/orion-react";
 import { send } from "../../contract/game";
 import type { SendName } from "../../contract/names";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt } from "../../parts/Prompt";
+import { ArrowKey } from "../../parts/ValueArrow";
 import type { Rows } from "../../parts/use-rows";
 
 export interface QuickAction {
@@ -68,10 +70,24 @@ export function OptionsHead({ actions, asking, rows }: HeadProps) {
   );
 }
 
+function ChangeHint() {
+  const text = useText("pause_menu.hint.change");
+  const gamepad = useHostState("host.device") === "gamepad";
+  if (gamepad) return <Prompt back="move_left" action="move_right" text="pause_menu.hint.change" />;
+  return (
+    <div className="prompt">
+      <ArrowKey to="left" />
+      <ArrowKey to="right" />
+      <span>{text}</span>
+    </div>
+  );
+}
+
 function Hints() {
   return (
     <div className="hints">
       <Prompt back="tab_previous" action="tab_next" text="pause_menu.hint.tabs" />
+      <ChangeHint />
       <Prompt action="confirm" text="common.accept" />
       <Prompt action="cancel" text="common.back" />
     </div>

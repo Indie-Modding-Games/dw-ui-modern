@@ -1,9 +1,9 @@
 import { useHostState } from "@adoriona/orion-react";
-import type { MouseEvent } from "react";
 import type { StateKey } from "@adoriona/orion-host";
 import { useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
+import { ValueArrow } from "../../parts/ValueArrow";
 import type { RowFocus } from "../../parts/use-rows";
 import { change, type Option, valueOf } from "./options";
 
@@ -21,24 +21,14 @@ function useValueText(option: Option, value: string): string {
   return key === "" ? String(values?.name ?? value) : text;
 }
 
-function Arrow({ option, step, ended }: { option: Option; step: number; ended: boolean }) {
-  const onClick = (event: MouseEvent) => {
-    event.stopPropagation();
-    change(option, step, true);
-  };
-  return (
-    <div className={`arrow ${ended ? "ended" : ""}`} onClick={onClick}>
-      <span>{step < 0 ? "‹" : "›"}</span>
-    </div>
-  );
-}
-
 export function OptionRow({ option, locked, focused, focus }: OptionRowProps) {
   const value = valueOf(option, useHostState(`setting.${option.name}` as StateKey));
   const text = useValueText(option, value);
   const { kind, min, max } = option;
   const number = Number(value);
   const on = kind === "toggle" && value === "true";
+
+  const press = (by: number) => () => change(option, by, true);
 
   useStep((step) => {
     if (focused && !locked && (step === "left" || step === "right")) {
@@ -57,14 +47,14 @@ export function OptionRow({ option, locked, focused, focus }: OptionRowProps) {
       <span className="entry-text">{useText(option.label)}</span>
       <div className="control">
         {kind !== "toggle" && (
-          <Arrow option={option} step={-1} ended={kind === "range" && number <= min} />
+          <ValueArrow to="left" onPress={press(-1)} ended={kind === "range" && number <= min} />
         )}
         {kind === "range" && <Bar look="range-bar" fill={percentOf(number, min, max)} />}
         <div className={`option-value ${on ? "on" : ""}`}>
           <span>{text}</span>
         </div>
         {kind !== "toggle" && (
-          <Arrow option={option} step={1} ended={kind === "range" && number >= max} />
+          <ValueArrow to="right" onPress={press(1)} ended={kind === "range" && number >= max} />
         )}
       </div>
     </button>

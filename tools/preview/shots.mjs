@@ -171,6 +171,8 @@ async function main() {
   start("node", vite, `${ROOT}app`);
   await until(async () => (await fetch(`http://localhost:${PORT}/`)).ok, "Vite");
   const call = await browser();
+  // A window in the background hands no keys to its page.
+  await call("Emulation.setFocusEmulationEnabled", { enabled: true });
   for (const entry of states) {
     const [state, keys = ""] = entry.split(":");
     console.log(state);

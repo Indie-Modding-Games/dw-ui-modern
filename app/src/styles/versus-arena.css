@@ -1,0 +1,320 @@
+.arena-side {
+  position: absolute;
+  top: 0;
+  width: 312px;
+  height: 720px;
+}
+.arena-side.side-0 {
+  left: 60px;
+}
+.arena-side.side-1 {
+  right: 60px;
+}
+.arena-gauge {
+  position: absolute;
+  left: 0;
+  top: 42px;
+  width: 312px;
+  height: 24px;
+}
+.arena-gauge.arena-power {
+  top: 78px;
+}
+.arena-track {
+  position: absolute;
+  left: 54px;
+  top: 9px;
+  width: 150px;
+  height: 6px;
+  background-color: #00000080;
+}
+.arena-fill {
+  height: 6px;
+  border-top: 3px solid #f8d8c8;
+  background-color: #d04848;
+}
+.arena-gauge.arena-power .arena-fill {
+  border-top-color: #c8e0f0;
+  background-color: #0068b8;
+}
+.arena-value {
+  position: absolute;
+  left: 219px;
+  top: 0;
+  width: 78px;
+  font-size: 24px;
+  line-height: 24px;
+  text-align: right;
+}
+.arena-word {
+  position: absolute;
+  left: -3px;
+  top: 105px;
+  font-size: 33px;
+  line-height: 45px;
+  white-space: nowrap;
+}
+.arena-push {
+  position: absolute;
+  left: 156px;
+  top: 114px;
+  min-width: 123px;
+  height: 33px;
+  padding: 3px 6px;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #80808080;
+}
+.side-1 .arena-push {
+  left: 216px;
+}
+.arena-push .key {
+  min-width: 23px;
+  height: 23px;
+  margin-right: 3px;
+  padding: 0 3px;
+  line-height: 21px;
+}
+.arena-push-word {
+  min-width: 81px;
+  font-size: 22px;
+  line-height: 27px;
+  text-align: right;
+  color: #f8a800;
+}
+.arena-order {
+  position: absolute;
+  left: 0;
+  top: 504px;
+  width: 600px;
+  font-size: 33px;
+  line-height: 40px;
+  white-space: nowrap;
+}
+.side-1 .arena-order {
+  left: -48px;
+}
+
+.arena-strip {
+  position: absolute;
+  left: 0;
+  top: 546px;
+  width: 600px;
+  height: 93px;
+}
+.side-1 .arena-strip {
+  left: -30px;
+}
+.arena-frame {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 93px;
+  opacity: 0.5;
+  background-color: #303848;
+}
+.arena-frame.edge {
+  width: 33px;
+}
+.arena-command {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #c0c0c080;
+}
+.arena-command.down,
+.arena-cursor.down {
+  top: 30px;
+}
+.arena-cursor {
+  position: absolute;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  border: 3px solid #f8d800;
+}
+
+.arena-clock {
+  position: absolute;
+  left: 50%;
+  top: 48px;
+  width: 198px;
+  height: 87px;
+  margin-left: -99px;
+  background-color: #200808c0;
+}
+.arena-digit {
+  position: absolute;
+  top: 21px;
+  width: 36px;
+  height: 45px;
+  font-size: 42px;
+  line-height: 45px;
+  text-align: center;
+  color: #f04030;
+}
+.arena-digit.tens {
+  left: 60px;
+}
+.arena-digit.ones {
+  left: 102px;
+}
+.arena-warning {
+  position: absolute;
+  left: 0;
+  top: 45%;
+  width: 100%;
+  text-align: center;
+  color: #ffb070;
+}
+
+.score-black {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+}
+.score-board {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 960px;
+  height: 720px;
+  margin-left: -480px;
+}
+.score-panel {
+  position: absolute;
+  top: 111px;
+  width: 444px;
+  height: 453px;
+}
+.score-panel.side-0 {
+  left: 36px;
+  background-color: #b6e0ff80;
+}
+.score-panel.side-1 {
+  left: 480px;
+  background-color: #ffb6b680;
+}
+.score-edge {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #c8d8e8;
+}
+.score-edge.left {
+  left: 24px;
+}
+.score-edge.right {
+  left: 924px;
+}
+.score-edge.top {
+  top: 102px;
+}
+.score-edge.bottom {
+  top: 561px;
+}
+.score-edge.whole {
+  top: 114px;
+  height: 450px;
+}
+.score-edge.over,
+.score-edge.under {
+  left: 36px;
+  top: 102px;
+  width: 447px;
+  height: 9px;
+}
+.score-edge.under {
+  top: 564px;
+}
+.score-edge.over.right,
+.score-edge.under.right {
+  left: 480px;
+}
+.score-title {
+  position: absolute;
+  left: 363px;
+  top: 129px;
+  width: 231px;
+  font-size: 36px;
+  line-height: 42px;
+  text-align: center;
+  color: #40d040;
+}
+.score-player {
+  position: absolute;
+  left: 75px;
+  top: 135px;
+  font-size: 27px;
+  line-height: 30px;
+}
+.score-player.side-1 {
+  left: 825px;
+}
+.score-row {
+  position: absolute;
+  left: 48px;
+  width: 402px;
+  height: 60px;
+  background-color: #30405080;
+}
+.score-row.side-1 {
+  left: 510px;
+}
+.score-mark {
+  position: absolute;
+  left: 336px;
+  top: 6px;
+  width: 48px;
+  font-size: 42px;
+  line-height: 48px;
+  text-align: center;
+  color: #4060f0;
+}
+.score-mark.won {
+  color: #f0c040;
+}
+.score-flash {
+  position: absolute;
+  left: 363px;
+  width: 234px;
+  height: 72px;
+  background-color: #ffffffa0;
+}
+.score-totals {
+  position: absolute;
+  left: 63px;
+  top: 498px;
+}
+.score-totals.side-1 {
+  left: 525px;
+}
+.score-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 30px;
+  line-height: 36px;
+  white-space: nowrap;
+}
+.score-word.lose {
+  left: 180px;
+}
+.score-total {
+  position: absolute;
+  left: 114px;
+  top: 3px;
+  width: 42px;
+  height: 42px;
+  border: 3px solid #c8d8e8;
+  font-size: 30px;
+  line-height: 36px;
+  text-align: center;
+}
+.score-total.lose {
+  left: 330px;
+}

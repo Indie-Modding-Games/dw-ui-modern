@@ -1,0 +1,16 @@
+.side-scroll {
+  position: relative;
+  flex-shrink: 0;
+  width: 4px;
+  margin-left: 8px;
+  border-radius: 2px;
+  background-color: #1a2330;
+}
+.side-thumb {
+  position: absolute;
+  left: 0;
+  width: 4px;
+  min-height: 24px;
+  border-radius: 2px;
+  background-color: #3a4a5e;
+}
