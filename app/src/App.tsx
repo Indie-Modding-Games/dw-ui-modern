@@ -24,6 +24,10 @@ import { TournamentBracket } from "./screens/arena/TournamentBracket";
 import { TournamentMatch } from "./screens/arena/TournamentMatch";
 import { TournamentSchedule } from "./screens/arena/TournamentSchedule";
 import { Collections } from "./screens/collections/Collections";
+import { CoopBattle } from "./screens/coop/CoopBattle";
+import { CoopDuel } from "./screens/coop/CoopDuel";
+import { CoopHud } from "./screens/coop/CoopHud";
+import { CoopTrade } from "./screens/coop/CoopTrade";
 import { CurlingHud } from "./screens/curling/CurlingHud";
 import { GymSlots } from "./screens/gym/GymSlots";
 import { GymStats } from "./screens/gym/GymStats";
@@ -101,6 +105,10 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["pause_box", PauseBox],
   ["naming_box", NamingBox],
   ["main_menu", TitleMenu],
+  ["coop_battle", CoopBattle],
+  ["coop_hud", CoopHud],
+  ["coop_trade", CoopTrade],
+  ["coop_duel", CoopDuel],
   ["online_hub", OnlineHub],
   ["online_profile", OnlineProfile],
   ["online_rooms", OnlineRooms],

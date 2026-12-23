@@ -1,0 +1,119 @@
+.swap-window {
+  left: 8%;
+  right: 4.876%;
+  top: 10%;
+  bottom: 5.55%;
+}
+.swap-title {
+  margin-bottom: 10px;
+}
+.swap-columns {
+  display: flex;
+  height: 449px;
+}
+.swap-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-right: 11px;
+  padding: 6px 8px;
+  border: 2px solid #2a3644;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #0e141bb0;
+}
+.swap-heading {
+  flex-shrink: 0;
+  margin: 0 0 4px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #2a3644;
+  color: #9fb0c2;
+}
+.swap-more {
+  flex-shrink: 0;
+  align-self: center;
+  width: 30px;
+  height: 17px;
+}
+.swap-more .arrow-lines {
+  top: -6px;
+  transform: rotate(90deg) scale(-0.7, 0.7);
+}
+.swap-more.down .arrow-lines {
+  transform: rotate(-90deg) scale(-0.7, 0.7);
+}
+.swap-row {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 6px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.swap-row.pickable {
+  margin: 3px 0;
+}
+.swap-row.pickable:hover {
+  border-color: #f2a93b;
+}
+.swap-row.at {
+  border-color: #f2a93b;
+  background-color: #1d2733;
+}
+.swap-row.spent {
+  opacity: 0.55;
+}
+.swap-row.locked {
+  opacity: 0.4;
+}
+.swap-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+}
+.swap-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #e9eef5;
+}
+.swap-name.of-battle {
+  color: #ff9b8a;
+}
+.swap-name.of-both {
+  color: #8ad3ff;
+}
+.swap-count {
+  margin-left: 6px;
+  color: #9aa7b6;
+}
+.swap-row.offered .swap-count {
+  color: #f2a93b;
+}
+.swap-none {
+  margin: 4px 0;
+  color: #7d8794;
+}
+.swap-state {
+  margin: 8px 0 0 0;
+  color: #aeb8c4;
+}
+.swap-state.ready {
+  color: #5fd16b;
+}
+.swap-actions {
+  margin-top: 10px;
+}
+.swap-actions .coop-button.ready {
+  background-color: #2f5a35;
+}
+.swap-actions .coop-button.ready.at {
+  background-color: #f0a73a;
+}
+.swap-help {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #aeb8c4;
+}

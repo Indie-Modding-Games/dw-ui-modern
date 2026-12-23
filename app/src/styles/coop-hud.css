@@ -1,0 +1,64 @@
+.coop-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.name-tag {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transform: translate(-50%, -100%);
+  padding: 3px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+  color: #e9eef5;
+  background-color: #121922d8;
+}
+.tag-training {
+  text-align: center;
+  font-size: 14px;
+  color: #8fd8ff;
+}
+.tag-trade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: pre;
+  font-size: 14px;
+  color: #f2a93b;
+}
+.players-away {
+  position: absolute;
+  right: 16px;
+  top: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.away-row {
+  display: flex;
+  margin-top: 4px;
+  padding: 3px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+  color: #e9eef5;
+  background-color: #121922d8;
+}
+.away-zone {
+  margin-left: 6px;
+  color: #8fd8ff;
+}
+.coop-notice {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 24px;
+  padding: 14px 22px;
+  border: 2px solid #f2a93b;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 22px;
+  color: #e9eef5;
+  background-color: #121922f2;
+}

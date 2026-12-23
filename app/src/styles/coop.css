@@ -1,0 +1,112 @@
+.coop-box {
+  position: absolute;
+  padding: 14px 18px;
+  border: 2px solid #f2a93b;
+  border-radius: 12px;
+  background-color: #121922f2;
+  color: #e9eef5;
+}
+.coop-title {
+  margin: 0;
+  font-size: 22px;
+  color: #f2a93b;
+}
+.coop-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+.coop-button {
+  margin: 3px 0;
+  padding: 7px 16px;
+  border: 2px solid #3a4a5c;
+  border-radius: 14px;
+  white-space: nowrap;
+  color: #c9d3de;
+  background-color: #1d2733;
+}
+.coop-button:hover {
+  border-color: #f2a93b;
+}
+.coop-button.at {
+  border-color: #f2a93b;
+  background-color: #f0a73a;
+  color: #1a1f27;
+}
+.coop-button.off {
+  opacity: 0.45;
+}
+.coop-button.low {
+  align-self: center;
+  margin: 4px 0 3px 0;
+  padding: 2px 14px;
+}
+.coop-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: pre;
+  font-size: 14px;
+  color: #9fb0c2;
+}
+
+.coop-help .key {
+  margin-left: 6px;
+}
+
+.duel-ask {
+  left: 32%;
+  right: 28.875%;
+  top: 34%;
+  text-align: center;
+}
+.trade-ask {
+  left: 30%;
+  right: 26.875%;
+  top: 36%;
+  text-align: center;
+}
+.trade-ask .ask-line {
+  margin-bottom: 12px;
+}
+.duel-name {
+  margin-bottom: 8px;
+}
+.ask-line {
+  margin: 0 0 10px 0;
+}
+.duel-seconds {
+  color: #f2a93b;
+}
+.duel-ask .coop-buttons {
+  margin-bottom: 8px;
+}
+.duel-banner {
+  left: 30%;
+  right: 26.875%;
+  top: 3%;
+  text-align: center;
+}
+.duel-banner-text {
+  margin: 0;
+  font-size: 15px;
+  color: #9fb0c2;
+}
+
+.battle-box {
+  left: 30%;
+  right: 27.1875%;
+  bottom: 16%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  text-align: center;
+}
+.battle-box-title {
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+.battle-box-phase {
+  margin: 0 0 8px 0;
+  color: #9aa7b6;
+}

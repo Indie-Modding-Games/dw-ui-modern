@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 58 de 68.
+Van 62 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -63,10 +63,10 @@ Van 58 de 68.
 | `online_room` | Una sala | hecha |
 | `online_profile` | La ficha en línea | hecha |
 | `online_status` | El estado de la conexión | hecha |
-| `coop_hud` | Los otros jugadores sobre el campo | siguiente |
-| `coop_battle` | Un combate con otros jugadores | siguiente |
-| `coop_trade` | Un trueque entre jugadores | siguiente |
-| `coop_duel` | Un reto entre jugadores | siguiente |
+| `coop_hud` | Los otros jugadores sobre el campo | hecha |
+| `coop_battle` | Un combate con otros jugadores | hecha |
+| `coop_trade` | Un trueque entre jugadores | hecha |
+| `coop_duel` | Un reto entre jugadores | hecha |
 | `skin_picker` | Elegir el aspecto de las pantallas | siguiente |
 | `software_notice` | Un equipo sin tarjeta gráfica | hecha |
 | `stream_notice` | Aviso de emisión | hecha |

@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-58 of 68 are done.
+62 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -63,10 +63,10 @@ nothing yet and says so once in the log.
 | `online_room` | A room | done |
 | `online_profile` | The player's online card | done |
 | `online_status` | The state of the connection | done |
-| `coop_hud` | The other players over the field | next |
-| `coop_battle` | A fight with other players | next |
-| `coop_trade` | A trade between players | next |
-| `coop_duel` | A challenge between players | next |
+| `coop_hud` | The other players over the field | done |
+| `coop_battle` | A fight with other players | done |
+| `coop_trade` | A trade between players | done |
+| `coop_duel` | A challenge between players | done |
 | `skin_picker` | Choosing the look of the screens | next |
 | `software_notice` | A computer without a graphics card | done |
 | `stream_notice` | A new game with a stream | done |
