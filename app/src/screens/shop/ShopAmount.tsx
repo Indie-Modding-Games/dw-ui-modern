@@ -49,9 +49,9 @@ export function ShopAmount() {
         onChoose={() => send("shop_confirm", true)}
       />
       <Entry
-        id="amount-back"
+        id="amount-cancel"
         text="shop.back"
-        focus={pointerOnly(rows.row("amount-back"))}
+        focus={pointerOnly(rows.row("amount-cancel"))}
         onChoose={() => send("shop_back", true)}
       />
     </>
