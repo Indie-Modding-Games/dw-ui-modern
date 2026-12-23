@@ -40,7 +40,7 @@ export function useOrders(): Orders {
   const start = String(first?.command ?? BAG);
   const here = state?.bag.open !== true;
   const [walked, setWalked] = useState(start);
-  const { row, focus, focused } = useRows(folder ? walked : start, here);
+  const { row, focus, leave, focused } = useRows(folder ? walked : start, here);
   const walk = picking ? openingWalk(commands) : barWalk(commands);
   const placed = walk.includes(walked);
   useEffect(() => {
@@ -48,6 +48,10 @@ export function useOrders(): Orders {
     if (placed) focus(walked);
     else setWalked(start);
   }, [folder, placed, walked, here]);
+  // An empty bag takes no focus, so the order would keep its own under it.
+  useEffect(() => {
+    if (!here) leave();
+  }, [here]);
   // The bar of a battle of orders is walked here, so nothing else in it can take the focus.
   const place = (id: string) => {
     const own = row(id);

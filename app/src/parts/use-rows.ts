@@ -11,6 +11,8 @@ export interface Rows {
   focused: string;
   row: (id: string) => RowFocus;
   focus: (id: string) => void;
+  /** Leaves no entry of the page with the focus. */
+  leave: () => void;
 }
 
 /**
@@ -22,6 +24,7 @@ export function useRows(first: string, here = true): Rows {
   const elements = useRef(new Map<string, HTMLElement>());
   const [focused, setFocused] = useState("");
   const focus = useCallback((id: string) => elements.current.get(id)?.focus(), []);
+  const leave = () => elements.current.get(focused)?.blur();
 
   useEffect(() => {
     if (active) focus(elements.current.has(focused) ? focused : first);
@@ -36,5 +39,5 @@ export function useRows(first: string, here = true): Rows {
     onFocus: () => setFocused(id),
     tabIndex: active ? 0 : -1,
   });
-  return { focused, row, focus };
+  return { focused, row, focus, leave };
 }
