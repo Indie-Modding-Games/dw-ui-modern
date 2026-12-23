@@ -8,7 +8,14 @@ export interface Picture {
   src: string;
   width: number;
   height: number;
+  /** Drawn pixel by pixel: enlarged, its pixels stay square. */
+  pixelArt?: boolean;
 }
+
+/** The game's own pictures, which name one of their palettes. */
+const PALETTE = "palette=";
+
+const lookOf = (picture: Picture, look: string) => (picture.pixelArt ? `${look} pixel-art` : look);
 
 const cutOf = (picture: Picture, [left, top, width, height]: Rect): string => {
   const across = (pixels: number) => `${(pixels / picture.width) * 100}%`;
@@ -20,7 +27,7 @@ const cutOf = (picture: Picture, [left, top, width, height]: Rect): string => {
 export function Sprite({ of: picture, rect, scale = 1, look = "" }: SpriteProps) {
   return (
     <img
-      className={`sprite ${look}`}
+      className={lookOf(picture, `sprite ${look}`)}
       src={picture.src}
       style={{
         width: rect[2] * scale,
@@ -33,7 +40,13 @@ export function Sprite({ of: picture, rect, scale = 1, look = "" }: SpriteProps)
 
 /** A piece of a picture that takes the size its class gives it. */
 export function Cut({ of: picture, rect, look }: { of: Picture; rect: Rect; look: string }) {
-  return <img className={look} src={picture.src} style={{ objectViewBox: cutOf(picture, rect) }} />;
+  return (
+    <img
+      className={lookOf(picture, look)}
+      src={picture.src}
+      style={{ objectViewBox: cutOf(picture, rect) }}
+    />
+  );
 }
 
 interface SpriteProps {
@@ -62,7 +75,9 @@ export function usePicture(reference: string): Picture | null {
     setPicture(null);
     if (reference !== "") {
       void load(reference).then((loaded) => {
-        if (!left && loaded.src !== "") setPicture(loaded);
+        if (!left && loaded.src !== "") {
+          setPicture({ ...loaded, pixelArt: reference.includes(PALETTE) });
+        }
       });
     }
     return () => {

@@ -1,6 +1,6 @@
 # What we would ask of Orion
 
-What this host misses in Orion `a8dd9fc` (`73939e8` with the fix for an inherited
+What this host misses in Orion `71ba826` (`73939e8` with the fix for an inherited
 `line-height` in px, and font sizes and layers in an inline style), most blocking first, and what it does meanwhile. Every request is generic: none
 needs to know about a game engine. No screen waits for any of them.
 
@@ -28,15 +28,12 @@ needs to know about a game engine. No screen waits for any of them.
     their width.
 14. **Nothing drawn for a box without a width.** A bar at 0 % shows a line of one pixel in the game, though not in the
     browser. *Meanwhile:* an empty bar has no fill.
-15. **`image-rendering: pixelated`.** The game's small pictures are drawn at three times their size. *Meanwhile:* they are
-    a little soft, and an icon cut out of a sheet shows a line of its neighbour at its edge. It takes a property in the build tool, the runtime
-    and the preview's DOM mode, a mark per drawn picture, a second sampler and a field in the C interface.
-16. **The hover looked at again after a change.** A page that opens under a mouse at rest shows nothing as hovered until the
+15. **The hover looked at again after a change.** A page that opens under a mouse at rest shows nothing as hovered until the
     mouse moves; a browser looks again. *Meanwhile:* the row lights up with the first movement.
-17. **Style rules found by class.** Every new element is compared with each of our 2 000 rules. A screen that opens with 240
+16. **Style rules found by class.** Every new element is compared with each of our 2 000 rules. A screen that opens with 240
     elements spends 11 ms there. *Meanwhile:* the first frame of a big screen takes longer.
-18. **The boxes a part of the page draws.** The game asks a backend for everything the other screens draw, to hide the
+17. **The boxes a part of the page draws.** The game asks a backend for everything the other screens draw, to hide the
     minimap under a window and to lift the save notice over it. The C interface only gives the first box of a class.
     *Meanwhile:* the host does not answer, and both stay where they are, with the windows over the minimap.
-19. **A box round text that breaks into lines as wide as it may be.** Orion makes it as wide as its longest line; a browser
+18. **A box round text that breaks into lines as wide as it may be.** Orion makes it as wide as its longest line; a browser
     leaves it at its `max-width`. *Meanwhile:* the hint of the card table is a little narrower than in the game.

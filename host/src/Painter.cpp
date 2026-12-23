@@ -45,6 +45,20 @@ std::array<Stretch, 3> stretches(float from, float to, float corner) {
            {to - far, to, far, 0.0F}}};
 }
 
+// One axis of a piece of a picture `size` texels long. The game smooths across the edges of a piece,
+// so the half texel at each of them repeats its middle instead of mixing with the neighbour's.
+std::array<Stretch, 3> insidePiece(float from, float to, float first, float last, float size) {
+  constexpr float Half = 0.5F;
+  const float perTexel = (to - from) / (last - first);
+  const float edge = last - first > 1.0F && perTexel > 1.0F ? Half : 0.0F;
+  const float start = (first + edge) / size;
+  const float end = (last - edge) / size;
+  const float strip = edge * perTexel;
+  return {{{from, from + strip, start, start},
+           {from + strip, to - strip, start, end},
+           {to - strip, to, end, end}}};
+}
+
 enum Side : std::uint8_t { Top, Right, Bottom, Left };
 
 } // namespace
@@ -182,10 +196,15 @@ void Painter::image(const OrionDrawItem& item, const Box& clip, float unit) {
   }
   const auto& [texture, width, height] = found->second;
   const Box piece = boxOf(item.source);
-  mesh_.useTexture(texture);
-  mesh_.quad(item.turned ? boxOf(item.rect) : snapped(boxOf(item.rect)),
-             {piece.left / width, piece.top / height, piece.right / width, piece.bottom / height},
-             colourOf(item.color), clip);
+  const Box box = item.turned ? boxOf(item.rect) : snapped(boxOf(item.rect));
+  mesh_.useTexture(texture, item.pixelated);
+  for (const Stretch& down : insidePiece(box.top, box.bottom, piece.top, piece.bottom, height)) {
+    for (const Stretch& across :
+         insidePiece(box.left, box.right, piece.left, piece.right, width)) {
+      mesh_.quad({across.from, down.from, across.to, down.to},
+                 {across.uvFrom, down.uvFrom, across.uvTo, down.uvTo}, colourOf(item.color), clip);
+    }
+  }
 }
 
 void Painter::paint(std::span<const OrionDrawItem> items, float unit) {

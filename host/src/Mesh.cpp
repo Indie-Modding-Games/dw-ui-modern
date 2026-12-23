@@ -70,18 +70,20 @@ void Mesh::clear() {
   runs_.clear();
 }
 
-void Mesh::use(bool atlas, std::uint32_t texture) {
-  if (runs_.empty() || runs_.back().atlas != atlas || runs_.back().texture != texture) {
-    runs_.push_back({.atlas = atlas, .texture = texture, .vertices = {}, .indices = {}});
+void Mesh::use(bool atlas, std::uint32_t texture, bool sharp) {
+  if (runs_.empty() || runs_.back().atlas != atlas || runs_.back().texture != texture ||
+      runs_.back().sharp != sharp) {
+    runs_.push_back(
+        {.atlas = atlas, .texture = texture, .sharp = sharp, .vertices = {}, .indices = {}});
   }
 }
 
 void Mesh::usePage(std::uint32_t page) {
-  use(true, page);
+  use(true, page, false);
 }
 
-void Mesh::useTexture(dwe_ui_tex texture) {
-  use(false, texture);
+void Mesh::useTexture(dwe_ui_tex texture, bool sharp) {
+  use(false, texture, sharp);
 }
 
 void Mesh::vertex(Point at, Point uv, const Colour& colour) {
@@ -186,7 +188,7 @@ void Mesh::build(const Atlas& atlas) {
                         .translate = {0.0F, 0.0F},
                         .affine = {1.0F, 0.0F, 0.0F, 1.0F, 0.0F, 0.0F},
                         .scissor = {0, 0, 0, 0},
-                        .flags = 0,
+                        .flags = run.sharp ? static_cast<std::uint32_t>(DWE_UI_DRAW_SHARP) : 0U,
                         .xform4 = nullptr});
     }
   }

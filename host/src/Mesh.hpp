@@ -51,7 +51,7 @@ public:
   void clear();
   // The texture of what comes next: a page of the atlas, or a texture of its own.
   void usePage(std::uint32_t page);
-  void useTexture(dwe_ui_tex texture);
+  void useTexture(dwe_ui_tex texture, bool sharp = false);
   // The quads that come next are turned like this, until it is cleared.
   void setTurn(const std::optional<Turn>& turn) { turn_ = turn; }
   void quad(const Box& box, const Box& uv, const Colour& colour, const Box& clip);
@@ -73,11 +73,13 @@ private:
   struct Run {
     bool atlas = false;
     std::uint32_t texture = 0;
+    // Its texels are flat squares.
+    bool sharp = false;
     std::vector<dwe_ui_vertex> vertices;
     std::vector<std::int32_t> indices;
   };
 
-  void use(bool atlas, std::uint32_t texture);
+  void use(bool atlas, std::uint32_t texture, bool sharp);
   void release();
   void vertex(Point at, Point uv, const Colour& colour);
 

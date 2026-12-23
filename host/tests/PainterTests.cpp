@@ -110,9 +110,14 @@ TEST_CASE("a piece of a picture keeps to its texels") {
   std::ranges::copy(std::array{16.0F, 0.0F, 16.0F, 16.0F}, item.source);
   painter.paint(std::array{item}, 1.0F);
   REQUIRE(canvas.geometries.size() == 1);
-  CHECK(canvas.geometries.front().front().u == doctest::Approx(0.25F));
-  CHECK(furthest(canvas, &dwe_ui_vertex::u).u == doctest::Approx(0.5F));
-  CHECK(furthest(canvas, &dwe_ui_vertex::v).v == doctest::Approx(0.5F));
+  CHECK(canvas.geometries.front().front().u == doctest::Approx(16.5F / 64.0F));
+  CHECK(furthest(canvas, &dwe_ui_vertex::u).u == doctest::Approx(31.5F / 64.0F));
+  CHECK(furthest(canvas, &dwe_ui_vertex::v).v == doctest::Approx(15.5F / 32.0F));
+  CHECK(furthest(canvas, &dwe_ui_vertex::x).x == 32.0F);
+  CHECK(painter.draws().front().flags == 0U);
+  item.pixelated = true;
+  painter.paint(std::array{item}, 1.0F);
+  CHECK(painter.draws().front().flags == DWE_UI_DRAW_SHARP);
   CHECK(canvas.geometries.front().front().rgba[1] == 0);
 }
 

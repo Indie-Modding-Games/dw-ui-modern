@@ -1,6 +1,6 @@
 # Lo que le pediríamos a Orion
 
-Lo que este host echa en falta en Orion `a8dd9fc` (`73939e8` con el arreglo del `line-height` en px
+Lo que este host echa en falta en Orion `71ba826` (`73939e8` con el arreglo del `line-height` en px
 heredado, y tamaños de letra y capas en el estilo en línea), primero lo que más bloquea, y qué hace mientras tanto. Todo lo que se
 pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla espera por nada de esto.
 
@@ -31,18 +31,15 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
     estimado.
 14. **Que una caja sin ancho no se dibuje.** Una barra al 0 % muestra una línea de un píxel en el juego, aunque no en el
     navegador. *Mientras tanto:* una barra vacía no tiene relleno.
-15. **`image-rendering: pixelated`.** Las imágenes pequeñas del juego se dibujan al triple de su tamaño. *Mientras tanto:*
-    se ven algo suaves y un icono recortado de una hoja enseña en el borde una línea de su vecino. Lleva una propiedad en la herramienta de compilación, el
-    motor y el modo DOM de la vista previa, una marca por imagen dibujada, un segundo filtro y un campo en la interfaz C.
-16. **El elemento bajo el ratón, vuelto a mirar tras un cambio.** Una página que se abre bajo un ratón quieto no señala
+15. **El elemento bajo el ratón, vuelto a mirar tras un cambio.** Una página que se abre bajo un ratón quieto no señala
     nada hasta que se mueve; un navegador sí lo hace. *Mientras tanto:* la fila se ilumina con el primer movimiento.
-17. **Reglas de estilo buscadas por clase.** Cada elemento nuevo se compara con cada una de nuestras 2.000 reglas. Una
+16. **Reglas de estilo buscadas por clase.** Cada elemento nuevo se compara con cada una de nuestras 2.000 reglas. Una
     pantalla que se abre con 240 elementos gasta ahí 11 ms. *Mientras tanto:* el primer fotograma de una pantalla grande
     tarda más.
-18. **Las cajas que dibuja una parte de la página.** El juego pide todo lo que dibujan las demás pantallas para esconder
+17. **Las cajas que dibuja una parte de la página.** El juego pide todo lo que dibujan las demás pantallas para esconder
     el minimapa bajo una ventana y subir el aviso de guardado por encima de ella. La interfaz C solo da la primera caja
     de una clase. *Mientras tanto:* el anfitrión no contesta y los dos se quedan en su sitio, con las ventanas sobre el
     minimapa.
-19. **Una caja con texto partido en líneas, tan ancha como se le permite.** Orion la deja del ancho de su línea más
+18. **Una caja con texto partido en líneas, tan ancha como se le permite.** Orion la deja del ancho de su línea más
     larga; un navegador, en su `max-width`. *Mientras tanto:* la pista de la mesa de cartas es algo más estrecha que en el
     juego.

@@ -6,6 +6,9 @@
 .sprite {
   flex-shrink: 0;
 }
+.pixel-art {
+  image-rendering: pixelated;
+}
 
 @keyframes bob {
   to {
