@@ -38,7 +38,7 @@ export const GAME_ACTIONS: readonly QuickAction[] = [
 export const TITLE_ACTIONS: readonly QuickAction[] = [
   { ...QUIT, help: "pause_menu.help.quit_title" },
 ];
-export const FOOT = ["options-reset", "options-back"];
+export const FOOT = ["options-reset", "options-back"] as const;
 export const FOOT_HELP: Record<string, string> = {
   "options-reset": "pause_menu.help.options_reset",
   "options-back": "pause_menu.help.options_back",

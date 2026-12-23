@@ -4,9 +4,18 @@ import { useEffect, useMemo, useState } from "react";
 import { useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { SideScroll, useTopRow } from "../../parts/SideScroll";
+import { type Ring, useRing } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
 import { ActionInfo, OptionInfo } from "./OptionInfo";
-import { FOOT_HELP, GAME_ACTIONS, OptionsFoot, OptionsHead, TITLE_ACTIONS } from "./OptionActions";
+import {
+  FOOT,
+  FOOT_HELP,
+  GAME_ACTIONS,
+  OptionsFoot,
+  OptionsHead,
+  type QuickAction,
+  TITLE_ACTIONS,
+} from "./OptionActions";
 import { OptionRow } from "./OptionRow";
 import { Tabs, useTab } from "./OptionTabs";
 import { displayOptions, type Option, optionOf, reset } from "./options";
@@ -70,6 +79,18 @@ function rowsOf(tab: string, options: readonly Option[], locked: ReadonlySet<str
   ];
 }
 
+/** Down: the rows, Reset, Back, the game's actions over the tabs and round; up is the way back. */
+function ringOf(rows: readonly Option[], actions: readonly QuickAction[]): Ring {
+  const [defaults, back] = FOOT;
+  const first = rows[0]?.name ?? defaults;
+  const last = rows.at(-1)?.name ?? back;
+  const toAll = (target: string) => Object.fromEntries(actions.map(({ id }) => [id, target]));
+  return {
+    down: { [last]: defaults, [defaults]: back, [back]: actions[0].id, ...toAll(first) },
+    up: { [first]: actions[0].id, [defaults]: last, [back]: defaults, ...toAll(back) },
+  };
+}
+
 interface OptionsPageProps {
   asking: boolean;
   ask: (asking: boolean) => void;
@@ -94,6 +115,8 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
   const first = rowsShown[0]?.name ?? "options-reset";
   const rows = useRows(first, !asking && options.length > 0);
   const { focused, focus } = rows;
+
+  useRing(rows, ringOf(rowsShown, quick));
 
   useEffect(() => {
     focus(first);
@@ -128,7 +151,6 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
   return (
     <div
       className={`panel pause_menu options-panel ${wide ? "wide" : ""} ${pictured ? "pictured" : ""}`}
-      data-focus-wrap="vertical"
     >
       <OptionsHead actions={quick} asking={asking} rows={rows} />
       <Tabs tab={tab} onPick={(picked) => !asking && setTab(picked)} />
