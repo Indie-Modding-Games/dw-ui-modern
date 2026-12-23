@@ -1,7 +1,7 @@
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
-import { Prompt, Prompts } from "../../parts/Prompt";
+import { AcceptPrompts } from "../../parts/Prompt";
 
 const LEVELS = Array.from({ length: 10 }, (_, at) => at + 1);
 
@@ -41,6 +41,7 @@ export function PerksPage() {
   return (
     <div className="panel city-page">
       <span className="title ruled">{useText("pause_menu.player_tab_perks")}</span>
+      <span className="city-strip" />
       <div className="city-head">
         <span className="city-label">{useText("pause_menu.perks_level")}</span>
         <span className="city-prosperity perks">{level}</span>
@@ -50,9 +51,7 @@ export function PerksPage() {
           <PerkRow key={one} level={one} reached={level} line={lines.text(`${one}`)} />
         ))}
       </div>
-      <Prompts>
-        <Prompt action="cancel" text="common.back" />
-      </Prompts>
+      <AcceptPrompts />
     </div>
   );
 }

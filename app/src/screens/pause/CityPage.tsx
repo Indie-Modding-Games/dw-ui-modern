@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
-import { Prompt, Prompts } from "../../parts/Prompt";
+import { AcceptPrompts } from "../../parts/Prompt";
 import { PackIcon } from "../../parts/PackIcon";
 import { useRows } from "../../parts/use-rows";
 import { useTicks } from "../../parts/use-ticks";
@@ -87,6 +87,7 @@ export function CityPage() {
   return (
     <div className="panel city-page">
       <span className="title ruled">{useText("pause_menu.player_tab_city")}</span>
+      <span className="city-strip" />
       <div className="city-head">
         <span className="city-label">{prosperityLabel}</span>
         <span className="city-prosperity">{prosperity}</span>
@@ -101,7 +102,7 @@ export function CityPage() {
           return (
             <button
               key={at}
-              className={`city-cell ${one.here ? `city-level-${one.level}` : ""}`}
+              className={`city-cell city-level-${one.level}`}
               {...focus}
               onFocus={() => {
                 focus.onFocus();
@@ -117,9 +118,7 @@ export function CityPage() {
         <span>{resident?.name || `${prosperityLabel} ${prosperity}`}</span>
         <span className="city-points">{resident ? `+${resident.points}` : ""}</span>
       </div>
-      <Prompts>
-        <Prompt action="cancel" text="common.back" />
-      </Prompts>
+      <AcceptPrompts />
     </div>
   );
 }

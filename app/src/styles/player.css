@@ -61,11 +61,17 @@
 .city-page {
   width: 768px;
 }
+.city-strip {
+  height: 8px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background-color: #1a2330;
+}
 .city-head {
   position: relative;
   display: flex;
-  align-items: center;
   height: 32px;
+  line-height: 26px;
 }
 .city-label {
   color: #9aa7b6;
@@ -108,7 +114,7 @@
   width: 56px;
   height: 56px;
   margin: 0 4px 4px 0;
-  border: 2px solid transparent;
+  border: 2px solid #121922;
   border-radius: 6px;
   background-color: #2a3442;
 }
@@ -129,7 +135,6 @@
   align-items: center;
   justify-content: space-between;
   height: 30px;
-  margin-top: 6px;
 }
 .city-points {
   font-weight: bold;
