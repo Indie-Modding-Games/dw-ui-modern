@@ -1,6 +1,6 @@
 # Lo que le pediríamos a Orion
 
-Lo que este host echa en falta en Orion `73939e8`, primero lo que más bloquea, y qué hace mientras tanto. Todo lo que se
+Lo que este host echa en falta en Orion `3effdb2` (`73939e8` con el arreglo del `line-height` en px heredado), primero lo que más bloquea, y qué hace mientras tanto. Todo lo que se
 pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla espera por nada de esto.
 
 1. **Un radio por esquina.** Las pestañas son redondas solo por arriba. *Mientras tanto:* son rectas.
@@ -14,3 +14,10 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
    un bundle.
 6. **Fuentes que pasen `noUncheckedIndexedAccess`.** Los paquetes son fuentes de TypeScript, así que pasan por nuestra
    revisión. *Mientras tanto:* está apagada.
+7. **Un texto que se achique hasta caber.** Los nombres tienen un sitio fijo y crecen con el idioma. *Mientras tanto:* el
+   texto termina en puntos suspensivos.
+8. **`color` y márgenes en un estilo en línea**, como los tamaños y los lugares. *Mientras tanto:* una clase por color y
+   una caja alrededor para el lugar.
+9. **`:nth-child`.** *Mientras tanto:* la fila dice en su clase cuál es.
+10. **El foco en el modo DOM del preview.** Se detiene en el primero con `unknown op "f"`. *Mientras tanto:* el preview
+    corre solo con el núcleo.
