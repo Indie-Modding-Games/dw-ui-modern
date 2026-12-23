@@ -63,6 +63,14 @@ TEST_CASE("the title goes to the game with the row the player confirms") {
   CHECK_FALSE(on.ui->isVisible("main_menu"));
 }
 
+TEST_CASE("the save notice has its place before the game shows it") {
+  AppUi on;
+  on.ui->setSetting("save_indicator.opacity", 0.0);
+  on.ui->show("save_indicator", false);
+  on.played.frame();
+  CHECK(on.ui->elementRect("save_indicator", "indicator").has_value());
+}
+
 TEST_CASE("the title continues only with a save") {
   AppUi on;
   on.ui->setSetting("save.can_continue", true);

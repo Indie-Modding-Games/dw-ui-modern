@@ -20,11 +20,11 @@ function Letters({ naming, cells }: { naming: Naming; cells: Places }) {
   return (
     <div className="letter-grid">
       {upTo(grid.rows).map((row) => (
-        <div className="letter-row" key={row}>
+        <div className={`letter-row row-${row}`} key={row}>
           {upTo(grid.columns).map((column) => (
             <div
               key={column}
-              className={`letter-cell ${column === HALF ? "second-half" : ""} ${
+              className={`letter-cell cell-${row}-${column} ${column === HALF ? "second-half" : ""} ${
                 chosen(row, column) ? "selected" : ""
               }`}
             >
@@ -41,7 +41,7 @@ function Button({ id, naming }: { id: "back" | "ok"; naming: Naming }) {
   const choose = () => act(id === "ok" ? "naming.accept" : "naming.erase");
   const look = naming.cursor.button === id ? "selected" : "";
   return (
-    <div className={`naming-button ${look}`} onClick={choose}>
+    <div className={`naming-button button-${id} ${look}`} onClick={choose}>
       <span>{useText(`naming.${id}`)}</span>
     </div>
   );
@@ -51,9 +51,13 @@ function PageHint({ page }: { page: Naming["page"] }) {
   const name = useText(page.name_key);
   return (
     <div className="prompt">
-      <Key action="tab_previous" />
+      <div className="page-previous">
+        <Key action="tab_previous" />
+      </div>
       <span className="page-name">{name}</span>
-      <Key action="tab_next" />
+      <div className="page-next">
+        <Key action="tab_next" />
+      </div>
     </div>
   );
 }
@@ -90,7 +94,10 @@ function Name({ naming }: { naming: Naming }) {
   );
 }
 
-/** The letters a name is written with. */
+/**
+ * The letters a name is written with. The game looks for the mouse itself, in the boxes of the
+ * classes `row-<n>`, `cell-<row>-<column>`, `button-<id>`, `page-previous` and `page-next`.
+ */
 export function NamingBox() {
   const naming = useQuery("naming.state");
   const cells = usePlaces("naming_box.cell.<n>.<n>");

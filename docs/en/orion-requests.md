@@ -35,3 +35,6 @@ needs to know about a game engine. No screen waits for any of them.
     mouse moves; a browser looks again. *Meanwhile:* the row lights up with the first movement.
 17. **Style rules found by class.** Every new element is compared with each of our 2 000 rules. A screen that opens with 240
     elements spends 11 ms there. *Meanwhile:* the first frame of a big screen takes longer.
+18. **The boxes a part of the page draws.** The game asks a backend for everything the other screens draw, to hide the
+    minimap under a window and to lift the save notice over it. The C interface only gives the first box of a class.
+    *Meanwhile:* the host does not answer, and both stay where they are, with the windows over the minimap.

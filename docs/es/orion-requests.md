@@ -39,3 +39,7 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
 17. **Reglas de estilo buscadas por clase.** Cada elemento nuevo se compara con cada una de nuestras 2.000 reglas. Una
     pantalla que se abre con 240 elementos gasta ahí 11 ms. *Mientras tanto:* el primer fotograma de una pantalla grande
     tarda más.
+18. **Las cajas que dibuja una parte de la página.** El juego pide todo lo que dibujan las demás pantallas para esconder
+    el minimapa bajo una ventana y subir el aviso de guardado por encima de ella. La interfaz C solo da la primera caja
+    de una clase. *Mientras tanto:* el anfitrión no contesta y los dos se quedan en su sitio, con las ventanas sobre el
+    minimapa.
