@@ -40,6 +40,12 @@ function Scores() {
   const second = useSetting("curling_hud.second") === 1;
   return (
     <>
+      <div className="stones-plate">
+        <PackIcon icon={SHEET.player} rect="24 56 48 32" size={PLATE} />
+      </div>
+      <div className="stones-plate opponent">
+        <PackIcon icon={SHEET.opponent} rect="24 56 48 32" size={PLATE} />
+      </div>
       <div className="stones-face">
         <PackIcon icon={SHEET.playerFace} rect="112 24 32 32" size={FACE} />
       </div>
@@ -49,12 +55,6 @@ function Scores() {
         ) : (
           <PackIcon icon={SHEET.opponentFace} rect="144 24 32 32" size={FACE} />
         )}
-      </div>
-      <div className="stones-plate">
-        <PackIcon icon={SHEET.player} rect="24 56 48 32" size={PLATE} />
-      </div>
-      <div className="stones-plate opponent">
-        <PackIcon icon={SHEET.opponent} rect="24 56 48 32" size={PLATE} />
       </div>
       <div className="stones-score">
         <Digit of={useSetting("curling_hud.score_0_tens") ?? 0} />
