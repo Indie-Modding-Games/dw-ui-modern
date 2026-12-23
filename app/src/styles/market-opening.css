@@ -1,0 +1,164 @@
+.market-lights {
+  position: absolute;
+  inset: 0;
+}
+.lights-glow {
+  position: absolute;
+  left: 40px;
+  top: -253.3px;
+  width: 1200px;
+  height: 1200px;
+  opacity: 0.8;
+}
+.lights-rays {
+  position: absolute;
+  left: 40px;
+  top: -280px;
+  width: 1200px;
+  height: 1200px;
+  opacity: 0.6;
+  animation: market-turn 90s linear infinite;
+}
+.market-lights.torn .lights-rays,
+.market-lights.shown .lights-rays {
+  opacity: 0.95;
+}
+.market-lights.complete .lights-glow,
+.market-lights.complete .lights-rays {
+  opacity: 1;
+}
+.lights-sparks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+}
+.lights-ring {
+  position: absolute;
+  left: 293.3px;
+  top: -13.3px;
+  width: 693.3px;
+  height: 693.3px;
+  animation: market-turn 60s linear infinite;
+}
+@keyframes market-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.light-tells {
+  left: 40px;
+  top: 100px;
+  width: 293.3px;
+  height: 200px;
+  padding: 11px 17.7px;
+}
+.tells-title {
+  height: 27px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #243042;
+}
+.tell {
+  height: 33.3px;
+  display: flex;
+  align-items: center;
+}
+.tell-light {
+  width: 22.7px;
+  height: 22.7px;
+  margin-right: 10.7px;
+}
+
+.open-pack {
+  position: absolute;
+  left: 426.7px;
+  top: 44px;
+  width: 426.7px;
+  height: 609.3px;
+}
+.open-pack.torn {
+  top: 93.3px;
+}
+.open-flash {
+  position: absolute;
+  left: 373.3px;
+  top: -40px;
+  width: 533.3px;
+  height: 413.3px;
+  -orion-tint: #fff3b8;
+}
+.open-strip {
+  position: absolute;
+  left: 673.3px;
+  top: 13.3px;
+  width: 373.3px;
+  height: 533.3px;
+  transform: rotate(24deg);
+}
+.tear {
+  position: absolute;
+  left: 482.7px;
+  top: 133.3px;
+  width: 310.7px;
+  height: 8px;
+  transform: rotate(-2.7deg);
+}
+.tear-line {
+  position: absolute;
+  left: 0;
+  top: 2.7px;
+  width: 310.7px;
+  height: 2.7px;
+  background-color: #ffffffa0;
+}
+.tear-done {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 8px;
+  background-color: #ffe27a;
+}
+
+.opening-title {
+  position: absolute;
+  left: 0;
+  top: 73.3px;
+  width: 1280px;
+  text-align: center;
+}
+.opening-count {
+  position: absolute;
+  left: 0;
+  top: 29.3px;
+  width: 1280px;
+  text-align: center;
+}
+.shown-badge {
+  position: absolute;
+  left: 797.3px;
+  top: 5.3px;
+  width: 160px;
+  height: 160px;
+  transform: rotate(8deg);
+}
+.shown-left {
+  position: absolute;
+  left: 40px;
+  top: 261.3px;
+  width: 413.3px;
+}
+.shown-right {
+  position: absolute;
+  left: 866.7px;
+  top: 280px;
+  width: 386.7px;
+}
+.shown-text {
+  margin-top: 8px;
+  white-space: normal;
+}

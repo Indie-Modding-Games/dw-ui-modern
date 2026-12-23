@@ -1,0 +1,94 @@
+.haul-group {
+  top: 93.3px;
+  height: 300px;
+  display: flex;
+  align-items: flex-start;
+  padding: 5px 9px;
+}
+.haul-group .market-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+}
+.haul-group .market-body {
+  margin: 3px 12px 0 0;
+}
+.haul-group .lab {
+  margin-top: 5px;
+}
+.haul-group.of-3 {
+  left: 16px;
+  width: 230px;
+}
+.haul-group.of-2 {
+  left: 16px;
+  width: 548px;
+}
+.haul-group.of-2.beside {
+  left: 254px;
+  width: 310px;
+}
+.haul-group.of-1 {
+  left: 748px;
+  width: 516px;
+}
+.haul-group.of-0 {
+  left: 16px;
+  top: 401.3px;
+  width: 1248px;
+  height: 128px;
+}
+
+.result-progress {
+  left: 16px;
+  top: 537.3px;
+  width: 1248px;
+  height: 122.7px;
+}
+.progress-title {
+  position: absolute;
+  left: 17.7px;
+  top: 12.3px;
+}
+.progress-prize {
+  position: absolute;
+  right: 17.7px;
+  top: 13.7px;
+}
+.progress-bar {
+  left: 17.7px;
+  top: 44.3px;
+  width: 1209.3px;
+  height: 18.7px;
+}
+.progress-left {
+  position: absolute;
+  left: 17.7px;
+  top: 76px;
+  display: flex;
+  align-items: center;
+}
+.progress-left .market-icon {
+  width: 22.7px;
+  height: 22.7px;
+  margin-right: 6.6px;
+}
+.progress-middle {
+  position: absolute;
+  left: 0;
+  top: 76.3px;
+  width: 1246.7px;
+  text-align: center;
+}
+.progress-best {
+  position: absolute;
+  left: 556.3px;
+  top: -1.3px;
+  width: 22.7px;
+  height: 22.7px;
+}
+.progress-right {
+  position: absolute;
+  right: 17.7px;
+  top: 76.3px;
+}

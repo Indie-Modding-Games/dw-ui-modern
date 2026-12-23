@@ -1,0 +1,123 @@
+.card-facts {
+  left: 600px;
+  top: 100px;
+  width: 506.7px;
+  height: 470.7px;
+  padding: 13.7px 19px;
+}
+.card-facts.brief {
+  height: 378.7px;
+}
+.facts-kind {
+  height: 28px;
+  margin: 5px 0 8px 0;
+  border-bottom: 1px solid #243042;
+}
+.fact-row {
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.fact-row .market-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+}
+.fact-name {
+  flex-grow: 1;
+}
+.facts-cross {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  top: 192.3px;
+  white-space: normal;
+}
+.facts-text {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  top: 225.7px;
+  white-space: normal;
+}
+.facts-text.wordy {
+  top: 81.7px;
+}
+.facts-owned {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  top: 332.3px;
+  padding-top: 8px;
+  border-top: 1px solid #243042;
+}
+.card-facts.brief .facts-owned {
+  top: 240.3px;
+}
+
+.whole-back {
+  position: absolute;
+  width: 127px;
+  height: 172.7px;
+}
+.whole-trophy {
+  position: absolute;
+  left: 430.7px;
+  top: 97.3px;
+  width: 376.7px;
+  height: 460px;
+}
+.whole-crown {
+  position: absolute;
+  left: 709.3px;
+  top: 280px;
+  width: 142.7px;
+  height: 194px;
+  transform: rotate(7deg);
+}
+.whole-head {
+  left: 320px;
+  top: 17.3px;
+  width: 640px;
+  height: 85.3px;
+  padding-top: 12px;
+  text-align: center;
+}
+.whole-head .market-small {
+  margin-top: 13px;
+}
+.whole-prizes {
+  left: 100px;
+  top: 538.7px;
+  width: 1080px;
+  height: 120px;
+}
+.whole-prize {
+  position: absolute;
+  top: 15px;
+  display: flex;
+}
+.whole-prize.of-back {
+  left: 20.3px;
+}
+.whole-prize.of-table {
+  left: 245.7px;
+}
+.whole-prize.of-title {
+  left: 505.7px;
+}
+.whole-prize.of-trophy {
+  left: 832.3px;
+}
+.prize-art {
+  width: 86.7px;
+  height: 86.7px;
+  margin-right: 13.3px;
+}
+.prize-art.trophy {
+  width: 71px;
+  margin: 0 21.2px 0 7.8px;
+}
+.prize-words {
+  padding-top: 16px;
+}

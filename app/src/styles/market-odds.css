@@ -1,0 +1,115 @@
+.pack-odds {
+  left: 16px;
+  top: 96px;
+  width: 640px;
+  height: 564px;
+}
+.odds-table {
+  position: absolute;
+  left: 17.7px;
+  top: 43px;
+  width: 600px;
+}
+.odds-row {
+  height: 33.3px;
+  padding: 5.3px 0 0 5.3px;
+  border-bottom: 1px solid #243042;
+}
+.odds-cell {
+  position: absolute;
+  top: 5.3px;
+  width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.odds-cell .market-icon {
+  margin-right: 0.3em;
+}
+.odds-cell.of-0 {
+  left: 193.3px;
+}
+.odds-cell.of-1 {
+  left: 300px;
+}
+.odds-cell.of-2 {
+  left: 400px;
+}
+.odds-cell.of-3 {
+  left: 494.7px;
+}
+
+.odds-rules {
+  position: absolute;
+  left: 17.7px;
+  right: 17.7px;
+  top: 312.3px;
+}
+.odds-rule {
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.odds-rules .market-title {
+  height: 32px;
+}
+.odds-rule .market-icon {
+  width: 28px;
+  height: 28px;
+  margin-right: 9.3px;
+}
+.rules-kept {
+  margin-top: 12px;
+  white-space: normal;
+}
+
+.odds-curve {
+  left: 666.7px;
+  top: 96px;
+  width: 597.3px;
+  height: 564px;
+}
+.curve-level {
+  position: absolute;
+  left: 0;
+}
+.curve-mark {
+  position: absolute;
+  left: 6.7px;
+  top: -11px;
+  width: 65.3px;
+  text-align: right;
+}
+.curve-line {
+  position: absolute;
+  left: 80px;
+  width: 493.3px;
+  height: 1px;
+  background-color: #35557a;
+}
+.curve-column {
+  position: absolute;
+  width: 13.3px;
+  background-color: #58b8ff;
+}
+.curve-column.rising {
+  background-color: #efc63c;
+}
+.curve-pack {
+  position: absolute;
+  top: 460px;
+  width: 40px;
+  text-align: center;
+}
+.curve-note {
+  position: absolute;
+  padding: 0 4px;
+  background-color: #0b1624e0;
+}
+.curve-text {
+  position: absolute;
+  left: 80px;
+  top: 496px;
+  width: 493.3px;
+  white-space: normal;
+}

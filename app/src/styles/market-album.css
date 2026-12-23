@@ -1,0 +1,162 @@
+.album-sets {
+  left: 16px;
+  top: 93.3px;
+  width: 316px;
+  height: 416px;
+}
+.set-row {
+  left: 12.3px;
+  width: 288px;
+  height: 60px;
+}
+.set-row.at-0 {
+  top: 11px;
+}
+.set-row.at-1 {
+  top: 76.3px;
+}
+.set-row.at-2 {
+  top: 141.7px;
+}
+.set-row.at-3 {
+  top: 207px;
+}
+.set-row.at-4 {
+  top: 272.3px;
+}
+.set-row.at-5 {
+  top: 337.7px;
+}
+.set-sign {
+  position: absolute;
+  left: 7px;
+  top: 8.3px;
+  width: 38.7px;
+  height: 38.7px;
+}
+.set-name {
+  position: absolute;
+  left: 55px;
+  top: 4.3px;
+}
+.set-bar {
+  left: 55px;
+  top: 33.7px;
+  width: 100px;
+  height: 14.7px;
+}
+.set-count {
+  position: absolute;
+  left: 163px;
+  top: 29.7px;
+}
+.set-back {
+  position: absolute;
+  left: 243px;
+  top: 5px;
+  width: 33px;
+  height: 44.9px;
+}
+.set-back.missing .duel-back {
+  -orion-tint: #707070;
+}
+
+.album-page {
+  left: 342.7px;
+  top: 93.3px;
+  width: 921.3px;
+  height: 416px;
+}
+.page-top {
+  position: absolute;
+  left: 15px;
+  top: 8.3px;
+  height: 26.7px;
+  display: flex;
+  align-items: center;
+}
+.page-title {
+  margin-right: 17.3px;
+}
+.page-rarity {
+  display: flex;
+  align-items: center;
+  margin-right: 17.3px;
+}
+.page-rarity .market-icon {
+  width: 22.7px;
+  height: 22.7px;
+  margin-right: 4px;
+}
+.page-count {
+  position: absolute;
+  right: 15px;
+  top: 11px;
+}
+.page-none {
+  position: absolute;
+  left: 15px;
+  top: 59px;
+}
+
+.album-goal {
+  left: 16px;
+  top: 518.7px;
+  width: 1248px;
+  height: 141.3px;
+}
+.goal-title {
+  position: absolute;
+  left: 17.7px;
+  top: 9.7px;
+}
+.goal-steps {
+  position: absolute;
+  left: 252.3px;
+  top: 11px;
+}
+.goal-note {
+  position: absolute;
+  right: 140.3px;
+  top: 11px;
+}
+.goal-share {
+  left: 29.7px;
+  top: 63px;
+  width: 1060px;
+  height: 18.7px;
+}
+.goal-owned {
+  position: absolute;
+  top: 39px;
+  width: 80px;
+  text-align: center;
+}
+.goal-step {
+  position: absolute;
+  top: 55px;
+  width: 440px;
+  height: 73.3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #9aa8ba;
+}
+.goal-step.last {
+  align-items: flex-end;
+}
+.goal-step.done {
+  color: #f2a93b;
+}
+.goal-step .market-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+}
+.goal-trophy {
+  position: absolute;
+  right: 12.3px;
+  top: 1.7px;
+  width: 109.3px;
+  height: 133.3px;
+}

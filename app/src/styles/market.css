@@ -1,0 +1,363 @@
+.market-scrim {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #05091448;
+  color: #e9eef5;
+}
+.market-scrim.of-pack,
+.market-scrim.of-odds {
+  background-color: #050914c0;
+}
+.market-scrim.of-opening,
+.market-scrim.of-opened,
+.market-scrim.of-haul,
+.market-scrim.of-card,
+.market-scrim.of-complete {
+  background-color: #050914a0;
+}
+.market-box {
+  position: absolute;
+  border: 1px solid #263243;
+  border-radius: 10px;
+  background-color: #121922f2;
+}
+.market-box-title {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 12px;
+}
+.ruled-title {
+  height: 29px;
+  border-bottom: 1px solid #243042;
+}
+
+.market-title {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.market-body {
+  font-size: 18px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.market-small {
+  font-size: 15px;
+  line-height: 21px;
+  white-space: nowrap;
+}
+.market-big {
+  font-size: 36px;
+  line-height: 42px;
+}
+.fit-text {
+  white-space: nowrap;
+}
+.gold {
+  color: #f2a93b;
+}
+.mut {
+  color: #9aa8ba;
+}
+.soft {
+  color: #cdd6e2;
+}
+.lab {
+  color: #8fc4ff;
+}
+
+.market-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+}
+.odds-line {
+  display: flex;
+}
+.odds-of {
+  display: flex;
+  align-items: center;
+}
+.odds-of .market-icon {
+  margin-right: 0.3em;
+}
+
+.market-bar {
+  position: absolute;
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #243042;
+}
+.market-fill {
+  height: 100%;
+  flex-shrink: 0;
+}
+.fade {
+  width: 100%;
+  height: 100%;
+}
+
+/* A thing to choose. */
+.market-choice {
+  position: absolute;
+  border: 1px solid #3a4a5e;
+  border-radius: 7px;
+  background-color: #1a2331;
+  pointer-events: auto;
+}
+.market-choice.chosen {
+  border-color: #ffd38a;
+  background-color: #f2a93b;
+  color: #1a1f27;
+}
+.market-choice.off {
+  background-color: #1a2331;
+  color: #9aa8ba;
+}
+.market-choice.off .market-icon {
+  opacity: 0.4;
+}
+
+.market-head {
+  left: 16px;
+  top: 14.7px;
+  width: 333.3px;
+  height: 70.7px;
+  overflow: hidden;
+  padding: 8px 0 0 16.3px;
+}
+.market-money {
+  left: 945.3px;
+  top: 14.7px;
+  width: 318.7px;
+  height: 70.7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 19px;
+}
+.market-line {
+  display: flex;
+  align-items: center;
+}
+.market-line .market-icon {
+  margin-right: 0.3em;
+}
+
+.market-key {
+  height: 25px;
+  min-width: 25px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  padding: 0 8px;
+  border: 1px solid #5d6a7c;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #e8edf3;
+  background-color: #1c2635;
+}
+.market-arrow {
+  width: 14px;
+  height: 14px;
+}
+
+.market-tabs {
+  position: absolute;
+  left: 365.3px;
+  top: 29.3px;
+  width: 566.7px;
+  height: 41.3px;
+  display: flex;
+  align-items: flex-end;
+}
+.market-tabs .market-key {
+  margin: 0 5px 8px 5px;
+}
+.market-tab {
+  height: 36px;
+  flex-shrink: 0;
+  margin-right: 4px;
+  padding: 6px 15px 0 15px;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: bold;
+  color: #9aa8ba;
+  background-color: #121922e0;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.market-tab.chosen {
+  height: 41.3px;
+  border-bottom: 3px solid #f2a93b;
+  color: #ffffff;
+}
+
+.market-hints {
+  left: 16px;
+  top: 669.3px;
+  width: 1248px;
+  height: 49.3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+}
+.market-hints.opening {
+  left: 306.7px;
+  width: 666.7px;
+  justify-content: space-around;
+}
+.market-hints.complete {
+  left: 373.3px;
+  width: 533.3px;
+  justify-content: space-around;
+}
+.market-hint {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 21px;
+  white-space: nowrap;
+}
+
+.market-note {
+  position: absolute;
+  z-index: 3;
+  left: 440px;
+  top: 266.7px;
+  width: 400px;
+  height: 40px;
+  border: 1px solid #f2a93b;
+  border-radius: 8px;
+  line-height: 38px;
+  text-align: center;
+  color: #ffd38a;
+  background-color: #10161dfa;
+}
+.market-note.high {
+  top: 204px;
+}
+
+.card-light {
+  position: absolute;
+  left: -4em;
+  top: -4em;
+  width: 18em;
+  height: 21.6em;
+}
+.light-0 {
+  -orion-tint: #e8eef6;
+}
+.light-1 {
+  -orion-tint: #58b8ff;
+}
+.light-2 {
+  -orion-tint: #c07bff;
+}
+.light-3 {
+  -orion-tint: #ffcf3a;
+}
+.card-shine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.card-badge {
+  position: absolute;
+  left: 7.2em;
+  top: 1.5em;
+  width: 2.5em;
+  height: 2.5em;
+}
+.card-label {
+  position: absolute;
+  height: 26.7px;
+  display: flex;
+  justify-content: center;
+}
+.label-word {
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 18px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.label-word.new {
+  color: #3a2500;
+  background-color: #ffe27a;
+}
+.label-word.spare {
+  color: #0b3d34;
+  background-color: #bdf5e6;
+}
+.label-word.have {
+  color: #1b2634;
+  background-color: #cfd8e2;
+}
+.label-word.of-box {
+  color: #1c0838;
+  background-color: #c07bff;
+}
+
+.pack-picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The light behind a pack, in the colour of its set. */
+.pack-glow.of-fire,
+.hero-light.of-fire {
+  -orion-tint: #ffb347;
+}
+.pack-glow.of-ice,
+.hero-light.of-ice {
+  -orion-tint: #8fe6ff;
+}
+.pack-glow.of-nature,
+.hero-light.of-nature {
+  -orion-tint: #b8f06a;
+}
+.pack-glow.of-darkness,
+.hero-light.of-darkness {
+  -orion-tint: #c79aff;
+}
+.pack-glow.of-rare,
+.hero-light.of-rare {
+  -orion-tint: #ff9ad0;
+}
+.pack-glow.of-story,
+.hero-light.of-story {
+  -orion-tint: #ffe9b0;
+}
+.pack-glow.of-classic,
+.hero-light.of-classic {
+  -orion-tint: #ffd98a;
+}
+
+/* The packs without a scarce card, one box each. */
+.luck-boxes {
+  position: absolute;
+  display: flex;
+}
+.luck-box {
+  border: 1px solid #4a5b72;
+  border-radius: 3px;
+  background-color: #0a1220;
+}
+.luck-box.filled {
+  background-color: #c07bff;
+}

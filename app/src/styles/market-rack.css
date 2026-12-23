@@ -1,0 +1,302 @@
+.rack {
+  left: 16px;
+  top: 313.3px;
+  width: 1248px;
+  height: 226.7px;
+}
+.rack-board {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 1230px;
+  height: 208.7px;
+}
+.rack-shelf {
+  position: absolute;
+  left: 22.7px;
+  top: 480px;
+  width: 1234.7px;
+  height: 17.3px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.rack-pack {
+  position: absolute;
+  pointer-events: auto;
+}
+.rack-pack.locked .pack-picture {
+  -orion-tint: #6a6a6a;
+}
+.pack-shadow {
+  position: absolute;
+  left: 6%;
+  top: 87%;
+  width: 88%;
+  height: 9%;
+  -orion-tint: #000000c0;
+}
+.pack-glow {
+  position: absolute;
+  left: -16%;
+  top: -5%;
+  width: 132%;
+  height: 106%;
+}
+.pack-lock {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 52px;
+  height: 61.3px;
+  margin-left: -26px;
+}
+
+.price-tag {
+  position: absolute;
+  top: 482.7px;
+  height: 47.3px;
+  border: 1px solid #34445a;
+  border-radius: 7px;
+  background-color: #1a2331;
+  pointer-events: auto;
+}
+.price-line {
+  height: 22.7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 22.7px;
+  white-space: nowrap;
+}
+.price-line .market-icon {
+  margin-right: 0.3em;
+}
+.price-owned {
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  color: #9aa8ba;
+}
+.price-tag.won .price-line {
+  color: #efc63c;
+}
+.price-tag.chosen {
+  border-color: #ffd38a;
+  color: #1a1f27;
+  background-color: #f2a93b;
+}
+.price-tag.chosen .price-line,
+.price-tag.chosen .price-owned {
+  color: #1a1f27;
+}
+
+.market-info {
+  left: 16px;
+  top: 545.3px;
+  width: 860px;
+  height: 118.7px;
+}
+.market-info.won {
+  width: 1248px;
+}
+.info-set {
+  position: absolute;
+  left: 16.3px;
+  top: 9.7px;
+  width: 237.3px;
+  height: 97.3px;
+}
+.info-sign {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30.7px;
+  height: 30.7px;
+}
+.info-name {
+  position: absolute;
+  left: 38.7px;
+  top: 2.7px;
+}
+.info-inside {
+  position: absolute;
+  left: 0;
+  top: 37.3px;
+}
+.info-missing {
+  position: absolute;
+  right: 0;
+  top: 37.3px;
+}
+.info-bar {
+  left: 0;
+  top: 69.3px;
+  width: 237.3px;
+  height: 16px;
+}
+
+.info-luck {
+  position: absolute;
+  left: 265.7px;
+  top: 9.7px;
+  width: 310.7px;
+  height: 97.3px;
+  border-left: 1px solid #243042;
+}
+.info-last {
+  position: absolute;
+  left: 12px;
+  top: 3.3px;
+}
+.info-odds {
+  position: absolute;
+  right: 9.3px;
+  top: 1.3px;
+}
+.info-odds.plain {
+  top: 37.3px;
+}
+.info-odds .odds-of {
+  margin-left: 0.7em;
+}
+.info-odds .market-icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+.info-scarce {
+  position: absolute;
+  left: 12px;
+  top: 36.7px;
+  width: 21.3px;
+  height: 21.3px;
+}
+.info-best {
+  position: absolute;
+  left: 12px;
+  top: 66.7px;
+  width: 21.3px;
+  height: 21.3px;
+}
+.info-boxes {
+  left: 38.7px;
+  top: 41.3px;
+}
+.info-boxes .luck-box {
+  width: 10.7px;
+  height: 12px;
+  margin-right: 3.3px;
+}
+.info-scarce-text {
+  position: absolute;
+  right: 9.3px;
+  top: 37.3px;
+}
+.info-best-bar {
+  left: 38.7px;
+  top: 70.7px;
+  width: 180px;
+  height: 14.7px;
+}
+.info-best-text {
+  position: absolute;
+  right: 9.3px;
+  top: 67.3px;
+}
+
+.info-featured {
+  position: absolute;
+  left: 673.7px;
+  top: 9.7px;
+  width: 174.7px;
+  height: 97.3px;
+}
+.info-featured.plain {
+  left: 592.3px;
+  width: 256px;
+}
+.info-featured.plain.won {
+  width: 628px;
+}
+.featured-kind {
+  position: absolute;
+  left: 0;
+  top: 26.7px;
+}
+.featured-sure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46.7px;
+  white-space: normal;
+}
+.info-featured.plain .featured-sure {
+  top: 5.3px;
+}
+
+.stock-box {
+  left: 945.3px;
+  top: 92px;
+  width: 318.7px;
+  height: 98px;
+  padding: 9px 15px;
+}
+.stock-pips {
+  height: 24px;
+  margin: 4px 0 3px 0;
+  display: flex;
+}
+.stock-pip {
+  width: 17px;
+  height: 23px;
+  margin-right: 9px;
+  border: 1px solid #4a5b72;
+  border-radius: 3px;
+  background-color: #1c2635;
+}
+.stock-pip.here {
+  border-color: #ffd38a;
+  background-color: #f2a93b;
+}
+.stock-pip.coming {
+  border-color: #f2a93b;
+}
+
+.amount {
+  left: 886.7px;
+  width: 377.3px;
+  height: 37.3px;
+  display: flex;
+  align-items: center;
+  padding: 0 12.3px;
+}
+.amount.at-0 {
+  top: 545.3px;
+}
+.amount.at-1 {
+  top: 586px;
+}
+.amount.at-2 {
+  top: 626.7px;
+}
+.amount-name {
+  flex-grow: 1;
+}
+.amount-extra,
+.amount-price {
+  display: flex;
+  align-items: center;
+}
+.amount-extra .market-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 0.3em;
+}
+.amount-price .market-icon {
+  margin-right: 0.3em;
+}
+.amount .amount-extra {
+  position: absolute;
+  right: 105.3px;
+  top: 5px;
+}

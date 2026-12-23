@@ -1,0 +1,271 @@
+.hero-light {
+  position: absolute;
+  left: -53.3px;
+  top: 66.7px;
+  width: 506.7px;
+  height: 573.3px;
+}
+.hero-pack {
+  position: absolute;
+  left: 2.7px;
+  top: 80px;
+  width: 393.3px;
+  height: 562px;
+}
+
+.pack-has {
+  left: 397.3px;
+  top: 90.7px;
+  width: 426.7px;
+  height: 313.3px;
+}
+.has-group,
+.has-last {
+  position: absolute;
+  left: 17.7px;
+  width: 386.7px;
+}
+.has-group.at-0 {
+  top: 49.7px;
+}
+.has-group.at-1 {
+  top: 109.7px;
+}
+.has-group.at-2,
+.has-last {
+  top: 169.7px;
+}
+.has-note {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.has-bar {
+  left: 0;
+  top: 25.3px;
+  width: 226.7px;
+  height: 22.7px;
+}
+.has-odds {
+  position: absolute;
+  left: 237.3px;
+  top: 22.7px;
+}
+.has-odds .odds-of {
+  margin-right: 0.8em;
+}
+.has-odds .market-icon {
+  width: 25.3px;
+  height: 25.3px;
+}
+.last-bar {
+  left: 0;
+  top: 26.7px;
+  width: 386.7px;
+  height: 29.3px;
+}
+.last-odds {
+  position: absolute;
+  left: 0;
+  top: 61.3px;
+}
+.last-odds .odds-of {
+  margin-right: 1.6em;
+}
+.last-odds .market-icon {
+  width: 30.7px;
+  height: 30.7px;
+}
+.has-shiny {
+  position: absolute;
+  left: 17.7px;
+  top: 273.7px;
+}
+
+.recent-packs {
+  left: 397.3px;
+  top: 413.3px;
+  width: 426.7px;
+  height: 117.3px;
+}
+.recent-title {
+  position: absolute;
+  left: 17.7px;
+  top: 9.7px;
+}
+.recent-note {
+  position: absolute;
+  right: 17.7px;
+  top: 9.7px;
+}
+.recent-none {
+  position: absolute;
+  left: 17.7px;
+  top: 49.7px;
+}
+.recent-list {
+  position: absolute;
+  left: 19px;
+  top: 37.7px;
+  display: flex;
+}
+.recent-pack {
+  width: 38.7px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.recent-pack .market-icon {
+  width: 33.3px;
+  height: 33.3px;
+}
+
+.pack-luck {
+  left: 834.7px;
+  top: 90.7px;
+  width: 429.3px;
+  height: 440px;
+}
+.luck-scarce,
+.luck-best {
+  position: absolute;
+  left: 17.7px;
+  width: 392px;
+}
+.luck-scarce {
+  top: 48.3px;
+  height: 60px;
+}
+.luck-best {
+  top: 111px;
+  height: 125.3px;
+}
+.luck-icon {
+  width: 26.7px;
+  height: 26.7px;
+}
+.luck-name {
+  position: absolute;
+  left: 34.7px;
+  top: 2.7px;
+}
+.luck-count {
+  position: absolute;
+  right: 0;
+  top: 2.7px;
+}
+.luck-row {
+  left: 0;
+  top: 33.3px;
+}
+.luck-row .luck-box {
+  width: 72px;
+  height: 17.3px;
+  margin-right: 8px;
+}
+.luck-pillars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26.7px;
+}
+.luck-pillar {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  background-color: #33445c;
+}
+.luck-pillar.rising {
+  background-color: #8a6a20;
+}
+.luck-pillar.passed {
+  background-color: #f7d265;
+}
+.luck-packs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+}
+.luck-featured {
+  position: absolute;
+  left: 139px;
+  top: 247px;
+  width: 270.7px;
+}
+.luck-kind {
+  height: 30px;
+  margin-top: 2.7px;
+  border-bottom: 1px solid #243042;
+}
+.luck-sure {
+  height: 45.3px;
+  margin-top: 5px;
+  white-space: normal;
+}
+.luck-featured .soft {
+  white-space: normal;
+}
+.luck-none {
+  position: absolute;
+  left: 17.7px;
+  right: 17.7px;
+  top: 55px;
+  white-space: normal;
+}
+.luck-won {
+  position: absolute;
+  left: 17.7px;
+  right: 17.7px;
+  top: 121.7px;
+  height: 80px;
+}
+.luck-won .lab {
+  height: 32px;
+}
+.luck-wins {
+  left: 0;
+  right: 0;
+  top: 64px;
+  height: 16px;
+}
+
+.pack-order {
+  top: 542.7px;
+  width: 282.7px;
+  height: 61.3px;
+  display: flex;
+  align-items: center;
+  padding: 0 12.3px;
+}
+.pack-order.at-0 {
+  left: 397.3px;
+}
+.pack-order.at-1 {
+  left: 689.3px;
+}
+.pack-order.at-2 {
+  left: 981.3px;
+}
+.pack-order.two-lines .amount-name {
+  padding-bottom: 24px;
+}
+.pack-order .amount-extra,
+.pack-order .amount-wait {
+  position: absolute;
+  left: 12.3px;
+  top: 31px;
+}
+.pack-notes {
+  left: 16px;
+  top: 613.3px;
+  width: 1248px;
+  height: 49.3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+}

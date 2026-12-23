@@ -1,0 +1,167 @@
+import type { ReactNode } from "react";
+import { usePrompt } from "../../contract/game";
+import { type TextValues, useText } from "../../contract/text";
+import arrowDown from "../../assets/market/arrow_down.png";
+import arrowLeft from "../../assets/market/arrow_left.png";
+import arrowRight from "../../assets/market/arrow_right.png";
+import arrowUp from "../../assets/market/arrow_up.png";
+import trophy from "../../assets/market/trophy.png";
+import { Fade, type FadeName } from "../../parts/Fade";
+import { usePicture } from "../../parts/Sprite";
+import { type Odds, RARITIES, useWord } from "./market";
+import { ICONS, OWN_PACKS, SET_SIGNS } from "./market-pictures";
+
+export type IconName = keyof typeof ICONS;
+
+export function MarketIcon({ name, look = "" }: { name: IconName; look?: string }) {
+  return <img className={`market-icon ${look}`} src={ICONS[name]} />;
+}
+
+export const RarityIcon = ({ rarity, look }: { rarity: number; look?: string }) => (
+  <MarketIcon name={`rarity-${rarity}` as IconName} look={look} />
+);
+
+export function SetSign({ set, look = "" }: { set: string; look?: string }) {
+  const sign = SET_SIGNS[set];
+  return sign ? <img className={`market-icon ${look}`} src={sign} /> : null;
+}
+
+/** A text of the shop. */
+export function useShopText(key: string, values?: TextValues): string {
+  return useText(key === "" ? "" : `card_market.${key}`, values);
+}
+
+/** The name of a pack or a set, which share it. */
+export const usePackName = (id: string): string => useShopText(id === "" ? "" : `pack.${id}`);
+
+interface Filled {
+  name: FadeName;
+  /** In percent. */
+  share: number;
+}
+
+export function MarketBar({ look, fills }: { look: string; fills: readonly Filled[] }) {
+  return (
+    <div className={`market-bar ${look}`}>
+      {fills.map(({ name, share }, at) => (
+        <div key={at} className="market-fill" style={{ width: `${share}%` }}>
+          <Fade name={name} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const OddsBar = ({ look, odds }: { look: string; odds: Odds }) => (
+  <MarketBar
+    look={look}
+    fills={RARITIES.map((rarity) => ({
+      name: `rarity-${rarity}` as FadeName,
+      share: odds[rarity] ?? 0,
+    }))}
+  />
+);
+
+function OddsOf({ rarity, chance }: { rarity: number; chance: number }) {
+  return (
+    <div className="odds-of">
+      <RarityIcon rarity={rarity} />
+      <span>{useShopText("percent", { value: chance })}</span>
+    </div>
+  );
+}
+
+/** Each rarity the cards can be, with its chance. */
+export function OddsLine({ look, odds }: { look: string; odds: Odds }) {
+  return (
+    <div className={`odds-line market-small ${look}`}>
+      {RARITIES.map((rarity) => ({ rarity, chance: odds[rarity] ?? 0 }))
+        .filter(({ chance }) => chance > 0)
+        .map(({ rarity, chance }) => (
+          <OddsOf key={rarity} rarity={rarity} chance={chance} />
+        ))}
+    </div>
+  );
+}
+
+const ARROWS = [
+  ["prompt.key.left", arrowLeft],
+  ["prompt.key.right", arrowRight],
+  ["prompt.key.up", arrowUp],
+  ["prompt.key.down", arrowDown],
+] as const;
+
+/** The key of a step; an arrow is drawn, as its word is long in some languages. */
+export function MarketKey({ step }: { step: string }) {
+  const settings = usePrompt("settings");
+  const escape = useText("prompt.key.escape");
+  const told = step === "cancel" && settings !== "" && settings === escape ? "settings" : step;
+  const label = usePrompt(told);
+  const words = [
+    useText(ARROWS[0][0]),
+    useText(ARROWS[1][0]),
+    useText(ARROWS[2][0]),
+    useText(ARROWS[3][0]),
+  ];
+  const arrow = label === "" ? undefined : ARROWS[words.indexOf(label)];
+  return (
+    <span className="market-key">
+      {arrow ? <img className="market-arrow" src={arrow[1]} /> : label}
+    </span>
+  );
+}
+
+export interface Hint {
+  step: string;
+  text: string;
+  values?: TextValues;
+  /** The key of the other way. */
+  other?: string;
+}
+
+function HintText({ step, text, values, other }: Hint) {
+  return (
+    <div className="market-hint">
+      <MarketKey step={step} />
+      {other && <MarketKey step={other} />}
+      <span>{useShopText(`hint.${text}`, values)}</span>
+    </div>
+  );
+}
+
+/** What each key does in the view, along its foot. */
+export function Hints({ hints, look = "" }: { hints: readonly (Hint | null)[]; look?: string }) {
+  return (
+    <div className={`market-box market-hints ${look}`}>
+      {hints
+        .filter((hint) => hint !== null)
+        .map((hint) => (
+          <HintText key={hint.step} {...hint} />
+        ))}
+    </div>
+  );
+}
+
+const SMALL_COPY = "?downscale=smooth";
+
+/** A picture of the pack: its face, a larger one, the torn one or the strip torn off. */
+export function PackPicture(props: { pack: string; part: "front" | "hero" | "body" | "strip" }) {
+  const { pack, part } = props;
+  const folder = useWord("art");
+  const given = usePicture(
+    folder === "" || pack === "" ? "" : `${folder}${pack}_${part}.png${SMALL_COPY}`,
+  );
+  const own = OWN_PACKS[pack]?.[part === "hero" ? "front" : part];
+  const source = given?.src ?? (folder === "" ? own : undefined);
+  return source ? <img className="pack-picture" src={source} /> : null;
+}
+
+export function Trophy({ look }: { look: string }) {
+  const folder = useWord("art");
+  const given = usePicture(folder === "" ? "" : `${folder}trophy.png${SMALL_COPY}`);
+  return <img className={look} src={given?.src ?? trophy} />;
+}
+
+export function MarketBox({ look, children }: { look: string; children?: ReactNode }) {
+  return <div className={`market-box ${look}`}>{children}</div>;
+}

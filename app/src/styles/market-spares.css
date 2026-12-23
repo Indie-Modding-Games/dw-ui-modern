@@ -1,0 +1,121 @@
+.spares-box {
+  left: 16px;
+  top: 93.3px;
+  width: 826.7px;
+  height: 566.7px;
+}
+.spares-note {
+  position: absolute;
+  right: 17.7px;
+  top: 13.7px;
+}
+.spares-none {
+  position: absolute;
+  left: 17.7px;
+  right: 17.7px;
+  top: 59px;
+  white-space: normal;
+}
+.spare-label {
+  position: absolute;
+  height: 50.7px;
+  padding-top: 1.7px;
+  border: 1px solid #34445a;
+  border-radius: 7px;
+  text-align: center;
+  background-color: #1a2331;
+}
+.spare-label.chosen {
+  border-color: #ffd38a;
+  color: #1a1f27;
+  background-color: #f2a93b;
+}
+.spare-worth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.spare-worth .market-icon {
+  width: 14.7px;
+  height: 14.7px;
+  margin-right: 0.3em;
+}
+
+.marked-box {
+  left: 853.3px;
+  top: 93.3px;
+  width: 410.7px;
+  height: 280px;
+}
+.marked-of {
+  position: absolute;
+  left: 17.7px;
+  right: 17.7px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+.marked-of.at-0 {
+  top: 49.7px;
+}
+.marked-of.at-1 {
+  top: 83px;
+}
+.marked-of.at-2 {
+  top: 116.3px;
+}
+.marked-of.at-3 {
+  top: 149.7px;
+}
+.marked-of .market-icon {
+  width: 26.7px;
+  height: 26.7px;
+  margin-right: 8px;
+}
+.marked-of .marked-coin {
+  width: 17.3px;
+  height: 17.3px;
+  margin-right: 0.3em;
+}
+.marked-name {
+  flex-grow: 1;
+}
+.marked-sums {
+  position: absolute;
+  left: 17.7px;
+  right: 17.7px;
+  top: 185.7px;
+  padding-top: 8px;
+  border-top: 1px solid #243042;
+}
+.marked-sum {
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.marked-sum .market-icon,
+.trade-for .market-icon {
+  margin-right: 0.3em;
+}
+.trade-for {
+  left: 853.3px;
+  width: 410.7px;
+  height: 58.7px;
+  display: flex;
+  align-items: center;
+  padding: 0 12.3px;
+}
+.trade-for.of-bits {
+  top: 384px;
+}
+.trade-for.of-points {
+  top: 450.7px;
+}
+.trade-about {
+  left: 853.3px;
+  top: 520px;
+  width: 410.7px;
+  height: 140px;
+  padding: 15px 17.7px;
+  white-space: normal;
+}
