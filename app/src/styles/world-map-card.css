@@ -50,7 +50,7 @@
 .card-service {
   display: flex;
   align-items: center;
-  margin-right: 0.8em;
+  margin: 0.24em 0.8em 0.08em 0;
   white-space: nowrap;
 }
 .card-service .map-icon {
