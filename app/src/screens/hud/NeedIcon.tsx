@@ -1,15 +1,26 @@
 import sheet from "../../assets/need_icons.png";
 import { type Rect, Sprite } from "../../parts/Sprite";
+import type { NeedStep } from "./need-motion";
 
 const SHEET = { src: sheet, width: 640, height: 64 };
 const SIZE = 48;
 const SMALL = 2 / 3;
 
-type Part = readonly [rect: Rect, left: number, top: number];
+interface Part {
+  rect: Rect;
+  left: number;
+  top: number;
+  /** How large it is on the icon, which a picture of more than 48 dp has to fit. */
+  scale: number;
+}
 
-const centred = (...rect: Rect): readonly Part[] => [
-  [rect, (SIZE - rect[2]) / 2, (SIZE - rect[3]) / 2],
-];
+const part = (left: number, top: number, ...rect: Rect): Part => ({ rect, left, top, scale: 1 });
+
+function centred(...rect: Rect): readonly Part[] {
+  const [, , width, height] = rect;
+  const scale = Math.min(1, SIZE / width, SIZE / height);
+  return [{ rect, scale, left: (SIZE - width * scale) / 2, top: (SIZE - height * scale) / 2 }];
+}
 
 const PARTS: Readonly<Record<string, readonly Part[]>> = {
   hunger: centred(8, 4, 48, 52),
@@ -21,27 +32,29 @@ const PARTS: Readonly<Record<string, readonly Part[]>> = {
   low_mp: centred(392, 8, 44, 44),
   scold: centred(460, 12, 40, 40),
   evolving: centred(512, 16, 64, 32),
-  sleep: [
-    [[576, 0, 32, 32], 14, 12],
-    [[576, 32, 32, 32], 2, 8],
-    [[608, 0, 32, 32], 10, 2],
-  ],
+  sleep: [part(14, 12, 576, 0, 32, 32), part(2, 8, 576, 32, 32, 32), part(10, 2, 608, 0, 32, 32)],
 };
 
+interface NeedIconProps {
+  need: string;
+  small: boolean;
+  step: NeedStep;
+}
+
 /** The icon of a need or a care alert, in a square of 48 dp, or of 32 when small. */
-export function NeedIcon({ need, small }: { need: string; small: boolean }) {
-  const scale = small ? SMALL : 1;
+export function NeedIcon({ need, small, step }: NeedIconProps) {
+  const size = small ? SMALL : 1;
+  const side = SIZE * size;
+  const top = small ? step.smallDown : step.down;
   return (
-    <div className="need-icon" style={{ width: SIZE * scale, height: SIZE * scale }}>
-      {PARTS[need]?.map(([rect, left, top]) => (
-        <div
-          key={rect.join()}
-          className="need-part"
-          style={{ left: left * scale, top: top * scale }}
-        >
-          <Sprite of={SHEET} rect={rect} scale={scale} />
-        </div>
-      ))}
+    <div className="need-icon" style={{ width: side, height: side, top }}>
+      {PARTS[need]?.map(({ rect, left, top: down, scale }, at) =>
+        step.parts?.includes(at) === false ? null : (
+          <div key={at} className="need-part" style={{ left: left * size, top: down * size }}>
+            <Sprite of={SHEET} rect={rect} scale={scale * size} />
+          </div>
+        ),
+      )}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { GameEvent } from "../../contract/names";
 import { useQuery, useQueryPart } from "../../contract/query";
 import { BUBBLE_LOOKS, type BubbleLayout } from "./bubble-looks";
 import { NeedIcon } from "./NeedIcon";
+import { useNeedStep } from "./need-motion";
 import { useHang } from "./over-field";
 import { useBubble } from "./use-bubble";
 
@@ -46,9 +47,22 @@ interface BubbleProps {
   /** The needs, joined by a space. */
   needs: string;
   open: boolean;
+  /** The frame of the evolution, 0 while there is none. */
+  evolving: number;
 }
 
-const Bubble = memo(function Bubble({ look, layout, needs, open }: BubbleProps) {
+interface MovingNeedProps {
+  need: string;
+  small: boolean;
+  open: boolean;
+  evolving: number;
+}
+
+const MovingNeed = ({ need, small, open, evolving }: MovingNeedProps) => (
+  <NeedIcon need={need} small={small} step={useNeedStep(need, open, evolving)} />
+);
+
+const Bubble = memo(function Bubble({ look, layout, needs, open, evolving }: BubbleProps) {
   const company = layout.slots.length > 1 ? "company" : "";
   return (
     <div className={`bubble ${look} ${company} ${open ? "open" : ""}`}>
@@ -57,7 +71,7 @@ const Bubble = memo(function Bubble({ look, layout, needs, open }: BubbleProps) 
         const { small, ...box } = layout.slots[at]!;
         return (
           <div key={need} className={`bubble-slot ${at === 0 ? "first" : ""}`} style={box}>
-            <NeedIcon need={need} small={small} />
+            <MovingNeed need={need} small={small} open={open} evolving={evolving} />
           </div>
         );
       })}
@@ -79,7 +93,7 @@ export function PartnerBubble() {
   if (!layout || kept.current === "") return null;
   return (
     <OverPartner layout={layout}>
-      <Bubble look={look} layout={layout} needs={kept.current} open={open} />
+      <Bubble look={look} layout={layout} needs={kept.current} open={open} evolving={evolving} />
     </OverPartner>
   );
 }
