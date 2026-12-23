@@ -72,6 +72,12 @@ export function PartnerMenu() {
     setPage(next);
   });
 
+  const pick = (picked: PageName) => {
+    if (techniques.editing) return;
+    if (picked === page) focus(first);
+    else setPage(picked);
+  };
+
   return (
     <div className={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
       <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
@@ -80,7 +86,7 @@ export function PartnerMenu() {
             pages={pages}
             page={page}
             rows={rows}
-            onPick={(picked) => !techniques.editing && setPage(picked)}
+            onPick={pick}
             onBack={() => (techniques.editing ? techniques.finish() : close())}
           />
         )}
