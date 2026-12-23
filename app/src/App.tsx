@@ -4,6 +4,7 @@ import { type ComponentType, useEffect } from "react";
 import { Active } from "./contract/active";
 import type { ScreenName } from "./contract/names";
 import { Hud } from "./screens/hud/Hud";
+import { PartnerMenu } from "./screens/partner/PartnerMenu";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
 import { NamingBox } from "./screens/talk/NamingBox";
@@ -15,6 +16,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["story_textbox", StoryBox],
   ["naming_box", NamingBox],
   ["main_menu", TitleMenu],
+  ["partner_menu", PartnerMenu],
   ["pause_menu", PauseMenu],
   ["dialog", Dialog],
 ];
