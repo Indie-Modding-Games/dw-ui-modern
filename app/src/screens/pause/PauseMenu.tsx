@@ -1,31 +1,36 @@
 import { useState } from "react";
 import { closeScreen, send, useSetting, useStep } from "../../contract/game";
+import { CityPage } from "./CityPage";
 import { MainPage } from "./MainPage";
 import { MinimapPage } from "./MinimapPage";
 import { OptionsPage } from "./OptionsPage";
+import { PerksPage } from "./PerksPage";
+import { PlayerPage } from "./PlayerPage";
+import type { Page } from "./pages";
 import "../../styles/pause.css";
-
-type Page = "main" | "minimap" | "options";
+import "../../styles/player.css";
 
 export function PauseMenu() {
   const atTitle = useSetting("pause_menu.at_title") === true;
-  const direct = useSetting("pause_menu.start_page") === "options" || atTitle;
-  const [chosen, setPage] = useState<Page>("main");
-  const [entry, setEntry] = useState("continue");
+  const start = useSetting("pause_menu.start_page");
+  const first: Page = start === "options" || atTitle ? "options" : "main";
+  const [opened, setOpened] = useState<readonly Page[]>([]);
+  const [left, setLeft] = useState<Page | null>(null);
   const [asking, setAsking] = useState(false);
-  const page = direct ? "options" : chosen;
+  const page = opened.at(-1) ?? first;
 
+  const open = (next: Page) => setOpened([...opened, next]);
   const leave = () => {
     closeScreen("pause_menu");
     if (atTitle) send("title_options_back");
   };
   const back = () => {
-    if (page === "main" || direct) {
+    if (opened.length === 0) {
       leave();
       return;
     }
-    setEntry(`open-${page}`);
-    setPage("main");
+    setLeft(page);
+    setOpened(opened.slice(0, -1));
   };
 
   useStep((step) => {
@@ -34,9 +39,13 @@ export function PauseMenu() {
     else if (step === "cancel") back();
   });
 
+  const props = { first: left ? `open-${left}` : undefined, onOpen: open, onBack: back };
   return (
     <div className="scrim">
-      {page === "main" && <MainPage first={entry} onOpen={setPage} />}
+      {page === "main" && <MainPage {...props} />}
+      {page === "player" && <PlayerPage {...props} />}
+      {page === "city" && <CityPage />}
+      {page === "perks" && <PerksPage />}
       {page === "minimap" && <MinimapPage onBack={back} />}
       {page === "options" && (
         <OptionsPage asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />

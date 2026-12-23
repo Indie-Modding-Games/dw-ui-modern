@@ -4,11 +4,10 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
+import type { PageProps } from "./pages";
 import { Vitals } from "./Vitals";
 
 const FISHING_READY = 2;
-
-type OpenPage = (page: "minimap" | "options") => void;
 
 interface PageEntry {
   id: string;
@@ -18,7 +17,7 @@ interface PageEntry {
   hidden?: boolean;
 }
 
-function useEntries(onOpen: OpenPage): PageEntry[][] {
+function useEntries(onOpen: PageProps["onOpen"]): PageEntry[][] {
   const canSleep = useSetting("pause_menu.sleep_enabled") === true;
   const canPraise = useSetting("pause_menu.praise_enabled") !== false;
   const fishing = useSetting("pause_menu.fishing") ?? 0;
@@ -44,8 +43,7 @@ function useEntries(onOpen: OpenPage): PageEntry[][] {
         text: "pause_menu.partner",
         choose: () => send("open_partner_menu", "status"),
       },
-      // The player's page is not built yet.
-      { id: "open-player", text: "pause_menu.player", choose: () => {}, disabled: true },
+      { id: "open-player", text: "pause_menu.player", choose: () => onOpen("player") },
       {
         id: "praise",
         text: "pause_menu.praise",
@@ -102,12 +100,7 @@ function DateLine() {
   );
 }
 
-interface MainPageProps {
-  first: string;
-  onOpen: OpenPage;
-}
-
-export function MainPage({ first, onOpen }: MainPageProps) {
+export function MainPage({ first = "continue", onOpen }: PageProps) {
   const groups = useEntries(onOpen);
   const rows = useRows(first);
   return (

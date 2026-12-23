@@ -2,7 +2,8 @@ import type { AnyMock, MockHost } from "@adoriona/orion-host/mock";
 import { load, parameter } from "./recorded/state";
 
 const PICTURES = "/pictures";
-const RECOLOURED = /\?palette=(\d+)$/;
+const RECOLOURED = /\?palette=(\d+)/;
+const GREYED = /[?&]tone=grey$/;
 /** Lines of the window at a scale of one. */
 const LINES = 720;
 
@@ -46,7 +47,10 @@ const setOpen = (host: MockHost, screen: string, open: boolean, modal = true) =>
   host.set(`screen.${screen}` as never, { open, modal, args: {} } as never);
 
 async function image({ reference }: { reference: string }) {
-  const file = reference.replace(/\.png$/, "").replace(RECOLOURED, "@$1");
+  const file = reference
+    .replace(/\.png$/, "")
+    .replace(GREYED, "@grey")
+    .replace(RECOLOURED, "@$1");
   const src = `${PICTURES}${file}.png`;
   const found = await fetch(src);
   if (!found.ok) return { src: "", width: 0, height: 0 };

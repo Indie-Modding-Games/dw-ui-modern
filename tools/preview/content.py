@@ -13,7 +13,7 @@ import yaml
 from PIL import Image
 
 BUILD = Path(__file__).resolve().parents[2] / "build/preview"
-RECOLOURED = re.compile(r"/([\w/.-]+)\?palette=(\d+)")
+RECOLOURED = re.compile(r"(\w[\w/.-]*)\?palette=(\d+)")
 SCREEN_PICTURES = ("ui", "texture")
 CHANNEL = 31
 
@@ -60,6 +60,12 @@ def recolour(source, number, target):
     made.save(target)
 
 
+def greyed(source, target):
+    picture = Image.open(source).convert("RGBA")
+    grey = picture.convert("L")
+    Image.merge("RGBA", (grey, grey, grey, picture.getchannel("A"))).save(target)
+
+
 def pictures(packs, ui):
     out = BUILD / "pictures"
     shutil.rmtree(out, ignore_errors=True)
@@ -74,7 +80,9 @@ def pictures(packs, ui):
     for reference, number in sorted(named):
         source = out / f"{reference}.png"
         if source.exists():
-            recolour(source, int(number), out / f"{reference}@{number}.png")
+            recoloured = out / f"{reference}@{number}.png"
+            recolour(source, int(number), recoloured)
+            greyed(recoloured, out / f"{reference}@{number}@grey.png")
         else:
             print(f"no picture {reference}")
 
