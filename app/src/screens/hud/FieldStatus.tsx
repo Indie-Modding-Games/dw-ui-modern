@@ -19,7 +19,7 @@ function Clock() {
           <ClockTime />
         </span>
       )}
-      <span>{date}</span>
+      <span className="field-date">{date}</span>
     </div>
   );
 }

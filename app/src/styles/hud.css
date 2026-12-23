@@ -143,6 +143,9 @@
   font-size: 22px;
   color: #f2f5f8;
 }
+.field-date {
+  margin-top: 4px;
+}
 .field-row {
   display: flex;
   align-items: center;
