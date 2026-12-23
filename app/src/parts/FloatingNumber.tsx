@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useText } from "../contract/text";
 import "../styles/floating-number.css";
 import { OutlinedText } from "./OutlinedText";
@@ -19,10 +20,12 @@ interface FloatingNumberProps {
   kind: "" | "poison" | "gain";
   /** The key of the word before a number that heals or raises; "" with none. */
   icon: string;
+  /** What follows the digits. */
+  children?: ReactNode;
 }
 
 /** A number that rises from a fighter. */
-export function FloatingNumber({ place, value, kind, icon }: FloatingNumberProps) {
+export function FloatingNumber({ place, value, kind, icon, children }: FloatingNumberProps) {
   const name = useText(icon);
   return (
     <div className="floating-place" style={{ left: `${place.left}%`, top: `${place.top}%` }}>
@@ -35,6 +38,7 @@ export function FloatingNumber({ place, value, kind, icon }: FloatingNumberProps
         {[...`${Math.floor(value)}`].map((digit, at) => (
           <OutlinedText key={at} text={digit} line={LINE} look="floating-digit" />
         ))}
+        {children}
       </div>
     </div>
   );

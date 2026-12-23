@@ -47,6 +47,7 @@ import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
 import { NamingBox } from "./screens/talk/NamingBox";
 import { SaveMachine } from "./screens/saves/SaveMachine";
+import { Battle } from "./screens/battle/Battle";
 import { SaveSlots } from "./screens/saves/SaveSlots";
 import { ShopMenu } from "./screens/shop/ShopMenu";
 import { SleepMenu } from "./screens/sleep/SleepMenu";
@@ -56,6 +57,7 @@ import { TitleMenu } from "./screens/title/TitleMenu";
 const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["hud", Hud],
   ["field_numbers", FieldNumbers],
+  ["battle", Battle],
   ["curling_hud", CurlingHud],
   ["fishing_hud", FishingHud],
   ["evolution_notice", EvolutionNotice],

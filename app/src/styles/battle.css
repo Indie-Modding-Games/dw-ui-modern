@@ -1,0 +1,478 @@
+.battle,
+.fight {
+  position: absolute;
+  inset: 0;
+}
+
+.fight-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  display: flex;
+  justify-content: center;
+}
+.fight-strip-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  background-color: #10161ee0;
+}
+.fight-command {
+  margin: 0 3px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 22px;
+  color: #e8edf3;
+  background-color: transparent;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+.fight-command.current {
+  border: 2px solid #6fc3ff;
+}
+.fight-command.bag {
+  margin-left: 15px;
+  color: #c9d3de;
+}
+.fight-command.unavailable {
+  color: #6b7480;
+}
+.fight-command:focus {
+  color: #1a1f27;
+  background-color: #f0a73a;
+}
+.fight-command:active {
+  background-color: #ffc36b;
+}
+
+.fight-enemies {
+  position: absolute;
+  right: 24px;
+  top: 290px;
+  width: 356px;
+}
+.fight-partner {
+  position: absolute;
+  left: 24px;
+  bottom: 56px;
+  width: 356px;
+}
+.fight-allies {
+  position: absolute;
+  left: 24px;
+  top: 132px;
+}
+.fight-allies.by-bag {
+  left: 404px;
+  top: 480px;
+}
+.fighter-card {
+  margin-bottom: 8px;
+  padding: 8px 12px 10px 12px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  background-color: #10161ee0;
+}
+.fighter-card.fainted {
+  color: #6b7480;
+}
+.fighter-card.targeted {
+  border: 2px solid #6fc3ff;
+}
+.fighter-card.queued {
+  border-left: 6px solid #ffb347;
+}
+.fighter-head {
+  display: flex;
+}
+.fighter-name {
+  font-size: 22px;
+}
+.fighter-tag {
+  align-self: center;
+  margin: 3px 6px 0 0;
+  padding: 0 5px;
+  line-height: 21px;
+  border-radius: 3px;
+  color: #10161e;
+  background-color: #ffd34a;
+}
+.fighter-notes {
+  display: flex;
+  margin-left: auto;
+}
+.fighter-status {
+  font-size: 16px;
+  color: #e07ad0;
+}
+.fighter-pool {
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+  font-size: 22px;
+}
+.fighter-head {
+  margin-bottom: 2px;
+}
+.fighter-pool-name {
+  width: 40px;
+}
+.fighter-pool-value {
+  width: 60px;
+  text-align: right;
+}
+.fighter-bar {
+  height: 10px;
+  margin: 0 8px;
+}
+.fighter-bar .fill {
+  height: 10px;
+}
+.fighter-bar.hp .fill {
+  background-color: #54d16a;
+}
+.fighter-bar.mp .fill {
+  background-color: #4f9cff;
+}
+.fighter-card.ally {
+  width: 302px;
+  padding: 6px 10px 8px 10px;
+}
+.fighter-card.ally.compact {
+  padding: 4px 10px 6px 10px;
+}
+.ally .fighter-name,
+.ally .fighter-pool {
+  font-size: 18px;
+}
+.fighter-card.throw-target {
+  border: 2px solid #f0a43a;
+}
+.throw-target .fighter-name {
+  color: #f0a43a;
+}
+.ally-revive {
+  margin-right: 8px;
+  color: #ffd34a;
+}
+.ally-order {
+  margin-right: 8px;
+  font-size: 16px;
+  color: #8fd0ff;
+}
+
+.finisher {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  background-color: #10161ee0;
+  white-space: nowrap;
+}
+.finisher-label {
+  margin-right: 10px;
+  font-size: 22px;
+}
+.finisher-segment {
+  width: 30px;
+  height: 12px;
+  margin-right: 4px;
+  border-radius: 2px;
+  background-color: #2a323d;
+}
+.finisher-segment.filled {
+  background-color: #ff9a3c;
+}
+.finisher-percent {
+  margin-left: 6px;
+  color: #9aa7b6;
+}
+.finisher .key {
+  margin-left: 8px;
+}
+.finisher.ready .finisher-segment {
+  background-color: #ffd34f;
+}
+.finisher.ready .finisher-percent {
+  color: #ffd34f;
+}
+
+.charge {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 396px;
+  margin-left: -180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  border: 2px solid #ffd34f;
+  border-radius: 8px;
+  background-color: #10161ef0;
+}
+.charge-title {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+.charge-bar {
+  align-self: stretch;
+  flex: none;
+}
+.charge-bar .fill {
+  background-color: #ffd34f;
+}
+.charge-hint {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 15px;
+  color: #9aa7b6;
+}
+
+.fight-clock {
+  position: absolute;
+  left: 50%;
+  top: 112px;
+  width: 120px;
+  margin-left: -60px;
+  padding: 6px 0;
+  border-radius: 12px;
+  font-size: 48px;
+  text-align: center;
+  background-color: #000000b0;
+}
+.fight-revive {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  font-size: 33px;
+  text-align: center;
+}
+.fight-speed {
+  position: absolute;
+  right: 24px;
+  bottom: 60px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-size: 20px;
+  color: #ffffff;
+  background-color: #000000b0;
+}
+.fight-prompts {
+  position: absolute;
+  right: 24px;
+  bottom: 16px;
+  display: flex;
+  gap: 14px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #9aa7b6;
+  background-color: #10161ee0;
+}
+
+.fight-weather {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background-color: #000000b0;
+}
+.fight-weather-row {
+  display: flex;
+  align-items: center;
+}
+.fight-weather-names {
+  margin-left: 4px;
+  color: #ffffff;
+}
+
+.owner-mark {
+  position: absolute;
+  margin-top: -48px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 26px;
+  white-space: nowrap;
+  color: #ffffff;
+  background-color: #000000b0;
+}
+.owner-mark.own {
+  color: #ffd54a;
+}
+
+.shout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.shout-line {
+  position: absolute;
+  left: -400px;
+  top: -18px;
+  width: 800px;
+  font-size: 36px;
+  line-height: 36px;
+  text-align: center;
+  white-space: nowrap;
+  color: #e8e8e8;
+}
+.shout-line.shadow {
+  left: -397px;
+  top: -15px;
+  color: #000000;
+}
+
+.floating-arrow {
+  margin-left: 2px;
+}
+
+.anger {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 24px;
+  background-color: #d03030;
+}
+.anger.flee {
+  background-color: #3070d0;
+}
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 960px;
+  height: 720px;
+  margin-left: -480px;
+}
+.banner-piece,
+.banner-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: #c03838;
+}
+.banner-shadow {
+  background-color: #000000;
+}
+.banner-trail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: #c0383880;
+}
+
+.rival-life {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.life-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 165px;
+  height: 21px;
+  border: 3px solid #10161ee0;
+  border-radius: 4px;
+}
+.life-fill {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  height: 9px;
+  overflow: hidden;
+}
+.life-strip {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 9px;
+}
+.life-value {
+  position: absolute;
+  left: 99px;
+  top: -27px;
+  width: 84px;
+  height: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+.life-digit {
+  width: 21px;
+  height: 24px;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 24px;
+  text-align: center;
+  color: #ffffff;
+}
+.life-digit .outlined-edge {
+  color: #101010;
+}
+.life-tag {
+  position: absolute;
+  left: -36px;
+  top: -27px;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  line-height: 24px;
+  text-align: center;
+  color: #10161e;
+  background-color: #ffd34a;
+}
+.rival-life.targeted .life-tag {
+  background-color: #6fc3ff;
+}
+.rival-life.queued .life-tag {
+  border: 2px solid #ffb347;
+  line-height: 20px;
+}
+.life-fill {
+  background-color: #63c563;
+}
+.life-strip {
+  background-color: #ffffce;
+}
+.rival-life.full .life-strip {
+  background-color: #ceffce;
+}
+.rival-life.good .life-fill {
+  background-color: #7bc563;
+}
+.rival-life.fair .life-fill {
+  background-color: #95c563;
+}
+.rival-life.worn .life-fill {
+  background-color: #aec563;
+}
+.rival-life.half .life-fill {
+  background-color: #c5c563;
+}
+.rival-life.low .life-fill {
+  background-color: #c59463;
+}
+.rival-life.last .life-fill {
+  background-color: #c56363;
+}
+.rival-life.last .life-strip {
+  background-color: #ffcece;
+}

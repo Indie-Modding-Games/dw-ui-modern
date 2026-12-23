@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from "react";
+import { act, useSetting, useStep } from "../../contract/game";
+import type { Answer } from "../../contract/names";
+import { useQuery } from "../../contract/query";
+import { useText, useTexts } from "../../contract/text";
+import { Bar, percentOf } from "../../parts/Bar";
+import { Key } from "../../parts/Prompt";
+import { PromptedText } from "../../parts/PromptedText";
+import { type EndRow, keysOf, rowsOf } from "./end-rows";
+import {
+  counting,
+  finished,
+  pressTally,
+  startTally,
+  stepTally,
+  type Tally,
+  type TallyCue,
+  writtenOf,
+} from "./tally";
+
+type Result = Answer<"battle.result">;
+
+const SECOND = 1000;
+const SLOTS = [0, 1];
+const YELLOW = 7;
+const STAT_LABELS = Array.from(
+  { length: 6 },
+  (_, at) => `main.stat_labels.${`${at}`.padStart(4, "0")}`,
+);
+
+function useTally(result: Result, rows: readonly EndRow[], frame: number, fast: boolean) {
+  const [tally, setTally] = useState(() => startTally(result, rows, fast));
+  const now = useRef(tally);
+  const change = ([next, cues]: [Tally, TallyCue[]]) => {
+    now.current = next;
+    setTally(next);
+    cues.forEach((cue) => act(cue));
+  };
+  useEffect(() => {
+    const timer = setInterval(() => {
+      change(stepTally(now.current, rows));
+      if (!finished(now.current, rows)) return;
+      clearInterval(timer);
+      act("battle.close");
+    }, frame * SECOND);
+    return () => clearInterval(timer);
+  }, [rows, frame]);
+  return { tally, press: () => change(pressTally(now.current)) };
+}
+
+function Gains({ tally, result }: { tally: Tally; result: Result }) {
+  const labels = useTexts(STAT_LABELS);
+  return (
+    <div className="end-box">
+      {tally.stats.map(({ value, gain, max }, at) => (
+        <div key={at} className="end-gain">
+          <span>{labels[at]}</span>
+          <span className="end-stat">{value}</span>
+          <Bar
+            fill={percentOf(value, 0, max)}
+            look={`end-bar ${(result.stats[at]?.gain ?? 0) > 0 ? "raised" : ""}`}
+          />
+          <span className="end-gained">{gain > 0 ? gain : ""}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Money({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="end-box end-money">
+      <span>{useText(label)}</span>
+      <span>{value}</span>
+    </div>
+  );
+}
+
+function Said({ tally, rows }: { tally: Tally; rows: readonly EndRow[] }) {
+  if (rows.length === 0) return null;
+  const waiting = tally.row < rows.length && !tally.typing;
+  return (
+    <div className="end-text">
+      {SLOTS.map((slot) => (
+        <div key={slot} className="end-row">
+          {writtenOf(tally, rows, slot).map(({ text, color }, at) => (
+            <span key={at} className={color === YELLOW ? "end-name" : undefined}>
+              {text}
+            </span>
+          ))}
+        </div>
+      ))}
+      {waiting && (
+        <div className="end-more">
+          <Key action="confirm" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface EndProps {
+  result: Result;
+  rows: readonly EndRow[];
+  frame: number;
+  fast: boolean;
+}
+
+function EndBox({ result, rows, frame, fast }: EndProps) {
+  const { tally, press } = useTally(result, rows, frame, fast);
+  const outcome = useText(result.outcome_key);
+  const skip = useText("common.skip_count", { skip: "{prompt:confirm}" });
+  useStep((step) => {
+    if (step === "confirm" || step === "cancel") press();
+  });
+  return (
+    <div className="fight-end" onClick={press}>
+      <div className="end-panel">
+        <div className="end-title">{outcome}</div>
+        {fast && (counting(tally) || tally.bits > 0) && (
+          <div className="end-skip">
+            <PromptedText text={skip} />
+          </div>
+        )}
+        <Gains tally={tally} result={result} />
+        {tally.balanceOpen && <Money label="battle.outcome.total" value={tally.balance} />}
+        <Money label="common.bits" value={tally.bits} />
+        <Said tally={tally} rows={rows} />
+      </div>
+    </div>
+  );
+}
+
+/** What the battle gave, counted as the original does. */
+export function BattleEnd({ frame }: { frame: number }) {
+  const result = useQuery("battle.result", ["battle.phase"]);
+  const fast = useSetting("fast_tallies") === true;
+  const keys = result ? keysOf(result.lines) : [];
+  const texts = useTexts(keys);
+  const [rows, setRows] = useState<EndRow[] | null>(null);
+  const ready = result !== undefined && keys.every((key, at) => key === "" || texts[at] !== "");
+  useEffect(() => {
+    if (ready && result) setRows(rowsOf(result.lines, texts));
+    // The rows stay as they were when the box opened.
+  }, [ready]);
+  if (!result || !rows) return null;
+  return <EndBox result={result} rows={rows} frame={frame} fast={fast} />;
+}

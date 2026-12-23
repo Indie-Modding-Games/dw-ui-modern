@@ -1,0 +1,200 @@
+.order-bar {
+  position: absolute;
+  left: 400px;
+  right: 24px;
+  bottom: 71px;
+  height: 119px;
+  display: flex;
+  align-items: center;
+}
+.order {
+  padding: 4px 10px;
+  border: 1px solid #3a4a5e;
+  border-radius: 6px;
+  font-size: 20px;
+  white-space: nowrap;
+  color: #e8edf3;
+  background-color: #10161ee0;
+}
+.order.unavailable {
+  color: #6b7480;
+}
+.order.short {
+  color: #e0796c;
+}
+.order.current {
+  border-color: #6fc3ff;
+  color: #ffffff;
+  background-color: #24537a;
+}
+.order:focus {
+  border-color: #f0a73a;
+  color: #1a1f27;
+  background-color: #f0a73a;
+}
+.order-cross {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-right: 10px;
+  padding-bottom: 17px;
+}
+.order-cross-above {
+  margin-bottom: 17px;
+}
+.order-cross-middle {
+  display: flex;
+  gap: 8px;
+}
+.order-cross-side {
+  min-width: 42px;
+  display: flex;
+  justify-content: center;
+}
+.order-others {
+  display: flex;
+  gap: 4px;
+  margin-right: 4px;
+}
+.order-techniques {
+  display: flex;
+  gap: 3px;
+}
+.order-flee {
+  margin-left: auto;
+}
+.order-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  gap: 10px;
+  padding: 2px 10px;
+  border: 1px solid #5a3a3a;
+  border-radius: 6px;
+  background-color: #10161ee0;
+}
+.order-reach {
+  color: #b9c6d4;
+}
+.order-problem {
+  color: #ff7a6b;
+}
+
+.folder-notice {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  max-width: 470px;
+  padding: 0 10px;
+  border-left: 3px solid #ffd34f;
+  border-radius: 4px;
+  line-height: 24px;
+  color: #ffb347;
+  background-color: #10161ee0;
+}
+.folder-notice.status {
+  color: #c9a3ff;
+}
+.folder-notice.broken {
+  color: #ff5a48;
+}
+.folder-panel {
+  position: absolute;
+  left: 30px;
+  top: 72px;
+  width: 470px;
+  padding: 6px 12px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #10161ee0;
+}
+.folder-line {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.folder-label {
+  margin-right: 8px;
+  font-size: 22px;
+  line-height: 24px;
+}
+.folder-guard {
+  height: 10px;
+}
+.folder-guard .fill {
+  height: 10px;
+  background-color: #ffd34f;
+}
+.folder-guard.broken .fill {
+  background-color: #ff5a48;
+}
+.folder-stance,
+.folder-chip {
+  padding: 0 6px;
+  border: 1px solid #6fc3ff;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 22px;
+  white-space: nowrap;
+  color: #bfe3ff;
+}
+.folder-stance {
+  margin-left: 8px;
+}
+.folder-stance.forced {
+  border-color: #ff5a48;
+  color: #ff9a8a;
+}
+.folder-active {
+  flex-shrink: 0;
+  max-width: 58%;
+  height: 26px;
+  margin-right: 10px;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.folder-active.alone {
+  max-width: 100%;
+}
+.folder-phases {
+  flex: 1;
+  display: flex;
+  height: 8px;
+}
+.folder-phase {
+  position: relative;
+  flex: 1;
+  margin-right: 2px;
+  border-radius: 2px;
+  background-color: #2a323d;
+}
+.folder-phase.done {
+  background-color: #34587f;
+}
+.folder-phase.now {
+  background-color: #4f9cff;
+}
+.folder-lock {
+  position: absolute;
+  left: -2px;
+  top: -4px;
+  width: 4px;
+  height: 16px;
+  background-color: #6b7480;
+}
+.folder-lock.locked {
+  background-color: #ffd34f;
+}
+.folder-queue {
+  display: flex;
+  margin-left: auto;
+}
+.folder-chip {
+  margin-right: 6px;
+  border-color: #3a4a5e;
+  color: #c9d3de;
+}

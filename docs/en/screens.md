@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-49 of 68 are done.
+50 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ nothing yet and says so once in the log.
 | `partner_menu` | Status, bag, techniques and traits | done |
 | `care_menu` | Feeding and training choices | done |
 | `care_hud` | The needs of the partner over the field | done |
-| `battle` | The fight | next |
+| `battle` | The fight | done |
 | `shop_menu` | Buying and selling | done |
 | `sleep_menu` | Sleeping and saving | done |
 | `main_menu` | The title | done |

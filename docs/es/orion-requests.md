@@ -21,3 +21,9 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
 9. **`:nth-child`.** *Mientras tanto:* la fila dice en su clase cuál es.
 10. **El foco en el modo DOM del preview.** Se detiene en el primero con `unknown op "f"`. *Mientras tanto:* el preview
     corre solo con el núcleo.
+11. **Un borde o una sombra para el texto.** Hay números y letreros sobre el campo. *Mientras tanto:* el mismo texto se
+    dibuja hasta ocho veces debajo de sí mismo.
+12. **Degradados.** *Mientras tanto:* una barra se hace con tiras finas, cada una con su opacidad.
+13. **La caja de un elemento**, leída después de colocarlo. Lo que flota sobre un combate esquiva los paneles. *Mientras
+    tanto:* los tamaños de esos paneles son constantes.
+14. **Un tinte para una imagen.** *Mientras tanto:* las flechas pequeñas son una imagen por color.

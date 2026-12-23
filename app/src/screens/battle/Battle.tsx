@@ -1,0 +1,99 @@
+import { useQuery } from "../../contract/query";
+import { useText } from "../../contract/text";
+import { Prompt } from "../../parts/Prompt";
+import "../../styles/battle.css";
+import "../../styles/battle-end.css";
+import "../../styles/battle-folder.css";
+import { BattleEnd } from "./BattleEnd";
+import { BattleWeather } from "./BattleWeather";
+import { CommandStrip } from "./CommandStrip";
+import { AllyCard, EnemyCard, PartnerCard } from "./FighterCard";
+import { Charge, Finisher } from "./Finisher";
+import { FolderNotice, FolderPanel } from "./FolderPanel";
+import { Opening } from "./Opening";
+import { OrderBar } from "./OrderBar";
+import { OverFighters, OwnerMarks, Shout } from "./OverFighters";
+import { STATE_EVENTS, useOrders } from "./use-orders";
+
+const MOST_SECONDS = 99;
+const COMPACT_FROM = 3;
+
+function Revive({ seconds }: { seconds: number }) {
+  return <div className="fight-revive">{useText("battle.revive_countdown", { seconds })}</div>;
+}
+
+function SpeedPlate() {
+  return <div className="fight-speed">{useText("battle.fast")}</div>;
+}
+
+function Commands({ led, opening }: { led: boolean; opening: boolean }) {
+  const orders = useOrders();
+  return led ? <OrderBar orders={orders} opening={opening} /> : <CommandStrip orders={orders} />;
+}
+
+/** The panels of the fight; `opening` is while the banner shows. */
+function Fight({ opening }: { opening: boolean }) {
+  const state = useQuery("battle.state", STATE_EVENTS);
+  const [partner, ...enemies] = useQuery("battle.fighters") ?? [];
+  const allies = useQuery("battle.allies") ?? [];
+  const folder = useQuery("battle.folder");
+  const veiled = useQuery("battle.intro")?.step === "anger" && opening;
+  const commands = useQuery("battle.commands");
+  if (!state || !folder || !commands) return null;
+  const led = folder.active;
+  const bagOpen = state.bag.open;
+  return (
+    <div className="fight" style={{ opacity: veiled ? 0 : 1 }}>
+      <Commands led={led} opening={opening} />
+      <div className="fight-enemies">
+        {enemies.map((enemy) => (
+          <EnemyCard key={enemy.id} of={enemy} led={led} />
+        ))}
+      </div>
+      <div className="fight-partner">
+        {partner && <PartnerCard of={partner} />}
+        <Finisher able={partner !== undefined && !partner.fainted && partner.hp > 0} />
+      </div>
+      <div className={`fight-allies ${bagOpen ? "by-bag" : ""}`}>
+        {allies.map((ally) => (
+          <AllyCard key={ally.id} of={ally} compact={allies.length >= COMPACT_FROM} />
+        ))}
+      </div>
+      <Charge />
+      {state.revive_seconds !== null && <Revive seconds={state.revive_seconds} />}
+      <BattleWeather />
+      {state.match_seconds !== null && (
+        <div className="fight-clock">{Math.min(MOST_SECONDS, Math.floor(state.match_seconds))}</div>
+      )}
+      {led && !bagOpen && (
+        <>
+          <FolderNotice folder={folder} />
+          <FolderPanel folder={folder} />
+        </>
+      )}
+      {state.fast && <SpeedPlate />}
+      <div className="fight-prompts">
+        {!state.helper && <Prompt action="confirm" text="battle.prompt.command" />}
+        <Prompt action="menu" text="battle.prompt.bag" />
+        {state.helper && <Prompt action="extra" text="battle.prompt.cheer" />}
+      </div>
+    </div>
+  );
+}
+
+export function Battle() {
+  const state = useQuery("battle.state", STATE_EVENTS);
+  if (!state) return null;
+  const { phase } = state;
+  const opening = phase === "intro";
+  return (
+    <div className="battle">
+      <OverFighters />
+      <OwnerMarks />
+      <Shout />
+      {(phase === "fight" || opening) && <Fight opening={opening} />}
+      {opening && <Opening />}
+      {phase === "end" && <BattleEnd frame={state.frame_seconds} />}
+    </div>
+  );
+}

@@ -1,0 +1,93 @@
+.fight-end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #05080c80;
+}
+.end-panel {
+  width: 610px;
+  padding: 18px 24px 14px 24px;
+  border: 1px solid #2e3a4a;
+  border-radius: 14px;
+  background-color: #151b24f0;
+}
+.end-title {
+  margin-bottom: 10px;
+  font-size: 33px;
+  color: #f0a73a;
+}
+.end-skip {
+  display: flex;
+  align-items: center;
+  color: #aab4c0;
+}
+.end-box {
+  padding: 8px 12px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  font-size: 22px;
+  background-color: #10161ee0;
+}
+.end-gain {
+  position: relative;
+  height: 30px;
+  line-height: 26px;
+}
+.end-stat {
+  position: absolute;
+  left: 150px;
+  top: 0;
+  width: 80px;
+  text-align: right;
+}
+.end-bar {
+  position: absolute;
+  left: 250px;
+  top: 10px;
+  width: 160px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #2a3442;
+}
+.end-bar .fill {
+  border-radius: 4px;
+  background-color: #8a96a8;
+}
+.end-bar.raised .fill {
+  background-color: #6cc4ff;
+}
+.end-gained {
+  position: absolute;
+  left: 430px;
+  top: 0;
+  color: #6cc4ff;
+}
+.end-money {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.end-text {
+  position: relative;
+  height: 60px;
+  margin-top: 10px;
+}
+.end-row {
+  display: flex;
+  height: 30px;
+  font-size: 22px;
+  white-space: pre;
+}
+.end-name {
+  color: #f0a73a;
+}
+.end-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.end-more .key {
+  margin-right: 0;
+}

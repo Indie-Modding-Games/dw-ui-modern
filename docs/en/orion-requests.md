@@ -19,3 +19,9 @@ needs to know about a game engine. No screen waits for any of them.
 9. **`:nth-child`.** *Meanwhile:* the row says in its class what it is.
 10. **The focus in the preview's DOM mode.** It stops at the first one with `unknown op "f"`. *Meanwhile:* the preview runs
     with the core only.
+11. **An outline or a shadow for text.** Numbers and signs stand over the field. *Meanwhile:* the same text is drawn up to
+    eight times under itself.
+12. **Gradients.** *Meanwhile:* a bar is made of thin strips with their own opacity.
+13. **The box of an element**, read after the layout. What floats over a fight keeps clear of the panels. *Meanwhile:* the
+    sizes of those panels are constants.
+14. **A tint for a picture.** *Meanwhile:* the small arrows are a picture per colour.

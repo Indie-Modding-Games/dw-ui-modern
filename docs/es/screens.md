@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 49 de 68.
+Van 50 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Van 49 de 68.
 | `partner_menu` | Estado, bolsa, técnicas y rasgos | hecha |
 | `care_menu` | Comida y entrenamiento | hecha |
 | `care_hud` | Las necesidades del compañero sobre el campo | hecha |
-| `battle` | El combate | siguiente |
+| `battle` | El combate | hecha |
 | `shop_menu` | Comprar y vender | hecha |
 | `sleep_menu` | Dormir y guardar | hecha |
 | `main_menu` | El título | hecha |
