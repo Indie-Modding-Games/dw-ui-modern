@@ -1,0 +1,19 @@
+.scrim.shop .panel {
+  margin-left: 48px;
+}
+.shop-line {
+  white-space: pre-wrap;
+}
+.entry.good {
+  justify-content: space-between;
+  gap: 24px;
+  white-space: nowrap;
+}
+.entry.favorite {
+  border-left-width: 6px;
+  border-left-color: #ffd34a;
+  color: #ffd34a;
+}
+.shop-description {
+  white-space: pre-wrap;
+}

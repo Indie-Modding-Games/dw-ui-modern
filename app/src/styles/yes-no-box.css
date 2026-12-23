@@ -1,0 +1,33 @@
+.yes-no-box {
+  position: absolute;
+  left: 50%;
+  top: 297px;
+  width: 336px;
+  height: 126px;
+  margin-left: -168px;
+  padding: 9px 21px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 42px;
+  white-space: pre;
+  background-color: #1a2330f0;
+}
+.yes-no-answers {
+  display: flex;
+  gap: 21px;
+  margin: 9px 0 0 12px;
+}
+.yes-no-answer {
+  width: 120px;
+  height: 42px;
+  padding-left: 36px;
+}
+.yes-no-answer.selected {
+  padding-left: 15px;
+  border: 3px solid #b5b5b5;
+  border-right-color: #101010;
+  border-bottom-color: #101010;
+  line-height: 36px;
+  background-color: #525a63;
+}

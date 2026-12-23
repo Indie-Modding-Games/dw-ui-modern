@@ -1,0 +1,37 @@
+.bits-box {
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  display: flex;
+  flex-direction: column;
+  width: 246px;
+  height: 99px;
+  margin-left: -456px;
+  padding: 12px 0 0 36px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  font-size: 22px;
+  line-height: 36px;
+  color: #e9eef5;
+  background-color: #121922f2;
+}
+.bits-name {
+  color: #9aa8ba;
+}
+.bits-amount {
+  width: 150px;
+  font-weight: bold;
+  text-align: right;
+}
+.bits-box.shop {
+  padding: 6px 0 0 63px;
+  border-color: #3a4a5e;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 39px;
+  background-color: #1a2330f0;
+}
+.bits-box.shop .bits-amount {
+  width: 111px;
+  font-size: 30px;
+}

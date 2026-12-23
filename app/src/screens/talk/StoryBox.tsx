@@ -37,7 +37,7 @@ export function StoryBox() {
   if (!box || naming) return null;
   const place = box.kind === "sized" ? "sized" : box.top ? "top" : "";
   const opened = box.opening >= 1;
-  return (
+  const shown = (
     <div
       className={`story-box ${place}`}
       style={{ ...sizeOf(box), transform: `scale(${Math.max(box.opening, SMALLEST)})` }}
@@ -51,4 +51,5 @@ export function StoryBox() {
       )}
     </div>
   );
+  return place === "sized" ? <div className="story-centre">{shown}</div> : shown;
 }

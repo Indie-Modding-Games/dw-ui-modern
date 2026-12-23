@@ -16,8 +16,16 @@
 .story-box.top {
   top: 126px;
 }
-.story-box.sized {
+.story-box.item {
+  margin-left: -300px;
+}
+.story-centre {
+  position: absolute;
+  left: 50%;
   top: 50%;
+}
+.story-box.sized {
+  margin-left: 0;
 }
 .story-row {
   display: flex;
@@ -28,6 +36,9 @@
 .story-row .key {
   font-size: 22px;
   line-height: 30px;
+}
+.story-row.found {
+  color: #7588c9;
 }
 .choice-mark {
   width: 6px;

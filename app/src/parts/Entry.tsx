@@ -4,7 +4,8 @@ import type { RowFocus } from "./use-rows";
 
 interface EntryProps {
   id: string;
-  text: string;
+  /** The key of its text; without one the entry shows its children. */
+  text?: string;
   focus: RowFocus;
   onChoose: () => void;
   disabled?: boolean;
@@ -14,6 +15,7 @@ interface EntryProps {
 
 /** An entry of a menu. */
 export function Entry({ id, text, focus, onChoose, disabled, look = "", children }: EntryProps) {
+  const label = useText(text ?? "");
   return (
     <button
       className={`entry ${id} ${look}`}
@@ -23,7 +25,7 @@ export function Entry({ id, text, focus, onChoose, disabled, look = "", children
       tabIndex={focus.tabIndex}
       onClick={onChoose}
     >
-      <span className="entry-text">{useText(text)}</span>
+      {text !== undefined && <span className="entry-text">{label}</span>}
       {children}
     </button>
   );

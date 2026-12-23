@@ -1,0 +1,32 @@
+.notice-bar {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 64px;
+  padding: 12px 20px;
+  border: 1px solid #263243;
+  border-left: 3px solid #f2a93b;
+  border-radius: 12px;
+  text-align: center;
+  color: #e9eef5;
+  background-color: #121922f2;
+}
+.notice-bar.problem {
+  display: flex;
+  flex-direction: column;
+  left: 10%;
+  right: 10%;
+  top: 24px;
+  padding: 14px 20px;
+}
+.notice-title {
+  font-size: 22px;
+  font-weight: bold;
+}
+.notice-reason {
+  margin-top: 6px;
+  color: #9aa8ba;
+}
+.notice-details {
+  color: #9aa8ba;
+}

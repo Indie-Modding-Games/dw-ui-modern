@@ -1,0 +1,92 @@
+.game-list {
+  position: absolute;
+  left: 50%;
+  top: 66px;
+  width: 498px;
+  height: 387px;
+  margin-left: -108px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  background-color: #1a2330f0;
+}
+.list-label {
+  position: absolute;
+  left: 21px;
+  top: 12px;
+  white-space: nowrap;
+}
+.list-label.count {
+  left: 381px;
+}
+.list-rows {
+  position: absolute;
+  left: 21px;
+  top: 51px;
+  width: 405px;
+}
+.list-row {
+  display: flex;
+  height: 54px;
+  padding-top: 3px;
+  font-size: 22px;
+  line-height: 33px;
+  white-space: pre;
+}
+.list-row.stuck {
+  color: #e03028;
+}
+.list-icon {
+  width: 48px;
+  height: 48px;
+  margin: -3px 6px 0 0;
+}
+.list-name {
+  flex: 1;
+}
+.list-cursor {
+  position: absolute;
+  left: 12px;
+  width: 438px;
+  height: 54px;
+  border: 3px solid #b0b0b0;
+  border-right-color: #121212;
+  border-bottom-color: #121212;
+  background-color: #80808080;
+}
+.list-track {
+  position: absolute;
+  left: 459px;
+  top: 69px;
+  width: 24px;
+  height: 276px;
+  border: 3px solid #020202;
+  border-right-color: #6987a0;
+  border-bottom-color: #6987a0;
+  background-color: #354b5c;
+}
+.list-thumb {
+  position: absolute;
+  left: 0;
+  width: 18px;
+  background-color: #5b7080;
+}
+.list-prompts {
+  position: absolute;
+  left: 50%;
+  top: 459px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 498px;
+  margin-left: -108px;
+  font-size: 14px;
+  color: #c9d3de;
+}
+.list-prompts .prompt {
+  padding: 0 10px 0 6px;
+  border-radius: 8px;
+  background-color: #10161ee0;
+}
+.list-prompts .key {
+  background-color: #1a2330;
+}

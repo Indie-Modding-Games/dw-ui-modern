@@ -1,0 +1,19 @@
+.description-box {
+  position: absolute;
+  left: 50%;
+  top: 327px;
+  width: 792px;
+  height: 66px;
+  margin-left: -396px;
+  padding: 9px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 39px;
+  white-space: pre;
+  background-color: #1a2330f0;
+}
+.description-box.low {
+  top: 588px;
+  font-size: 18px;
+}

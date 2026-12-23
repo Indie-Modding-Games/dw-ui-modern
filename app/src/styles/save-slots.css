@@ -1,0 +1,29 @@
+.slots-full {
+  margin: 0 0 12px 18px;
+}
+.entry.save-slot {
+  height: auto;
+  padding: 8px 12px 8px 9px;
+  line-height: 24px;
+}
+.page-turn {
+  display: flex;
+  height: 30px;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 30px;
+  text-align: center;
+  color: #9aa8ba;
+}
+.page-turn-button {
+  width: 160px;
+  padding: 0 12px;
+  border-radius: 6px;
+  text-align: left;
+}
+.page-turn-button.next {
+  text-align: right;
+}
+.page-turn-label {
+  width: 80px;
+}
