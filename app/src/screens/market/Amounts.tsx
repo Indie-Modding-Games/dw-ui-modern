@@ -1,9 +1,11 @@
 import { FitText } from "../../parts/FitText";
 import { countTo, press, spaced, useChosenPack, useMarketPlaces, useNumber } from "./market";
-import { type Hint, MarketIcon, useShopText } from "./MarketParts";
+import { type Hint, MarketIcon, RarityIcon, useShopText } from "./MarketParts";
 
 const AMOUNTS = 3;
 const BOX = AMOUNTS - 1;
+// The best card a box is sure to have: an S.
+const BOX_RARITY = 2;
 
 interface AmountProps {
   amount: number;
@@ -46,7 +48,7 @@ function Amount({ amount, look, nameRoom, waitRoom, waitHeld }: AmountProps) {
       </div>
       {box && wait === 0 && (
         <div className="amount-extra market-small">
-          <MarketIcon name="shine" />
+          <RarityIcon rarity={BOX_RARITY} />
           <span>{shiny}</span>
         </div>
       )}

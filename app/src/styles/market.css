@@ -5,17 +5,6 @@
   background-color: #05091448;
   color: #e9eef5;
 }
-.market-scrim.of-pack,
-.market-scrim.of-odds {
-  background-color: #050914c0;
-}
-.market-scrim.of-opening,
-.market-scrim.of-opened,
-.market-scrim.of-haul,
-.market-scrim.of-card,
-.market-scrim.of-complete {
-  background-color: #050914a0;
-}
 .market-box {
   position: absolute;
   border: 1px solid #263243;
@@ -150,8 +139,8 @@
 }
 
 .market-key {
-  height: 25px;
-  min-width: 25px;
+  height: 29px;
+  min-width: 43px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -166,8 +155,8 @@
   background-color: #1c2635;
 }
 .market-arrow {
-  width: 14px;
-  height: 14px;
+  width: 25px;
+  height: 25px;
 }
 
 .market-tabs {

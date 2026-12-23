@@ -68,7 +68,7 @@ export function CardMarket() {
   });
   const View = VIEWS[view];
   return (
-    <div className={`market-scrim of-${view}`}>
+    <div className="market-scrim">
       <Stage>
         {View && <View />}
         {!BARE.includes(view) && <MarketMoney />}

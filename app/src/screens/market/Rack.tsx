@@ -1,4 +1,3 @@
-import board from "../../assets/market/board.png";
 import glow from "../../assets/market/glow.png";
 import { useCardName } from "../../parts/cards/card-texts";
 import { Fade, isFade } from "../../parts/Fade";
@@ -112,9 +111,7 @@ function PacksOnRack() {
   }));
   return (
     <>
-      <MarketBox look="rack">
-        <img className="rack-board" src={board} />
-      </MarketBox>
+      <MarketBox look="rack" />
       {placed.map((each) => (
         <RackPack key={each.slot} {...each} />
       ))}
