@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { FitText } from "../../parts/FitText";
 import { countTo, press, spaced, useChosenPack, useMarketPlaces, useNumber } from "./market";
 import { type Hint, MarketIcon, RarityIcon, useShopText } from "./MarketParts";
@@ -24,7 +25,7 @@ function useWait(packs: number): number {
   return limited && missing > 0 ? Math.ceil(missing / each) : 0;
 }
 
-function Amount({ amount, look, nameRoom, waitRoom, waitHeld }: AmountProps) {
+const Amount = memo(function Amount({ amount, look, nameRoom, waitRoom, waitHeld }: AmountProps) {
   const at = `${amount}`;
   const packs = useMarketPlaces("amount.<n>.packs").number(at);
   const price = useMarketPlaces("amount.<n>.price").number(at);
@@ -64,7 +65,7 @@ function Amount({ amount, look, nameRoom, waitRoom, waitHeld }: AmountProps) {
       )}
     </div>
   );
-}
+});
 
 /** One, several or a box of the chosen pack. */
 export function Amounts(props: Omit<AmountProps, "amount" | "nameRoom"> & { nameRooms: number[] }) {

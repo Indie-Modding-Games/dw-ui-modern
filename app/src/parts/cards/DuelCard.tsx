@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { useText } from "../../contract/text";
 import "../../styles/duel-card.css";
 import { Cut, type Picture, type Rect, usePicture } from "../Sprite";
@@ -121,7 +121,13 @@ function CardWords({ card }: { card: CardFace }) {
   );
 }
 
-function CardFront({ card, readable }: { card: CardFace; readable: boolean }) {
+const CardFront = memo(function CardFront({
+  card,
+  readable,
+}: {
+  card: CardFace;
+  readable: boolean;
+}) {
   return (
     <>
       <CardArt card={card} />
@@ -135,7 +141,7 @@ function CardFront({ card, readable }: { card: CardFace; readable: boolean }) {
       {card.kind !== "classic" && readable && <CardWords card={card} />}
     </>
   );
-}
+});
 
 export function CardBack({ name }: { name: string }) {
   return <Cut of={CARD_SHEET} rect={backOf(name)} look="duel-back" />;

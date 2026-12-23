@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { fitName, type NameRoom } from "./card-texts";
 
 interface FittedNameProps {
@@ -7,7 +8,7 @@ interface FittedNameProps {
   look: string;
 }
 
-export function FittedName({ name, room, look }: FittedNameProps) {
+export const FittedName = memo(function FittedName({ name, room, look }: FittedNameProps) {
   const fitted = fitName(name, room);
   return (
     <div className={`${look} ${fitted.look}`}>
@@ -16,4 +17,4 @@ export function FittedName({ name, room, look }: FittedNameProps) {
       ))}
     </div>
   );
-}
+});

@@ -1,3 +1,4 @@
+import { memo } from "react";
 import glow from "../../assets/market/glow.png";
 import { useCardName } from "../../parts/cards/card-texts";
 import { Fade, isFade } from "../../parts/Fade";
@@ -54,7 +55,7 @@ interface OnRackProps {
   chosen: boolean;
 }
 
-function RackPack({ pack, slot, centre, chosen }: OnRackProps) {
+const RackPack = memo(function RackPack({ pack, slot, centre, chosen }: OnRackProps) {
   const height = (chosen ? PACK.chosen : PACK.height) / PACK.share;
   const width = height * PACK.shape;
   const locked = pack.price === 0 && pack.free === 0;
@@ -76,9 +77,9 @@ function RackPack({ pack, slot, centre, chosen }: OnRackProps) {
       {locked && <MarketIcon name="lock" look="pack-lock" />}
     </div>
   );
-}
+});
 
-function PriceTag({ pack, slot, centre, chosen }: OnRackProps) {
+const PriceTag = memo(function PriceTag({ pack, slot, centre, chosen }: OnRackProps) {
   const free = useShopText("free", { count: pack.free });
   const won = useShopText("won");
   const owned = useShopText("owned", { owned: pack.owned, total: pack.total });
@@ -97,7 +98,7 @@ function PriceTag({ pack, slot, centre, chosen }: OnRackProps) {
       <div className="price-owned">{owned}</div>
     </div>
   );
-}
+});
 
 function PacksOnRack() {
   const packs = usePacks();
@@ -150,7 +151,7 @@ function SetInfo({ pack }: { pack: Pack }) {
   );
 }
 
-function LuckInfo() {
+const LuckInfo = memo(function LuckInfo() {
   const { odds, last } = useLastOdds();
   const lucky = useIsLucky();
   const card = useShopText(last === null ? "each_card" : "card_number", { number: last ?? 0 });
@@ -178,7 +179,7 @@ function LuckInfo() {
       )}
     </div>
   );
-}
+});
 
 function FeaturedInfo({ card }: { card: ShownCard }) {
   const name = useCardName(card.id, card.original);
@@ -239,35 +240,54 @@ function StockBox() {
   );
 }
 
-/** The packs on sale and what the chosen one holds. */
-export function Rack() {
+/** What the chosen pack holds. */
+function PackInfo() {
   const pack = useChosenPack();
   const [featured] = useShownCards();
   const won = useNumber("duel_wins") > 0;
-  const sold = useIsSold();
-  const buying = useBuyHint({ step: "confirm", text: "buy" });
   return (
     <>
-      <PacksOnRack />
       <MarketBox look={`market-info ${won ? "won" : ""}`}>
         <SetInfo pack={pack} />
         <LuckInfo />
         {featured ? <FeaturedInfo card={featured} /> : <PlainInfo won={won} />}
       </MarketBox>
       {featured && <MarketCard card={featured} {...FEATURED} />}
+    </>
+  );
+}
+
+function RackHead() {
+  return <MarketHead title={useShopText("title")} text={usePlaceName()} />;
+}
+
+function RackHints() {
+  const sold = useIsSold();
+  const buying = useBuyHint({ step: "confirm", text: "buy" });
+  return (
+    <Hints
+      hints={[
+        { step: "nav_left", text: "pack", other: "nav_right" },
+        sold ? { step: "nav_up", text: "amount", other: "nav_down" } : null,
+        buying,
+        { step: "card_look", text: "inside" },
+        { step: "menu", text: "cards" },
+        { step: "cancel", text: "leave" },
+      ]}
+    />
+  );
+}
+
+/** The packs on sale; each part reads its own values, so a step of the cursor renders few of them. */
+export function Rack() {
+  return (
+    <>
+      <PacksOnRack />
+      <PackInfo />
       <StockBox />
       <Amounts look="amount" nameRooms={[210, 210, 140]} waitRoom={200} waitHeld="right" />
-      <MarketHead title={useShopText("title")} text={usePlaceName()} />
-      <Hints
-        hints={[
-          { step: "nav_left", text: "pack", other: "nav_right" },
-          sold ? { step: "nav_up", text: "amount", other: "nav_down" } : null,
-          buying,
-          { step: "card_look", text: "inside" },
-          { step: "menu", text: "cards" },
-          { step: "cancel", text: "leave" },
-        ]}
-      />
+      <RackHead />
+      <RackHints />
     </>
   );
 }

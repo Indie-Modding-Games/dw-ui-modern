@@ -29,6 +29,18 @@ frame, hasta seis rondas de preguntas, así que una pantalla nueva sale completa
 tenía encima. Lo mueve Orion; `data-focus-wrap` en la caja hace que dé la vuelta. Los sonidos de mover, aceptar y
 cancelar los pone el host, así que una pantalla solo pide el de lo que mueve ella, como sus pestañas.
 
+## Qué se vuelve a dibujar
+
+El código corre sin JIT, así que lo que un paso del cursor vuelve a dibujar es casi todo su coste. Cuatro costumbres lo
+mantienen pequeño:
+
+- Cada valor se lee en la parte que lo enseña. `Rack` no lee nada, así que un paso solo repite los sobres y la caja de
+  datos.
+- Una parte pequeña que se repite mucho (`Cut`, `MarketIcon`, `PriceTag`) es un `memo`.
+- Una lista o un objeto que se crea en cada dibujado pasa por `useKept`, que conserva lo que no ha cambiado para que el
+  `memo` lo vea igual.
+- Los dibujos grandes se leen antes de que se abra la pantalla que los enseña: se nombran en `EarlyPictures`.
+
 ## CSS
 
 Un píxel de CSS es un dp, 720 por el alto de una ventana 4:3 o más ancha. Orion admite una parte de CSS y la compilación

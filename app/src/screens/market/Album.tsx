@@ -122,7 +122,7 @@ function Page({ set, cards }: { set: CardSet | undefined; cards: readonly ShownC
 const STEPS = 4;
 const LAST_STEP = STEPS - 1;
 /** The bar of the whole collection and the steps under it. */
-const GOAL = { left: 30.7, width: 1060, step: 440, moved: 18, owned: 80 };
+const GOAL = { left: 31.7, width: 1060, step: 440, moved: 18, owned: 80 };
 
 interface StepProps {
   at: number;

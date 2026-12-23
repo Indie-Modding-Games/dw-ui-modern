@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { usePrompt } from "../contract/game";
 import { useText } from "../contract/text";
 
-export function Key({ action }: { action: string }) {
+export const Key = memo(function Key({ action }: { action: string }) {
   return <span className="key">{usePrompt(action)}</span>;
-}
+});
 
 interface PromptProps {
   action: string;
@@ -13,7 +13,7 @@ interface PromptProps {
   back?: string;
 }
 
-export function Prompt({ action, text, back }: PromptProps) {
+export const Prompt = memo(function Prompt({ action, text, back }: PromptProps) {
   return (
     <div className="prompt">
       {back && <Key action={back} />}
@@ -21,7 +21,7 @@ export function Prompt({ action, text, back }: PromptProps) {
       <span>{useText(text)}</span>
     </div>
   );
-}
+});
 
 /** The foot of a panel: a line over the keys. */
 export function Prompts({ children }: { children: ReactNode }) {

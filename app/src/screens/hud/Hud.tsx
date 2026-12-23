@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { openScreen, send, useSetting } from "../../contract/game";
 import { useQuery, useQueryPart } from "../../contract/query";
 import { useText } from "../../contract/text";
@@ -46,19 +47,28 @@ function MapTitle() {
   ) : null;
 }
 
+/** It renders at every step of a fade; what is inside does not. */
+function FadedPanels({ children }: { children: ReactNode }) {
+  const fade = useQuery("field.fade") ?? 0;
+  return (
+    <div className="hud-panels" style={{ opacity: 1 - fade }}>
+      {children}
+    </div>
+  );
+}
+
 export function Hud() {
   const running = useQueryPart("clock.now", (clock) => clock.running);
-  const fade = useQuery("field.fade") ?? 0;
   return (
     <div className="hud">
       <FarmBubble />
       <PartnerBubble />
-      <div className="hud-panels" style={{ opacity: 1 - fade }}>
+      <FadedPanels>
         <Dangers />
         {running && <Buttons />}
         {running !== undefined && <Minimap />}
         {running && <FieldStatus />}
-      </div>
+      </FadedPanels>
       <ShopJob />
       <MapTitle />
     </div>

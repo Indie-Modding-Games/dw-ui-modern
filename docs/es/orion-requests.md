@@ -31,19 +31,16 @@ de esto.
     estimado.
 14. **Que una caja sin ancho no se dibuje.** Una barra al 0 % muestra una línea de un píxel en el juego, aunque no en el
     navegador. *Mientras tanto:* una barra vacía no tiene relleno.
-15. **Reglas de estilo buscadas por clase.** Cada elemento nuevo se compara con cada una de nuestras 2.000 reglas. Una
-    pantalla que se abre con 240 elementos gasta ahí 11 ms. *Mientras tanto:* el primer fotograma de una pantalla grande
-    tarda más.
-16. **Las cajas que dibuja una parte de la página.** El juego pide todo lo que dibujan las demás pantallas para esconder
+15. **Las cajas que dibuja una parte de la página.** El juego pide todo lo que dibujan las demás pantallas para esconder
     el minimapa bajo una ventana y subir el aviso de guardado por encima de ella. La interfaz C solo da la primera caja
     de una clase. *Mientras tanto:* el anfitrión no contesta y los dos se quedan en su sitio, con las ventanas sobre el
     minimapa.
-17. **Una caja con texto partido en líneas, tan ancha como se le permite.** Orion la deja del ancho de su línea más
+16. **Una caja con texto partido en líneas, tan ancha como se le permite.** Orion la deja del ancho de su línea más
     larga; un navegador, en su `max-width`. *Mientras tanto:* la pista de la mesa de cartas es algo más estrecha que en el
     juego.
-18. **Los dibujos muy por debajo de su tamaño.** El dibujante propio del runtime lee cuatro texeles, así que un dibujo
+17. **Los dibujos muy por debajo de su tamaño.** El dibujante propio del runtime lee cuatro texeles, así que un dibujo
     grande en una caja pequeña sale con dientes, en la demo y en la vista previa wasm; un navegador lo promedia. *Mientras
     tanto:* en el juego no hace falta nada, porque su anfitrión hace mipmaps de los dibujos que enseña enteros.
-19. **Una entrada que usa las flechas para sí.** En un navegador, un deslizador o una lista de valores se queda con
+18. **Una entrada que usa las flechas para sí.** En un navegador, un deslizador o una lista de valores se queda con
     izquierda y derecha; aquí el foco se va antes a la entrada más cercana. *Mientras tanto:* la pantalla devuelve el foco
     (`useSides`).

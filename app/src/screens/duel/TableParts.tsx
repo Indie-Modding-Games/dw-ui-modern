@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { usePrompt } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { CARD_SHEET } from "../../parts/cards/card-sheet";
@@ -47,14 +48,14 @@ export const STAGE_ICONS_LIT: readonly Rect[] = [
   [294, 1818, 129, 129],
 ];
 
-export function Piece({ rect, look }: { rect: Rect; look: string }) {
+export const Piece = memo(function Piece({ rect, look }: { rect: Rect; look: string }) {
   return <Cut of={CARD_SHEET} rect={rect} look={look} />;
-}
+});
 
-export function TableKey({ action }: { action: string }) {
+export const TableKey = memo(function TableKey({ action }: { action: string }) {
   return <span className="table-key">{usePrompt(action)}</span>;
-}
+});
 
-export function Word({ text, look = "" }: { text: string; look?: string }) {
+export const Word = memo(function Word({ text, look = "" }: { text: string; look?: string }) {
   return <span className={look}>{useText(text)}</span>;
-}
+});

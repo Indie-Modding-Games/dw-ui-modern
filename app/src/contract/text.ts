@@ -1,4 +1,4 @@
-import { command } from "@adoriona/orion-host";
+import { command, getState, subscribe } from "@adoriona/orion-host";
 import { useHostState } from "@adoriona/orion-react";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnswerStore, type Notify } from "./store";
@@ -77,42 +77,45 @@ async function askCounted(place: string, key: string, values: TextValues): Promi
   texts.set(place, await command("host.text", { key, values: named }));
 }
 
-/** A text the game has to fill itself, as each language counts its own way. */
-function useCounted(place: string, key: string, values: TextValues | undefined): string {
-  const counted = values !== undefined && COUNTED.test(texts.get(place) ?? "");
-  const full = counted ? place + KEY_SEPARATOR + JSON.stringify(values) : "";
-  const subscribe = useCallback(
-    (notify: Notify) => {
-      if (full === "") return () => {};
-      texts.listen(full, notify);
-      if (!asked.has(full)) {
-        asked.add(full);
-        void askCounted(full, key, values ?? {});
-      }
-      return () => void texts.leave(full, notify);
-    },
-    [full, key],
-  );
-  return useSyncExternalStore(subscribe, () => (full === "" ? "" : (texts.get(full) ?? "")));
+/** The place of a text the game has to fill itself, as each language counts its own way, or "". */
+function countedPlace(place: string, values: TextValues | undefined): string {
+  if (values === undefined || !COUNTED.test(texts.get(place) ?? "")) return "";
+  return place + KEY_SEPARATOR + JSON.stringify(values);
 }
 
-function filled(text: string, values: TextValues | undefined): string {
-  return values ? text.replace(/\{(\w+)\}/g, (all, name) => String(values[name] ?? all)) : text;
+function wantCounted(place: string, key: string, values: TextValues): void {
+  if (asked.has(place)) return;
+  asked.add(place);
+  void askCounted(place, key, values);
 }
+
+const filled = (text: string, values: TextValues): string =>
+  text.replace(/\{(\w+)\}/g, (all, name) => String(values[name] ?? all));
+
+const subscribeLook = (notify: Notify) => subscribe("host.look", notify);
+const readLanguage = () => getState("host.look")?.language ?? "";
 
 /** The game's text of a key in the player's language, "" until the game answers. */
 export function useText(key: string, values?: TextValues): string {
-  const language = useHostState("host.look")?.language ?? "";
+  // One subscription for all that a text needs: a screen has hundreds of texts.
+  const language = useSyncExternalStore(subscribeLook, readLanguage);
   const place = language + KEY_SEPARATOR + key;
-  const subscribe = useCallback(
+  const counted = countedPlace(place, values);
+  const listen = useCallback(
     (notify: Notify) => {
       texts.listen(place, notify);
       want(language, key);
-      return () => void texts.leave(place, notify);
+      if (counted !== "" && values) {
+        texts.listen(counted, notify);
+        wantCounted(counted, key, values);
+      }
+      return () => {
+        texts.leave(place, notify);
+        if (counted !== "") texts.leave(counted, notify);
+      };
     },
-    [place, language, key],
+    [place, counted],
   );
-  const text = useSyncExternalStore(subscribe, () => texts.get(place)) ?? "";
-  const counted = useCounted(place, key, values);
-  return values && COUNTED.test(text) ? counted : filled(text, values);
+  const found = useSyncExternalStore(listen, () => texts.get(counted || place)) ?? "";
+  return values && counted === "" ? filled(found, values) : found;
 }

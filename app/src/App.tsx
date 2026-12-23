@@ -4,6 +4,7 @@ import { Active } from "./contract/active";
 import { useCovered } from "./contract/covered";
 import { tell } from "./contract/game";
 import type { ScreenName } from "./contract/names";
+import { EarlyPictures } from "./screens/EarlyPictures";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { CareAchievements } from "./screens/care/CareAchievements";
 import { CareHud } from "./screens/care/CareHud";
@@ -170,7 +171,7 @@ function Layer({
 
 function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
   const open = useHostState(`screen.${name}`)?.open;
-  const active = useHostState("host.top") === name;
+  const active = useHostState("host.top", (top) => top === name);
   if (!open) return null;
   return (
     <Active value={active}>
@@ -190,6 +191,7 @@ export function App() {
       {SCREENS.map(([name, screen]) => (
         <Screen key={name} name={name} of={screen} />
       ))}
+      <EarlyPictures />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { command } from "@adoriona/orion-host";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 
 /** Left, top, width and height in pixels of the picture. */
 export type Rect = readonly [left: number, top: number, width: number, height: number];
@@ -24,7 +24,12 @@ const cutOf = (picture: Picture, [left, top, width, height]: Rect): string => {
 };
 
 /** A piece of a picture, `scale` dp a pixel; in percent, as a pack can draw it at another size. */
-export function Sprite({ of: picture, rect, scale = 1, look = "" }: SpriteProps) {
+export const Sprite = memo(function Sprite({
+  of: picture,
+  rect,
+  scale = 1,
+  look = "",
+}: SpriteProps) {
   return (
     <img
       className={lookOf(picture, `sprite ${look}`)}
@@ -36,10 +41,18 @@ export function Sprite({ of: picture, rect, scale = 1, look = "" }: SpriteProps)
       }}
     />
   );
-}
+});
 
 /** A piece of a picture that takes the size its class gives it. */
-export function Cut({ of: picture, rect, look }: { of: Picture; rect: Rect; look: string }) {
+export const Cut = memo(function Cut({
+  of: picture,
+  rect,
+  look,
+}: {
+  of: Picture;
+  rect: Rect;
+  look: string;
+}) {
   return (
     <img
       className={lookOf(picture, look)}
@@ -47,7 +60,7 @@ export function Cut({ of: picture, rect, look }: { of: Picture; rect: Rect; look
       style={{ objectViewBox: cutOf(picture, rect) }}
     />
   );
-}
+});
 
 interface SpriteProps {
   of: Picture;

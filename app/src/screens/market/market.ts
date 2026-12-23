@@ -1,5 +1,6 @@
 import { send, useSetting } from "../../contract/game";
 import type { SettingName, SettingValue } from "../../contract/names";
+import { useKept } from "../../contract/kept";
 import { type PlacedName, type Places, usePlaces } from "../../contract/places";
 
 type Named<Value> = {
@@ -54,13 +55,14 @@ export function usePacks(): Pack[] {
   const free = useMarketPlaces("pack.<n>.free");
   const owned = useMarketPlaces("pack.<n>.owned");
   const total = useMarketPlaces("pack.<n>.total");
-  return countTo(useNumber("pack.count")).map((slot) => ({
+  const packs = countTo(useNumber("pack.count")).map((slot) => ({
     id: ids.text(`${slot}`),
     price: prices.number(`${slot}`),
     free: free.number(`${slot}`),
     owned: owned.number(`${slot}`),
     total: total.number(`${slot}`),
   }));
+  return useKept(packs);
 }
 
 const NO_PACK: Pack = { id: "", price: 0, free: 0, owned: 0, total: 0 };

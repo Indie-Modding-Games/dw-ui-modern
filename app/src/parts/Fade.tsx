@@ -1,3 +1,4 @@
+import { memo } from "react";
 import fades from "../assets/fades.png";
 import { Cut } from "./Sprite";
 
@@ -29,8 +30,8 @@ export const isFade = (name: string): name is FadeName =>
   (FADES as readonly string[]).includes(name);
 
 /** A box filled from one colour at the top to another at the foot. */
-export function Fade({ name }: { name: FadeName }) {
+export const Fade = memo(function Fade({ name }: { name: FadeName }) {
   // Without the edges of its column, where the next one would show.
   const left = FADES.indexOf(name) * WIDTH + 1;
   return <Cut of={SHEET} rect={[left, 0, WIDTH - 2, HEIGHT]} look="fade" />;
-}
+});

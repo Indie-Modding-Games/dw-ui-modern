@@ -1,3 +1,5 @@
+import { reuse } from "@adoriona/orion-host";
+import { useRef } from "react";
 import type { CardFace } from "../../parts/cards/DuelCard";
 import { type Placed, useDuelPlaces, useNumber, useWord } from "./duel";
 
@@ -54,15 +56,18 @@ export function useCards(cards: CardsAt): CardAt {
   const kinds = useDuelPlaces(`${cards}.kind` as Placed);
   const pictures = useDuelPlaces(`${cards}.picture` as Placed);
   const attacks = useDuelPlaces(`${cards}.attack.<n>` as Placed);
+  const kept = useRef(new Map<string, DuelCardFace | null>()).current;
   return (place) => {
     const at = `${place}`;
-    return cardOf({
+    const card = cardOf({
       field: (name) => fields.number(`${at}.${name}`),
       hasCard: fields.has(`${at}.card`),
       kind: kinds.text(at),
       picture: pictures.text(at),
       attack: (slot) => attacks.number(`${at}.${slot}`),
     });
+    kept.set(at, reuse(kept.get(at), card));
+    return kept.get(at) ?? null;
   };
 }
 

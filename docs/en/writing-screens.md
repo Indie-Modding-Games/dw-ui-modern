@@ -29,6 +29,16 @@ six rounds of questions, so a new screen opens complete.
 Orion moves it; `data-focus-wrap` on the box makes it go round. The host plays the sounds of moving, confirm and cancel,
 so a screen only cues what it moves itself, such as its tabs.
 
+## What renders again
+
+The script runs without a JIT, so what a step of the cursor renders is most of its cost. Four habits keep it small:
+
+- Read a value in the part that shows it. `Rack` reads nothing, so a step only renders the packs and the box of facts.
+- A small part repeated many times (`Cut`, `MarketIcon`, `PriceTag`) is a `memo`.
+- A list or an object made on each render goes through `useKept`, which keeps what did not change, so a `memo` sees it
+  equal.
+- Large pictures are read before the screen that shows them opens: name them in `EarlyPictures`.
+
 ## CSS
 
 One CSS pixel is one dp, 720 of them to the height of a 4:3 or wider window. Orion takes a subset of CSS and the build

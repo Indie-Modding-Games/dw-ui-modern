@@ -1,3 +1,4 @@
+import { useKept } from "../../contract/kept";
 import type { CardFace } from "../../parts/cards/DuelCard";
 import { countTo, type Rarity, useMarketPlaces, useNumber } from "./market";
 
@@ -31,7 +32,7 @@ export function useShownCards(): ShownCard[] {
   const shiny = useMarketPlaces("card.<n>.shiny");
   const featured = useMarketPlaces("card.<n>.featured");
   const marked = useMarketPlaces("card.<n>.marked");
-  return countTo(useNumber("card.count")).map((slot) => {
+  const cards = countTo(useNumber("card.count")).map((slot) => {
     const at = `${slot}`;
     return {
       slot,
@@ -54,4 +55,5 @@ export function useShownCards(): ShownCard[] {
       marked: marked.on(at),
     };
   });
+  return useKept(cards);
 }

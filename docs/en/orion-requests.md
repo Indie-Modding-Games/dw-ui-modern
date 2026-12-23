@@ -27,15 +27,13 @@ Every request is generic: none needs to know about a game engine. No screen wait
     their width.
 14. **Nothing drawn for a box without a width.** A bar at 0 % shows a line of one pixel in the game, though not in the
     browser. *Meanwhile:* an empty bar has no fill.
-15. **Style rules found by class.** Every new element is compared with each of our 2 000 rules. A screen that opens with 240
-    elements spends 11 ms there. *Meanwhile:* the first frame of a big screen takes longer.
-16. **The boxes a part of the page draws.** The game asks a backend for everything the other screens draw, to hide the
+15. **The boxes a part of the page draws.** The game asks a backend for everything the other screens draw, to hide the
     minimap under a window and to lift the save notice over it. The C interface only gives the first box of a class.
     *Meanwhile:* the host does not answer, and both stay where they are, with the windows over the minimap.
-17. **A box round text that breaks into lines as wide as it may be.** Orion makes it as wide as its longest line; a browser
+16. **A box round text that breaks into lines as wide as it may be.** Orion makes it as wide as its longest line; a browser
     leaves it at its `max-width`. *Meanwhile:* the hint of the card table is a little narrower than in the game.
-18. **Pictures drawn far under their own size.** The runtime's own renderer reads four texels, so a large picture on a small
+17. **Pictures drawn far under their own size.** The runtime's own renderer reads four texels, so a large picture on a small
     box gets jagged, in the demo and in the wasm preview; a browser averages it. *Meanwhile:* nothing to do in the game,
     whose host makes mip maps for the pictures it shows whole.
-19. **An entry that uses the arrows itself.** A slider or a list of values keeps left and right in a browser; here the focus
+18. **An entry that uses the arrows itself.** A slider or a list of values keeps left and right in a browser; here the focus
     leaves for the nearest entry first. *Meanwhile:* the screen puts the focus back (`useSides`).
