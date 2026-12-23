@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { useStep } from "../../contract/game";
 import { Stage } from "../../parts/Stage";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/market.css";
 import "../../styles/market-rack.css";
 import "../../styles/market-pack.css";
@@ -68,13 +69,13 @@ export function CardMarket() {
   });
   const View = VIEWS[view];
   return (
-    <div className="market-scrim">
+    <Scrim look="market-scrim">
       <Stage>
         {View && <View />}
         {!BARE.includes(view) && <MarketMoney />}
         {isTab(view) && <MarketTabs view={view} />}
         <MarketNote view={view} />
       </Stage>
-    </div>
+    </Scrim>
   );
 }

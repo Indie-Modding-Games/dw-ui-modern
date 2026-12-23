@@ -1,5 +1,6 @@
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
+import { Cover } from "../../parts/Cover";
 import { rowsOf } from "../../parts/ListWindow";
 import { OutlinedText } from "../../parts/OutlinedText";
 import { PackIcon } from "../../parts/PackIcon";
@@ -117,7 +118,7 @@ function Card() {
   const shade = (useSetting("tournament_bracket.shade") ?? 0) / SHADE_STEPS;
   return (
     <>
-      <div className="bracket-black" style={{ opacity: shade }} />
+      <Cover look="bracket-black" opacity={shade} />
       <div className="bracket-frame">
         <div className="bracket-card" style={{ opacity: Math.min(1, shown) }}>
           <PackIcon
@@ -142,7 +143,7 @@ export function TournamentBracket() {
   if (phase === "" || phase === "hidden") return null;
   return (
     <>
-      <div className="bracket-shade" />
+      <Cover look="bracket-shade" />
       <div className="bracket-frame">
         <div className="bracket-lit" style={{ opacity: lit }}>
           <div className="bracket-board">
@@ -155,7 +156,7 @@ export function TournamentBracket() {
         <OutlinedText text={label} line={3} look="bracket-label" />
       </div>
       {intro && <Card />}
-      <div className="bracket-black" style={{ opacity: blackout }} />
+      <Cover look="bracket-black" opacity={blackout} />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/questions.css";
 
 type Question = Answer<"dialog.state">;
@@ -36,7 +37,7 @@ export function Dialog() {
   });
   if (!dialog) return null;
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel" data-focus-wrap="vertical">
         <span className="dialog-text">{text}</span>
         {dialog.file !== "" && <span className="dialog-file">{dialog.file}</span>}
@@ -45,6 +46,6 @@ export function Dialog() {
           <Prompt action="confirm" text="common.accept" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

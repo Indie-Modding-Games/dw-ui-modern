@@ -7,6 +7,7 @@ import { PageTurn } from "../../parts/PageTurn";
 import { AcceptPrompts } from "../../parts/Prompt";
 import { pageStep, usePages } from "../../parts/use-pages";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/save-slots.css";
 import { SlotLabel, useSlots } from "./SlotLabel";
 
@@ -59,7 +60,7 @@ export function SaveSlots() {
     if (rows.focused !== "") rows.focus("slot-0");
   }, [pages.page]);
   return (
-    <div className="scrim dark">
+    <Scrim look="scrim dark">
       <div className="panel" data-focus-wrap="vertical">
         <span className="title ruled">{title}</span>
         {isNew && count === 0 && <span className="slots-full">{full}</span>}
@@ -85,6 +86,6 @@ export function SaveSlots() {
         <Entry id="leave" text="common.back" focus={rows.row("back")} onChoose={leave} />
         <AcceptPrompts />
       </div>
-    </div>
+    </Scrim>
   );
 }

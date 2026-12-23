@@ -6,6 +6,7 @@ import { PageTurn } from "../../parts/PageTurn";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { pageStep, usePages } from "../../parts/use-pages";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 
 const PAGE_SIZE = 8;
 
@@ -37,7 +38,7 @@ export function PagedChoice(props: PagedChoiceProps) {
     if (rows.focused !== "") rows.focus("item-0");
   }, [pages.page]);
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel" data-focus-wrap="vertical">
         <span className="title ruled">{useText(title)}</span>
         {props.children}
@@ -58,6 +59,6 @@ export function PagedChoice(props: PagedChoiceProps) {
           <Prompt action="cancel" text={leave} />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

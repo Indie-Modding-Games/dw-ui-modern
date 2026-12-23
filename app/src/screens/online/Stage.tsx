@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/online.css";
 
 /** The place of the rooms and of a room: a title and its boxes over the whole window. */
@@ -8,13 +9,13 @@ export function Stage({ title, children }: { title: string; children: ReactNode 
   const sample = useQuery("online.state")?.sample === true;
   const badge = useText("online.sample_badge");
   return (
-    <div className="scrim online">
+    <Scrim look="scrim online">
       <div className="online-stage">
         <span className="stage-title">{useText(title)}</span>
         {sample && <span className="sample-badge">{badge}</span>}
         {children}
       </div>
-    </div>
+    </Scrim>
   );
 }
 

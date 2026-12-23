@@ -5,6 +5,7 @@ import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { type RowFocus, useRows } from "../../parts/use-rows";
 import { OnlineIcon } from "./OnlineIcon";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/online.css";
 
 const leaveFor = (go: () => void) => () => {
@@ -57,7 +58,7 @@ export function OnlineHub() {
     if (step === "cancel") leave();
   });
   return (
-    <div className="scrim online">
+    <Scrim look="scrim online">
       <div className="online-panel hub">
         <span className="online-title">{useText("online.hub_title")}</span>
         <PlayerCard />
@@ -70,6 +71,6 @@ export function OnlineHub() {
           <Prompt action="cancel" text="online.back" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

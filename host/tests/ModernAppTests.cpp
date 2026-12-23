@@ -192,6 +192,44 @@ TEST_CASE("the corners of the HUD keep clear of a cut-out, and a mark over an ac
   }
 }
 
+TEST_CASE("a menu stands clear of a cut-out while its background goes under it") {
+  struct Menu {
+    const char* screen;
+    const char* background;
+    const char* piece;
+  };
+  constexpr std::array Menus{
+      Menu{"pause_menu", "scrim", "panel"}, Menu{"main_menu", "scrim", "panel"},
+      Menu{"dev_menu", "scrim", "panel"}, Menu{"card_duel_hub", "duel-hub", "duel-hub-panel"},
+      Menu{"new_game_mode", "scrim", "panel"}};
+  constexpr double CutOut = 500.0;
+  constexpr float Width = 1280.0F;
+  AppUi on;
+  on.ui->resize(1280, 720);
+  for (const Menu& menu : Menus) {
+    CAPTURE(menu.screen);
+    on.ui->show(menu.screen);
+    on.played.frame();
+    const auto before = on.ui->elementRect(menu.screen, menu.piece);
+    REQUIRE(before.has_value());
+    CHECK(before->left < CutOut);
+    on.ui->setSetting("safe_area.left", CutOut);
+    on.played.frame();
+    const auto piece = on.ui->elementRect(menu.screen, menu.piece);
+    const auto background = on.ui->elementRect(menu.screen, menu.background);
+    REQUIRE(piece.has_value());
+    REQUIRE(background.has_value());
+    CHECK(piece->left >= CutOut);
+    CHECK(piece->right <= Width);
+    CHECK(background->left == 0.0F);
+    CHECK(background->right == Width);
+    on.ui->setSetting("safe_area.left", 0.0);
+    on.played.frame();
+    CHECK(on.ui->elementRect(menu.screen, menu.piece) == before);
+    on.ui->hide(menu.screen);
+  }
+}
+
 TEST_CASE("the carer's prompt and notice come and go without a change of its score") {
   AppUi on;
   on.ui->setSetting("poop_care.on", true);

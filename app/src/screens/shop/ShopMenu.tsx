@@ -8,6 +8,7 @@ import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { pageStep, usePages } from "../../parts/use-pages";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/shop.css";
 import { ShopAmount } from "./ShopAmount";
 import { ShopList } from "./ShopList";
@@ -99,7 +100,7 @@ export function ShopMenu() {
   const money = useSetting("shop.money") ?? 0;
   const moneyText = useSetting("shop.bits_key") || "shop.bits";
   return (
-    <div className="scrim shop">
+    <Scrim look="scrim shop">
       <div className="panel" data-focus-wrap="vertical">
         {phase !== "choice" && <span className="shop-line">{line}</span>}
         {phase === "talk" && <Next />}
@@ -115,6 +116,6 @@ export function ShopMenu() {
         <BitsBox text={moneyText} money={money} look="shop" />
       )}
       {phase === "description" && <Described />}
-    </div>
+    </Scrim>
   );
 }

@@ -6,6 +6,7 @@ import { Prompts } from "../../parts/Prompt";
 import { TextFieldPrompts } from "../../parts/TextFieldPrompts";
 import { useRows } from "../../parts/use-rows";
 import { RuleEntry, SwitchEntry } from "./RuleEntry";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/new-game.css";
 
 const TEXTS = "new_game_randomizer";
@@ -75,7 +76,7 @@ export function Randomizer() {
     />
   );
   return (
-    <div className="scrim at-top">
+    <Scrim look="scrim at-top">
       <div className="panel new-game randomizer" data-focus-wrap="vertical">
         <span className="title ruled">{useText(`${TEXTS}.title`)}</span>
         <div className="presets" data-focus-wrap="horizontal">
@@ -124,6 +125,6 @@ export function Randomizer() {
           <TextFieldPrompts editing={editing} confirm="common.accept" cancel="common.back" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

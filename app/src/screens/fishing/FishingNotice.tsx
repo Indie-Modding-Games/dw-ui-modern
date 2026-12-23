@@ -4,6 +4,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/fishing.css";
 
 /** The confirm that landed the fish is not the one that closes its notice. */
@@ -35,7 +36,7 @@ export function FishingNotice() {
     close();
   });
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel">
         <span className="caught">{text}</span>
         <Entry id="ok" text="common.accept" focus={rows.row("ok")} onChoose={close} />
@@ -43,6 +44,6 @@ export function FishingNotice() {
           <Prompt action="confirm" text="common.accept" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

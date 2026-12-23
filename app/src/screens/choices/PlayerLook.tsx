@@ -4,6 +4,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { type RowFocus, useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/choices.css";
 
 const SLOTS = [
@@ -44,7 +45,7 @@ export function PlayerLook() {
     else if (step === "right") send("tamer_look_next", rows.focused);
   });
   return (
-    <div className="scrim look">
+    <Scrim look="scrim look">
       <div className="panel look-panel" data-focus-wrap="vertical">
         <span className="title ruled">{useText("tamer_look.title")}</span>
         {slots.map((slot) => (
@@ -58,6 +59,6 @@ export function PlayerLook() {
           <Prompt action="confirm" text="common.accept" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

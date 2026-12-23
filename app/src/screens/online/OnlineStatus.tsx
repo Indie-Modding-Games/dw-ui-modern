@@ -6,6 +6,7 @@ import { Prompt, Prompts } from "../../parts/Prompt";
 import { useTicks } from "../../parts/use-ticks";
 import { OnlineButton } from "./OnlineButton";
 import { type Room, useRoomOf } from "./room-screen";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/online.css";
 import "../../styles/online-status.css";
 
@@ -71,7 +72,7 @@ export function OnlineStatus() {
 
   if (!room) return null;
   return (
-    <div className="scrim online">
+    <Scrim look="scrim online">
       <div className="online-panel room-status">
         {closed ? <Closed room={room} /> : <Waiting room={room} />}
         <div className="status-buttons">
@@ -85,6 +86,6 @@ export function OnlineStatus() {
           <Prompt action="cancel" text={backText} />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

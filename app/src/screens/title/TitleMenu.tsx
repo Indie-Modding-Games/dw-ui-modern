@@ -6,6 +6,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 
 interface TitleEntry {
   id: string;
@@ -76,7 +77,7 @@ export function TitleMenu() {
   const title = useText("main_menu.title");
   useOnlineRoom();
   return (
-    <div className="scrim dark">
+    <Scrim look="scrim dark">
       <div className={`panel main_menu ${active ? "" : "gone"}`} data-focus-wrap="vertical">
         <span className="title ruled">{title}</span>
         {entries.map((entry) => (
@@ -96,6 +97,6 @@ export function TitleMenu() {
           <Prompt action="confirm" text="common.accept" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

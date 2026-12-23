@@ -119,7 +119,11 @@ export function Battle() {
       <Shout />
       {(phase === "fight" || opening) && <Fight opening={opening} />}
       {opening && <Opening />}
-      {phase === "end" && <BattleEnd frame={state.frame_seconds} />}
+      {phase === "end" && (
+        <SafeArea>
+          <BattleEnd frame={state.frame_seconds} />
+        </SafeArea>
+      )}
     </div>
   );
 }

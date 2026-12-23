@@ -3,6 +3,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/sleep.css";
 
 function clock(seconds: number): string {
@@ -55,10 +56,10 @@ function Choices() {
 export function SleepMenu() {
   const waiting = useSetting("sleep_menu.waiting") === true;
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel" data-focus-wrap="vertical">
         {waiting ? <Waiting /> : <Choices />}
       </div>
-    </div>
+    </Scrim>
   );
 }

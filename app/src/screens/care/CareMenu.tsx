@@ -5,6 +5,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { type RowFocus, useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/care-menu.css";
 
 type Need = Answer<"partner.care">["rows"][number];
@@ -63,7 +64,7 @@ export function CareMenu() {
   });
   if (!care) return null;
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel" data-focus-wrap="vertical">
         <span className="title ruled">{title}</span>
         {care.rows.length === 0 && <span className="care-empty">{empty}</span>}
@@ -73,6 +74,6 @@ export function CareMenu() {
           <Prompt action="cancel" text="care_menu.back" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

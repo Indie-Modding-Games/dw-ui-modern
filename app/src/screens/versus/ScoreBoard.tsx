@@ -1,6 +1,7 @@
 import type { Answer } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useTexts } from "../../contract/text";
+import { Cover } from "../../parts/Cover";
 import type { StepProps } from "./Setup";
 
 type Score = Answer<"versus.score">;
@@ -52,7 +53,7 @@ export function ScoreBoard({ state }: StepProps) {
   const rows = Array.from({ length: Math.min(state.battles, MOST_ROWS) }, (_, row) => row);
   return (
     <>
-      <div className="score-black" style={{ opacity: score.black }} />
+      <Cover look="score-black" opacity={score.black} />
       <div className="score-board">
         {SIDES.map((side) => (
           <div key={side} className={`score-panel side-${side}`} />

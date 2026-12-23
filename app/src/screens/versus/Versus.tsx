@@ -10,6 +10,7 @@ import { Lineup, SavePick } from "./Partners";
 import { Intermission, Match, Result } from "./Rounds";
 import { ScoreBoard } from "./ScoreBoard";
 import { HostSetup, Menu, type StepProps } from "./Setup";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/battle.css";
 import "../../styles/versus.css";
 import "../../styles/versus-arena.css";
@@ -47,13 +48,13 @@ function Steps({ state }: StepProps) {
   const title = useText("versus.title");
   const Step = STEPS[state.view];
   return (
-    <div className="scrim versus-scrim">
+    <Scrim look="scrim versus-scrim">
       <div className="panel">
         <span className="title ruled">{title}</span>
         {Step && <Step state={state} />}
         <AcceptPrompts />
       </div>
-    </div>
+    </Scrim>
   );
 }
 

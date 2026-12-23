@@ -5,6 +5,7 @@ import { Entry } from "../../parts/Entry";
 import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
 import { SwitchEntry } from "./RuleEntry";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/new-game.css";
 
 function rulesOf(all: boolean, hidden: boolean, mega: boolean): string {
@@ -30,7 +31,7 @@ export function RuleList() {
   const start = () =>
     send("new_game_rules", rulesOf(all && allOffered, hidden, hidden && mega && megaOffered));
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel new-game" data-focus-wrap="vertical">
         <span className="title ruled">{useText("new_game_rules.title")}</span>
         {allOffered && (
@@ -77,6 +78,6 @@ export function RuleList() {
         <Entry id="rules-back" text="common.back" focus={rows.row("rules-back")} onChoose={back} />
         <AcceptPrompts />
       </div>
-    </div>
+    </Scrim>
   );
 }

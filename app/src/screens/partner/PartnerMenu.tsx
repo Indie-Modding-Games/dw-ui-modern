@@ -17,6 +17,7 @@ import { useBag } from "./use-bag";
 import { useCovered } from "../../contract/covered";
 import { usePortrait } from "./use-portrait";
 import { useTechniques } from "./use-techniques";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/partner.css";
 
 const close = () => closeScreen("partner_menu");
@@ -79,7 +80,7 @@ export function PartnerMenu() {
   };
 
   return (
-    <div className={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
+    <Scrim look={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
       <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
         {!inBattle && (
           <PageTabs
@@ -100,6 +101,6 @@ export function PartnerMenu() {
         <AcceptPrompts />
       </div>
       {active && carer && page === "status" && <CarerBar />}
-    </div>
+    </Scrim>
   );
 }

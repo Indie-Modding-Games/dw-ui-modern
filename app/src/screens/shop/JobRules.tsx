@@ -5,6 +5,7 @@ import { useText } from "../../contract/text";
 import { Key } from "../../parts/Prompt";
 import { PackIcon } from "../../parts/PackIcon";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/job-rules.css";
 import { CustomerFace, REACTIONS } from "./CustomerFace";
 
@@ -90,7 +91,7 @@ export function JobRules() {
     if (step === "cancel" || step === "menu") close();
   });
   return (
-    <div className="scrim bare">
+    <Scrim look="scrim bare">
       <HaggleShade />
       <div className={`panel rules-panel ${improved ? "" : "original"}`}>
         <div className="rules-head">
@@ -119,6 +120,6 @@ export function JobRules() {
           </button>
         </div>
       </div>
-    </div>
+    </Scrim>
   );
 }

@@ -1,6 +1,5 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
-import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/computer-notices.css";
 
 const MOST = 5;
@@ -33,16 +32,14 @@ export function StreamNotice() {
   const vote = useText("stream_effects.vote");
   const chosen = useText("stream_effects.fired");
   return (
-    <SafeArea>
-      <div className="computer-notice stream">
-        <span className="computer-notice-title">{`${vote} · ${seconds} s`}</span>
-        {choices.map((id, at) => (
-          <Choice key={at} number={at + 1} id={id} votes={tallies[at] ?? "0"} />
-        ))}
-        {fired !== "" && (
-          <span className="vote-fired">{`${chosen} ${name}${who ? ` (${who})` : ""}`}</span>
-        )}
-      </div>
-    </SafeArea>
+    <div className="computer-notice stream">
+      <span className="computer-notice-title">{`${vote} · ${seconds} s`}</span>
+      {choices.map((id, at) => (
+        <Choice key={at} number={at + 1} id={id} votes={tallies[at] ?? "0"} />
+      ))}
+      {fired !== "" && (
+        <span className="vote-fired">{`${chosen} ${name}${who ? ` (${who})` : ""}`}</span>
+      )}
+    </div>
   );
 }

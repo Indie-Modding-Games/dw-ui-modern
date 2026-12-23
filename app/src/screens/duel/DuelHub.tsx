@@ -2,6 +2,7 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/duel-hub.css";
 
 interface HubEntry {
@@ -52,7 +53,7 @@ export function DuelHub() {
   });
 
   return (
-    <div className="duel-hub">
+    <Scrim look="duel-hub">
       <div className="duel-hub-panel">
         <div className="duel-hub-title">{title}</div>
         <div className="duel-hub-words">{words}</div>
@@ -74,7 +75,7 @@ export function DuelHub() {
           </Prompts>
         </div>
       </div>
-    </div>
+    </Scrim>
   );
 }
 

@@ -11,6 +11,7 @@ import { useValueText } from "../pause/use-value-text";
 import { type DevEntry, type DevLabel, type DevPage, isPaged, PARENTS, TITLES } from "./dev-pages";
 import { useDevEntries } from "./use-dev-entries";
 import { useDevLabel } from "./use-dev-label";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/dev-menu.css";
 
 const AMOUNTS = [1, 10, 99];
@@ -130,8 +131,8 @@ export function DevMenu() {
   const last = page === home;
   const back = () => (last ? send("dev_menu_close", true) : setPage(PARENTS[page] ?? home));
   return (
-    <div className="scrim">
+    <Scrim>
       <MenuPage key={page} page={page} last={last} onPage={setPage} onBack={back} />
-    </div>
+    </Scrim>
   );
 }

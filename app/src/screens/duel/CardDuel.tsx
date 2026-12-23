@@ -3,6 +3,7 @@ import table from "../../assets/cards/table.png";
 import { useStep } from "../../contract/game";
 import { useSourceOr } from "../../parts/Sprite";
 import { Stage, STAGE } from "../../parts/Stage";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/duel-table.css";
 import "../../styles/duel-sides.css";
 import "../../styles/duel-turn.css";
@@ -115,8 +116,7 @@ export function CardDuel() {
   });
   if (view === "" || view === "closed") return null;
   return (
-    <div className="table-scrim">
-      <Cloth />
+    <Scrim look="table-scrim" back={<Cloth />}>
       <Stage>
         {!deck && <DuelTable />}
         {covered && <div className="table-shade" />}
@@ -125,6 +125,6 @@ export function CardDuel() {
         {!deck && <DuelPanel />}
         {!deck && ended && <DuelEnd />}
       </Stage>
-    </div>
+    </Scrim>
   );
 }

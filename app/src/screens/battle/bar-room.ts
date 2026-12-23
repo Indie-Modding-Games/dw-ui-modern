@@ -1,5 +1,5 @@
-import { useHostState } from "@adoriona/orion-react";
 import { useControls } from "../../contract/game";
+import { useRoom } from "../../contract/safe-area";
 import { useText, useTexts } from "../../contract/text";
 import { isDrawn } from "../../parts/SmallKey";
 import { STAGE } from "../../parts/Stage";
@@ -25,7 +25,7 @@ const total = (widths: readonly number[], gap: number) =>
 
 /** What the orders leave free in their row. */
 export function useBarRoom(commands: readonly Command[]): BarRoom {
-  const { width = STAGE.width } = useHostState("host.look") ?? {};
+  const { width } = useRoom(STAGE);
   const bagName = useText("battle.bag.open");
   const names = useTexts(commands.map(({ label_key }) => label_key));
   const controls = useControls(commands.map(({ command }) => QUICK_KEYS[command] ?? ""));

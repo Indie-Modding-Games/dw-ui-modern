@@ -1,0 +1,5 @@
+/* The background lies behind already. Named down from the layer to win over the look of any menu. */
+.layer .safe-area .clear {
+  overflow: visible;
+  background-color: transparent;
+}

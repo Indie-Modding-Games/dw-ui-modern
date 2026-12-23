@@ -1,5 +1,5 @@
-import { useHostState } from "@adoriona/orion-react";
 import type { ReactNode } from "react";
+import { useRoom } from "../contract/safe-area";
 import "../styles/stage.css";
 
 /** The size these screens are drawn at, in dp. */
@@ -7,7 +7,7 @@ export const STAGE = { width: 1280, height: 720 };
 
 /** What a screen of a fixed size shows, as large as the window lets it. */
 export function Stage({ children }: { children: ReactNode }) {
-  const { width = STAGE.width, height = STAGE.height } = useHostState("host.look") ?? {};
+  const { width, height } = useRoom(STAGE);
   const scale = Math.min(width / STAGE.width, height / STAGE.height);
   return (
     <div

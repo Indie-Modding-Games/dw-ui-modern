@@ -4,6 +4,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/new-game.css";
 
 const MOST = 6;
@@ -22,7 +23,7 @@ export function ModeList() {
     if (step === "cancel" || step === "menu") back();
   });
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel new-game" data-focus-wrap="vertical">
         <span className="title ruled">{useText("modes.title")}</span>
         {Array.from({ length: count }, (_, at) => `${at}`).map((at) => (
@@ -38,6 +39,6 @@ export function ModeList() {
         <Entry id={BACK} text="common.back" focus={rows.row(BACK)} onChoose={back} />
         <AcceptPrompts />
       </div>
-    </div>
+    </Scrim>
   );
 }

@@ -9,6 +9,7 @@ import { OnlineButton } from "./OnlineButton";
 import { OnlineIcon } from "./OnlineIcon";
 import { IconRow, NameRow, type Profile, RecordRow, RelayRow } from "./ProfileRows";
 import { useTyping, withoutLastLetter } from "./use-typing";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/online.css";
 import "../../styles/online-profile.css";
 
@@ -103,7 +104,7 @@ function ProfilePanel({ profile }: { profile: Profile }) {
   useStep((step) => (editing ? type(step) : steps[step]?.()));
 
   return (
-    <div className="scrim online">
+    <Scrim look="scrim online">
       <div className="online-panel online-profile">
         <span className="online-title">{useText("online.profile_title")}</span>
         <ProfileHead profile={profile} />
@@ -137,7 +138,7 @@ function ProfilePanel({ profile }: { profile: Profile }) {
           />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }
 

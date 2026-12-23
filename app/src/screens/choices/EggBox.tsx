@@ -6,6 +6,7 @@ import { Prompt, Prompts } from "../../parts/Prompt";
 import { PackIcon } from "../../parts/PackIcon";
 import { pageStep } from "../../parts/use-pages";
 import { type RowFocus, useRows } from "../../parts/use-rows";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/choices.css";
 
 const SLOTS = 8;
@@ -56,7 +57,7 @@ export function EggBox() {
     rows.focus(`${(Number(rows.focused) + pageStep(step) + count) % count}`);
   });
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel egg-panel" data-focus-wrap="vertical">
         <span className="title ruled">{useText("egg_box.title")}</span>
         {Array.from({ length: count }, (_, egg) => {
@@ -78,6 +79,6 @@ export function EggBox() {
           <Prompt action="confirm" text="egg_box.take" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

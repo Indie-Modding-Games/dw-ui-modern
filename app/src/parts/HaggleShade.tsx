@@ -1,3 +1,4 @@
+import { useSpill } from "../contract/safe-area";
 import { Shade } from "./Shade";
 import "../styles/haggle-shade.css";
 
@@ -6,5 +7,5 @@ const CLEAR = 0.25;
 
 /** The dark over the shop while a price is agreed. */
 export function HaggleShade() {
-  return <Shade look="haggle-shade" from={DARK} to={CLEAR} />;
+  return <Shade look="haggle-shade" from={DARK} to={CLEAR} place={useSpill()} />;
 }

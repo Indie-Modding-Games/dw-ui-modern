@@ -4,6 +4,7 @@ import { Active } from "./contract/active";
 import { useCovered } from "./contract/covered";
 import { tell } from "./contract/game";
 import type { ScreenName } from "./contract/names";
+import { SafeArea } from "./parts/SafeArea";
 import { EarlyPictures } from "./screens/EarlyPictures";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { CareAchievements } from "./screens/care/CareAchievements";
@@ -153,6 +154,18 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
 /** The menus that hide while a page of theirs is over them, so it darkens the world and not the menu. */
 const MENUS: ReadonlySet<ScreenName> = new Set(["partner_menu", "pause_menu"]);
 
+/** The screens that follow the picture, and keep off a cut-out by themselves what does not. */
+const ON_THE_PICTURE: ReadonlySet<ScreenName> = new Set([
+  "hud",
+  "field_numbers",
+  "battle",
+  "lives_box",
+  "care_hud",
+  "coop_hud",
+  "world_map",
+  "ds_settings",
+]);
+
 /** One screen over the ones before it. Only the one that takes the input is in the mouse's way. */
 function Layer({
   covers,
@@ -176,7 +189,13 @@ function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
   return (
     <Active value={active}>
       <Layer covers={MENUS.has(name)} active={active}>
-        <Shown />
+        {ON_THE_PICTURE.has(name) ? (
+          <Shown />
+        ) : (
+          <SafeArea>
+            <Shown />
+          </SafeArea>
+        )}
       </Layer>
     </Active>
   );

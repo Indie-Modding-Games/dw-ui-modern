@@ -6,6 +6,7 @@ import { useMarkedTexts, useText, useTexts } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
 import { Key } from "../../parts/Prompt";
 import { PromptedText } from "../../parts/PromptedText";
+import { Scrim } from "../../parts/Scrim";
 import { type EndRow, keysOf, rowsOf } from "./end-rows";
 import {
   counting,
@@ -114,7 +115,7 @@ function EndBox({ result, rows, frame, fast }: EndProps) {
     if (step === "confirm" || step === "cancel") press();
   });
   return (
-    <div className="fight-end" onClick={press}>
+    <Scrim look="fight-end" onClick={press}>
       <div className="end-panel">
         <div className="end-title">{outcome}</div>
         {fast && (counting(tally) || tally.bits > 0) && (
@@ -127,7 +128,7 @@ function EndBox({ result, rows, frame, fast }: EndProps) {
         <Money label="common.bits" value={tally.bits} />
         <Said tally={tally} rows={rows} />
       </div>
-    </div>
+    </Scrim>
   );
 }
 

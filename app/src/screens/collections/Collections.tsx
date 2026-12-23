@@ -7,6 +7,7 @@ import { CupsPage } from "./CupsPage";
 import { useCups } from "./cups";
 import { MedalsPage } from "./MedalsPage";
 import { useMedals } from "./medals";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/collections.css";
 
 const TABS = [
@@ -29,7 +30,7 @@ export function Collections() {
   });
 
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel collections">
         <CollectionHead
           tabs={TABS}
@@ -48,6 +49,6 @@ export function Collections() {
           <Prompt action="cancel" text="common.back" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

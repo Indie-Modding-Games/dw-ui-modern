@@ -7,6 +7,7 @@ import { CollectionHead, tabAfter } from "../../parts/Collection";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { AchievementsPage, LegacyPage, OverviewPage } from "./AchievementPages";
 import type { Carer } from "./overview";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/care-achievements.css";
 
 const TABS = [
@@ -50,7 +51,7 @@ export function CareAchievements() {
   });
 
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="panel care-achievements">
         <CollectionHead
           tabs={TABS}
@@ -67,6 +68,6 @@ export function CareAchievements() {
           <Prompt action="cancel" text="common.back" />
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }

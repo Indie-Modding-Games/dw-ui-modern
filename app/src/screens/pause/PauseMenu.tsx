@@ -7,6 +7,7 @@ import { OptionsPage } from "./OptionsPage";
 import { PerksPage } from "./PerksPage";
 import { PlayerPage } from "./PlayerPage";
 import type { Page } from "./pages";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/pause.css";
 import "../../styles/player.css";
 
@@ -46,7 +47,7 @@ export function PauseMenu() {
 
   const props = { left, onOpen: open, onBack: back };
   return (
-    <div className="scrim pause-pages">
+    <Scrim look="scrim pause-pages">
       {page === "main" && <MainPage {...props} />}
       {page === "player" && <PlayerPage {...props} />}
       {page === "city" && <CityPage />}
@@ -55,6 +56,6 @@ export function PauseMenu() {
       {page === "options" && (
         <OptionsPage asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
       )}
-    </div>
+    </Scrim>
   );
 }

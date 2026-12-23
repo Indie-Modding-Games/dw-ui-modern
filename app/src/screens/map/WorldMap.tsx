@@ -4,6 +4,7 @@ import { tell, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useTexts } from "../../contract/text";
 import { boldWidth } from "../../parts/text-width";
+import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/world-map.css";
 import "../../styles/world-map-card.css";
 import "../../styles/world-map-marks.css";
@@ -60,17 +61,19 @@ export function WorldMap() {
       style={upright ? { fontSize: width / 100 } : undefined}
     >
       <MapChart />
-      <MapCrumbs />
-      <MapClock />
-      <MapClose />
-      <MapMates />
-      <MapRoute />
-      <MapLegend />
-      <MapFoot />
-      <MapFilters />
-      <MapCard />
-      <MapSearch />
-      <MapNotice />
+      <SafeArea>
+        <MapCrumbs />
+        <MapClock />
+        <MapClose />
+        <MapMates />
+        <MapRoute />
+        <MapLegend />
+        <MapFoot />
+        <MapFilters />
+        <MapCard />
+        <MapSearch />
+        <MapNotice />
+      </SafeArea>
     </div>
   );
 }

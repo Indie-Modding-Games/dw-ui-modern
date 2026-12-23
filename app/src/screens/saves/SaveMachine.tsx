@@ -6,6 +6,7 @@ import { useRows } from "../../parts/use-rows";
 import { type MachineView, useMachineState } from "./machine-views";
 import { MachineSlots } from "./MachineSlots";
 import { MachineStats } from "./MachineStats";
+import { Scrim } from "../../parts/Scrim";
 import "../../styles/save-machine.css";
 
 const LABELS = "main.main_menu_save_labels";
@@ -152,7 +153,7 @@ export function SaveMachine() {
   const first = asking ? (startsOnNo ? "no" : "yes") : "ok";
   const canGoBack = view === "slots" || (asking && view !== "save_question");
   return (
-    <div className="scrim">
+    <Scrim>
       <div className="machine-centre">
         {headed && (
           <div className="machine-box machine-heading">
@@ -170,6 +171,6 @@ export function SaveMachine() {
           {canGoBack && <Prompt action="cancel" text="common.back" />}
         </Prompts>
       </div>
-    </div>
+    </Scrim>
   );
 }
