@@ -57,7 +57,7 @@ export function EggBox() {
   });
   return (
     <div className="scrim">
-      <div className="panel" data-focus-wrap="vertical">
+      <div className="panel egg-panel" data-focus-wrap="vertical">
         <span className="title ruled">{useText("egg_box.title")}</span>
         {Array.from({ length: count }, (_, egg) => {
           const focus = rows.row(`${egg}`);

@@ -6,6 +6,10 @@
   opacity: 0.85;
 }
 
+/* Its foot clears the speech box under it. */
+.egg-panel {
+  margin-bottom: 72px;
+}
 .egg-icon {
   width: 36px;
   height: 36px;

@@ -86,7 +86,10 @@
 }
 .naming-letters {
   display: flex;
-  height: 252px;
+  height: 256px;
+}
+.naming .prompts {
+  padding-top: 9px;
 }
 .naming-buttons {
   display: flex;
@@ -125,7 +128,7 @@
   top: 560px;
   width: 600px;
   margin-left: -300px;
-  padding: 7px 24px 12px;
+  padding: 5px 24px 13px;
   background-color: #151b24f0;
 }
 .name-letters {
@@ -143,6 +146,6 @@
   border-bottom-color: #d0d0d0;
 }
 .typing {
-  margin-top: 6px;
+  margin-top: 9px;
   font-size: 22px;
 }
