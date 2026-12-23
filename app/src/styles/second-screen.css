@@ -1,0 +1,35 @@
+.second-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  padding: 0 396px;
+  background-color: #0b1420;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 146px;
+  height: 202px;
+  margin: 8px 5px;
+  border: 3px solid #3cc6f2;
+  background-color: #25343f;
+}
+.tile:focus {
+  border-color: #ffffff;
+}
+.tile-icon {
+  width: 115px;
+  height: 115px;
+}
+.tile-label {
+  margin-top: 3px;
+  font-size: 19px;
+  line-height: 22px;
+  color: #e8f4fa;
+}

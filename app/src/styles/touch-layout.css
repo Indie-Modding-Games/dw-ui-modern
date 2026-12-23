@@ -1,0 +1,43 @@
+.touch-layout {
+  position: absolute;
+  top: 12px;
+  left: 154px;
+  right: 154px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid #263243;
+  border-left: 3px solid #f2a93b;
+  border-radius: 12px;
+  background-color: #121922f2;
+}
+.layout-title {
+  font-weight: bold;
+  line-height: 24px;
+  color: #e9eef5;
+}
+.layout-help {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 19px;
+  color: #9aa8ba;
+}
+.layout-tools {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+.layout-tool {
+  height: 38px;
+  min-width: 64px;
+  margin: 0 8px;
+  padding: 0 13px;
+  border-radius: 8px;
+  line-height: 36px;
+  text-align: center;
+  color: #c9d3de;
+}
+.layout-tool.done {
+  color: #f2a93b;
+}

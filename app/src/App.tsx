@@ -11,6 +11,7 @@ import { Hud } from "./screens/hud/Hud";
 import { ModeList } from "./screens/newgame/ModeList";
 import { Randomizer } from "./screens/newgame/Randomizer";
 import { RuleList } from "./screens/newgame/RuleList";
+import { DevMenu } from "./screens/dev/DevMenu";
 import { DestinationChoice } from "./screens/choices/DestinationChoice";
 import { EggBox } from "./screens/choices/EggBox";
 import { PlayerLook } from "./screens/choices/PlayerLook";
@@ -36,6 +37,7 @@ import { Haggle } from "./screens/shop/Haggle";
 import { FishingBait } from "./screens/fishing/FishingBait";
 import { FishingHud } from "./screens/fishing/FishingHud";
 import { FishingNotice } from "./screens/fishing/FishingNotice";
+import { BugReport } from "./screens/notices/BugReport";
 import { ScreenshotNotice } from "./screens/notices/ScreenshotNotice";
 import { SoftwareNotice } from "./screens/notices/SoftwareNotice";
 import { StreamNotice } from "./screens/notices/StreamNotice";
@@ -56,6 +58,8 @@ import { OnlineStatus } from "./screens/online/OnlineStatus";
 import { PartnerMenu } from "./screens/partner/PartnerMenu";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
+import { SecondScreen } from "./screens/system/SecondScreen";
+import { TouchLayout } from "./screens/system/TouchLayout";
 import { NamingBox } from "./screens/talk/NamingBox";
 import { SaveMachine } from "./screens/saves/SaveMachine";
 import { Versus } from "./screens/versus/Versus";
@@ -129,6 +133,10 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["software_notice", SoftwareNotice],
   ["stream_notice", StreamNotice],
   ["screenshot_notice", ScreenshotNotice],
+  ["ds_settings", SecondScreen],
+  ["dev_menu", DevMenu],
+  ["touch_layout_editor", TouchLayout],
+  ["bug_report", BugReport],
 ];
 
 function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {

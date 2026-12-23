@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 62 de 68.
+Van 66 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Van 62 de 68.
 | `new_game_mode` | Partida nueva: el modo | hecha |
 | `new_game_rules` | Partida nueva: las reglas | hecha |
 | `new_game_randomizer` | Partida nueva: lo que se baraja | hecha |
-| `world_map` | El mapa del mundo | siguiente |
+| `world_map` | El mapa del mundo | espera el mapa nuevo en el contrato |
 | `collections` | La tabla, las medallas y las cartas | hecha |
 | `care_achievements` | Los logros del cuidador | hecha |
 | `item_keeper` | El banco de objetos | hecha |
@@ -67,14 +67,14 @@ Van 62 de 68.
 | `coop_battle` | Un combate con otros jugadores | hecha |
 | `coop_trade` | Un trueque entre jugadores | hecha |
 | `coop_duel` | Un reto entre jugadores | hecha |
-| `skin_picker` | Elegir el aspecto de las pantallas | siguiente |
+| `skin_picker` | Elegir el aspecto de las pantallas | no hace falta: esta UI tiene un solo aspecto y el juego solo pregunta si hay varios |
 | `software_notice` | Un equipo sin tarjeta gráfica | hecha |
 | `stream_notice` | Aviso de emisión | hecha |
 | `screenshot_notice` | Una captura hecha | hecha |
-| `bug_report` | Informar de un problema | siguiente |
-| `ds_settings` | La segunda pantalla | siguiente |
-| `touch_layout_editor` | Mover los botones táctiles | siguiente |
-| `dev_menu` | El menú de desarrollo | siguiente |
+| `bug_report` | Informar de un problema | hecha |
+| `ds_settings` | La segunda pantalla | hecha |
+| `touch_layout_editor` | Mover los botones táctiles | hecha |
+| `dev_menu` | El menú de desarrollo | hecha |
 
 ## Lo que falta dentro de una pantalla hecha
 

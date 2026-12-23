@@ -1,0 +1,15 @@
+.dev-pages {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+.dev-page {
+  margin-right: 24px;
+}
+.entry.dev-turn {
+  margin-right: 5px;
+}
+.dev-done {
+  padding: 0 12px;
+  line-height: 24px;
+}

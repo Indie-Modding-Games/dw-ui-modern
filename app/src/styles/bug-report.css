@@ -1,0 +1,14 @@
+.bug-report {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  border: 1px solid #2e3a4a;
+  border-left: 3px solid #f2a93b;
+  border-radius: 8px;
+  background-color: #0d121ab8;
+  font-size: 14px;
+  line-height: 19px;
+  color: #e9eef5;
+  pointer-events: none;
+}

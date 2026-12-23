@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-62 of 68 are done.
+66 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ nothing yet and says so once in the log.
 | `new_game_mode` | A new game: its mode | done |
 | `new_game_rules` | A new game: its rules | done |
 | `new_game_randomizer` | A new game: what is shuffled | done |
-| `world_map` | The map of the world | next |
+| `world_map` | The map of the world | waits for the new map in the contract |
 | `collections` | The chart, medals and cards | done |
 | `care_achievements` | The carer's achievements | done |
 | `item_keeper` | The bank of items | done |
@@ -67,14 +67,14 @@ nothing yet and says so once in the log.
 | `coop_battle` | A fight with other players | done |
 | `coop_trade` | A trade between players | done |
 | `coop_duel` | A challenge between players | done |
-| `skin_picker` | Choosing the look of the screens | next |
+| `skin_picker` | Choosing the look of the screens | not needed: this UI has one look, and the game asks only when there are several |
 | `software_notice` | A computer without a graphics card | done |
 | `stream_notice` | A new game with a stream | done |
 | `screenshot_notice` | A picture taken | done |
-| `bug_report` | Reporting a problem | next |
-| `ds_settings` | The second screen | next |
-| `touch_layout_editor` | Moving the touch buttons | next |
-| `dev_menu` | The developer's menu | next |
+| `bug_report` | Reporting a problem | done |
+| `ds_settings` | The second screen | done |
+| `touch_layout_editor` | Moving the touch buttons | done |
+| `dev_menu` | The developer's menu | done |
 
 ## Not moved yet inside a screen that is done
 
