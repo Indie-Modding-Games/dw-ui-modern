@@ -54,6 +54,9 @@ private:
   void step(std::uint8_t step);
   // Whether the UI keeps the pointer: all of it in a window, what reacts in the field.
   [[nodiscard]] bool takes(bool over) const;
+  // The window lost the input: nothing stays pressed, and the next movement only says where the
+  // mouse is.
+  void forgetPointer();
   [[nodiscard]] dwe_ui_rect pixels(std::span<const float, 4> box) const;
 
   const dwe_ui_host* host_;
@@ -66,6 +69,7 @@ private:
   float unit_ = 1.0F;
   Point pointer_;
   bool pressed_ = false;
+  bool pointerKnown_ = false;
   std::optional<std::uint32_t> menu_;
   std::optional<std::uint32_t> device_;
   bool menuShut_ = false;

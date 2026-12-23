@@ -48,8 +48,9 @@ En una ventana la UI toma todos los clics. Sobre el campo solo toma lo que Orion
 hay ahí es `pointer-events: none` menos sus botones, así que lo demás va al juego.
 
 El ratón se lleva el foco a la entrada en la que entra, así que solo una está señalada. Un ratón quieto no: lo que
-eligieron las teclas se queda cuando una lista se mueve debajo. Las filas de una pregunta y las letras de un nombre las
-elige el juego, que las encuentra por sus clases (`row-<n>`, `cell-<fila>-<columna>`).
+eligieron las teclas se queda cuando una lista se mueve debajo. Su primer movimiento en la ventana solo dice dónde está.
+Las filas de una pregunta y las letras de un nombre las elige el juego, que las encuentra por sus clases (`row-<n>`,
+`cell-<fila>-<columna>`).
 
 Un paso del mando o de las teclas va primero a Orion. Cuando una dirección movió el foco, el host pone el sonido de
 mover, y las pantallas oyen cada paso como `host.step`.

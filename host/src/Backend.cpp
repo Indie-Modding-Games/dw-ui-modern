@@ -159,6 +159,9 @@ bool Backend::event(const dwe_ui_event& event) {
   bool over = false;
   switch (event.type) {
   case DWE_UI_EV_POINTER_MOVE:
+    if (!std::exchange(pointerKnown_, true)) {
+      return true; // nor do the prompts switch to the mouse
+    }
     runtime_.check(orion_pointer_move(runtime, x, y, &over), "pointer");
     return pressed_ || takes(over);
   case DWE_UI_EV_POINTER_DOWN:
@@ -187,9 +190,21 @@ bool Backend::event(const dwe_ui_event& event) {
     runtime_.check(orion_text_input(runtime, std::string{event.text, event.text_len}.c_str()),
                    "text");
     return true;
+  case DWE_UI_EV_FOCUS_LOST:
+    forgetPointer();
+    return false;
   default:
     return false;
   }
+}
+
+void Backend::forgetPointer() {
+  constexpr float Outside = -1.0F;
+  runtime_.check(orion_pointer_move(runtime_.get(), Outside, Outside, nullptr), "pointer");
+  if (std::exchange(pressed_, false)) {
+    runtime_.check(orion_pointer_up(runtime_.get(), Outside, Outside, nullptr), "pointer");
+  }
+  pointerKnown_ = false;
 }
 
 bool Backend::takes(bool over) const {

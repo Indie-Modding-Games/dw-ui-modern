@@ -71,6 +71,11 @@ public:
     }
   }
 
+  void point(float x, float y) {
+    ui_->handleEvent(platform::MouseMoved{.x = x, .y = y});
+    frame();
+  }
+
   void click(float x, float y) {
     ui_->handleEvent(platform::MouseMoved{.x = x, .y = y});
     for (const bool down : {true, false}) {

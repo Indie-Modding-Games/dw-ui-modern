@@ -63,6 +63,28 @@ TEST_CASE("the title goes to the game with the row the player confirms") {
   CHECK_FALSE(on.ui->isVisible("main_menu"));
 }
 
+TEST_CASE("the mouse takes the focus once it is known where it was") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->show("main_menu", true);
+  on.played.frame();
+  const auto quit = on.ui->elementRect("main_menu", "quit");
+  REQUIRE(quit.has_value());
+  const auto confirmed = [&] {
+    on.played.press(GamepadButton::South);
+    const std::vector<std::string> names = namesOf(on.ui->takeCommands());
+    on.ui->show("main_menu", true);
+    on.played.frame();
+    return names;
+  };
+  on.played.point(quit->left + 10.0F, quit->top + 10.0F);
+  CHECK(confirmed() == std::vector<std::string>{"play"});
+
+  on.played.point(1.0F, 1.0F);
+  on.played.point(quit->left + 10.0F, quit->top + 10.0F);
+  CHECK(confirmed() == std::vector<std::string>{"quit"});
+}
+
 TEST_CASE("the save notice has its place before the game shows it") {
   AppUi on;
   on.ui->setSetting("save_indicator.opacity", 0.0);
