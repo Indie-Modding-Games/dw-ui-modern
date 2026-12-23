@@ -22,18 +22,18 @@
 .has-group,
 .has-last {
   position: absolute;
-  left: 17.7px;
+  left: 18.7px;
   width: 386.7px;
 }
 .has-group.at-0 {
-  top: 49.7px;
+  top: 50.7px;
 }
 .has-group.at-1 {
-  top: 109.7px;
+  top: 110.7px;
 }
 .has-group.at-2,
 .has-last {
-  top: 169.7px;
+  top: 170.7px;
 }
 .has-note {
   position: absolute;
@@ -78,8 +78,8 @@
 }
 .has-shiny {
   position: absolute;
-  left: 17.7px;
-  top: 273.7px;
+  left: 18.7px;
+  top: 274.7px;
 }
 
 .recent-packs {
@@ -90,23 +90,23 @@
 }
 .recent-title {
   position: absolute;
-  left: 17.7px;
-  top: 9.7px;
+  left: 18.7px;
+  top: 10.7px;
 }
 .recent-note {
   position: absolute;
-  right: 17.7px;
-  top: 9.7px;
+  right: 18.7px;
+  top: 10.7px;
 }
 .recent-none {
   position: absolute;
-  left: 17.7px;
-  top: 49.7px;
+  left: 18.7px;
+  top: 50.7px;
 }
 .recent-list {
   position: absolute;
-  left: 19px;
-  top: 37.7px;
+  left: 20px;
+  top: 38.7px;
   display: flex;
 }
 .recent-pack {
@@ -130,15 +130,15 @@
 .luck-scarce,
 .luck-best {
   position: absolute;
-  left: 17.7px;
+  left: 18.7px;
   width: 392px;
 }
 .luck-scarce {
-  top: 48.3px;
+  top: 49.3px;
   height: 60px;
 }
 .luck-best {
-  top: 111px;
+  top: 112px;
   height: 125.3px;
 }
 .luck-icon {
@@ -193,7 +193,7 @@
 .luck-featured {
   position: absolute;
   left: 139px;
-  top: 247px;
+  top: 248px;
   width: 270.7px;
 }
 .luck-kind {
@@ -211,16 +211,16 @@
 }
 .luck-none {
   position: absolute;
-  left: 17.7px;
-  right: 17.7px;
-  top: 55px;
+  left: 18.7px;
+  right: 18.7px;
+  top: 56px;
   white-space: normal;
 }
 .luck-won {
   position: absolute;
-  left: 17.7px;
-  right: 17.7px;
-  top: 121.7px;
+  left: 18.7px;
+  right: 18.7px;
+  top: 122.7px;
   height: 80px;
 }
 .luck-won .lab {
@@ -256,8 +256,8 @@
 .pack-order .amount-extra,
 .pack-order .amount-wait {
   position: absolute;
-  left: 12.3px;
-  top: 31px;
+  left: 13.3px;
+  top: 32px;
 }
 .pack-notes {
   left: 16px;

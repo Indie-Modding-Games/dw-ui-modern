@@ -47,23 +47,23 @@
 }
 .progress-title {
   position: absolute;
-  left: 17.7px;
-  top: 12.3px;
+  left: 18.7px;
+  top: 13.3px;
 }
 .progress-prize {
   position: absolute;
-  right: 17.7px;
-  top: 13.7px;
+  right: 18.7px;
+  top: 14.7px;
 }
 .progress-bar {
-  left: 17.7px;
-  top: 44.3px;
+  left: 18.7px;
+  top: 45.3px;
   width: 1209.3px;
   height: 18.7px;
 }
 .progress-left {
   position: absolute;
-  left: 17.7px;
+  left: 18.7px;
   top: 76px;
   display: flex;
   align-items: center;
@@ -76,19 +76,19 @@
 .progress-middle {
   position: absolute;
   left: 0;
-  top: 76.3px;
+  top: 77.3px;
   width: 1246.7px;
   text-align: center;
 }
 .progress-best {
   position: absolute;
-  left: 556.3px;
+  left: 557.3px;
   top: -1.3px;
   width: 22.7px;
   height: 22.7px;
 }
 .progress-right {
   position: absolute;
-  right: 17.7px;
-  top: 76.3px;
+  right: 18.7px;
+  top: 77.3px;
 }

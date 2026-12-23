@@ -120,6 +120,9 @@
   overflow: hidden;
   padding: 8px 0 0 16.3px;
 }
+.market-head .market-small {
+  margin-top: 2px;
+}
 .market-money {
   left: 945.3px;
   top: 14.7px;
@@ -153,6 +156,9 @@
   font-weight: bold;
   color: #e8edf3;
   background-color: #1c2635;
+}
+.market-hint .market-key.worded {
+  margin-top: -3px;
 }
 .market-arrow {
   width: 25px;

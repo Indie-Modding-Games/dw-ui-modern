@@ -95,8 +95,8 @@
 }
 .info-set {
   position: absolute;
-  left: 16.3px;
-  top: 9.7px;
+  left: 17.3px;
+  top: 10.7px;
   width: 237.3px;
   height: 97.3px;
 }
@@ -131,8 +131,8 @@
 
 .info-luck {
   position: absolute;
-  left: 265.7px;
-  top: 9.7px;
+  left: 266.7px;
+  top: 10.7px;
   width: 310.7px;
   height: 97.3px;
   border-left: 1px solid #243042;
@@ -199,13 +199,13 @@
 
 .info-featured {
   position: absolute;
-  left: 673.7px;
-  top: 9.7px;
+  left: 674.7px;
+  top: 10.7px;
   width: 174.7px;
   height: 97.3px;
 }
 .info-featured.plain {
-  left: 592.3px;
+  left: 593.3px;
   width: 256px;
 }
 .info-featured.plain.won {
@@ -232,11 +232,11 @@
   top: 92px;
   width: 318.7px;
   height: 98px;
-  padding: 9px 15px;
+  padding: 11px 15px 5px 15px;
 }
 .stock-pips {
   height: 24px;
-  margin: 4px 0 3px 0;
+  margin: 3px 0 4px 0;
   display: flex;
 }
 .stock-pip {
@@ -291,5 +291,5 @@
 .amount .amount-extra {
   position: absolute;
   right: 105.3px;
-  top: 5px;
+  top: 6px;
 }

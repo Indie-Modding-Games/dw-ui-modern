@@ -6,14 +6,14 @@
 }
 .spares-note {
   position: absolute;
-  right: 17.7px;
-  top: 13.7px;
+  right: 18.7px;
+  top: 14.7px;
 }
 .spares-none {
   position: absolute;
-  left: 17.7px;
-  right: 17.7px;
-  top: 59px;
+  left: 18.7px;
+  right: 18.7px;
+  top: 60px;
   white-space: normal;
 }
 .spare-label {
@@ -49,23 +49,23 @@
 }
 .marked-of {
   position: absolute;
-  left: 17.7px;
-  right: 17.7px;
+  left: 18.7px;
+  right: 18.7px;
   height: 32px;
   display: flex;
   align-items: center;
 }
 .marked-of.at-0 {
-  top: 49.7px;
+  top: 50.7px;
 }
 .marked-of.at-1 {
-  top: 83px;
+  top: 84px;
 }
 .marked-of.at-2 {
-  top: 116.3px;
+  top: 117.3px;
 }
 .marked-of.at-3 {
-  top: 149.7px;
+  top: 150.7px;
 }
 .marked-of .market-icon {
   width: 26.7px;
@@ -82,9 +82,9 @@
 }
 .marked-sums {
   position: absolute;
-  left: 17.7px;
-  right: 17.7px;
-  top: 185.7px;
+  left: 18.7px;
+  right: 18.7px;
+  top: 186.7px;
   padding-top: 8px;
   border-top: 1px solid #243042;
 }
@@ -92,6 +92,9 @@
   height: 36px;
   display: flex;
   align-items: center;
+}
+.marked-sum span {
+  margin-bottom: 4px;
 }
 .marked-sum .market-icon,
 .trade-for .market-icon {

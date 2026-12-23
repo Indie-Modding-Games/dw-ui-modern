@@ -5,55 +5,55 @@
   height: 416px;
 }
 .set-row {
-  left: 12.3px;
+  left: 13.3px;
   width: 288px;
   height: 60px;
 }
 .set-row.at-0 {
-  top: 11px;
+  top: 12px;
 }
 .set-row.at-1 {
-  top: 76.3px;
+  top: 77.3px;
 }
 .set-row.at-2 {
-  top: 141.7px;
+  top: 142.7px;
 }
 .set-row.at-3 {
-  top: 207px;
+  top: 208px;
 }
 .set-row.at-4 {
-  top: 272.3px;
+  top: 273.3px;
 }
 .set-row.at-5 {
-  top: 337.7px;
+  top: 338.7px;
 }
 .set-sign {
   position: absolute;
-  left: 7px;
-  top: 8.3px;
+  left: 8px;
+  top: 9.3px;
   width: 38.7px;
   height: 38.7px;
 }
 .set-name {
   position: absolute;
-  left: 55px;
-  top: 4.3px;
+  left: 56px;
+  top: 5.3px;
 }
 .set-bar {
-  left: 55px;
-  top: 33.7px;
+  left: 56px;
+  top: 34.7px;
   width: 100px;
   height: 14.7px;
 }
 .set-count {
   position: absolute;
-  left: 163px;
-  top: 29.7px;
+  left: 164px;
+  top: 30.7px;
 }
 .set-back {
   position: absolute;
-  left: 243px;
-  top: 5px;
+  left: 244px;
+  top: 6px;
   width: 33px;
   height: 44.9px;
 }
@@ -69,8 +69,8 @@
 }
 .page-top {
   position: absolute;
-  left: 15px;
-  top: 8.3px;
+  left: 16px;
+  top: 9.3px;
   height: 26.7px;
   display: flex;
   align-items: center;
@@ -90,13 +90,13 @@
 }
 .page-count {
   position: absolute;
-  right: 15px;
-  top: 11px;
+  right: 16px;
+  top: 12px;
 }
 .page-none {
   position: absolute;
-  left: 15px;
-  top: 59px;
+  left: 16px;
+  top: 60px;
 }
 
 .album-goal {
@@ -107,34 +107,34 @@
 }
 .goal-title {
   position: absolute;
-  left: 17.7px;
-  top: 9.7px;
+  left: 18.7px;
+  top: 10.7px;
 }
 .goal-steps {
   position: absolute;
-  left: 252.3px;
-  top: 11px;
+  left: 253.3px;
+  top: 12px;
 }
 .goal-note {
   position: absolute;
-  right: 140.3px;
-  top: 11px;
+  right: 141.3px;
+  top: 12px;
 }
 .goal-share {
-  left: 29.7px;
-  top: 63px;
+  left: 30.7px;
+  top: 64px;
   width: 1060px;
   height: 18.7px;
 }
 .goal-owned {
   position: absolute;
-  top: 39px;
+  top: 40px;
   width: 80px;
   text-align: center;
 }
 .goal-step {
   position: absolute;
-  top: 55px;
+  top: 56px;
   width: 440px;
   height: 73.3px;
   display: flex;
@@ -155,8 +155,8 @@
 }
 .goal-trophy {
   position: absolute;
-  right: 12.3px;
-  top: 1.7px;
+  right: 13.3px;
+  top: 2.7px;
   width: 109.3px;
   height: 133.3px;
 }

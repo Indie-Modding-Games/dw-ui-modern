@@ -9,8 +9,8 @@
   height: 378.7px;
 }
 .facts-kind {
-  height: 28px;
-  margin: 5px 0 8px 0;
+  height: 26px;
+  margin: 7px 0 8px 0;
   border-bottom: 1px solid #243042;
 }
 .fact-row {
@@ -26,33 +26,40 @@
 .fact-name {
   flex-grow: 1;
 }
+.attack .fact-name {
+  padding-top: 6px;
+}
 .facts-cross {
   position: absolute;
-  left: 19px;
-  right: 19px;
-  top: 192.3px;
+  left: 20px;
+  right: 20px;
+  top: 194.3px;
   white-space: normal;
 }
 .facts-text {
   position: absolute;
-  left: 19px;
-  right: 19px;
-  top: 225.7px;
+  left: 20px;
+  right: 20px;
+  top: 227px;
   white-space: normal;
 }
 .facts-text.wordy {
-  top: 81.7px;
+  top: 82.7px;
 }
 .facts-owned {
   position: absolute;
-  left: 19px;
-  right: 19px;
-  top: 332.3px;
-  padding-top: 8px;
+  left: 20px;
+  right: 20px;
+  top: 333.3px;
+  padding-top: 7px;
   border-top: 1px solid #243042;
 }
+.facts-owned .fact-row {
+  height: 37.3px;
+  padding-bottom: 2px;
+}
 .card-facts.brief .facts-owned {
-  top: 240.3px;
+  top: 241.3px;
 }
 
 .whole-back {
@@ -94,20 +101,20 @@
 }
 .whole-prize {
   position: absolute;
-  top: 15px;
+  top: 16px;
   display: flex;
 }
 .whole-prize.of-back {
-  left: 20.3px;
+  left: 21.3px;
 }
 .whole-prize.of-table {
-  left: 245.7px;
+  left: 246.7px;
 }
 .whole-prize.of-title {
-  left: 505.7px;
+  left: 506.7px;
 }
 .whole-prize.of-trophy {
-  left: 832.3px;
+  left: 833.3px;
 }
 .prize-art {
   width: 86.7px;
