@@ -103,7 +103,7 @@
 .duel-values {
   position: absolute;
   left: 0.3em;
-  bottom: 0.46em;
+  bottom: 0.25em;
   width: 4.9em;
   height: 1.2em;
   display: flex;
@@ -130,6 +130,7 @@
   white-space: nowrap;
 }
 .duel-word {
+  margin-top: 0.8em;
   font-size: 0.5em;
   color: #6b6350;
 }
