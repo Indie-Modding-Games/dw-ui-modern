@@ -23,7 +23,7 @@ export function FishingBait() {
       count={count}
       startsOnLeave={count === 0}
       leave="fishing.bait.none"
-      onChoose={(bait) => send("choose_bait", `${bait}`)}
+      onChoose={(bait) => send("choose_bait", bait)}
       onLeave={() => send("no_bait", true)}
       labelOf={(bait) => <Bait name={names.text(`${bait}`)} count={counts.number(`${bait}`)} />}
     />

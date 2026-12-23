@@ -1832,9 +1832,9 @@ declare module "@adoriona/orion-host" {
     "command.egg_box_choose": { args: { value: number | null }; result: boolean };
     "command.egg_box_closed": { args: { value: number | null }; result: boolean };
     "command.collections_enter_cup": { args: { value: string | null }; result: boolean };
-    "command.choose_destination": { args: { value: string | null }; result: boolean };
+    "command.choose_destination": { args: { value: number | null }; result: boolean };
     "command.stay_here": { args: { value: boolean | null }; result: boolean };
-    "command.choose_bait": { args: { value: string | null }; result: boolean };
+    "command.choose_bait": { args: { value: number | null }; result: boolean };
     "command.no_bait": { args: { value: boolean | null }; result: boolean };
     "command.world_map_go_to": { args: { value: number | null }; result: boolean };
     "command.world_map_action": { args: { value: string | null }; result: boolean };

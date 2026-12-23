@@ -38,8 +38,9 @@ std::string typeName(std::uint8_t kind) {
   }
 }
 
-// Commands whose value the contract calls text and the game only takes as a number.
-constexpr std::array<std::string_view, 1> NumberCommands{"choose_slot"};
+// Commands whose value the contract calls text or anything, and the game only takes as a number.
+constexpr std::array<std::string_view, 3> NumberCommands{"choose_slot", "choose_bait",
+                                                         "choose_destination"};
 
 std::string sentType(const Entry& entry) {
   return std::ranges::contains(NumberCommands, entry.name()) ? "number"

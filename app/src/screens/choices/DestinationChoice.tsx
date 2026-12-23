@@ -37,7 +37,7 @@ export function DestinationChoice() {
       start={story}
       startsOnLeave
       leave="exploration.stay"
-      onChoose={(place) => send("choose_destination", `${place}`)}
+      onChoose={(place) => send("choose_destination", place)}
       onLeave={() => send("stay_here", true)}
       labelOf={(place) => {
         const name = names[place] ?? "";
