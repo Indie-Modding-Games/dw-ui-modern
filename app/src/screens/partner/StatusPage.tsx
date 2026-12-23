@@ -46,8 +46,8 @@ function useEvolutionText(): string {
 function Condition({ extras }: { extras: boolean }) {
   const meters = usePlaces("partner.meter.<n>.<id>");
   const lifetime = useSetting("partner.lifetime_hours") ?? 0;
-  const short =
-    useSetting("evolution_timer_info") !== false && useSetting("partner.life_short") === true;
+  const told = useSetting("evolution_timer_info") !== false;
+  const short = useSetting("partner.life_short") === true && told;
   const lifetimeText = useText("partner_menu.hours.value", { hours: lifetime });
   const evolutionText = useEvolutionText();
   return (

@@ -45,7 +45,8 @@ function useTrade(open: boolean) {
   const bag = useBag(useSetting("coop_trade.bag_count") ?? 0);
   const own = useOffer("own", useSetting("coop_trade.own_count") ?? 0);
   const ready = useSetting("coop_trade.own_confirmed") === true;
-  const canConfirm = ready || useSetting("coop_trade.can_confirm") === true;
+  const complete = useSetting("coop_trade.can_confirm") === true;
+  const canConfirm = ready || complete;
   const cursors = {
     bag: useCursor(bag.length, BAG_ROWS),
     own: useCursor(own.length, OFFER_ROWS),

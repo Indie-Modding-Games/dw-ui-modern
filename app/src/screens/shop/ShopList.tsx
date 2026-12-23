@@ -48,7 +48,8 @@ function Good({ goods, row, focus, onChoose }: GoodProps) {
     owned: goods.owned.number(at),
   });
   const [name = "", after] = marked.split(PRICE);
-  const liked = goods.favorite.on(at) && useSetting("favorite_food") !== false;
+  const marks = useSetting("favorite_food") !== false;
+  const liked = marks && goods.favorite.on(at);
   return (
     <Entry id="good" look={liked ? "favorite" : ""} focus={focus} onChoose={onChoose}>
       <span className="entry-text">{name.trimEnd()}</span>

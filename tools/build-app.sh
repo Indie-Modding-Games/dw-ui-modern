@@ -20,6 +20,9 @@ ln -sfn ../build/node app/node_modules
 cp "$ORION_DIR/packages/fonts/NotoSans-Regular.ttf" build/fonts/noto_sans.ttf
 cp "$ORION_DIR/packages/fonts/NotoSans-Bold.ttf" build/fonts/noto_sans_bold.ttf
 
+# A hook called only sometimes breaks the whole UI the moment its condition changes.
+"$ORION_DIR/node_modules/.bin/oxlint" -A all -D react/rules-of-hooks --react-plugin app/src
+
 cd app
 # The build writes src/host.d.ts, which the check of the types reads.
 node node_modules/vite/bin/vite.js build --configLoader native

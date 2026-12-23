@@ -160,7 +160,8 @@ function Match() {
 /** The game of the stones: its score, who throws, and its cup. */
 export function CurlingHud() {
   const cup = useSetting("curling_cup.shown") === true;
-  const standings = cup && useSetting("curling_cup.standings") === true;
+  const counted = useSetting("curling_cup.standings") === true;
+  const standings = cup && counted;
   return (
     <>
       {!standings && <Match />}

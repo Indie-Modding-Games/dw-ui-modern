@@ -35,7 +35,8 @@ export function PartnerMenu() {
   const rows = useRows(first, bag.box === null && !techniques.editing);
   const { focused, focus } = rows;
   const shown = useRef(page);
-  usePortrait(page === "status" && !useCovered());
+  const covered = useCovered();
+  usePortrait(page === "status" && !covered);
 
   useEffect(() => {
     if (shown.current === page) return;

@@ -26,6 +26,7 @@ function CupRow({ cup, at, onPick }: { cup: Cup; at: boolean; onPick: () => void
 
 /** `counter`: opened from the arena, where confirm enters a cup of a pack. */
 export function CupsPage({ cups, counter }: { cups: Cup[]; counter: boolean }) {
+  const noCups = useText("collections.no_cups");
   const filter = useSetting("collections.cups.filter") ?? CUP_FILTERS[0];
   const notices = useSetting("collections.notice_count") ?? 0;
   const [heard, setHeard] = useState(notices);
@@ -63,7 +64,7 @@ export function CupsPage({ cups, counter }: { cups: Cup[]; counter: boolean }) {
             onPick={() => cursor.pick(cursor.top + row)}
           />
         ))}
-        {cups.length === 0 && <span className="cup-empty">{useText("collections.no_cups")}</span>}
+        {cups.length === 0 && <span className="cup-empty">{noCups}</span>}
       </div>
       {cup && <CupCard cup={cup} heard={heard === notices} />}
     </div>
