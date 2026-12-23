@@ -26,4 +26,7 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
 12. **Degradados.** *Mientras tanto:* una barra se hace con tiras finas, cada una con su opacidad.
 13. **La caja de un elemento**, leída después de colocarlo. Lo que flota sobre un combate esquiva los paneles. *Mientras
     tanto:* los tamaños de esos paneles son constantes.
-14. **Un tinte para una imagen.** *Mientras tanto:* las flechas pequeñas son una imagen por color.
+14. **Un tinte para una imagen.** *Mientras tanto:* las flechas pequeñas son una imagen por color y una medalla conserva
+    el suyo en cada nivel.
+15. **`image-rendering: pixelated`.** Las imágenes pequeñas del juego se dibujan al triple de su tamaño. *Mientras tanto:*
+    se ven algo suaves.

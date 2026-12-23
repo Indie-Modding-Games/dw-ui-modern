@@ -4,6 +4,7 @@ import { type ComponentType, useEffect } from "react";
 import { Active } from "./contract/active";
 import type { ScreenName } from "./contract/names";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
+import { CareAchievements } from "./screens/care/CareAchievements";
 import { CareHud } from "./screens/care/CareHud";
 import { CareMenu } from "./screens/care/CareMenu";
 import { Hud } from "./screens/hud/Hud";
@@ -22,6 +23,7 @@ import { TradeMenu } from "./screens/counters/TradeMenu";
 import { TournamentBracket } from "./screens/arena/TournamentBracket";
 import { TournamentMatch } from "./screens/arena/TournamentMatch";
 import { TournamentSchedule } from "./screens/arena/TournamentSchedule";
+import { Collections } from "./screens/collections/Collections";
 import { CurlingHud } from "./screens/curling/CurlingHud";
 import { GymSlots } from "./screens/gym/GymSlots";
 import { GymStats } from "./screens/gym/GymStats";
@@ -100,6 +102,8 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["new_game_randomizer", Randomizer],
   ["partner_menu", PartnerMenu],
   ["pause_menu", PauseMenu],
+  ["collections", Collections],
+  ["care_achievements", CareAchievements],
   ["dialog", Dialog],
   ["care_hud", CareHud],
   ["ui_notice", UiNotice],

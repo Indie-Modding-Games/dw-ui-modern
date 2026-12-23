@@ -1,0 +1,104 @@
+.collection-head {
+  display: flex;
+  align-items: center;
+  height: 57px;
+  padding: 0 12px 10px 12px;
+}
+.collection-tab {
+  font-weight: bold;
+  height: 43px;
+  flex-shrink: 0;
+  margin-right: 18px;
+  padding: 0 10px;
+  border-bottom: 3px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  font-size: 30px;
+  line-height: 42px;
+  color: #c9d3de;
+  opacity: 0.55;
+}
+.collection-tab.selected {
+  border-bottom-color: #f2a93b;
+  opacity: 1;
+}
+.collection-count {
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 20px;
+  color: #e9eef5;
+  opacity: 0.8;
+}
+.collection-head.small .collection-tab {
+  margin-right: 6px;
+  padding: 0 8px;
+  font-size: 22px;
+}
+.collection-head.small .collection-count {
+  font-size: 18px;
+}
+
+.collection-page {
+  display: flex;
+  height: 420px;
+}
+.collection-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 20px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #ffffff0a;
+}
+.card-art {
+  position: relative;
+  height: 96px;
+  flex-shrink: 0;
+}
+.card-name {
+  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 26px;
+  line-height: 31px;
+}
+.card-tag {
+  margin-bottom: 8px;
+  font-size: 20px;
+  line-height: 24px;
+  color: #f2a93b;
+}
+.card-tag.dimmed {
+  color: #8a94a3;
+}
+.card-line {
+  margin-bottom: 4px;
+  font-size: 20px;
+  line-height: 24px;
+}
+.card-origin {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 20px;
+  opacity: 0.6;
+}
+
+.card-art .ribbon {
+  left: 120px;
+}
+.ribbon {
+  position: relative;
+  flex-shrink: 0;
+}
+.ribbon-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.collection-page .fill,
+.care-summary .fill {
+  background-color: #f2a93b;
+}

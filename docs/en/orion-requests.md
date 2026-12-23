@@ -24,4 +24,7 @@ needs to know about a game engine. No screen waits for any of them.
 12. **Gradients.** *Meanwhile:* a bar is made of thin strips with their own opacity.
 13. **The box of an element**, read after the layout. What floats over a fight keeps clear of the panels. *Meanwhile:* the
     sizes of those panels are constants.
-14. **A tint for a picture.** *Meanwhile:* the small arrows are a picture per colour.
+14. **A tint for a picture.** *Meanwhile:* the small arrows are a picture per colour, and a medal keeps its own at every
+    tier.
+15. **`image-rendering: pixelated`.** The game's small pictures are drawn at three times their size. *Meanwhile:* they are
+    a little soft.

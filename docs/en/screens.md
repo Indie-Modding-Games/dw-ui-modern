@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-51 of 68 are done.
+53 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -34,8 +34,8 @@ nothing yet and says so once in the log.
 | `new_game_rules` | A new game: its rules | done |
 | `new_game_randomizer` | A new game: what is shuffled | done |
 | `world_map` | The map of the world | next |
-| `collections` | The chart, medals and cards | next |
-| `care_achievements` | The carer's achievements | next |
+| `collections` | The chart, medals and cards | done |
+| `care_achievements` | The carer's achievements | done |
 | `item_keeper` | The bank of items | done |
 | `fishing_hud` | The line while fishing | done |
 | `fishing_bait` | Choosing the bait | done |

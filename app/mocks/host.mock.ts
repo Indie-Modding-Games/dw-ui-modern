@@ -27,6 +27,10 @@ const KEYS: Readonly<Record<string, string>> = {
   battle_slot_4: "4",
   tab_previous: "Q",
   tab_next: "E",
+  move_up: "W",
+  move_down: "S",
+  move_left: "A",
+  move_right: "D",
 };
 /** The keys the preview gives no action of Orion, and those that are a menu step as well. */
 const STEPS: Readonly<Record<string, string>> = {
@@ -56,16 +60,22 @@ function look() {
 const setOpen = (host: MockHost, screen: string, open: boolean, modal = true) =>
   host.set(`screen.${screen}` as never, { open, modal, args: {} } as never);
 
-async function image({ reference }: { reference: string }) {
-  const file = reference
-    .replace(/\.png$/, "")
-    .replace(GREYED, "@grey")
-    .replace(RECOLOURED, "@$1");
+async function pictureAt(file: string) {
   const src = `${PICTURES}${file}.png`;
   const found = await fetch(src);
-  if (!found.ok) return { src: "", width: 0, height: 0 };
+  if (!found.ok) return null;
   const { width, height } = await createImageBitmap(await found.blob());
   return { src, width, height };
+}
+
+/** Grey pictures are made for the recoloured ones only; the others show in their colours. */
+async function image({ reference }: { reference: string }) {
+  const plain = reference
+    .replace(/\.png$/, "")
+    .replace(GREYED, "")
+    .replace(RECOLOURED, "@$1");
+  const grey = GREYED.test(reference) ? await pictureAt(`${plain}@grey`) : null;
+  return grey ?? (await pictureAt(plain)) ?? { src: "", width: 0, height: 0 };
 }
 
 /** As the game fills a text; its plurals here are the English ones only. */

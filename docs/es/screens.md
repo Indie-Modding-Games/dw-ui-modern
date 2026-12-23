@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 51 de 68.
+Van 53 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -34,8 +34,8 @@ Van 51 de 68.
 | `new_game_rules` | Partida nueva: las reglas | hecha |
 | `new_game_randomizer` | Partida nueva: lo que se baraja | hecha |
 | `world_map` | El mapa del mundo | siguiente |
-| `collections` | La tabla, las medallas y las cartas | siguiente |
-| `care_achievements` | Los logros del cuidador | siguiente |
+| `collections` | La tabla, las medallas y las cartas | hecha |
+| `care_achievements` | Los logros del cuidador | hecha |
 | `item_keeper` | El banco de objetos | hecha |
 | `fishing_hud` | La línea al pescar | hecha |
 | `fishing_bait` | Elegir la carnada | hecha |

@@ -17,6 +17,13 @@ export const MODULES = text.modules as unknown as Record<string, Module>;
 
 const NOTHING: Readonly<Record<string, unknown>> = { number: 0, string: "", boolean: false };
 
+/** The host gives a record that may be missing as a list of at most one. */
+function itemsOf(value: unknown): readonly unknown[] {
+  if (Array.isArray(value)) return value;
+  const record = typeof value === "object" && value !== null && Object.keys(value).length > 0;
+  return record ? [value] : [];
+}
+
 /** A value the schema takes: what the recording lacks is empty, and what the schema lacks is left out. */
 export function conform(type: Type, value: unknown): unknown {
   if (typeof type === "string") {
@@ -27,7 +34,7 @@ export function conform(type: Type, value: unknown): unknown {
     return type === plain ? NOTHING[plain] : null;
   }
   if (Array.isArray(type)) {
-    return Array.isArray(value) ? value.map((item) => conform(type[0] as Type, item)) : [];
+    return itemsOf(value).map((item) => conform(type[0] as Type, item));
   }
   const given = (value ?? {}) as Record<string, unknown>;
   return Object.fromEntries(

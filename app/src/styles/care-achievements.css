@@ -1,0 +1,97 @@
+.panel.care-achievements {
+  width: 902px;
+}
+.care-summary {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+.care-summary .bar {
+  border-radius: 4px;
+  background-color: #1a2330;
+}
+.care-level {
+  font-weight: bold;
+  margin-right: 12px;
+  color: #e9eef5;
+}
+.care-score {
+  margin-right: 16px;
+  color: #9aa8ba;
+  opacity: 0.8;
+}
+.care-next {
+  margin-left: 16px;
+  font-size: 14px;
+  color: #9aa8ba;
+}
+
+.care-page {
+  height: 372px;
+}
+.care-page .collection-card {
+  margin-right: 12px;
+}
+.care-list {
+  width: 470px;
+  display: flex;
+  flex-direction: column;
+}
+.care-row {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 22px;
+  color: #e9eef5;
+}
+.care-row.at {
+  background-color: #f2a93b33;
+}
+.care-ribbon {
+  width: 20px;
+  margin-right: 12px;
+}
+.faint .ribbon {
+  opacity: 0.25;
+}
+.care-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.care-row.locked .care-name {
+  color: #5d6a7c;
+}
+.care-brief {
+  margin-left: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #9aa8ba;
+}
+.care-row.held .care-brief {
+  color: #f2a93b;
+}
+.bar.row-progress {
+  width: 72px;
+  height: 6px;
+  flex: none;
+  margin-left: 10px;
+  background-color: #1a2330;
+}
+.bar.card-progress {
+  flex: none;
+  margin-bottom: 4px;
+  background-color: #1a2330;
+}
+.care-art .ribbon {
+  left: 140px;
+  top: 6px;
+}
+.care-none {
+  padding: 12px;
+  opacity: 0.7;
+}

@@ -1,0 +1,163 @@
+.panel.collections {
+  width: 862px;
+}
+
+.medal-grid {
+  width: 443px;
+  height: 400px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+.medal-cell {
+  position: relative;
+  width: 66px;
+  height: 90px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background-color: #ffffff0d;
+}
+.medal-cell.at {
+  margin: 0 -4px -4px 0;
+  width: 70px;
+  height: 94px;
+  border: 2px solid #f2a93b;
+  background-color: #f2a93b40;
+}
+.medal-picture {
+  position: absolute;
+  left: 3px;
+  top: 12px;
+}
+.medal-picture.locked {
+  opacity: 0.25;
+}
+.added-mark {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  background-color: #d8b44a;
+}
+
+.card-art .medal-picture {
+  left: 110px;
+  top: 0;
+}
+.card-art.turning {
+  overflow: hidden;
+  height: 132px;
+}
+.medal-figure {
+  position: absolute;
+  left: -642px;
+  top: -219px;
+  width: 960px;
+  height: 720px;
+}
+.medal-goals {
+  margin-top: 4px;
+}
+.medal-goal {
+  height: 34px;
+  font-size: 18px;
+  line-height: 22px;
+}
+.goal-line {
+  display: flex;
+  align-items: center;
+}
+.goal-mark {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border: 2px solid #8a94a3;
+  border-radius: 3px;
+}
+.medal-goal.done .goal-mark {
+  border-color: #f2a93b;
+  background-color: #f2a93b;
+}
+.goal-count {
+  margin-left: auto;
+  color: #8a94a3;
+}
+.medal-goal.done .goal-count {
+  color: #f2a93b;
+}
+.goal-bar {
+  height: 6px;
+  margin-top: 2px;
+  background-color: #ffffff1a;
+}
+
+.cup-list {
+  width: 443px;
+  display: flex;
+  flex-direction: column;
+}
+.cup-filter {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  font-size: 20px;
+}
+.cup-filter .key {
+  min-width: 36px;
+  margin-right: 0;
+}
+.filter-name {
+  margin: 0 12px;
+  color: #f2a93b;
+}
+.cups-row {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 21px;
+  color: #c9d3de;
+}
+.cups-row.at {
+  background-color: #f2a93b33;
+}
+.won-star {
+  width: 22px;
+  color: #d8b44a;
+}
+.cups-name {
+  flex: 1;
+}
+.cups-row.added .cups-name {
+  color: #e8d79a;
+}
+.cups-rank {
+  margin-left: 10px;
+  font-size: 17px;
+  opacity: 0.8;
+}
+.cups-rank.day {
+  color: #7fd08a;
+}
+.cup-empty {
+  padding: 12px;
+  opacity: 0.7;
+}
+.cup-banner {
+  width: 300px;
+  height: 75px;
+  margin-bottom: 8px;
+}
+.card-tag.admits {
+  margin-top: 4px;
+}
+.cup-notice {
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 24px;
+  color: #ff8a7a;
+}

@@ -1,0 +1,53 @@
+import { useHostState } from "@adoriona/orion-react";
+import { useState } from "react";
+import { closeScreen, useStep } from "../../contract/game";
+import { CollectionHead, tabAfter } from "../../parts/Collection";
+import { Prompt, Prompts } from "../../parts/Prompt";
+import { CupsPage } from "./CupsPage";
+import { useCups } from "./cups";
+import { MedalsPage } from "./MedalsPage";
+import { useMedals } from "./medals";
+import "../../styles/collections.css";
+
+const TABS = [
+  { name: "medals", text: "collections.medals" },
+  { name: "cups", text: "collections.cups" },
+] as const;
+type Page = (typeof TABS)[number]["name"];
+
+/** The medals and the cups, those of the packs too. */
+export function Collections() {
+  const args = useHostState("screen.collections")?.args;
+  const counter = args?.counter === true;
+  const [page, setPage] = useState<Page>(args?.page === "cups" ? "cups" : "medals");
+  const medals = useMedals();
+  const cups = useCups();
+  const has = page === "medals" ? medals.map(({ held }) => held) : cups.map(({ won }) => won);
+
+  useStep((step) => {
+    if (step === "cancel" || step === "menu") closeScreen("collections");
+  });
+
+  return (
+    <div className="scrim">
+      <div className="panel collections">
+        <CollectionHead
+          tabs={TABS}
+          tab={page}
+          onPick={setPage}
+          count={`${has.filter(Boolean).length} / ${has.length}`}
+        />
+        {page === "medals" ? (
+          <MedalsPage medals={medals} />
+        ) : (
+          <CupsPage cups={cups} counter={counter} />
+        )}
+        <Prompts>
+          {counter && page === "cups" && <Prompt action="confirm" text="collections.enter" />}
+          <Prompt action="tab_next" text={tabAfter(TABS, page).text} />
+          <Prompt action="cancel" text="common.back" />
+        </Prompts>
+      </div>
+    </div>
+  );
+}
