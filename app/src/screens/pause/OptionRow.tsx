@@ -7,19 +7,13 @@ import type { Rows } from "../../parts/use-rows";
 import { change, type Option, STYLE_ROW } from "./options";
 import { useOptionValue } from "./use-option-value";
 import type { ValueColumn } from "./use-value-column";
+import { useValueText } from "./use-value-text";
 
 interface OptionRowProps {
   option: Option;
   locked: boolean;
   rows: Rows;
   column: ValueColumn;
-}
-
-function useValueText(option: Option, value: string): string {
-  const { key, values } = option.textOf(value);
-  const text = useText(key, values);
-  if (option.kind === "range") return value;
-  return key === "" ? String(values?.name ?? value) : text;
 }
 
 /** The space the widest value of the column takes. */

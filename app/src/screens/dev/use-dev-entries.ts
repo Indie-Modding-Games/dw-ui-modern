@@ -1,7 +1,8 @@
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { usePages, type Pages } from "../../parts/use-pages";
-import { type DevEntry, type DevPage, ENTRIES, isList, LIST_LINES } from "./dev-pages";
+import { useDeveloperOptions } from "../pause/use-developer-options";
+import { type DevEntry, type DevPage, ENTRIES, isList, isPaged, LIST_LINES } from "./dev-pages";
 
 const PAGE_SIZE = 8;
 
@@ -24,6 +25,19 @@ function useListed(page: DevPage, amount: number): { pages: Pages; entries: DevE
   return { pages, entries };
 }
 
+/** The options the options page leaves out and, last, the entry that puts them all back. */
+function useOptionEntries(): { pages: Pages; entries: DevEntry[] } {
+  const options = useDeveloperOptions();
+  const pages = usePages(options.length + 1, PAGE_SIZE);
+  const entries = pages.items.map((item): DevEntry => {
+    const option = options[item];
+    return option
+      ? { label: { option }, action: { change: option } }
+      : { label: { key: "pause_menu.options_reset" }, action: { reset: options } };
+  });
+  return { pages, entries };
+}
+
 /** The entries of a page of the developer's menu, fixed or read from the game. */
 export function useDevEntries(page: DevPage, amount: number) {
   const switches = {
@@ -31,7 +45,8 @@ export function useDevEntries(page: DevPage, amount: number) {
     free_exploration: useSetting("free_exploration") === true,
   };
   const listed = useListed(page, amount);
-  if (isList(page)) return { ...listed, switches };
+  const options = useOptionEntries();
+  if (isPaged(page)) return { ...(isList(page) ? listed : options), switches };
   const entries = ENTRIES[page].map((entry): DevEntry => {
     const { label, action } = entry;
     return "toggle" in action

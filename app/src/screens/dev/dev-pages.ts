@@ -1,4 +1,5 @@
 import type { SendName } from "../../contract/names";
+import type { Option } from "../pause/options";
 
 export interface DevLabel {
   /** The key of the text, or the text itself when it has none. */
@@ -10,11 +11,15 @@ export interface DevLabel {
   /** The text around the name of one of several with the same name. */
   form?: string;
   number?: number;
+  /** The option it names, with its value. */
+  option?: Option;
 }
 
 export type DevAction =
   | { page: DevPage }
   | { toggle: "dev_tools" | "free_exploration" }
+  | { change: Option }
+  | { reset: readonly Option[] }
   | { leave: SendName }
   | { run: readonly string[]; done?: string };
 
@@ -24,7 +29,9 @@ export interface DevEntry {
 }
 
 export type DevList = "items" | "species" | "maps";
-export type DevPage = "main" | "settings" | "money" | "clock" | "stats" | "care" | DevList;
+/** The pages whose entries the game lists, as many pages long as they need. */
+export type DevPaged = DevList | "options";
+export type DevPage = "main" | "settings" | "money" | "clock" | "stats" | "care" | DevPaged;
 
 const PARTNER_STATS = ["offense", "defense", "speed", "brains"];
 const MONEY = [1000, 10000, 99999];
@@ -46,6 +53,7 @@ const statLines = (value: number, life: number) => [
 export const TITLES: Record<DevPage, string> = {
   main: "dev_menu.title",
   settings: "dev_menu.settings",
+  options: "dev_menu.options",
   money: "dev_menu.money",
   clock: "dev_menu.clock",
   stats: "dev_menu.stats",
@@ -55,7 +63,7 @@ export const TITLES: Record<DevPage, string> = {
   maps: "dev_menu.warp",
 };
 
-export const ENTRIES: Record<Exclude<DevPage, DevList>, readonly DevEntry[]> = {
+export const ENTRIES: Record<Exclude<DevPage, DevPaged>, readonly DevEntry[]> = {
   main: [
     opens("dev_menu.settings", "settings"),
     opens("dev_menu.items", "items"),
@@ -74,6 +82,7 @@ export const ENTRIES: Record<Exclude<DevPage, DevList>, readonly DevEntry[]> = {
   settings: [
     { label: { key: "dev_menu.dev_tools" }, action: { toggle: "dev_tools" } },
     { label: { key: "dev_menu.exploration" }, action: { toggle: "free_exploration" } },
+    opens("dev_menu.options", "options"),
   ],
   money: MONEY.map((bits) => ({
     label: { key: "dev_menu.money_set", values: { bits } },
@@ -105,3 +114,7 @@ export const LIST_LINES: Record<DevList, (id: string, amount: number) => string>
 };
 
 export const isList = (page: DevPage): page is DevList => page in LIST_LINES;
+export const isPaged = (page: DevPage): page is DevPaged => isList(page) || page === "options";
+
+/** The page that going back shows, for those that the first one does not open. */
+export const PARENTS: Partial<Record<DevPage, DevPage>> = { options: "settings" };
