@@ -18,6 +18,8 @@
   white-space: nowrap;
 }
 .deck-count {
+  position: relative;
+  top: 3px;
   margin-left: 16px;
   color: #b9c6da;
   font-size: 17px;
@@ -160,7 +162,6 @@
 }
 .detail-text {
   width: 459px;
-  min-height: 22px;
   margin: 292px 24px 24px 24px;
   font-size: 16px;
   line-height: 22px;
