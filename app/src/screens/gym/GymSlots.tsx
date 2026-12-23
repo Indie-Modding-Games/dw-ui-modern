@@ -79,7 +79,7 @@ export function GymSlots() {
   };
   return (
     <>
-      {state === OPENING && <GrowingBox {...box} look="slots" />}
+      {state === OPENING && <GrowingBox {...box} look="reels" />}
       {state === OPEN && <Machine />}
     </>
   );

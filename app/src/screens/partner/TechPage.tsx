@@ -49,7 +49,7 @@ function TechniqueLine({ technique, finisher }: { technique: Technique; finisher
 
 function TechniqueRow({ technique, finisher = false }: TechniqueRowProps) {
   return (
-    <div className={`tech-row ${finisher ? "finisher" : ""}`}>
+    <div className={`tech-row ${finisher ? "final-row" : ""}`}>
       {technique && <TechniqueLine technique={technique} finisher={finisher} />}
     </div>
   );

@@ -12,6 +12,9 @@
   border-radius: 4px;
   background-color: #1a2330;
 }
+.care-summary .fill {
+  background-color: #f2a93b;
+}
 .care-level {
   font-weight: bold;
   margin-right: 12px;

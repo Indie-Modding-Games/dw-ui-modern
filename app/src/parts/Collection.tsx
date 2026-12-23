@@ -67,7 +67,7 @@ export function CollectionCard(props: CollectionCardProps) {
   return (
     <div className="collection-card">
       {props.art}
-      <span className="card-name">{props.name}</span>
+      <span className="shown-name">{props.name}</span>
       <span className={`card-tag ${props.dimmed ? "dimmed" : ""}`}>{props.tag}</span>
       {props.lines.map((line, at) => (
         <span key={at} className="card-line">

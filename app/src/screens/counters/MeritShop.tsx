@@ -104,7 +104,6 @@ function Talk({ phase }: { phase: string }) {
     <SpeakerBox
       look="counter"
       speaker={answers ? player : speaker}
-      player={answers}
       text={useText(useSetting("merit_shop.line_key") ?? "", { shopvar })}
       chosen={answers ? chosen : undefined}
       waits={phase === "greeting"}

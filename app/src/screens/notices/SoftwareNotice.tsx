@@ -36,7 +36,7 @@ export function SoftwareNotice() {
     <div className="computer-notice software">
       <span className="computer-notice-title">{useText(`${texts}.title`)}</span>
       <span>{useText(`${texts}.body`)}</span>
-      <span className="faint">
+      <span className="notice-fix">
         {useText(mend, {
           gpu: values.text("gpu") || yourCard,
           adapter: values.text("adapter") || yourCard,

@@ -58,7 +58,7 @@
   height: 96px;
   flex-shrink: 0;
 }
-.card-name {
+.shown-name {
   font-weight: bold;
   margin-bottom: 6px;
   font-size: 26px;
@@ -98,7 +98,6 @@
   top: 0;
 }
 
-.collection-page .fill,
-.care-summary .fill {
+.collection-page .fill {
   background-color: #f2a93b;
 }
