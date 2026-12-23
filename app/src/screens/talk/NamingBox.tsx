@@ -1,0 +1,117 @@
+import { useHostState } from "@adoriona/orion-react";
+import { act } from "../../contract/game";
+import type { Answer } from "../../contract/names";
+import { type Places, usePlaces } from "../../contract/places";
+import { useQuery } from "../../contract/query";
+import { useText } from "../../contract/text";
+import { Key, Prompt, Prompts } from "../../parts/Prompt";
+import "../../styles/talk.css";
+
+type Naming = Answer<"naming.state">;
+
+const NOTHING = " ";
+/** The column the second alphabet starts at. */
+const HALF = 5;
+const upTo = (count: number) => Array.from({ length: count }, (_, index) => index);
+
+function Letters({ naming, cells }: { naming: Naming; cells: Places }) {
+  const { grid, cursor } = naming;
+  const chosen = (row: number, column: number) => row === cursor.row && column === cursor.column;
+  return (
+    <div className="letter-grid">
+      {upTo(grid.rows).map((row) => (
+        <div className="letter-row" key={row}>
+          {upTo(grid.columns).map((column) => (
+            <div
+              key={column}
+              className={`letter-cell ${column === HALF ? "second-half" : ""} ${
+                chosen(row, column) ? "selected" : ""
+              }`}
+            >
+              <span>{cells.text(`${row}.${column}`)}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Button({ id, naming }: { id: "back" | "ok"; naming: Naming }) {
+  const choose = () => act(id === "ok" ? "naming.accept" : "naming.erase");
+  const look = naming.cursor.button === id ? "selected" : "";
+  return (
+    <div className={`naming-button ${look}`} onClick={choose}>
+      <span>{useText(`naming.${id}`)}</span>
+    </div>
+  );
+}
+
+function PageHint({ page }: { page: Naming["page"] }) {
+  const name = useText(page.name_key);
+  return (
+    <div className="prompt">
+      <Key action="tab_previous" />
+      <span className="page-name">{name}</span>
+      <Key action="tab_next" />
+    </div>
+  );
+}
+
+function Hints({ naming }: { naming: Naming }) {
+  const gamepad = useHostState("host.device") === "gamepad";
+  return (
+    <Prompts>
+      {gamepad && <Prompt action="confirm" text="naming.write" />}
+      <Prompt action="cancel" text="naming.back" />
+      <Prompt action={gamepad ? "pause" : "menu"} text="common.accept" />
+      {gamepad && <Prompt action="extra" text="naming.clear" />}
+      {naming.page.count > 1 && <PageHint page={naming.page} />}
+    </Prompts>
+  );
+}
+
+/** The name so far, on the line that shows where the next letter goes. */
+function Name({ naming }: { naming: Naming }) {
+  const { letters, length } = naming;
+  const written = letters.reduce((end, letter, at) => (letter === "" ? end : at + 1), 0);
+  const current = Math.min(written, length - 1);
+  return (
+    <div className="name-box">
+      <div className="name-letters">
+        {upTo(length).map((at) => (
+          <div key={at} className={`name-letter ${at === current ? "current" : ""}`}>
+            <span>{letters[at] || NOTHING}</span>
+          </div>
+        ))}
+      </div>
+      <span className="typing">{useText("naming.typing")}</span>
+    </div>
+  );
+}
+
+/** The letters a name is written with. */
+export function NamingBox() {
+  const naming = useQuery("naming.state");
+  const cells = usePlaces("naming_box.cell.<n>.<n>");
+  const title = useText("naming.title");
+  const whose = useText(naming?.title_key ?? "");
+  if (!naming) return null;
+  return (
+    <>
+      <div className="panel naming">
+        <span className="title ruled">{title}</span>
+        <span className="whose">{whose}</span>
+        <div className="naming-letters">
+          <div className="naming-buttons">
+            <Button id="back" naming={naming} />
+            <Button id="ok" naming={naming} />
+          </div>
+          <Letters naming={naming} cells={cells} />
+        </div>
+        <Hints naming={naming} />
+      </div>
+      <Name naming={naming} />
+    </>
+  );
+}

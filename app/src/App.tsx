@@ -5,12 +5,18 @@ import { Active } from "./contract/active";
 import type { ScreenName } from "./contract/names";
 import { Hud } from "./screens/hud/Hud";
 import { PauseMenu } from "./screens/pause/PauseMenu";
+import { Dialog } from "./screens/questions/Dialog";
+import { NamingBox } from "./screens/talk/NamingBox";
+import { StoryBox } from "./screens/talk/StoryBox";
 import { TitleMenu } from "./screens/title/TitleMenu";
 
 const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["hud", Hud],
+  ["story_textbox", StoryBox],
+  ["naming_box", NamingBox],
   ["main_menu", TitleMenu],
   ["pause_menu", PauseMenu],
+  ["dialog", Dialog],
 ];
 
 function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {

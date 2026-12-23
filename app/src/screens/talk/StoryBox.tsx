@@ -1,0 +1,54 @@
+import type { Answer } from "../../contract/names";
+import { useQuery } from "../../contract/query";
+import { Key } from "../../parts/Prompt";
+import { PromptedText } from "../../parts/PromptedText";
+import "../../styles/talk.css";
+
+type Textbox = Answer<"story.textbox">;
+
+/** A letter's cell and the padding of a box the script sizes. */
+const COLUMN = 36;
+const ROW = 39;
+const PADDING = 30;
+const SMALLEST = 0.05;
+
+function sizeOf({ kind, size }: Textbox) {
+  if (kind !== "sized") return {};
+  const width = size.columns * COLUMN + PADDING;
+  const height = size.rows * ROW + PADDING;
+  return { width, height, marginLeft: -width / 2, marginTop: -height / 2 };
+}
+
+function Row({ row, chosen }: { row: Textbox["rows"][number]; chosen: boolean }) {
+  return (
+    <div className="story-row">
+      {chosen && <div className="choice-mark" />}
+      {row.runs.map(({ text, color }, at) => (
+        <PromptedText key={at} text={text} color={color} originalButtons />
+      ))}
+    </div>
+  );
+}
+
+/** What someone says, and the answers to choose from. */
+export function StoryBox() {
+  const box = useQuery("story.textbox");
+  const naming = useQuery("naming.is_open") === true;
+  if (!box || naming) return null;
+  const place = box.kind === "sized" ? "sized" : box.top ? "top" : "";
+  const opened = box.opening >= 1;
+  return (
+    <div
+      className={`story-box ${place}`}
+      style={{ ...sizeOf(box), transform: `scale(${Math.max(box.opening, SMALLEST)})` }}
+    >
+      {opened &&
+        box.rows.map((row, at) => <Row key={at} row={row} chosen={at === box.cursor_row} />)}
+      {box.prompt && (
+        <div className="story-prompt">
+          <Key action="confirm" />
+        </div>
+      )}
+    </div>
+  );
+}

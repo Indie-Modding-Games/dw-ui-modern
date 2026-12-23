@@ -1,0 +1,129 @@
+.story-box {
+  position: absolute;
+  left: 50%;
+  top: 486px;
+  width: 786px;
+  height: 177px;
+  margin-left: -390px;
+  padding: 6px 18px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  font-size: 33px;
+  line-height: 39px;
+  color: #d0d0d0;
+  background-color: #121922f2;
+}
+.story-box.top {
+  top: 126px;
+}
+.story-box.sized {
+  top: 50%;
+}
+.story-row {
+  display: flex;
+  align-items: center;
+  height: 39px;
+  white-space: pre;
+}
+.story-row .key {
+  font-size: 22px;
+  line-height: 30px;
+}
+.choice-mark {
+  width: 6px;
+  height: 27px;
+  margin-right: 12px;
+  border-radius: 3px;
+  background-color: #f0a73a;
+}
+.story-prompt {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+}
+.story-prompt .key {
+  height: 24px;
+  margin: 0;
+  padding: 0 6px;
+  border-color: #8a96a8;
+  color: #9aa8ba;
+  border-radius: 5px;
+  line-height: 22px;
+  background-color: #1a1f27c0;
+}
+
+.panel.naming {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 600px;
+  height: 428px;
+  margin-left: -300px;
+  background-color: #1a2330;
+}
+.whose {
+  height: 24px;
+  margin-bottom: 8px;
+}
+.naming-letters {
+  display: flex;
+  height: 252px;
+}
+.naming-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 90px;
+  margin: 60px 10px 0 0;
+}
+.naming-button {
+  height: 30px;
+  text-align: center;
+  line-height: 30px;
+}
+.naming-button.selected,
+.letter-cell.selected {
+  background-color: #ffffff40;
+}
+.letter-row {
+  display: flex;
+  height: 30px;
+}
+.letter-cell {
+  width: 40px;
+  text-align: center;
+  line-height: 30px;
+}
+.letter-cell.second-half {
+  margin-left: 24px;
+}
+.page-name {
+  margin-right: 6px;
+}
+.name-box {
+  position: absolute;
+  left: 50%;
+  top: 560px;
+  width: 600px;
+  margin-left: -300px;
+  padding: 7px 24px 12px;
+  background-color: #151b24f0;
+}
+.name-letters {
+  display: flex;
+  justify-content: flex-start;
+}
+.name-letter {
+  width: 28px;
+  height: 25px;
+  line-height: 22px;
+  border-bottom: 3px solid transparent;
+  text-align: center;
+}
+.name-letter.current {
+  border-bottom-color: #d0d0d0;
+}
+.typing {
+  margin-top: 6px;
+  font-size: 22px;
+}
