@@ -13,9 +13,11 @@ import type {
   SettingValue,
 } from "./names";
 
+const warn = (reason: unknown) => console.warn(String(reason));
+
 /** Tells the game something. What the host refuses is a mistake of the screen, so it goes to the log. */
 export function tell<Name extends CommandName>(name: Name, args: CommandArgs<Name>): void {
-  command(name, args).catch((reason: unknown) => console.warn(String(reason)));
+  command(name, args).catch(warn);
 }
 
 export function useSetting<Name extends SettingName>(name: Name): SettingValue<Name> | undefined {
@@ -27,7 +29,10 @@ export function send<Name extends SendName>(name: Name, value?: SendValue<Name>)
 }
 
 export function act(name: ActionName, ...args: Argument[]): void {
-  tell(`action.${name}` as CommandName, { args: JSON.stringify(args) } as never);
+  command(`action.${name}` as `action.${ActionName}`, { args: JSON.stringify(args) }).then(
+    ({ asked, reason }) => asked || console.warn(`${name}: ${reason}`),
+    warn,
+  );
 }
 
 export function cue(name: Cue): void {

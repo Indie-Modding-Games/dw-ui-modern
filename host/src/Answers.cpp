@@ -60,14 +60,18 @@ class Rows {
 public:
   Rows(const Contract& contract, std::span<const dwe_ui_field> rows) : contract_{&contract} {
     for (const dwe_ui_field& row : rows) {
-      rows_.emplace(dwe::ui_backend::keyBits(row.key), &row.value);
+      Index& index = row.value.kind == DWE_UI_V_TABLE ? tables_ : values_;
+      index.emplace(dwe::ui_backend::keyBits(row.key), &row.value);
     }
   }
 
-  [[nodiscard]] const dwe_ui_value* find(std::uint16_t field, const Places& at) const {
-    const auto found =
-        rows_.find(dwe::ui_backend::keyBits({.entry = field, .index = {at[0], at[1], at[2]}}));
-    return found == rows_.end() ? nullptr : found->second;
+  [[nodiscard]] const dwe_ui_value* value(std::uint16_t field, const Places& at) const {
+    return find(values_, field, at);
+  }
+
+  // The row of a record, or the one with how many items a list has.
+  [[nodiscard]] const dwe_ui_value* table(std::uint16_t field, const Places& at) const {
+    return find(tables_, field, at);
   }
 
   [[nodiscard]] Json record(std::uint16_t first, std::uint16_t count, const Places& at,
@@ -85,8 +89,7 @@ public:
   [[nodiscard]] static Json list(const dwe_ui_value* count, const Places& at, std::size_t depth,
                                  Item item) {
     Json::List items;
-    const std::uint32_t many =
-        count != nullptr && count->kind == DWE_UI_V_TABLE && depth < at.size() ? count->v.u : 0U;
+    const std::uint32_t many = count != nullptr && depth < at.size() ? count->v.u : 0U;
     items.reserve(many);
     for (std::uint32_t index = 0; index < many; ++index) {
       Places inner = at;
@@ -97,18 +100,26 @@ public:
   }
 
 private:
+  // A list and its first item have the same key, so the tables are kept apart.
+  using Index = std::unordered_map<std::uint64_t, const dwe_ui_value*>;
+
+  [[nodiscard]] static const dwe_ui_value* find(const Index& index, std::uint16_t field,
+                                                const Places& at) {
+    const auto found =
+        index.find(dwe::ui_backend::keyBits({.entry = field, .index = {at[0], at[1], at[2]}}));
+    return found == index.end() ? nullptr : found->second;
+  }
+
   [[nodiscard]] Json one(const dwe_ui_result_field& field, std::uint16_t place, const Places& at,
                          std::size_t depth) const {
-    const dwe_ui_value* row = find(place, at);
     const bool optional = (field.flags & DWE_UI_RESULT_OPTIONAL) != 0;
     if ((field.flags & DWE_UI_RESULT_LIST) != 0) {
-      return list(row, at, depth, [&](const Places& inner) {
+      return list(table(place, at), at, depth, [&](const Places& inner) {
         if (field.field_count > 0) {
           return record(field.first_field, field.field_count, inner, depth + 1);
         }
-        const dwe_ui_value* value = find(place, inner);
-        return value == nullptr ? emptyOf(field.value_kind)
-                                : jsonOf(field.value_kind, *value, true);
+        const dwe_ui_value* item = value(place, inner);
+        return item == nullptr ? emptyOf(field.value_kind) : jsonOf(field.value_kind, *item, true);
       });
     }
     if (field.field_count > 0) {
@@ -116,11 +127,12 @@ private:
         return record(field.first_field, field.field_count, at, depth);
       }
       Json::List found;
-      if (row != nullptr) {
+      if (table(place, at) != nullptr) {
         found.push_back(record(field.first_field, field.field_count, at, depth));
       }
       return Json{std::move(found)};
     }
+    const dwe_ui_value* row = value(place, at);
     if (row == nullptr) {
       return optional ? Json{} : emptyOf(field.value_kind);
     }
@@ -128,7 +140,8 @@ private:
   }
 
   const Contract* contract_;
-  std::unordered_map<std::uint64_t, const dwe_ui_value*> rows_;
+  Index tables_;
+  Index values_;
 };
 
 } // namespace
@@ -175,11 +188,11 @@ dwe_ui_value valueOf(const Json* json) {
 Json answerOf(const Contract& contract, const Entry& query, std::span<const dwe_ui_field> rows) {
   const Rows found{contract, rows};
   Json::List answers;
-  const dwe_ui_value* whole = found.find(0, {});
+  const dwe_ui_result* result = query.result;
+  const dwe_ui_value* whole = result == nullptr ? found.value(0, {}) : found.table(0, {});
   if (whole == nullptr) {
     return Json{std::move(answers)};
   }
-  const dwe_ui_result* result = query.result;
   if (result == nullptr) {
     answers.push_back(jsonOf(query.desc->value_kind, *whole, true));
   } else if ((result->flags & DWE_UI_RESULT_LIST) != 0) {
