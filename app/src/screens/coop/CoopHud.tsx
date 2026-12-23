@@ -5,6 +5,7 @@ import { useText, useTexts } from "../../contract/text";
 import { PromptedText } from "../../parts/PromptedText";
 import { useNameOr, usePlayerName } from "./player-name";
 import { stacked, type Tag } from "./tag-stack";
+import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/coop-hud.css";
 
 const OTHER_TAGS = ["2", "3"];
@@ -130,8 +131,10 @@ export function CoopHud() {
   return (
     <div className="coop-hud">
       <NameTags />
-      <PlayersAway />
-      {noticed && <CoopNotice />}
+      <SafeArea>
+        <PlayersAway />
+        {noticed && <CoopNotice />}
+      </SafeArea>
     </div>
   );
 }

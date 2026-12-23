@@ -1,6 +1,7 @@
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
+import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/computer-notices.css";
 
 const REASONS: readonly string[] = [
@@ -51,11 +52,13 @@ function StyleNotice() {
 
 function Notice({ title, body, fix }: { title: string; body: string; fix: string }) {
   return (
-    <div className="computer-notice software">
-      <span className="computer-notice-title">{title}</span>
-      <span>{body}</span>
-      <span className="notice-fix">{fix}</span>
-    </div>
+    <SafeArea>
+      <div className="computer-notice software">
+        <span className="computer-notice-title">{title}</span>
+        <span>{body}</span>
+        <span className="notice-fix">{fix}</span>
+      </div>
+    </SafeArea>
   );
 }
 

@@ -1,3 +1,4 @@
+#include <array>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -149,6 +150,46 @@ TEST_CASE("a danger mark comes and goes with the game's") {
   on.ui->setSetting("hud.danger.revision", 2.0);
   on.played.frame();
   CHECK_FALSE(on.ui->elementRect("hud", "danger").has_value());
+}
+
+TEST_CASE("the corners of the HUD keep clear of a cut-out, and a mark over an actor stays") {
+  constexpr std::array Sides{"safe_area.left", "safe_area.top", "safe_area.right",
+                             "safe_area.bottom"};
+  constexpr std::array Corners{"minimap", "menu-button", "field-status"};
+  constexpr double CutOut = 90.0;
+  constexpr float Width = 1280.0F;
+  constexpr float Height = 720.0F;
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->setSetting("minimap", std::string{"on"});
+  on.ui->setSetting("hud.minimap_allowed", true);
+  on.ui->setSetting("hud.shown", true);
+  on.ui->setSetting("hud.danger.3.visible", true);
+  on.ui->setSetting("hud.danger.3.x", 40.0);
+  on.ui->setSetting("hud.danger.3.y", 30.0);
+  on.ui->setSetting("hud.danger.revision", 1.0);
+  on.ui->show("hud");
+  on.played.frame();
+  const auto mark = on.ui->elementRect("hud", "danger");
+  REQUIRE(mark.has_value());
+  for (std::size_t cut = 0; cut < Sides.size(); ++cut) {
+    CAPTURE(cut);
+    std::array<float, 4> inset{};
+    inset.at(cut) = static_cast<float>(CutOut);
+    on.ui->setSetting(Sides.at(cut), CutOut);
+    on.played.frame();
+    for (const char* corner : Corners) {
+      CAPTURE(corner);
+      const auto piece = on.ui->elementRect("hud", corner);
+      REQUIRE(piece.has_value());
+      CHECK(piece->left >= inset[0]);
+      CHECK(piece->top >= inset[1]);
+      CHECK(piece->right <= Width - inset[2]);
+      CHECK(piece->bottom <= Height - inset[3]);
+    }
+    CHECK(on.ui->elementRect("hud", "danger") == mark);
+    on.ui->setSetting(Sides.at(cut), 0.0);
+  }
 }
 
 TEST_CASE("the carer's prompt and notice come and go without a change of its score") {

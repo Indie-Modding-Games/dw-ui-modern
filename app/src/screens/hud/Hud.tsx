@@ -9,6 +9,7 @@ import { FieldStatus } from "./FieldStatus";
 import { Minimap } from "./Minimap";
 import { PartnerBubble } from "./PartnerBubble";
 import { ShopJob } from "./ShopJob";
+import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/hud.css";
 import "../../styles/over-field.css";
 
@@ -65,11 +66,15 @@ export function Hud() {
       <PartnerBubble />
       <FadedPanels>
         <Dangers />
-        {running && <Buttons />}
-        {running !== undefined && <Minimap />}
-        {running && <FieldStatus />}
+        <SafeArea>
+          {running && <Buttons />}
+          {running !== undefined && <Minimap />}
+          {running && <FieldStatus />}
+        </SafeArea>
       </FadedPanels>
-      <ShopJob />
+      <SafeArea>
+        <ShopJob />
+      </SafeArea>
       <MapTitle />
     </div>
   );

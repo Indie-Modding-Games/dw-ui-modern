@@ -1,5 +1,6 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
+import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/save-indicator.css";
 
 const CORNER = 24;
@@ -18,9 +19,11 @@ export function SaveIndicator() {
   const runs = useSetting("save_indicator.figure") === true && RUNS_WITH.includes(text);
   const opacity = useSetting("save_indicator.opacity") ?? 0;
   return (
-    <div className="indicator save-indicator" style={{ opacity, bottom: CORNER + lift }}>
-      {runs && <img className="save-figure" src="host:runtime/save-figure" />}
-      <span>{label}</span>
-    </div>
+    <SafeArea>
+      <div className="indicator save-indicator" style={{ opacity, bottom: CORNER + lift }}>
+        {runs && <img className="save-figure" src="host:runtime/save-figure" />}
+        <span>{label}</span>
+      </div>
+    </SafeArea>
   );
 }

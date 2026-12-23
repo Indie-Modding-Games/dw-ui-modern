@@ -5,6 +5,7 @@ import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Bar } from "../../parts/Bar";
 import { ArrowMark } from "../../parts/ArrowMark";
+import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/care-hud.css";
 import "../../styles/notice-bar.css";
 
@@ -119,8 +120,10 @@ export function CareHud() {
     <div className="over-field care-hud">
       <CarePrompt />
       <Hint />
-      {carer?.kit && panels && (scored || waits) && <CarerLevel carer={carer} scored={scored} />}
-      <Toast />
+      <SafeArea>
+        {carer?.kit && panels && (scored || waits) && <CarerLevel carer={carer} scored={scored} />}
+        <Toast />
+      </SafeArea>
     </div>
   );
 }
