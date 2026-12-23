@@ -2,7 +2,7 @@ import { send, useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
-import { Prompt, Prompts } from "../../parts/Prompt";
+import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
 import { PlayerTools } from "./PlayerTools";
 import type { PageProps } from "./pages";
@@ -65,10 +65,7 @@ export function PlayerPage({ first, onOpen, onBack }: PageProps) {
           onChoose={entry.choose}
         />
       ))}
-      <Prompts>
-        <Prompt action="confirm" text="common.accept" />
-        <Prompt action="cancel" text="common.back" />
-      </Prompts>
+      <AcceptPrompts />
     </div>
   );
 }

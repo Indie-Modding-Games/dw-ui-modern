@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
-import { Prompt, Prompts } from "../../parts/Prompt";
+import { AcceptPrompts } from "../../parts/Prompt";
 import { type Pages, pageStep, usePages } from "../../parts/use-pages";
 import { useRows } from "../../parts/use-rows";
 import "../../styles/save-slots.css";
@@ -100,10 +100,7 @@ export function SaveSlots() {
           />
         )}
         <Entry id="leave" text="common.back" focus={rows.row("back")} onChoose={leave} />
-        <Prompts>
-          <Prompt action="confirm" text="common.accept" />
-          <Prompt action="cancel" text="common.back" />
-        </Prompts>
+        <AcceptPrompts />
       </div>
     </div>
   );

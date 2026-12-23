@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useActive } from "../../contract/active";
 import { closeScreen, openScreen, useSetting, useStep } from "../../contract/game";
 import { useQuery } from "../../contract/query";
-import { Prompt, Prompts } from "../../parts/Prompt";
+import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
 import { CarePage } from "./CarePage";
 import { CarerBar } from "./CarerBar";
@@ -76,10 +76,7 @@ export function PartnerMenu() {
           {page === "care" && <CarePage rows={rows} />}
           {page === "traits" && <TraitsPage />}
         </div>
-        <Prompts>
-          <Prompt action="confirm" text="common.accept" />
-          <Prompt action="cancel" text="common.back" />
-        </Prompts>
+        <AcceptPrompts />
       </div>
       {active && carer && page === "status" && <CarerBar />}
     </div>

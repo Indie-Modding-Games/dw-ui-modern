@@ -27,3 +27,13 @@ export function Prompt({ action, text, back }: PromptProps) {
 export function Prompts({ children }: { children: ReactNode }) {
   return <div className="prompts">{children}</div>;
 }
+
+/** The foot of a panel where confirm chooses and cancel goes back. */
+export function AcceptPrompts() {
+  return (
+    <Prompts>
+      <Prompt action="confirm" text="common.accept" />
+      <Prompt action="cancel" text="common.back" />
+    </Prompts>
+  );
+}

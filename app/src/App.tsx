@@ -7,6 +7,9 @@ import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { CareHud } from "./screens/care/CareHud";
 import { CareMenu } from "./screens/care/CareMenu";
 import { Hud } from "./screens/hud/Hud";
+import { ModeList } from "./screens/newgame/ModeList";
+import { Randomizer } from "./screens/newgame/Randomizer";
+import { RuleList } from "./screens/newgame/RuleList";
 import { AwardNotice } from "./screens/notices/AwardNotice";
 import { EvolutionNotice } from "./screens/notices/EvolutionNotice";
 import { FieldItemNotice } from "./screens/notices/FieldItemNotice";
@@ -19,6 +22,7 @@ import { PartnerMenu } from "./screens/partner/PartnerMenu";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
 import { NamingBox } from "./screens/talk/NamingBox";
+import { SaveMachine } from "./screens/saves/SaveMachine";
 import { SaveSlots } from "./screens/saves/SaveSlots";
 import { ShopMenu } from "./screens/shop/ShopMenu";
 import { SleepMenu } from "./screens/sleep/SleepMenu";
@@ -37,10 +41,14 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["shop_menu", ShopMenu],
   ["care_menu", CareMenu],
   ["sleep_menu", SleepMenu],
+  ["save_machine", SaveMachine],
   ["pause_box", PauseBox],
   ["naming_box", NamingBox],
   ["main_menu", TitleMenu],
   ["save_slots", SaveSlots],
+  ["new_game_mode", ModeList],
+  ["new_game_rules", RuleList],
+  ["new_game_randomizer", Randomizer],
   ["partner_menu", PartnerMenu],
   ["pause_menu", PauseMenu],
   ["dialog", Dialog],

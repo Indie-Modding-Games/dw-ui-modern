@@ -1,6 +1,6 @@
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
-import { Prompt, Prompts } from "../../parts/Prompt";
+import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
 import { OptionRow } from "./OptionRow";
 import { MINIMAP_OPTIONS } from "./options";
@@ -26,10 +26,7 @@ export function MinimapPage({ onBack }: { onBack: () => void }) {
         focus={rows.row("minimap-back")}
         onChoose={onBack}
       />
-      <Prompts>
-        <Prompt action="confirm" text="common.accept" />
-        <Prompt action="cancel" text="common.back" />
-      </Prompts>
+      <AcceptPrompts />
     </div>
   );
 }

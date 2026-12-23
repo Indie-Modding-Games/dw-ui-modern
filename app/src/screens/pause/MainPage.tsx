@@ -2,7 +2,7 @@ import { closeScreen, openScreen, send, useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
-import { Prompt, Prompts } from "../../parts/Prompt";
+import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
 import type { PageProps } from "./pages";
 import { Vitals } from "./Vitals";
@@ -123,10 +123,7 @@ export function MainPage({ first = "continue", onOpen }: PageProps) {
         </div>
       ))}
       <Vitals />
-      <Prompts>
-        <Prompt action="confirm" text="common.accept" />
-        <Prompt action="cancel" text="common.back" />
-      </Prompts>
+      <AcceptPrompts />
     </div>
   );
 }

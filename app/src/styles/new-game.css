@@ -1,0 +1,45 @@
+.new-game .title {
+  line-height: 36px;
+}
+.rule-about {
+  line-height: 21.6px;
+  margin: 0 0 12px 18px;
+  color: #e9eef5;
+}
+.rule-about.mode {
+  margin-top: 6px;
+}
+
+.scrim.at-top {
+  align-items: flex-start;
+}
+.randomizer {
+  margin-top: 12px;
+}
+.randomizer .entry {
+  height: 36px;
+}
+.randomizer .entry.back {
+  margin-top: 0;
+  color: #c9d3de;
+}
+.presets {
+  display: flex;
+  margin: 1px 0 8px 0;
+}
+.presets .entry.selected {
+  height: 39px;
+  border-bottom: 3px solid #efc63c;
+}
+.randomizer .prompts {
+  margin-top: 10px;
+}
+.run-code {
+  margin: 4px 0 0 18px;
+  color: #e9eef5;
+}
+.randomizer .rule-about {
+  min-height: 54px;
+  margin-bottom: 8px;
+  line-height: 18px;
+}

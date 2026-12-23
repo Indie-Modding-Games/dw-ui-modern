@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-21 of 68 are done.
+25 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -29,10 +29,10 @@ nothing yet and says so once in the log.
 | `evolution_notice` | An evolution | done |
 | `discard_menu` | A full bag | done |
 | `naming_box` | Writing a name | done |
-| `save_machine` | The machine that saves and changes partners | next |
-| `new_game_mode` | A new game: its mode | next |
-| `new_game_rules` | A new game: its rules | next |
-| `new_game_randomizer` | A new game: what is shuffled | next |
+| `save_machine` | The machine that saves and changes partners | done |
+| `new_game_mode` | A new game: its mode | done |
+| `new_game_rules` | A new game: its rules | done |
+| `new_game_randomizer` | A new game: what is shuffled | done |
 | `world_map` | The map of the world | next |
 | `collections` | The chart, medals and cards | next |
 | `care_achievements` | The carer's achievements | next |

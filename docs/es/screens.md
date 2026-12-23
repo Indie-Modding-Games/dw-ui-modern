@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 21 de 68.
+Van 25 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -29,10 +29,10 @@ Van 21 de 68.
 | `evolution_notice` | Una evolución | hecha |
 | `discard_menu` | La bolsa llena | hecha |
 | `naming_box` | Escribir un nombre | hecha |
-| `save_machine` | La máquina que guarda y cambia de compañero | siguiente |
-| `new_game_mode` | Partida nueva: el modo | siguiente |
-| `new_game_rules` | Partida nueva: las reglas | siguiente |
-| `new_game_randomizer` | Partida nueva: lo que se baraja | siguiente |
+| `save_machine` | La máquina que guarda y cambia de compañero | hecha |
+| `new_game_mode` | Partida nueva: el modo | hecha |
+| `new_game_rules` | Partida nueva: las reglas | hecha |
+| `new_game_randomizer` | Partida nueva: lo que se baraja | hecha |
 | `world_map` | El mapa del mundo | siguiente |
 | `collections` | La tabla, las medallas y las cartas | siguiente |
 | `care_achievements` | Los logros del cuidador | siguiente |
