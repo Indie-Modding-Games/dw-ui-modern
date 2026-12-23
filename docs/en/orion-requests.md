@@ -33,3 +33,5 @@ needs to know about a game engine. No screen waits for any of them.
     and the preview's DOM mode, a mark per drawn picture, a second sampler and a field in the C interface.
 16. **The hover looked at again after a change.** A page that opens under a mouse at rest shows nothing as hovered until the
     mouse moves; a browser looks again. *Meanwhile:* the row lights up with the first movement.
+17. **Style rules found by class.** Every new element is compared with each of our 2 000 rules. A screen that opens with 240
+    elements spends 11 ms there. *Meanwhile:* the first frame of a big screen takes longer.

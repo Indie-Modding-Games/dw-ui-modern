@@ -36,3 +36,6 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
     motor y el modo DOM de la vista previa, una marca por imagen dibujada, un segundo filtro y un campo en la interfaz C.
 16. **El elemento bajo el ratón, vuelto a mirar tras un cambio.** Una página que se abre bajo un ratón quieto no señala
     nada hasta que se mueve; un navegador sí lo hace. *Mientras tanto:* la fila se ilumina con el primer movimiento.
+17. **Reglas de estilo buscadas por clase.** Cada elemento nuevo se compara con cada una de nuestras 2.000 reglas. Una
+    pantalla que se abre con 240 elementos gasta ahí 11 ms. *Mientras tanto:* el primer fotograma de una pantalla grande
+    tarda más.
