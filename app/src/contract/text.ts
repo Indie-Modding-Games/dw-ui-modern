@@ -27,6 +27,33 @@ function want(language: string, key: string): void {
   void askWaiting(language);
 }
 
+/** A text whose words depend on a number: "{days:day|days}". */
+const COUNTED = /\{\w+:[^}]*\|/;
+
+async function askCounted(place: string, key: string, values: TextValues): Promise<void> {
+  const named = Object.entries(values).map(([name, value]) => ({ name, value: String(value) }));
+  texts.set(place, await command("host.text", { key, values: named }));
+}
+
+/** A text the game has to fill itself, as each language counts its own way. */
+function useCounted(place: string, key: string, values: TextValues | undefined): string {
+  const counted = values !== undefined && COUNTED.test(texts.get(place) ?? "");
+  const full = counted ? place + KEY_SEPARATOR + JSON.stringify(values) : "";
+  const subscribe = useCallback(
+    (notify: Notify) => {
+      if (full === "") return () => {};
+      texts.listen(full, notify);
+      if (!asked.has(full)) {
+        asked.add(full);
+        void askCounted(full, key, values ?? {});
+      }
+      return () => void texts.leave(full, notify);
+    },
+    [full, key],
+  );
+  return useSyncExternalStore(subscribe, () => (full === "" ? "" : (texts.get(full) ?? "")));
+}
+
 function filled(text: string, values: TextValues | undefined): string {
   return values ? text.replace(/\{(\w+)\}/g, (all, name) => String(values[name] ?? all)) : text;
 }
@@ -43,5 +70,7 @@ export function useText(key: string, values?: TextValues): string {
     },
     [place, language, key],
   );
-  return filled(useSyncExternalStore(subscribe, () => texts.get(place)) ?? "", values);
+  const text = useSyncExternalStore(subscribe, () => texts.get(place)) ?? "";
+  const counted = useCounted(place, key, values);
+  return values && COUNTED.test(text) ? counted : filled(text, values);
 }

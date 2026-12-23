@@ -1819,6 +1819,7 @@ declare module "@adoriona/orion-host" {
     "host.close": { args: { screen: string }; result: Record<string, never> };
     "host.cue": { args: { cue: string }; result: Record<string, never> };
     "host.texts": { args: { keys: string[] }; result: string[] };
+    "host.text": { args: { key: string; values: { name: string; value: string }[] }; result: string };
     "host.languages": { args: Record<string, never>; result: string[] };
     "host.prompt": { args: { action: string }; result: { label: string } };
     "host.image": { args: { reference: string }; result: { src: string; width: number; height: number } };

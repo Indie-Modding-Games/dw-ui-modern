@@ -53,6 +53,15 @@ async function image({ reference }: { reference: string }) {
   return { src, width, height };
 }
 
+/** As the game fills a text; its plurals here are the English ones only. */
+function filled(text: string, values: ReadonlyMap<string, string>): string {
+  return text.replace(/\{(\w+)(?::([^}|]*)\|([^}]*))?\}/g, (all, name, one, other) => {
+    const value = values.get(name);
+    if (value === undefined) return all;
+    return one === undefined ? value : value === "1" ? one : other;
+  });
+}
+
 export default {
   module: "host",
   state: { look: look(), device: "keyboard", top: "", map: parameter("map", "") },
@@ -69,6 +78,8 @@ export default {
       return {};
     },
     texts: ({ keys }: { keys: string[] }) => keys.map((key) => texts[key] ?? key),
+    text: ({ key, values }: { key: string; values: { name: string; value: string }[] }) =>
+      filled(texts[key] ?? key, new Map(values.map(({ name, value }) => [name, value]))),
     languages: () => ["en", "es"],
     prompt: ({ action }: { action: string }) => ({ label: KEYS[action] ?? action }),
     image,

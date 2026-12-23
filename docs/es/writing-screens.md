@@ -12,8 +12,9 @@ Todo sale de `app/src/contract`. Los nombres y los tipos son los del contrato: `
 | Hook o llamada | Qué hace |
 |---|---|
 | `useSetting(name)` | Un valor que publica el juego. Un nombre con índice (`player.card.<n>.icon`) es una lista. |
+| `usePlaces(name)` | Esa lista leída por sus lugares: `places.text("0.label")`, `places.on("1.known")`. |
 | `useQuery(name)`, `useQueryWith(name, args)` | Una respuesta, que se vuelve a pedir cuando el juego dice que cambió. |
-| `useText(key, values)` | Un texto en el idioma del jugador. |
+| `useText(key, values)` | Un texto en el idioma del jugador. El que cuenta (`{days:day\|days}`) lo rellena el juego, que sabe los plurales. |
 | `usePrompt(action)` | La tecla o el botón de una acción, en el dispositivo en uso. |
 | `send(name, value)`, `act(name, ...args)` | Un comando, o una acción con argumentos. |
 | `useStep(listener)` | Los pasos de menú para los que Orion no tiene acción: pestañas, menú. |

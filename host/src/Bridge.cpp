@@ -198,6 +198,8 @@ void Bridge::serveHost(const OrionCommand& command, std::string_view name, const
   Json result = Json::object();
   if (name == "texts") {
     result = texts(args);
+  } else if (name == "text") {
+    result = text(args);
   } else if (name == "languages") {
     result = languages();
   } else if (name == "prompt") {
@@ -231,6 +233,23 @@ Json Bridge::texts(const Json& args) const {
     }));
   }
   return Json{std::move(found)};
+}
+
+Json Bridge::text(const Json& args) const {
+  const std::string_view key = args.text("key");
+  std::vector<dwe_ui_text_argument> values;
+  for (const Json& each : *args.find("values")->list()) {
+    const std::string_view name = each.text("name");
+    const std::string_view value = each.text("value");
+    values.push_back({.name = name.data(),
+                      .name_length = lengthOf(name),
+                      .value = value.data(),
+                      .value_length = lengthOf(value)});
+  }
+  return Json{hostText([&](char* out, std::uint32_t capacity) {
+    return host_->text->text(host_->user, key.data(), lengthOf(key), values.data(),
+                             static_cast<std::uint32_t>(values.size()), out, capacity);
+  })};
 }
 
 Json Bridge::languages() const {

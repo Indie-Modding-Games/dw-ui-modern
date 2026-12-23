@@ -36,6 +36,7 @@ private:
   void act(const OrionCommand& command, const Entry& entry, const Json& args);
   void serveHost(const OrionCommand& command, std::string_view name, const Json& args);
   [[nodiscard]] Json texts(const Json& args) const;
+  [[nodiscard]] Json text(const Json& args) const;
   [[nodiscard]] Json languages() const;
   [[nodiscard]] Json prompt(const Json& args) const;
   [[nodiscard]] Json image(const Json& args);

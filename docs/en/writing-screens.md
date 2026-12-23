@@ -12,8 +12,9 @@ it, and `host.d.ts` from that, so a wrong name does not compile.
 | Hook or call | What it does |
 |---|---|
 | `useSetting(name)` | A value the game publishes. A name with an index (`player.card.<n>.icon`) is one list. |
+| `usePlaces(name)` | That list read by its places: `places.text("0.label")`, `places.on("1.known")`. |
 | `useQuery(name)`, `useQueryWith(name, args)` | An answer, asked again when the game says it changed. |
-| `useText(key, values)` | A text in the player's language. |
+| `useText(key, values)` | A text in the player's language. One that counts (`{days:day\|days}`) is filled by the game, which knows the plurals. |
 | `usePrompt(action)` | The key or button of an action, on the device in use. |
 | `send(name, value)`, `act(name, ...args)` | A command, or an action with arguments. |
 | `useStep(listener)` | The menu steps Orion has no action for: tabs, menu. |
