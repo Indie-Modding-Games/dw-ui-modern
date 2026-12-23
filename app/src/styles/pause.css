@@ -57,7 +57,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
 }
 .quick {
   margin-top: -7px;
@@ -68,7 +68,7 @@
   display: none;
 }
 .entry.quick-action {
-  height: 32px;
+  height: 35px;
   margin: 0;
   padding: 0 14px;
   border: 1px solid #2f3c4d;
@@ -94,7 +94,7 @@
   font-weight: bold;
   position: relative;
   flex: 1;
-  height: 40px;
+  height: 43px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -253,11 +253,11 @@
   justify-content: space-between;
 }
 .pictured .option-room {
-  height: 385px;
+  height: 389px;
   margin-bottom: 0;
 }
 .pictured .option-info {
-  min-height: 60px;
+  margin-top: 6px;
 }
 .wide .option-list {
   flex: none;
@@ -273,7 +273,7 @@
 .style-picture {
   position: relative;
   width: 510px;
-  height: 180px;
+  height: 182px;
   border: 1px solid #2f3c4d;
   border-radius: 6px;
   overflow: hidden;
@@ -288,7 +288,7 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
-  height: 178px;
+  height: 180px;
   padding: 24px 16px 0 16px;
 }
 .style-name {

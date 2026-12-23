@@ -29,7 +29,7 @@ needs to know about a game engine. No screen waits for any of them.
 14. **Nothing drawn for a box without a width.** A bar at 0 % shows a line of one pixel in the game, though not in the
     browser. *Meanwhile:* an empty bar has no fill.
 15. **`image-rendering: pixelated`.** The game's small pictures are drawn at three times their size. *Meanwhile:* they are
-    a little soft. It takes a property in the build tool, the runtime
+    a little soft, and an icon cut out of a sheet shows a line of its neighbour at its edge. It takes a property in the build tool, the runtime
     and the preview's DOM mode, a mark per drawn picture, a second sampler and a field in the C interface.
 16. **The hover looked at again after a change.** A page that opens under a mouse at rest shows nothing as hovered until the
     mouse moves; a browser looks again. *Meanwhile:* the row lights up with the first movement.
