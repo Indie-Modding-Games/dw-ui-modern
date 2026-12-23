@@ -1,7 +1,8 @@
 import arrows from "../../assets/boost_arrows.png";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
-import { usePrompt } from "../../contract/game";
+import { useControl } from "../../contract/game";
+import { KeyFace } from "../../parts/KeyFace";
 import { type Rect, Sprite } from "../../parts/Sprite";
 import type { Rows } from "../../parts/use-rows";
 import { TechPicker } from "./TechPicker";
@@ -75,7 +76,9 @@ function Columns() {
 function ChangeButton({ rows, onChange }: { rows: Rows; onChange: () => void }) {
   return (
     <button className="entry change" {...rows.row("tech-change")} onClick={onChange}>
-      <span className="action-key">{usePrompt("confirm")}</span>
+      <span className="action-key">
+        <KeyFace of={useControl("confirm")} />
+      </span>
       <span>{useText("partner_menu.tech.change")}</span>
     </button>
   );
@@ -84,7 +87,9 @@ function ChangeButton({ rows, onChange }: { rows: Rows; onChange: () => void }) 
 function CancelLine() {
   return (
     <div className="cancel-line">
-      <span className="action-key">{usePrompt("cancel")}</span>
+      <span className="action-key">
+        <KeyFace of={useControl("cancel")} />
+      </span>
       <span>{useText("common.cancel")}</span>
     </div>
   );

@@ -17,6 +17,17 @@ constexpr std::size_t FirstRows = 256;
 constexpr std::array<std::string_view, 5> Cues{"move", "confirm", "cancel", "box_open",
                                                "box_close"};
 
+// The words a screen reads for the kind of a control and for how its family marks a face button,
+// in the order of the engine's GlyphKind and FaceStyle.
+constexpr std::array<std::string_view, 6> GlyphKinds{"none", "key",    "mouse",
+                                                     "face", "button", "stick"};
+constexpr std::array<std::string_view, 3> FaceStyles{"letters", "shapes", "positions"};
+
+template <std::size_t Count>
+std::string_view nameAt(const std::array<std::string_view, Count>& names, std::uint32_t at) {
+  return at < Count ? names[at] : names.front();
+}
+
 // How the game tells a screen the page to open on: set just before it shows the screen and emptied
 // right after. The UI's scripts run later, so the page stays until the screen closes.
 struct StartPage {
@@ -314,6 +325,13 @@ Json Bridge::prompt(const Json& args) const {
              return host_->input->prompt_label(host_->user, action.data(), lengthOf(action), out,
                                                capacity);
            })});
+  dwe_ui_prompt_glyph glyph{};
+  host_->input->prompt_glyph(host_->user, action.data(), lengthOf(action), &glyph);
+  made.set("symbol", Json{std::string_view{glyph.symbol, glyph.symbol_length}})
+      .set("kind", Json{nameAt(GlyphKinds, glyph.kind)})
+      .set("face", Json{nameAt(FaceStyles, glyph.face)})
+      .set("touch", Json{glyph.touch != 0})
+      .set("position", Json{std::string_view{glyph.position, glyph.position_length}});
   return made;
 }
 

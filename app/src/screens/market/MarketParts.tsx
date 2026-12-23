@@ -1,5 +1,6 @@
 import { memo, type ReactNode } from "react";
-import { usePrompt } from "../../contract/game";
+import { useControl, usePrompt } from "../../contract/game";
+import { useSameControl } from "../../parts/Prompt";
 import { useKept } from "../../contract/kept";
 import { type TextValues, useText } from "../../contract/text";
 import arrowDown from "../../assets/market/arrow_down.png";
@@ -8,6 +9,8 @@ import arrowRight from "../../assets/market/arrow_right.png";
 import arrowUp from "../../assets/market/arrow_up.png";
 import trophy from "../../assets/market/trophy.png";
 import { Fade, type FadeName } from "../../parts/Fade";
+import { KeyFace } from "../../parts/KeyFace";
+import { isFace } from "../../parts/key-art";
 import { usePicture } from "../../parts/Sprite";
 import { type Odds, RARITIES, useWord } from "./market";
 import { ICONS, OWN_PACKS, SET_SIGNS } from "./market-pictures";
@@ -91,29 +94,24 @@ export function OddsLine({ look, odds }: { look: string; odds: Odds }) {
   );
 }
 
-const ARROWS = [
-  ["prompt.key.left", arrowLeft],
-  ["prompt.key.right", arrowRight],
-  ["prompt.key.up", arrowUp],
-  ["prompt.key.down", arrowDown],
-] as const;
+const ARROWS: Readonly<Record<string, string>> = {
+  "@left": arrowLeft,
+  "@right": arrowRight,
+  "@up": arrowUp,
+  "@down": arrowDown,
+};
 
 /** The key of a step; an arrow is drawn, as its word is long in some languages. */
 export const MarketKey = memo(function MarketKey({ step }: { step: string }) {
   const settings = usePrompt("settings");
   const escape = useText("prompt.key.escape");
   const told = step === "cancel" && settings !== "" && settings === escape ? "settings" : step;
-  const label = usePrompt(told);
-  const words = [
-    useText(ARROWS[0][0]),
-    useText(ARROWS[1][0]),
-    useText(ARROWS[2][0]),
-    useText(ARROWS[3][0]),
-  ];
-  const arrow = label === "" ? undefined : ARROWS[words.indexOf(label)];
+  const control = useControl(told);
+  const arrow = ARROWS[control.symbol];
+  const worded = control.label.length > 1 && !arrow && !isFace(control);
   return (
-    <span className={`market-key ${label.length > 1 && !arrow ? "worded" : ""}`}>
-      {arrow ? <img className="market-arrow" src={arrow[1]} /> : label}
+    <span className={`market-key ${worded ? "worded" : ""} ${isFace(control) ? "face" : ""}`}>
+      {arrow ? <img className="market-arrow" src={arrow} /> : <KeyFace of={control} />}
     </span>
   );
 });
@@ -127,10 +125,11 @@ export interface Hint {
 }
 
 const HintText = memo(function HintText({ step, text, values, other }: Hint) {
+  const stick = useSameControl(step, other ?? "");
   return (
     <div className="market-hint">
       <MarketKey step={step} />
-      {other && <MarketKey step={other} />}
+      {other && !stick && <MarketKey step={other} />}
       <span>{useShopText(`hint.${text}`, values)}</span>
     </div>
   );

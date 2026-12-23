@@ -7,6 +7,7 @@ import {
 } from "../../parts/cards/card-texts";
 import { DuelCard } from "../../parts/cards/DuelCard";
 import { FittedName } from "../../parts/cards/FittedName";
+import { useSameControl } from "../../parts/Prompt";
 import { countTo, pressing, useNumber, useWord } from "./duel";
 import { type DuelCardFace, useCards } from "./duel-cards";
 import { Piece, SIGNS, TableKey, Word } from "./TableParts";
@@ -108,12 +109,13 @@ function CardWhat({ card }: { card: DuelCardFace }) {
 function DetailKeys() {
   const count = useNumber("detail.count");
   const at = useNumber("detail.index") + 1;
+  const stick = useSameControl("nav_left", "nav_right");
   return (
     <div className="detail-keys">
       {count > 1 && (
         <span className="detail-turn">
           <TableKey action="nav_left" />
-          <TableKey action="nav_right" />
+          {!stick && <TableKey action="nav_right" />}
           <span>{`${at}/${count}`}</span>
         </span>
       )}

@@ -15,6 +15,7 @@ const LOOKS = {
   disliked: DOWN,
   "to-pile": UP,
   "to-bin": UP,
+  way: UP,
 } as const;
 
 export type ArrowLook = keyof typeof LOOKS;

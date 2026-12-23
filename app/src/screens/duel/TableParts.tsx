@@ -1,7 +1,8 @@
 import { memo } from "react";
-import { usePrompt } from "../../contract/game";
+import { useControl } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { CARD_SHEET } from "../../parts/cards/card-sheet";
+import { KeyFace } from "../../parts/KeyFace";
 import { Cut, type Rect } from "../../parts/Sprite";
 
 /** The drawings of the table beside those of the cards. */
@@ -53,7 +54,11 @@ export const Piece = memo(function Piece({ rect, look }: { rect: Rect; look: str
 });
 
 export const TableKey = memo(function TableKey({ action }: { action: string }) {
-  return <span className="table-key">{usePrompt(action)}</span>;
+  return (
+    <span className="table-key">
+      <KeyFace of={useControl(action)} />
+    </span>
+  );
 });
 
 export const Word = memo(function Word({ text, look = "" }: { text: string; look?: string }) {

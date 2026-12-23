@@ -21,7 +21,7 @@ constexpr std::array LentPictures{"runtime/partner-portrait", "runtime/player-po
                                   "runtime/medal-figure", "runtime/save-figure"};
 constexpr std::uint32_t LentSize = 1;
 
-constexpr std::array<std::string_view, DWE_UI_NAV_MAP_BACK + 1> StepNames{
+constexpr std::array<std::string_view, DWE_UI_NAV_BATTLE_SLOT4 + 1> StepNames{
     "up",
     "down",
     "left",
@@ -51,7 +51,8 @@ constexpr std::array<std::string_view, DWE_UI_NAV_MAP_BACK + 1> StepNames{
     "map_search",
     "map_legend",
     "map_friend",
-    "map_back"};
+    "map_back",
+    "battle_slot_4"};
 
 std::optional<std::uint32_t> actionOf(std::uint8_t step) {
   switch (step) {

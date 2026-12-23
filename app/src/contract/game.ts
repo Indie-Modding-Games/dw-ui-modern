@@ -1,4 +1,10 @@
-import { command, type CommandArgs, type CommandName, type StateKey } from "@adoriona/orion-host";
+import {
+  command,
+  type CommandArgs,
+  type CommandName,
+  reuse,
+  type StateKey,
+} from "@adoriona/orion-host";
 import { useHostEvent, useHostState } from "@adoriona/orion-react";
 import { useEffect, useState } from "react";
 import { useActive } from "./active";
@@ -55,18 +61,46 @@ export function useStep(listener: (step: string) => void): void {
   });
 }
 
-/** The name of the key or button of an action, on the device in use. */
-export function usePrompt(action: string): string {
+export interface Control {
+  label: string;
+  /** What is drawn on it: a short name in capitals, or a sign such as `@left`. */
+  symbol: string;
+  kind: string;
+  /** How its family marks a face button: `letters`, `shapes` or `positions`. */
+  face: string;
+  /** Whether it is a button of the touch controls. */
+  touch: boolean;
+  /** Where a face button is among the four, as `south`. */
+  position: string;
+}
+
+const NO_CONTROL: Control = {
+  label: "",
+  symbol: "",
+  kind: "none",
+  face: "letters",
+  touch: false,
+  position: "",
+};
+const NO_CONTROLS: readonly Control[] = [];
+
+/** The keys or buttons of some actions, on the device in use. */
+export function useControls(actions: readonly string[]): readonly Control[] {
   const device = useHostState("host.device");
-  const [label, setLabel] = useState("");
+  const [controls, setControls] = useState(NO_CONTROLS);
   useEffect(() => {
     let left = false;
-    void command("host.prompt", { action }).then((prompt) => {
-      if (!left) setLabel(prompt.label);
+    void Promise.all(actions.map((action) => command("host.prompt", { action }))).then((named) => {
+      if (!left) setControls((shown) => reuse(shown, named));
     });
     return () => {
       left = true;
     };
-  }, [action, device]);
-  return label;
+  }, [actions.join(), device]);
+  return controls;
 }
+
+export const useControl = (action: string): Control => useControls([action])[0] ?? NO_CONTROL;
+
+/** The name of the key or button of an action, on the device in use. */
+export const usePrompt = (action: string): string => useControl(action).label;

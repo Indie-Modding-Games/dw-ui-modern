@@ -45,9 +45,9 @@ inline std::unique_ptr<ui::Ui> openOrion(const dwe::test_support::StandInBasePac
 // A UI with the player's pad.
 class Played {
 public:
-  explicit Played(ui::Ui& ui) : ui_{&ui}, input_{input::defaultActionMap()} {
-    input_.handle(platform::GamepadConnected{
-        .id = Pad, .family = platform::GamepadFamily::Generic, .name = "pad"});
+  explicit Played(ui::Ui& ui, platform::GamepadFamily family = platform::GamepadFamily::Generic)
+      : ui_{&ui}, input_{input::defaultActionMap()} {
+    input_.handle(platform::GamepadConnected{.id = Pad, .family = family, .name = "pad"});
   }
 
   void frame() {

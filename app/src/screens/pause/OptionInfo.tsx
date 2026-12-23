@@ -1,6 +1,7 @@
-import { usePrompt, useSetting } from "../../contract/game";
+import { useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { PromptedText } from "../../parts/PromptedText";
 import { DEVICE_ROW, type Option } from "./options";
 import { useOptionValue } from "./use-option-value";
 
@@ -32,7 +33,7 @@ interface OptionInfoProps {
 export function OptionInfo({ option, locked, hosted, beside }: OptionInfoProps) {
   const tag = tagOf(option, locked, useOptionValue(option));
   const variant = useText(useQuery("options.variant") ?? "");
-  const key = usePrompt(option.helpPrompt);
+  const key = option.helpPrompt === "" ? "" : `{prompt:${option.helpPrompt}}`;
   const gpu = useSetting("graphics.gpu") ?? "";
   const why = useDeviceReason(option);
   const reason = hosted ? "host" : "locked";
@@ -65,7 +66,9 @@ function Info({ tag, tagText, help, beside }: InfoProps) {
           <span>{tagText}</span>
         </div>
       )}
-      <span className="option-help">{help}</span>
+      <span className="option-help">
+        <PromptedText text={help} />
+      </span>
     </div>
   );
 }

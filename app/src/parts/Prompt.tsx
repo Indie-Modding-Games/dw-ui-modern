@@ -1,9 +1,16 @@
 import { memo, type ReactNode } from "react";
-import { usePrompt } from "../contract/game";
+import { useControl, usePrompt } from "../contract/game";
 import { useText } from "../contract/text";
+import { KeyFace } from "./KeyFace";
+import { isFace } from "./key-art";
 
 export const Key = memo(function Key({ action }: { action: string }) {
-  return <span className="key">{usePrompt(action)}</span>;
+  const control = useControl(action);
+  return (
+    <span className={isFace(control) ? "key face" : "key"}>
+      <KeyFace of={control} />
+    </span>
+  );
 });
 
 interface PromptProps {
@@ -13,11 +20,24 @@ interface PromptProps {
   back?: string;
 }
 
+/** Whether two actions are on the same control, as the two ways of a stick, whose hint shows it once. */
+export const useSameControl = (one: string, other: string): boolean =>
+  usePrompt(one) === usePrompt(other);
+
+function BothWays({ back, action }: { back: string; action: string }) {
+  const once = useSameControl(back, action);
+  return (
+    <>
+      <Key action={back} />
+      {!once && <Key action={action} />}
+    </>
+  );
+}
+
 export const Prompt = memo(function Prompt({ action, text, back }: PromptProps) {
   return (
     <div className="prompt">
-      {back && <Key action={back} />}
-      <Key action={action} />
+      {back ? <BothWays back={back} action={action} /> : <Key action={action} />}
       <span>{useText(text)}</span>
     </div>
   );

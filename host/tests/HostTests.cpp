@@ -72,6 +72,45 @@ TEST_CASE("the keys of the card duel and of the map reach the UI by their names"
   CHECK(std::ranges::contains(saidBy(made->takeCommands()), "card_look"));
 }
 
+TEST_CASE("a prompt says how the player's pad marks its button, and its drawing is a picture") {
+  struct Marked {
+    platform::GamepadFamily family;
+    std::string_view face;
+    std::string_view symbol;
+  };
+  for (const Marked& pad :
+       {Marked{platform::GamepadFamily::Xbox, R"("face":"letters")", R"("symbol":"A")"},
+        Marked{platform::GamepadFamily::PlayStation, R"("face":"shapes")", R"("symbol":"@cross")"},
+        Marked{platform::GamepadFamily::Generic, R"("face":"positions")",
+               R"("symbol":"@south")"}}) {
+    CAPTURE(pad.symbol);
+    const ProbePacks probe;
+    const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+    Played played{*made, pad.family};
+    played.press(platform::GamepadButton::South);
+    static_cast<void>(made->takeCommands());
+
+    made->setSetting("bird.speaker", std::string{"prompt:confirm"});
+    played.frame();
+    const std::vector<std::string> said = saidBy(made->takeCommands());
+    REQUIRE(said.size() == 1);
+    CHECK(said.front().contains(R"("kind":"face")"));
+    CHECK(said.front().contains(pad.face));
+    CHECK(said.front().contains(pad.symbol));
+    CHECK(said.front().contains(R"("position":"south")"));
+  }
+
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  made->update();
+  static_cast<void>(made->takeCommands());
+  made->setSetting("bird.speaker", std::string{"image:glyph/modern/@cross"});
+  made->update();
+  const std::vector<std::string> said = saidBy(made->takeCommands());
+  REQUIRE(said.size() == 1);
+  CHECK(said.front().contains(R"("width":64)"));
+}
+
 TEST_CASE("the page a menu opens on reaches the UI though the game empties it right after") {
   const ProbePacks probe;
   const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());

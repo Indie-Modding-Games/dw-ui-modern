@@ -1,0 +1,14 @@
+.key.face {
+  padding: 1px 4px;
+  border-radius: 10px;
+}
+.key-sign {
+  width: 1.1em;
+  height: 1.1em;
+}
+.key-small {
+  image-rendering: pixelated;
+}
+.key-whole {
+  margin-right: 4px;
+}

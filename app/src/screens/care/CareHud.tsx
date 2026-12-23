@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import type { Answer } from "../../contract/names";
-import { usePrompt, useSetting } from "../../contract/game";
+import { useControl, useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Bar } from "../../parts/Bar";
 import { ArrowMark } from "../../parts/ArrowMark";
+import { KeyFace } from "../../parts/KeyFace";
 import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/care-hud.css";
 import "../../styles/notice-bar.css";
@@ -28,12 +29,14 @@ function CarePrompt() {
   const text = useText(PROMPTS[useSetting("poop_care.prompt") ?? ""] ?? "");
   const x = useSetting("poop_care.prompt_x") ?? OUT;
   const y = useSetting("poop_care.prompt_y") ?? OUT;
-  const key = usePrompt("scoop");
+  const key = useControl("scoop");
   if (text === "") return null;
   const here = inView(x, y);
   return (
     <div className={`care-prompt ${here ? "at-pile" : ""}`} style={here ? placeOf(x, y) : {}}>
-      <span className="care-prompt-key">{key}</span>
+      <span className="care-prompt-key">
+        <KeyFace of={key} />
+      </span>
       <span>{text}</span>
     </div>
   );

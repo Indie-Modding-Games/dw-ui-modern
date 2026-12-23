@@ -11,19 +11,26 @@ inline constexpr std::string_view ProbeManifest =
     R"({"version": 0, "entry": "app.js", "contract": 2, "fonts": []})";
 
 // A UI without a screen: a setting comes in and goes back out as a command, and an answer to a
-// query as another.
+// query as another. A speaker named `prompt:<action>` or `image:<reference>` asks for that.
 inline constexpr std::string_view ProbeApp = R"js(
 let last = 0;
 const call = (name, args) => globalThis.__orionHostCommand(++last, name, JSON.stringify(args));
 const waiting = new Map();
+const ask = (name, args) => {
+  waiting.set(last + 1, name);
+  call(name, args);
+};
+const ASKED = { prompt: "action", image: "reference" };
 globalThis.__orionHostDeliver = (json) => {
   const batch = JSON.parse(json);
   const speaker = batch.s["setting.bird.speaker"];
-  if (speaker) call("command.bird_action", { value: speaker });
+  const [kind, name] = (speaker ?? "").split(":");
+  if (ASKED[kind]) ask(`host.${kind}`, { [ASKED[kind]]: name });
+  else if (speaker) call("command.bird_action", { value: speaker });
   const page = batch.s["setting.pause_menu.start_page"];
   if (page) call("command.bird_action", { value: page });
-  for (const [name, fields] of batch.e) {
-    if (name === "host.step") call("command.bird_action", { value: fields.step });
+  for (const [event, fields] of batch.e) {
+    if (event === "host.step") call("command.bird_action", { value: fields.step });
   }
   for (const [id, ok, value] of batch.r) {
     if (!waiting.has(id)) continue;
@@ -31,8 +38,7 @@ globalThis.__orionHostDeliver = (json) => {
   }
 };
 call("host.ready", { screens: ["pause_menu"] });
-waiting.set(last + 1, "languages");
-call("host.languages", {});
+ask("host.languages", {});
 )js";
 
 // The packs a probe UI runs on.

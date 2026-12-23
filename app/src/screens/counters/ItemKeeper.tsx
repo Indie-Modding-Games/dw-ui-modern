@@ -1,9 +1,10 @@
-import { send, usePrompt, useSetting, useStep } from "../../contract/game";
+import { send, useControl, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { DescriptionBox } from "../../parts/DescriptionBox";
 import type { ListColumns } from "../../parts/GameList";
 import { type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { KeyFace } from "../../parts/KeyFace";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { PackIcon } from "../../parts/PackIcon";
 import "../../styles/item-keeper.css";
@@ -119,7 +120,9 @@ function HelpLine({ action, before, after, ink }: (typeof HELP)[number]) {
   return (
     <div className="keeper-help">
       <span>{useText(before)}</span>
-      <span className={`help-key ${ink}`}>{usePrompt(action)}</span>
+      <span className={`help-key ${ink}`}>
+        <KeyFace of={useControl(action)} />
+      </span>
       <span>{useText(after)}</span>
     </div>
   );
