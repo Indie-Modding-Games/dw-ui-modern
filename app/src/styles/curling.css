@@ -1,0 +1,119 @@
+.stones-middle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.stones-face {
+  position: absolute;
+  left: -420px;
+  top: -285px;
+}
+.stones-face.opponent {
+  left: 300px;
+}
+.stones-plate {
+  position: absolute;
+  left: -390px;
+  top: -210px;
+}
+.stones-plate.opponent {
+  left: 240px;
+}
+.stones-score {
+  position: absolute;
+  left: -363px;
+  top: -186px;
+  display: flex;
+}
+.stones-score.opponent {
+  left: 264px;
+}
+.stones-ready {
+  position: absolute;
+  left: -156px;
+  top: 0;
+}
+.stones-gauge {
+  position: absolute;
+  top: -150px;
+}
+.stones-chevron {
+  position: absolute;
+  top: 0;
+}
+.stones-hand {
+  position: absolute;
+}
+
+.recruit-box {
+  position: absolute;
+  left: 50%;
+  top: 664px;
+  width: 786px;
+  height: 54px;
+  margin-left: -390px;
+  padding: 3px 12px;
+  border: 1px solid #2e3a4a;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 23px;
+  color: #e9eef5;
+  background-color: #0d121ab8;
+}
+.recruit-line {
+  display: flex;
+  justify-content: space-between;
+  height: 23px;
+}
+.recruit-good {
+  color: #f2a93b;
+}
+
+.stones-cup {
+  position: absolute;
+  left: 50%;
+  top: 300px;
+  display: flex;
+  flex-direction: column;
+  width: 214px;
+  margin-left: -574px;
+  padding: 8px 12px;
+  border: 1px solid #2e3a4a;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 26px;
+  color: #c9d3de;
+  background-color: #0d121ab8;
+}
+.stones-cup.standings {
+  top: 210px;
+  width: 480px;
+  margin-left: -240px;
+  padding: 18px 24px;
+  font-size: 26px;
+  line-height: 38px;
+}
+.stones-cup-name {
+  color: #f0c040;
+}
+.stones-cup-match {
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+.stones-team {
+  display: flex;
+  flex-direction: column;
+}
+.stones-cup.standings .stones-team {
+  flex-direction: row;
+  justify-content: space-between;
+}
+.stones-team.you {
+  color: #6fdc6f;
+}
+.stones-result {
+  margin-top: 8px;
+}
+.stones-result.champion {
+  color: #f0c040;
+}

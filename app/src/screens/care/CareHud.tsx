@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import arrows from "../../assets/hint_arrows.png";
 import type { Answer } from "../../contract/names";
+import { usePrompt } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Bar } from "../../parts/Bar";
-import { Key } from "../../parts/Prompt";
 import { type Rect, Sprite } from "../../parts/Sprite";
 import "../../styles/care-hud.css";
 import "../../styles/notice-bar.css";
@@ -28,6 +28,7 @@ const placeOf = (x: number, y: number) => ({ left: `${x * 100}%`, top: `${y * 10
 /** The key that picks up a pile or empties the bag, over the thing or at the foot. */
 function CarePrompt({ carer }: { carer: Carer }) {
   const text = useText(PROMPTS[carer.prompt] ?? "");
+  const key = usePrompt("scoop");
   if (text === "") return null;
   const here = inView(carer.prompt_x, carer.prompt_y);
   return (
@@ -35,7 +36,7 @@ function CarePrompt({ carer }: { carer: Carer }) {
       className={`care-prompt ${here ? "at-pile" : ""}`}
       style={here ? placeOf(carer.prompt_x, carer.prompt_y) : {}}
     >
-      <Key action="scoop" />
+      <span className="care-prompt-key">{key}</span>
       <span>{text}</span>
     </div>
   );

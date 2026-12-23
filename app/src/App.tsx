@@ -22,6 +22,11 @@ import { TradeMenu } from "./screens/counters/TradeMenu";
 import { TournamentBracket } from "./screens/arena/TournamentBracket";
 import { TournamentMatch } from "./screens/arena/TournamentMatch";
 import { TournamentSchedule } from "./screens/arena/TournamentSchedule";
+import { CurlingHud } from "./screens/curling/CurlingHud";
+import { GymSlots } from "./screens/gym/GymSlots";
+import { GymStats } from "./screens/gym/GymStats";
+import { FieldNumbers } from "./screens/hud/FieldNumbers";
+import { Haggle } from "./screens/shop/Haggle";
 import { FishingBait } from "./screens/fishing/FishingBait";
 import { FishingHud } from "./screens/fishing/FishingHud";
 import { FishingNotice } from "./screens/fishing/FishingNotice";
@@ -50,6 +55,8 @@ import { TitleMenu } from "./screens/title/TitleMenu";
 
 const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["hud", Hud],
+  ["field_numbers", FieldNumbers],
+  ["curling_hud", CurlingHud],
   ["fishing_hud", FishingHud],
   ["evolution_notice", EvolutionNotice],
   ["lives_box", LivesBox],
@@ -59,6 +66,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["award_notice", AwardNotice],
   ["discard_menu", DiscardMenu],
   ["shop_menu", ShopMenu],
+  ["shop_haggle", Haggle],
   ["shop_job_rules", JobRules],
   ["item_keeper", ItemKeeper],
   ["merit_shop", MeritShop],
@@ -71,6 +79,8 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["tamer_look", PlayerLook],
   ["fishing_bait", FishingBait],
   ["fishing_notice", FishingNotice],
+  ["gym_stats", GymStats],
+  ["gym_slots", GymSlots],
   ["tournament_schedule", TournamentSchedule],
   ["tournament_bracket", TournamentBracket],
   ["tournament_match", TournamentMatch],

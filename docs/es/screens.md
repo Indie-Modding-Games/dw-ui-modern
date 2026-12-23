@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 44 de 68.
+Van 49 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -43,19 +43,19 @@ Van 44 de 68.
 | `tournament_schedule` | Las copas del mes | hecha |
 | `tournament_bracket` | Las rondas de una copa | hecha |
 | `tournament_match` | Los dos rivales de una ronda | hecha |
-| `gym_stats` | Lo que dio un entrenamiento | siguiente |
-| `gym_slots` | Los rodillos del entrenamiento | siguiente |
-| `field_numbers` | Los números que saltan del compañero | siguiente |
+| `gym_stats` | Lo que dio un entrenamiento | hecha |
+| `gym_slots` | Los rodillos del entrenamiento | hecha |
+| `field_numbers` | Los números que saltan del compañero | hecha |
 | `merit_shop` | La tienda que cobra méritos | hecha |
 | `card_shop` | La tienda de cartas | hecha |
 | `trade_menu` | Los trueques | hecha |
-| `shop_haggle` | El regateo | siguiente |
+| `shop_haggle` | El regateo | hecha |
 | `shop_job_rules` | Las reglas del trabajo en la tienda | hecha |
 | `egg_box` | Los huevos guardados | hecha |
 | `bird_transport` | Volar a un lugar | hecha |
 | `destination_choice` | Elegir el destino | hecha |
 | `jukebox` | La música | hecha |
-| `curling_hud` | El marcador del juego de hielo | siguiente |
+| `curling_hud` | El marcador del juego de hielo | hecha |
 | `tamer_look` | El aspecto del jugador | hecha |
 | `versus` | Dos jugadores: equipos y resultados | siguiente |
 | `online_hub` | La entrada al juego en línea | siguiente |

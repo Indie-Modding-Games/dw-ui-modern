@@ -1,0 +1,341 @@
+.haggle-scrim {
+  inset: 0;
+}
+.haggle-scrim .shade-strip {
+  background-color: #06090d;
+}
+.haggle {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 1162px;
+  margin-left: -580px;
+  padding: 10px 20px 12px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  line-height: 24px;
+  color: #c9d3de;
+  background-color: #121922f5;
+}
+.haggle-head {
+  display: flex;
+  align-items: center;
+  height: 43px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #243042;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.haggle-title {
+  flex: 1;
+  font-size: 22px;
+  color: #e9eef5;
+}
+.haggle-tally {
+  margin-right: 18px;
+  color: #e9eef5;
+}
+.haggle-next {
+  margin-right: 20px;
+  color: #f2a93b;
+}
+.haggle-rules {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 4px 14px;
+  border: 1px solid #2e3a4a;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: normal;
+  color: #c9d3de;
+  background-color: #1a2330;
+}
+.haggle-rules:hover {
+  color: #e9eef5;
+  background-color: #243042;
+}
+.haggle-body {
+  display: flex;
+  align-items: flex-start;
+}
+.haggle-side {
+  width: 400px;
+  margin-right: 20px;
+}
+.haggle-customer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 120px;
+  margin-bottom: 8px;
+  padding: 8px 8px 8px 92px;
+  border-radius: 10px;
+  background-color: #1a2330;
+}
+.haggle-portrait {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 74px;
+  height: 74px;
+  border: 1px solid #2e3a4a;
+  border-radius: 8px;
+  background-color: #0d121a;
+}
+.haggle-species-icon {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+}
+.haggle-face {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+}
+.haggle-species {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 28px;
+  color: #e9eef5;
+}
+.haggle-character {
+  font-size: 14px;
+  line-height: 20px;
+  color: #9aa8ba;
+}
+.haggle-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.haggle-tag {
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 22px;
+  white-space: nowrap;
+  color: #c9d3de;
+  background-color: #263243;
+}
+.haggle-tag.cheerful,
+.haggle-tag.delighted,
+.haggle-tag.pleased {
+  color: #6fdc6f;
+}
+.haggle-tag.serious,
+.haggle-tag.annoyed {
+  color: #f2a93b;
+}
+.haggle-tag.doubtful {
+  color: #f2d23b;
+}
+.haggle-tag.furious {
+  color: #e05d5d;
+}
+.haggle-patience {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 9px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #9aa8ba;
+}
+.patience-pip {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #3a4758;
+  border-radius: 7px;
+}
+.patience-pip.on {
+  border-color: #f2a93b;
+  background-color: #f2a93b;
+}
+.haggle-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 52px;
+  margin-bottom: 8px;
+  padding: 4px 8px 4px 52px;
+  border-radius: 10px;
+  white-space: nowrap;
+  background-color: #1a2330;
+}
+.haggle-item-icon {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+}
+.haggle-wants {
+  color: #e9eef5;
+}
+.haggle-regular {
+  font-size: 14px;
+  line-height: 20px;
+  color: #9aa8ba;
+}
+.haggle-history {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #9aa8ba;
+}
+.haggle-history-title {
+  margin-bottom: 2px;
+}
+.haggle-no-offers {
+  color: #5d6a7c;
+}
+.haggle-offer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  white-space: nowrap;
+  color: #c9d3de;
+}
+.haggle-offer.doubtful {
+  color: #f2d23b;
+}
+.haggle-offer.annoyed {
+  color: #f2a93b;
+}
+.haggle-offer.furious {
+  color: #e05d5d;
+}
+
+.haggle-table {
+  width: 700px;
+}
+.haggle-columns {
+  position: relative;
+  height: 25px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid #243042;
+  font-size: 14px;
+  color: #9aa8ba;
+}
+.price-asked,
+.price-adds,
+.price-buys,
+.price-chance,
+.price-face,
+.price-face-name,
+.price-meter {
+  position: absolute;
+  white-space: nowrap;
+}
+.price-asked {
+  left: 3%;
+}
+.price-adds {
+  left: 21%;
+}
+.price-buys,
+.price-meter {
+  left: 40%;
+}
+.price-chance {
+  left: 72%;
+  font-weight: bold;
+}
+.price-face,
+.price-face-name {
+  left: 88%;
+}
+.entry.haggle-price {
+  display: block;
+  height: 32px;
+  margin-bottom: 1px;
+  padding: 0;
+  line-height: 32px;
+}
+.haggle-price .price-asked {
+  font-weight: bold;
+}
+.haggle-price .price-face {
+  top: 2px;
+}
+.price-meter {
+  top: 12px;
+  width: 29%;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #263243;
+}
+.price-meter-fill {
+  height: 8px;
+  border-radius: 4px;
+}
+.sure .price-meter-fill {
+  background-color: #8af08a;
+}
+.good .price-meter-fill {
+  background-color: #6fdc6f;
+}
+.even .price-meter-fill {
+  background-color: #d6d24a;
+}
+.poor .price-meter-fill {
+  background-color: #f2a93b;
+}
+.bad .price-meter-fill {
+  background-color: #e05d5d;
+}
+.sure .price-chance,
+.good .price-chance {
+  color: #6fdc6f;
+}
+.even .price-chance {
+  color: #d6d24a;
+}
+.poor .price-chance {
+  color: #f2a93b;
+}
+.bad .price-chance {
+  color: #e05d5d;
+}
+.haggle-price.regular .price-asked {
+  color: #f2a93b;
+}
+.entry.haggle-price.offered,
+.haggle-price.offered .price-asked,
+.haggle-price.offered .price-chance {
+  color: #5d6a7c;
+}
+.haggle-price.offered .price-meter-fill {
+  background-color: #3a4758;
+}
+.haggle-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.entry.haggle-action {
+  height: 38px;
+  margin: 0;
+  padding: 6px 22px;
+  border: 1px solid #2e3a4a;
+  border-radius: 8px;
+  background-color: #1a2330;
+}
+.entry.haggle-action:hover {
+  color: #e9eef5;
+  background-color: #243042;
+}
+.entry.haggle-action:focus {
+  border-color: #f2a93b;
+  color: #ffffff;
+  background-color: #f2a93b29;
+}
+.entry.haggle-action.unable {
+  color: #5d6a7c;
+}

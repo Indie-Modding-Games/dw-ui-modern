@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-44 of 68 are done.
+49 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -43,19 +43,19 @@ nothing yet and says so once in the log.
 | `tournament_schedule` | The cups of the month | done |
 | `tournament_bracket` | The rounds of a cup | done |
 | `tournament_match` | The two rivals of a round | done |
-| `gym_stats` | What a training gave | next |
-| `gym_slots` | The bonus wheels of a training | next |
-| `field_numbers` | The numbers that jump from a partner | next |
+| `gym_stats` | What a training gave | done |
+| `gym_slots` | The bonus wheels of a training | done |
+| `field_numbers` | The numbers that jump from a partner | done |
 | `merit_shop` | The shop that takes merit | done |
 | `card_shop` | The shop of cards | done |
 | `trade_menu` | Trading things | done |
-| `shop_haggle` | Haggling | next |
+| `shop_haggle` | Haggling | done |
 | `shop_job_rules` | The rules of the shop job | done |
 | `egg_box` | The eggs kept | done |
 | `bird_transport` | Flying to a place | done |
 | `destination_choice` | Choosing where to go | done |
 | `jukebox` | The music | done |
-| `curling_hud` | The score of the ice game | next |
+| `curling_hud` | The score of the ice game | done |
 | `tamer_look` | How the player looks | done |
 | `versus` | Two players: teams and results | next |
 | `online_hub` | The way in to online play | next |

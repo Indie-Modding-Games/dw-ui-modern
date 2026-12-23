@@ -16,7 +16,7 @@ function sizeOf({ kind, size }: Textbox) {
   if (kind !== "sized") return {};
   const width = size.columns * COLUMN + PADDING;
   const height = size.rows * ROW + PADDING;
-  return { width, height, marginLeft: -width / 2, marginTop: -height / 2 };
+  return { width, height, left: -width / 2, top: -height / 2 };
 }
 
 function Row({ row, chosen }: { row: Textbox["rows"][number]; chosen: boolean }) {

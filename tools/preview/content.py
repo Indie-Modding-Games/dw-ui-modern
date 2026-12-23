@@ -78,7 +78,7 @@ def pictures(packs, ui):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.unlink(missing_ok=True)
                 target.symlink_to(file.resolve())
-    users = [*(BUILD / "states").glob("*.json"), *APP.rglob("*.tsx")]
+    users = [*(BUILD / "states").glob("*.json"), *APP.rglob("*.ts*")]
     named = {match for user in users for match in RECOLOURED.findall(user.read_text())}
     for reference, number in sorted(named):
         found = [file for pack in packs if (file := pack / f"{reference}.png").exists()]

@@ -5,13 +5,10 @@ import { Key } from "../../parts/Prompt";
 import { PackIcon } from "../../parts/Sprite";
 import { useRows } from "../../parts/use-rows";
 import "../../styles/job-rules.css";
+import { CustomerFace, REACTIONS } from "./CustomerFace";
 
 const TEXTS = "shop_job.rules";
 const CHARACTERS = ["spendthrift", "haggler", "miser", "fickle"];
-/** In the order of their sheet. */
-export const FACES = ["delighted", "pleased", "doubtful", "annoyed", "furious"] as const;
-export const FACE_SHEET = "/map/gcan11/texture4/000?palette=0";
-export const FACE_SIZE = 32;
 const SHOWN_FACE = 40;
 const BONUS_ICON = 28;
 
@@ -59,11 +56,7 @@ const Line = ({ text, needs }: { text: string; needs?: number }) => (
 
 const Face = ({ face, at }: { face: string; at: number }) => (
   <div className={`rules-face ${face}`}>
-    <PackIcon
-      icon={FACE_SHEET}
-      rect={`${at * FACE_SIZE} 0 ${FACE_SIZE} ${FACE_SIZE}`}
-      size={SHOWN_FACE}
-    />
+    <CustomerFace face={at} size={SHOWN_FACE} />
     <span>{useText(`shop_job.reaction.${face}`)}</span>
   </div>
 );
@@ -73,7 +66,7 @@ function Haggling() {
     <div className="rules-haggle">
       <Line text={`${TEXTS}.prices`} />
       <div className="rules-faces">
-        {FACES.map((face, at) => (
+        {REACTIONS.map((face, at) => (
           <Face key={face} face={face} at={at} />
         ))}
       </div>

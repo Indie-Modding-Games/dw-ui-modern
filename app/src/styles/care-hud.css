@@ -17,6 +17,9 @@
   background-color: #0d121ab8;
   transform: translate(-50%, 0);
 }
+.care-prompt-key {
+  margin-right: 8px;
+}
 .care-prompt.at-pile {
   bottom: auto;
   margin-top: -24px;

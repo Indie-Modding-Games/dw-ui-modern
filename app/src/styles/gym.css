@@ -1,0 +1,187 @@
+.growing-middle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+}
+.growing-box {
+  position: absolute;
+  border: 3px solid #808080;
+}
+.growing-box.slots {
+  border: 2px solid #3c4d63;
+  border-radius: 6px;
+  background-color: #1a2330f5;
+}
+
+.gym-box {
+  position: absolute;
+  left: 50%;
+  top: 126px;
+  width: 564px;
+  height: 288px;
+  margin-left: -282px;
+  padding-top: 26px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  background-color: #121922f2;
+}
+.gym-line {
+  position: absolute;
+  left: 371px;
+  top: 17px;
+  width: 1px;
+  height: 252px;
+  background-color: #3a4a5e;
+}
+.gym-stat {
+  position: relative;
+  height: 39px;
+  font-size: 22px;
+  line-height: 36px;
+}
+.gym-label {
+  position: absolute;
+  left: 29px;
+  white-space: nowrap;
+  color: #9aa8ba;
+}
+.gym-value {
+  position: absolute;
+  left: 131px;
+  width: 90px;
+  font-weight: bold;
+  text-align: right;
+  color: #e9eef5;
+}
+.gym-bar {
+  position: absolute;
+  left: 233px;
+  top: 15px;
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background-color: #34445a;
+}
+.gym-fill {
+  height: 6px;
+  background-color: #f2a93b;
+}
+.gym-fill.raised {
+  background-color: #6fc3ff;
+}
+.gym-plus {
+  position: absolute;
+  left: 389px;
+  width: 36px;
+  text-align: center;
+  color: #6fc3ff;
+}
+.gym-gain {
+  position: absolute;
+  left: 425px;
+  width: 72px;
+  text-align: right;
+  color: #6fc3ff;
+}
+.gym-skip {
+  position: absolute;
+  right: 0;
+  top: -28px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.gym-notes {
+  position: absolute;
+  left: 50%;
+  top: 414px;
+  width: 528px;
+  height: 144px;
+  margin-left: -264px;
+  border: 3px solid #90d9fa;
+  background-color: #151b24f0;
+}
+.gym-notes.move {
+  height: 105px;
+}
+.gym-note {
+  position: absolute;
+  left: 27px;
+  margin-top: -3px;
+  font-size: 33px;
+  line-height: 36px;
+  white-space: pre;
+}
+
+.slot-box {
+  position: absolute;
+  left: 50%;
+  top: 99px;
+  display: flex;
+  gap: 23px;
+  width: 492px;
+  height: 270px;
+  margin-left: -246px;
+  padding: 36px 0 0 72px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  background-color: #121922f2;
+}
+.slot-reel {
+  position: relative;
+  width: 100px;
+  height: 196px;
+  border: 2px solid #3c4d63;
+  overflow: hidden;
+  background-color: #0d141d;
+}
+.slot-strip {
+  position: relative;
+}
+.slot-symbol {
+  width: 96px;
+  height: 96px;
+}
+.slot-shade {
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 95px;
+}
+.slot-shade.low {
+  top: 108px;
+  height: 84px;
+}
+.slot-shade .shade-strip {
+  background-color: #0d141d;
+}
+.slot-middle {
+  position: absolute;
+  left: 0;
+  top: 95px;
+  width: 96px;
+  height: 2px;
+  background-color: #ffd27acc;
+}
+.slot-mark {
+  position: absolute;
+  left: 50px;
+  top: 131px;
+  width: 16px;
+  height: 6px;
+  background-color: #ffd27a;
+}
+.slot-mark.right {
+  left: 424px;
+}
+.slot-payout {
+  position: absolute;
+  left: 0;
+  top: 230px;
+  width: 490px;
+  font-size: 22px;
+  line-height: 36px;
+  text-align: center;
+  color: #ffd27a;
+}
