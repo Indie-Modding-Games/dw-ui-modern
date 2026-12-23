@@ -46,7 +46,7 @@ export function PauseMenu() {
 
   const props = { left, onOpen: open, onBack: back };
   return (
-    <div className="scrim">
+    <div className="scrim pause-pages">
       {page === "main" && <MainPage {...props} />}
       {page === "player" && <PlayerPage {...props} />}
       {page === "city" && <CityPage />}

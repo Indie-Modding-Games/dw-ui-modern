@@ -255,6 +255,14 @@
   padding: 0;
   line-height: 32px;
 }
+.haggle-price:hover {
+  color: #e9eef5;
+  background-color: #1a2330;
+}
+.haggle-price:focus {
+  color: #ffffff;
+  background-color: #f2a93b29;
+}
 .haggle-price .price-asked {
   font-weight: bold;
 }

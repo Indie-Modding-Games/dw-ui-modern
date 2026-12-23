@@ -159,6 +159,18 @@
   line-height: 24px;
   color: #9aa8ba;
 }
+.way:hover,
+.entry.hub-back:hover {
+  background-color: #ffffff0d;
+}
+.way:focus,
+.entry.hub-back:focus {
+  background-color: #f2a93b29;
+}
+.way:active,
+.entry.hub-back:active {
+  background-color: #f2a93b47;
+}
 .way:focus .way-hint {
   color: #d5dce5;
 }

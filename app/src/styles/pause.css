@@ -391,3 +391,13 @@
   display: flex;
   gap: 12px;
 }
+
+.pause-pages .entry:hover {
+  color: #e8edf3;
+}
+.pause-pages .entry:focus {
+  color: #ffffff;
+}
+.pause-pages .quick-action:focus {
+  color: #1a1f27;
+}

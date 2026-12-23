@@ -11,6 +11,12 @@
 .entry.care-need.urgent .entry-text {
   color: #f2a93b;
 }
+.entry.care-need:hover {
+  background-color: #ffffff0d;
+}
+.entry.care-need:focus {
+  background-color: #f2a93b29;
+}
 .care-need .entry-text {
   line-height: 21.7px;
 }

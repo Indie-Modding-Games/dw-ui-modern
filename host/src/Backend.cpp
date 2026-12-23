@@ -160,6 +160,7 @@ bool Backend::event(const dwe_ui_event& event) {
   switch (event.type) {
   case DWE_UI_EV_POINTER_MOVE:
     if (!std::exchange(pointerKnown_, true)) {
+      runtime_.check(orion_pointer_rest(runtime, x, y), "pointer");
       return true; // nor do the prompts switch to the mouse
     }
     runtime_.check(orion_pointer_move(runtime, x, y, &over), "pointer");
