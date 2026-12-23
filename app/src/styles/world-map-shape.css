@@ -1,0 +1,126 @@
+/* Under a finger: no keys, and boxes for a fingertip. */
+.touch .map-close {
+  display: flex;
+}
+.touch .map-clock {
+  right: 100px;
+}
+.touch .map-card {
+  top: 100px;
+}
+.touch .map-hints,
+.touch .map-tools .key {
+  display: none;
+}
+.touch .map-foot {
+  height: auto;
+}
+.touch .map-tools .map-tool {
+  margin: 0;
+  padding: 0.7em;
+}
+.touch .map-tools .map-icon {
+  width: 1.4em;
+  height: 1.4em;
+}
+.touch .map-level {
+  height: 2.6em;
+  line-height: 2.6;
+  padding: 0 0.9em;
+}
+.touch .map-legend {
+  bottom: 100px;
+  font-size: 1em;
+}
+.touch .map-filters {
+  bottom: 100px;
+}
+
+/* A phone held up: the sizes follow its width (1em is a hundredth of it), the card lies at the foot and what the thumb needs is near it. */
+.upright .map-box,
+.upright .map-plate {
+  font-size: 3.2em;
+}
+.upright .me-plate.tag {
+  font-size: 2.9em;
+}
+.upright .map-clock,
+.upright .map-hints,
+.upright .map-tools .key {
+  display: none;
+}
+.upright .map-top {
+  left: 0.545em;
+  top: 0.545em;
+  font-size: 4.4em;
+}
+.upright .map-foot {
+  height: auto;
+  padding: 0.3em;
+  font-size: 3.4em;
+}
+.upright .map-level {
+  height: 2.6em;
+  line-height: 2.6;
+  padding: 0 0.7em;
+}
+.upright .map-tools .map-tool {
+  margin: 0;
+  padding: 0.6em;
+}
+.upright .map-tools .map-icon {
+  width: 1.4em;
+  height: 1.4em;
+}
+.upright .map-feet {
+  left: 2.4em;
+  right: 2.4em;
+  bottom: 3em;
+}
+.upright .map-close {
+  display: flex;
+  right: 0.75em;
+  top: 0.75em;
+  padding: 0.95em;
+}
+.upright .map-mates {
+  left: 0.75em;
+  top: 4.562em;
+}
+.upright .map-route-line,
+.upright .map-search-line {
+  top: 14.6em;
+}
+.upright .map-search {
+  width: 92%;
+}
+.upright .map-legend {
+  left: 0.75em;
+  bottom: 5.312em;
+}
+.upright .map-filters {
+  left: 0.75em;
+  right: 0.75em;
+  bottom: 5.312em;
+  width: auto;
+}
+.upright .map-card {
+  left: 0.75em;
+  right: 0.75em;
+  top: auto;
+  bottom: 5.312em;
+  width: auto;
+  max-height: 44%;
+  overflow: auto;
+}
+.upright .map-badge,
+.upright .map-stand,
+.upright .map-goal {
+  transform: scale(3.6);
+}
+.upright .map-stand {
+  transform-origin: 50% 100%;
+}
+.upright .map-goal {
+  transform-origin: 28.6% 107%;
+}

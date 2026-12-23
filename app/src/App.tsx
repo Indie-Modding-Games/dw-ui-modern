@@ -57,6 +57,7 @@ import { OnlineRoom } from "./screens/online/OnlineRoom";
 import { OnlineRooms } from "./screens/online/OnlineRooms";
 import { OnlineStatus } from "./screens/online/OnlineStatus";
 import { PartnerMenu } from "./screens/partner/PartnerMenu";
+import { WorldMap } from "./screens/map/WorldMap";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
 import { SecondScreen } from "./screens/system/SecondScreen";
@@ -118,6 +119,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["new_game_randomizer", Randomizer],
   ["partner_menu", PartnerMenu],
   ["pause_menu", PauseMenu],
+  ["world_map", WorldMap],
   ["collections", Collections],
   ["dialog", Dialog],
   ["ds_settings", SecondScreen],

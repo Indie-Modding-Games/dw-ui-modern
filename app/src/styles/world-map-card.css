@@ -1,0 +1,154 @@
+.map-card {
+  right: 24px;
+  top: 92px;
+  z-index: 4;
+  width: 19.7em;
+  padding: 0.9em 1em;
+  white-space: normal;
+}
+.card-close {
+  position: absolute;
+  right: 0.4em;
+  top: 0.4em;
+}
+.place-title {
+  padding-right: 1.2em;
+  font-weight: bold;
+  font-size: 1.45em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.card-note,
+.card-aside {
+  color: #9fb0c2;
+}
+.card-aside {
+  margin-top: 0.7em;
+  font-size: 0.86em;
+}
+.card-about {
+  margin: 0.5em 0;
+  line-height: 1.35;
+}
+.card-bar {
+  height: 0.5em;
+  margin: 0.35em 0 0.7em 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #0a0f15;
+}
+.card-fill {
+  height: 100%;
+  background-color: #ffb44d;
+}
+.card-services {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.5em 0;
+  font-size: 0.9em;
+}
+.card-service {
+  display: flex;
+  align-items: center;
+  margin-right: 0.8em;
+  white-space: nowrap;
+}
+.card-service .map-icon {
+  margin-right: 0.35em;
+  -orion-tint: #ffffff;
+}
+.card-way {
+  display: flex;
+  align-items: center;
+  padding: 0.22em 0.4em;
+  line-height: 1.15;
+}
+.card-way .map-icon {
+  margin-right: 0.6em;
+}
+.exit-name {
+  flex: 1;
+}
+.card-acts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.7em;
+}
+.card-act {
+  flex-grow: 1;
+  margin: 0.15em;
+  padding: 0.35em 0.5em;
+  border: 1px solid #ffffff30;
+  text-align: center;
+  white-space: nowrap;
+  background-color: #1f2935;
+}
+
+.map-legend {
+  left: 24px;
+  bottom: 80px;
+  padding: 0.4em 0.65em 0.4em 0.4em;
+  font-size: 0.8em;
+}
+.legend-row {
+  display: flex;
+  align-items: center;
+  height: 1.28em;
+}
+.legend-sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75em;
+}
+.legend-road,
+.legend-dash,
+.legend-drop {
+  width: 2.64em;
+  height: 0.48em;
+  border: 0.12em solid #1a2430;
+  border-radius: 0.24em;
+  background-color: #ffffff;
+}
+.legend-dash {
+  width: 0.94em;
+  margin: 0 0.12em;
+}
+.legend-drop {
+  width: 0.44em;
+  height: 0.44em;
+  margin: 0 0.12em;
+  background-color: #e4f6ff;
+}
+.legend-point {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.94em;
+  height: 0.94em;
+  border-radius: 0.47em;
+  background-color: #10161d;
+}
+.legend-point .map-icon {
+  width: 0.8em;
+  height: 0.8em;
+}
+.legend-point.next {
+  background-color: #ffb44d;
+}
+.legend-point.door {
+  border-radius: 0.12em;
+  background-color: #ffffff;
+}
+.legend-point.door .map-icon {
+  -orion-tint: #1a2430;
+}
+.legend-core {
+  width: 0.64em;
+  height: 0.64em;
+  border-radius: 0.32em;
+  background-color: #ffffff;
+}
+.legend-point.unvisited .legend-core {
+  background-color: #8d99ab;
+}

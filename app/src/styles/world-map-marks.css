@@ -1,0 +1,187 @@
+.map-chart {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The game gives the middle of a name. */
+.map-label {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  width: 40em;
+  margin-left: -20em;
+  margin-top: -0.65em;
+  line-height: 1.3;
+}
+.map-label.dim {
+  opacity: 0.4;
+}
+.map-label-text {
+  font-weight: bold;
+  color: #ffffff;
+}
+.map-label .outlined-edge {
+  color: #10161d;
+}
+
+.map-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 1px solid #ffffff50;
+  border-radius: 10px;
+  background-color: #10161d;
+}
+.map-badge.found {
+  border-color: #1c1406;
+  background-color: #ffb44d;
+}
+.map-badge .map-icon {
+  width: 12px;
+  height: 12px;
+  -orion-tint: #ffffff;
+}
+.map-badge.found .map-icon {
+  -orion-tint: #1c1406;
+}
+
+/* The foot of a stand is its point of the map. */
+.map-stand {
+  position: absolute;
+  z-index: 1;
+  width: 39px;
+  height: 54px;
+  margin: -54px 0 0 -19.5px;
+}
+.map-stand.friend {
+  width: 33px;
+  height: 46px;
+  margin: -46px 0 0 -16.5px;
+  pointer-events: auto;
+}
+.map-stand.own {
+  z-index: 2;
+}
+.stand-shade {
+  position: absolute;
+  left: 15%;
+  bottom: -4px;
+  width: 70%;
+  height: 9px;
+  -orion-tint: #00000090;
+}
+.stand-marker {
+  position: absolute;
+  inset: 0;
+}
+.own .stand-marker {
+  animation: map-marker-bob 700ms ease-in-out infinite alternate;
+}
+@keyframes map-marker-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+.stand-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  -orion-tint: #ffb44d;
+}
+.friend .stand-pin {
+  -orion-tint: #7fe0a0;
+}
+.friend.picked .stand-pin {
+  -orion-tint: #ffb44d;
+}
+.friend.fighting .stand-pin {
+  -orion-tint: #ff7a5c;
+}
+.stand-face {
+  position: absolute;
+  left: 8%;
+  top: 6%;
+  width: 84%;
+  height: 60%;
+  border: 1px solid #10161d;
+  border-radius: 16px;
+  background-color: #1f2935;
+}
+.stand-marker .map-portrait,
+.stand-dot,
+.stand-letter {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+}
+.stand-marker .map-portrait {
+  margin: -12px 0 0 -12px;
+}
+.friend .stand-marker .map-portrait {
+  margin: -10.667px 0 0 -10.667px;
+}
+.stand-dot {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  -orion-tint: #ffb44d;
+}
+.stand-letter {
+  left: 0;
+  top: 14%;
+  width: 100%;
+  text-align: center;
+  color: #ffffff;
+}
+
+.map-goal {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -30px 0 0 -8px;
+}
+.map-goal .map-icon {
+  width: 100%;
+  height: 100%;
+  -orion-tint: #ff7a5c;
+}
+
+.map-plate {
+  position: absolute;
+  z-index: 2;
+  padding: 0.3em 0.65em;
+  border: 1px solid #ffffff2e;
+  border-radius: 8px;
+  text-align: center;
+  white-space: nowrap;
+  background-color: #121922ee;
+}
+.plate-name {
+  font-weight: bold;
+  font-size: 1.12em;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.plate-note {
+  font-size: 0.8em;
+  line-height: 1.3;
+}
+.me-plate .plate-name {
+  font-size: 1em;
+}
+.me-plate.tag {
+  padding: 0.12em 0.4em;
+  font-size: 0.86em;
+}
