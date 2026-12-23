@@ -22,6 +22,7 @@ import { displayOptions, type Option, optionOf, reset } from "./options";
 import { ResetQuestion } from "./ResetQuestion";
 import { picturedBy, styleGroup } from "./style-group";
 import { StylePictures } from "./StylePictures";
+import { useValueColumn } from "./use-value-column";
 
 /** From this size on, what a row does goes beside the list. */
 const WIDE = { width: 1200, height: 700 };
@@ -111,6 +112,7 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
     options.filter((option) => !missing.has(option.name)),
     locked,
   );
+  const column = useValueColumn();
   const quick = atTitle ? TITLE_ACTIONS : GAME_ACTIONS;
   const first = rowsShown[0]?.name ?? "options-reset";
   const rows = useRows(first, !asking && options.length > 0);
@@ -174,6 +176,7 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
                 locked={locked.has(row.name)}
                 focused={!asking && focused === row.name}
                 focus={rows.row(row.name)}
+                column={column}
               />
             ))}
           </div>
