@@ -1,0 +1,162 @@
+import { send, usePrompt, useSetting, useStep } from "../../contract/game";
+import { usePlaces } from "../../contract/places";
+import { useText } from "../../contract/text";
+import { DescriptionBox } from "../../parts/DescriptionBox";
+import type { ListColumns } from "../../parts/GameList";
+import { type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { SpeakerBox } from "../../parts/SpeakerBox";
+import { PackIcon } from "../../parts/Sprite";
+import "../../styles/item-keeper.css";
+
+const ICON = 48;
+const ROWS = 5;
+const KEPT: ListShape = { look: "kept", shown: ROWS, cursorTop: 102, row: 57.75, track: 240 };
+const BAG: ListShape = { ...KEPT, look: "kept bag" };
+const BAG_SIDE = 1;
+const WINDOWS: readonly string[] = ["windows", "description"];
+const WAITS: readonly string[] = ["ask", "farewell"];
+/** What each key moves, in the words of the keeper. */
+const HELP = [
+  { action: "confirm", before: "item_keeper.help.use", after: "item_keeper.help.one", ink: "one" },
+  { action: "alt", before: "item_keeper.help.use", after: "item_keeper.help.ten", ink: "ten" },
+  { action: "extra", before: "item_keeper.help.and", after: "item_keeper.help.all", ink: "all" },
+] as const;
+
+function Item({ columns, at }: { columns: ListColumns; at: string }) {
+  const name = useText(columns.name.text(at));
+  const icon = columns.icon.text(at);
+  const icons = useSetting("shop_extras") === true;
+  return (
+    <div className={`kept-row ${columns.choosable.on(at) ? "" : "stuck"}`}>
+      {icons && (
+        <div className="kept-icon">
+          {icon !== "" && <PackIcon icon={icon} rect={columns.iconRect.text(at)} size={ICON} />}
+        </div>
+      )}
+      <span className="kept-name">{name}</span>
+      <span>{columns.count.text(at)}</span>
+    </div>
+  );
+}
+
+interface ItemsProps {
+  shape: ListShape;
+  title: string;
+  active: boolean;
+  columns: ListColumns;
+  place: { cursor: number; top: number; total: number };
+}
+
+function Items({ shape, title, active, columns, place }: ItemsProps) {
+  const labels = (
+    <>
+      <span className={`kept-title ${active ? "active" : ""}`}>{useText(title)}</span>
+      <div className="kept-head" />
+      <div className="kept-head second" />
+      <span className="list-label">{useText("list_labels.menu")}</span>
+      <span className="list-label second">{useText("list_labels.count")}</span>
+    </>
+  );
+  return (
+    <ListWindow shape={shape} labels={labels} {...place}>
+      {rowsOf(ROWS)
+        .filter((at) => columns.name.text(at) !== "")
+        .map((at) => (
+          <Item key={at} columns={columns} at={at} />
+        ))}
+    </ListWindow>
+  );
+}
+
+function Kept({ active }: { active: boolean }) {
+  const columns = {
+    name: usePlaces("item_keeper.kept.<n>.name"),
+    count: usePlaces("item_keeper.kept.<n>.count"),
+    choosable: usePlaces("item_keeper.kept.<n>.movable"),
+    icon: usePlaces("item_keeper.kept.<n>.icon"),
+    iconRect: usePlaces("item_keeper.kept.<n>.icon_rect"),
+  };
+  const place = {
+    cursor: useSetting("item_keeper.kept.cursor") ?? 0,
+    top: useSetting("item_keeper.kept.top") ?? 0,
+    total: useSetting("item_keeper.kept.total") ?? 0,
+  };
+  return (
+    <Items
+      shape={KEPT}
+      title="item_keeper.kept_title"
+      active={active}
+      columns={columns}
+      place={place}
+    />
+  );
+}
+
+function Bag({ active }: { active: boolean }) {
+  const columns = {
+    name: usePlaces("item_keeper.bag.<n>.name"),
+    count: usePlaces("item_keeper.bag.<n>.count"),
+    choosable: usePlaces("item_keeper.bag.<n>.movable"),
+    icon: usePlaces("item_keeper.bag.<n>.icon"),
+    iconRect: usePlaces("item_keeper.bag.<n>.icon_rect"),
+  };
+  const place = {
+    cursor: useSetting("item_keeper.bag.cursor") ?? 0,
+    top: useSetting("item_keeper.bag.top") ?? 0,
+    total: useSetting("item_keeper.bag.total") ?? 0,
+  };
+  return (
+    <Items
+      shape={BAG}
+      title="item_keeper.bag_title"
+      active={active}
+      columns={columns}
+      place={place}
+    />
+  );
+}
+
+function HelpLine({ action, before, after, ink }: (typeof HELP)[number]) {
+  return (
+    <div className="keeper-help">
+      <span>{useText(before)}</span>
+      <span className={`help-key ${ink}`}>{usePrompt(action)}</span>
+      <span>{useText(after)}</span>
+    </div>
+  );
+}
+
+function Description() {
+  const text = useSetting("item_keeper.description_key") ?? "";
+  const species = useSetting("item_keeper.description_species_key") ?? "";
+  return <DescriptionBox text={text} species={species} />;
+}
+
+/** Where items are left and taken back. */
+export function ItemKeeper() {
+  const phase = useSetting("item_keeper.phase") ?? "";
+  const side = useSetting("item_keeper.side") ?? 0;
+  const windows = WINDOWS.includes(phase);
+  const line = useText(useSetting("item_keeper.line_key") ?? "");
+  const answers = useText(useSetting("item_keeper.choices_key") ?? "");
+  const chosen = useSetting("item_keeper.choice") ?? 0;
+  const answering = phase === "choice";
+  const said = answering ? answers : line;
+  useStep((step) => send("item_keeper_action", step));
+  return (
+    <>
+      {windows && <Kept active={side !== BAG_SIDE} />}
+      {windows && <Bag active={side === BAG_SIDE} />}
+      <SpeakerBox
+        speaker={useText(useSetting("item_keeper.speaker") ?? "")}
+        text={windows ? "" : said}
+        chosen={answering ? chosen : undefined}
+        hugs
+        waits={WAITS.includes(phase)}
+      >
+        {windows && HELP.map((help) => <HelpLine key={help.ink} {...help} />)}
+      </SpeakerBox>
+      {phase === "description" && <Description />}
+    </>
+  );
+}

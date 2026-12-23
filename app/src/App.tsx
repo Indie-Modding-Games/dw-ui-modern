@@ -13,6 +13,15 @@ import { RuleList } from "./screens/newgame/RuleList";
 import { DestinationChoice } from "./screens/choices/DestinationChoice";
 import { EggBox } from "./screens/choices/EggBox";
 import { PlayerLook } from "./screens/choices/PlayerLook";
+import { BirdTransport } from "./screens/counters/BirdTransport";
+import { CardShop } from "./screens/counters/CardShop";
+import { ItemKeeper } from "./screens/counters/ItemKeeper";
+import { Jukebox } from "./screens/counters/Jukebox";
+import { MeritShop } from "./screens/counters/MeritShop";
+import { TradeMenu } from "./screens/counters/TradeMenu";
+import { TournamentBracket } from "./screens/arena/TournamentBracket";
+import { TournamentMatch } from "./screens/arena/TournamentMatch";
+import { TournamentSchedule } from "./screens/arena/TournamentSchedule";
 import { FishingBait } from "./screens/fishing/FishingBait";
 import { FishingHud } from "./screens/fishing/FishingHud";
 import { FishingNotice } from "./screens/fishing/FishingNotice";
@@ -51,11 +60,20 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["discard_menu", DiscardMenu],
   ["shop_menu", ShopMenu],
   ["shop_job_rules", JobRules],
+  ["item_keeper", ItemKeeper],
+  ["merit_shop", MeritShop],
+  ["card_shop", CardShop],
+  ["trade_menu", TradeMenu],
+  ["bird_transport", BirdTransport],
+  ["jukebox", Jukebox],
   ["destination_choice", DestinationChoice],
   ["egg_box", EggBox],
   ["tamer_look", PlayerLook],
   ["fishing_bait", FishingBait],
   ["fishing_notice", FishingNotice],
+  ["tournament_schedule", TournamentSchedule],
+  ["tournament_bracket", TournamentBracket],
+  ["tournament_match", TournamentMatch],
   ["care_menu", CareMenu],
   ["sleep_menu", SleepMenu],
   ["save_machine", SaveMachine],

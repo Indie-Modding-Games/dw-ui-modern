@@ -1,0 +1,147 @@
+import { send, useSetting, useStep } from "../../contract/game";
+import { usePlaces } from "../../contract/places";
+import { useText } from "../../contract/text";
+import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { SpeakerBox } from "../../parts/SpeakerBox";
+import { YesNoBox } from "../../parts/YesNoBox";
+import "../../styles/amount-box.css";
+import "../../styles/card-shop.css";
+import "../../styles/game-rule.css";
+
+const BUY: ListShape = { look: "prices", shown: LIST_ROWS, cursorTop: 48, row: 54, track: 270 };
+const SELL: ListShape = { ...BUY, look: "priced-counts" };
+const PACKS: ListShape = { ...SELL, look: "priced-counts opened" };
+
+interface CardList {
+  shape: ListShape;
+  /** The name of each column; "" for one the list does not have. */
+  labels: { name: string; price: string; count: string };
+}
+
+const MENU = "list_labels.menu";
+const PRICE = "list_labels.price";
+const COUNT = "list_labels.count";
+/** What there is to see in each thing the counter does. */
+const LISTS: Readonly<Record<string, CardList>> = {
+  buy: { shape: BUY, labels: { name: MENU, price: PRICE, count: "" } },
+  sell: { shape: SELL, labels: { name: MENU, price: PRICE, count: COUNT } },
+  packs: { shape: PACKS, labels: { name: "bulk.card", price: "", count: "bulk.copies" } },
+};
+const LISTED: readonly string[] = ["list", "confirm", "amount", "summary"];
+
+function Card({ name, price, count, ink }: Record<"name" | "price" | "count" | "ink", string>) {
+  return (
+    <div className={`card-row ${ink}`}>
+      <span className="card-name">{useText(name)}</span>
+      <span className="card-price">{price}</span>
+      <span className="card-count">{count}</span>
+    </div>
+  );
+}
+
+function Cards({ shape, labels }: CardList) {
+  const names = usePlaces("card_shop.row.<n>.name");
+  const prices = usePlaces("card_shop.row.<n>.price");
+  const counts = usePlaces("card_shop.row.<n>.count");
+  const inks = usePlaces("card_shop.row.<n>.ink");
+  const columns = (
+    <>
+      <span className="list-label">{useText(labels.name)}</span>
+      <span className="list-label second">{useText(labels.price)}</span>
+      <span className="list-label third">{useText(labels.count)}</span>
+    </>
+  );
+  return (
+    <ListWindow
+      shape={shape}
+      labels={columns}
+      cursor={useSetting("card_shop.cursor") ?? 0}
+      top={useSetting("card_shop.top") ?? 0}
+      total={useSetting("card_shop.total") ?? 0}
+    >
+      {rowsOf(LIST_ROWS)
+        .filter((at) => names.text(at) !== "")
+        .map((at) => (
+          <Card
+            key={at}
+            name={names.text(at)}
+            price={labels.price === "" ? "" : prices.text(at)}
+            count={labels.count === "" ? "" : counts.text(at)}
+            ink={inks.text(at)}
+          />
+        ))}
+    </ListWindow>
+  );
+}
+
+function CardAmount(props: { name: string; price: number; value: number; total: number }) {
+  return (
+    <div className="card-amount">
+      <span className="card-amount-name">{props.name}</span>
+      <div className="game-rule" />
+      <span className="card-amount-price">{props.price}</span>
+      <div className="amount-inset" />
+      <span className="card-amount-value">{props.value}</span>
+      <div className="game-rule low" />
+      <span className="card-amount-total">{props.total}</span>
+    </div>
+  );
+}
+
+function OneCard() {
+  return (
+    <CardAmount
+      name={useText(useSetting("card_shop.amount.name") ?? "")}
+      price={useSetting("card_shop.amount.price") ?? 0}
+      value={useSetting("card_shop.amount.value") ?? 0}
+      total={useSetting("card_shop.amount.total") ?? 0}
+    />
+  );
+}
+
+function PackAmount() {
+  return (
+    <CardAmount
+      name={useText("bulk.packs")}
+      price={useSetting("card_shop.packs.price") ?? 0}
+      value={useSetting("card_shop.packs.value") ?? 0}
+      total={useSetting("card_shop.packs.total") ?? 0}
+    />
+  );
+}
+
+function useLine(mode: string, phase: string): string {
+  const said = useText(useSetting("card_shop.line_key") ?? "");
+  const ask = useText("bulk.packs_ask", { most: useSetting("card_shop.packs.most") ?? 0 });
+  const got = useText("bulk.packs_got", {
+    packs: useSetting("card_shop.packs.opened") ?? 0,
+    cards: useSetting("card_shop.packs.cards") ?? 0,
+    new: useSetting("card_shop.packs.new") ?? 0,
+  });
+  if (mode !== "packs") return said;
+  return phase === "packs" ? ask : got;
+}
+
+/** The counter that buys, sells and opens cards. */
+export function CardShop() {
+  const phase = useSetting("card_shop.phase") ?? "";
+  const mode = useSetting("card_shop.mode") ?? "";
+  const list = LISTS[mode];
+  const question = useSetting("card_shop.confirm_key") ?? "";
+  const choice = useSetting("card_shop.choice") ?? 0;
+  const line = useLine(mode, phase);
+  useStep((step) => send("card_shop_action", step));
+  return (
+    <>
+      {LISTED.includes(phase) && list && <Cards {...list} />}
+      <SpeakerBox
+        speaker={useText(useSetting("card_shop.speaker") ?? "")}
+        text={line}
+        waits={phase === "talk"}
+      />
+      {phase === "confirm" && <YesNoBox text={question} choice={choice} />}
+      {phase === "amount" && <OneCard />}
+      {phase === "packs" && <PackAmount />}
+    </>
+  );
+}

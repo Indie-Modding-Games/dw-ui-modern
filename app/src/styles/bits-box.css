@@ -35,3 +35,9 @@
   width: 111px;
   font-size: 30px;
 }
+.bits-box.high {
+  top: 45px;
+}
+.bits-box.points .bits-amount {
+  width: 120px;
+}

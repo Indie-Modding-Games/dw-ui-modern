@@ -1,0 +1,62 @@
+.bracket-shade,
+.bracket-black {
+  position: absolute;
+  inset: 0;
+}
+.bracket-shade {
+  background-color: #06090dc0;
+}
+.bracket-black {
+  background-color: #000000;
+}
+.bracket-frame {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 960px;
+  height: 720px;
+  margin-left: -480px;
+}
+.bracket-lit {
+  position: absolute;
+  inset: 0;
+}
+.bracket-board {
+  position: absolute;
+  left: 96px;
+  top: 69px;
+}
+.bracket-card {
+  position: absolute;
+  left: 96px;
+  top: 168px;
+}
+.bracket-piece {
+  position: absolute;
+}
+.bracket-piece.flipped {
+  transform: scaleX(-1);
+}
+.bracket-name-place {
+  position: absolute;
+  width: 120px;
+  margin-left: -36px;
+}
+.bracket-name {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 22px;
+  text-align: center;
+  color: #e9eef5;
+}
+.bracket-label {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 960px;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 42px;
+  text-align: center;
+  color: #e9eef5;
+}

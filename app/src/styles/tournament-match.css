@@ -1,0 +1,102 @@
+.match-frame {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 960px;
+  height: 720px;
+  margin-left: -480px;
+  color: #e9eef5;
+}
+.match-wipe {
+  position: absolute;
+  top: 0;
+  background-color: #00000080;
+}
+.match-name {
+  position: absolute;
+  left: 0;
+  width: 960px;
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+}
+.match-label {
+  position: absolute;
+  width: 144px;
+  height: 36px;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 36px;
+}
+.match-bar {
+  position: absolute;
+  height: 24px;
+  border-radius: 3px;
+  background-color: #f2a93b;
+}
+.match-value {
+  position: absolute;
+  display: flex;
+  justify-content: flex-end;
+}
+.match-digit {
+  width: 36px;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 36px;
+  text-align: center;
+}
+.match-time-up {
+  position: absolute;
+  left: 264px;
+  top: 324px;
+  width: 432px;
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 72px;
+  text-align: center;
+  color: #f2a93b;
+}
+.match-damage {
+  position: absolute;
+  left: 84px;
+  top: 279px;
+  width: 792px;
+  height: 162px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  background-color: #121922f2;
+}
+.match-fighter {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 360px;
+  font-weight: bold;
+  line-height: 36px;
+  text-align: center;
+}
+.match-fighter.rival {
+  left: 414px;
+}
+.match-damage-label {
+  position: absolute;
+  left: 284px;
+  top: 72px;
+  width: 224px;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 36px;
+  text-align: center;
+}
+.match-total {
+  position: absolute;
+  left: 126px;
+  top: 90px;
+  display: flex;
+  justify-content: center;
+  width: 144px;
+}
+.match-total.rival {
+  left: 522px;
+}

@@ -1,10 +1,8 @@
-.game-list {
+.list-window {
   position: absolute;
   left: 50%;
   top: 66px;
-  width: 498px;
   height: 387px;
-  margin-left: -108px;
   border: 1px solid #3a4a5e;
   border-radius: 8px;
   background-color: #1a2330f0;
@@ -15,14 +13,13 @@
   top: 12px;
   white-space: nowrap;
 }
-.list-label.count {
+.list-label.second {
   left: 381px;
 }
 .list-rows {
   position: absolute;
   left: 21px;
   top: 51px;
-  width: 405px;
 }
 .list-row {
   display: flex;
@@ -43,10 +40,18 @@
 .list-name {
   flex: 1;
 }
+.list-name.cut {
+  flex: none;
+  width: 312px;
+  overflow: hidden;
+}
+.list-end {
+  flex: 1;
+  text-align: right;
+}
 .list-cursor {
   position: absolute;
   left: 12px;
-  width: 438px;
   height: 54px;
   border: 3px solid #b0b0b0;
   border-right-color: #121212;
@@ -55,7 +60,6 @@
 }
 .list-track {
   position: absolute;
-  left: 459px;
   top: 69px;
   width: 24px;
   height: 276px;
@@ -70,6 +74,85 @@
   width: 18px;
   background-color: #5b7080;
 }
+.list-empty {
+  position: absolute;
+  left: 0;
+  top: 45%;
+  width: 100%;
+  font-size: 18px;
+  text-align: center;
+  color: #8a9bb0;
+}
+
+.list-window.items {
+  width: 498px;
+  margin-left: -108px;
+}
+.list-window.items .list-rows {
+  width: 405px;
+}
+.list-window.merits .list-rows {
+  width: 426px;
+}
+.list-window.items .list-cursor {
+  width: 438px;
+}
+.list-window.items .list-track {
+  left: 459px;
+}
+
+.list-window.prices {
+  width: 570px;
+  margin-left: -165px;
+}
+.list-window.prices .list-rows {
+  width: 462px;
+}
+.list-window.prices .list-cursor {
+  width: 510px;
+}
+.list-window.prices .list-track {
+  left: 531px;
+}
+
+.list-window.songs {
+  width: 666px;
+  margin-left: -213px;
+}
+.list-window.songs .list-label {
+  left: 24px;
+  top: 15px;
+}
+.list-window.songs .list-label.second {
+  left: 114px;
+}
+.list-window.songs .list-rows {
+  left: 24px;
+  top: 57px;
+  width: 600px;
+}
+.list-window.songs .list-cursor {
+  left: 15px;
+  width: 606px;
+}
+.list-window.songs .list-track {
+  left: 630px;
+  top: 72px;
+}
+.song-row {
+  display: flex;
+  height: 54px;
+  font-size: 22px;
+  line-height: 33px;
+  white-space: pre;
+}
+.song-row.playing {
+  color: #94adff;
+}
+.song-number {
+  width: 60px;
+}
+
 .list-prompts {
   position: absolute;
   left: 50%;

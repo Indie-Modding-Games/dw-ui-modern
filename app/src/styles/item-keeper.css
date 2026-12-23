@@ -1,0 +1,92 @@
+.list-window.kept {
+  top: 45px;
+  width: 444px;
+  height: 408px;
+  margin-left: -456px;
+}
+.list-window.kept.bag {
+  margin-left: 0;
+}
+.kept-title {
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  width: 420px;
+  height: 57px;
+  font-size: 33px;
+  line-height: 57px;
+  text-align: center;
+  white-space: nowrap;
+}
+.kept-title.active {
+  background-color: #8080ff80;
+}
+.kept-head {
+  position: absolute;
+  left: 9px;
+  top: 63px;
+  width: 309px;
+  height: 33px;
+  border: 3px solid #020202;
+  border-right-color: #6987a0;
+  border-bottom-color: #6987a0;
+}
+.kept-head.second {
+  left: 318px;
+  width: 111px;
+}
+.list-window.kept .list-label {
+  top: 66px;
+}
+.list-window.kept .list-label.second {
+  left: 327px;
+}
+.list-window.kept .list-cursor {
+  width: 384px;
+  height: 57px;
+}
+.list-window.kept .list-track {
+  left: 405px;
+  top: 123px;
+  height: 246px;
+}
+.list-window.kept .list-rows {
+  top: 102px;
+  width: 345px;
+}
+.kept-row {
+  display: flex;
+  height: 57.75px;
+  padding-top: 12px;
+  font-size: 22px;
+  line-height: 33px;
+  white-space: pre;
+}
+.kept-row.stuck {
+  color: #e03028;
+}
+.kept-icon {
+  width: 48px;
+  height: 48px;
+  margin: -8px 6px 0 0;
+}
+.kept-name {
+  flex: 1;
+}
+.keeper-help {
+  display: flex;
+  height: 39px;
+  white-space: pre;
+}
+.help-key {
+  padding: 0 11px;
+}
+.help-key.one {
+  color: #90a8f8;
+}
+.help-key.ten {
+  color: #e08858;
+}
+.help-key.all {
+  color: #f898d0;
+}

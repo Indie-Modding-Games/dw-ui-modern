@@ -1,3 +1,4 @@
+import "../../styles/list-window.css";
 import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { DescriptionBox } from "../../parts/DescriptionBox";

@@ -1,0 +1,56 @@
+.trade-window {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+  width: 669px;
+  height: 249px;
+  margin-left: -450px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  font-size: 33px;
+  line-height: 33px;
+  white-space: pre;
+  background-color: #1a2330f0;
+}
+.trade-window.single {
+  height: 138px;
+}
+.trade-label {
+  position: absolute;
+  left: 60px;
+  top: 15px;
+}
+.trade-label.get {
+  left: 366px;
+}
+.trade-window .game-rule {
+  left: 12px;
+  top: 63px;
+  width: 645px;
+}
+.trade-window .list-cursor {
+  left: 15px;
+  width: 636px;
+}
+.trade-rows {
+  position: absolute;
+  left: 24px;
+  top: 78px;
+}
+.trade-row {
+  display: flex;
+  height: 54px;
+}
+.trade-give {
+  width: 348px;
+}
+.trade-give.after-mark {
+  width: 342px;
+}
+.trade-give.stuck {
+  color: #e03028;
+}
+.trade-mark {
+  width: 33px;
+  color: #f8f800;
+}

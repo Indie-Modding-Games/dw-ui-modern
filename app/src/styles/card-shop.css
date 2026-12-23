@@ -1,0 +1,102 @@
+.list-window.priced-counts {
+  width: 666px;
+  margin-left: -213px;
+}
+.list-window.priced-counts .list-cursor {
+  width: 606px;
+}
+.list-window.priced-counts .list-track {
+  left: 627px;
+}
+.list-label.third {
+  left: 543px;
+}
+.list-window.opened .list-label {
+  top: 9px;
+  font-size: 24px;
+  line-height: 27px;
+}
+.list-window.opened .list-label.third {
+  left: 459px;
+  width: 150px;
+  text-align: right;
+}
+.card-row {
+  display: flex;
+  width: 540px;
+  height: 54px;
+  padding: 3px 0 0 54px;
+  font-size: 22px;
+  line-height: 33px;
+  white-space: pre;
+}
+.card-row.new {
+  color: #f8f800;
+}
+.card-row.stuck {
+  color: #e03028;
+}
+.card-name {
+  width: 312px;
+  margin-right: 12px;
+  overflow: hidden;
+}
+.card-price {
+  width: 93px;
+  text-align: right;
+}
+.card-count {
+  width: 69px;
+  text-align: right;
+}
+
+.card-amount {
+  position: absolute;
+  left: 50%;
+  top: 234px;
+  width: 390px;
+  height: 249px;
+  margin-left: -195px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 33px;
+  white-space: pre;
+  background-color: #1a2330f0;
+}
+.card-amount .game-rule {
+  top: 63px;
+  width: 366px;
+}
+.card-amount .game-rule.low {
+  left: 33px;
+  top: 174px;
+  width: 318px;
+}
+.card-amount .amount-inset {
+  left: 252px;
+  top: 123px;
+  width: 78px;
+  height: 42px;
+}
+.card-amount-name {
+  position: absolute;
+  left: 75px;
+  top: 18px;
+}
+.card-amount-price,
+.card-amount-value,
+.card-amount-total {
+  position: absolute;
+  left: 183px;
+  top: 78px;
+  width: 150px;
+  text-align: right;
+}
+.card-amount-value {
+  top: 126px;
+  width: 129px;
+}
+.card-amount-total {
+  top: 192px;
+}

@@ -1,0 +1,12 @@
+.outlined {
+  position: relative;
+  white-space: nowrap;
+}
+.outlined-edge {
+  position: absolute;
+  width: 100%;
+  color: #0d121a;
+}
+.outlined-face {
+  position: relative;
+}

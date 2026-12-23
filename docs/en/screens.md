@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-35 of 68 are done.
+44 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -36,25 +36,25 @@ nothing yet and says so once in the log.
 | `world_map` | The map of the world | next |
 | `collections` | The chart, medals and cards | next |
 | `care_achievements` | The carer's achievements | next |
-| `item_keeper` | The bank of items | next |
+| `item_keeper` | The bank of items | done |
 | `fishing_hud` | The line while fishing | done |
 | `fishing_bait` | Choosing the bait | done |
 | `fishing_notice` | What was caught | done |
-| `tournament_schedule` | The cups of the month | next |
-| `tournament_bracket` | The rounds of a cup | next |
-| `tournament_match` | The two rivals of a round | next |
+| `tournament_schedule` | The cups of the month | done |
+| `tournament_bracket` | The rounds of a cup | done |
+| `tournament_match` | The two rivals of a round | done |
 | `gym_stats` | What a training gave | next |
 | `gym_slots` | The bonus wheels of a training | next |
 | `field_numbers` | The numbers that jump from a partner | next |
-| `merit_shop` | The shop that takes merit | next |
-| `card_shop` | The shop of cards | next |
-| `trade_menu` | Trading things | next |
+| `merit_shop` | The shop that takes merit | done |
+| `card_shop` | The shop of cards | done |
+| `trade_menu` | Trading things | done |
 | `shop_haggle` | Haggling | next |
 | `shop_job_rules` | The rules of the shop job | done |
 | `egg_box` | The eggs kept | done |
-| `bird_transport` | Flying to a place | next |
+| `bird_transport` | Flying to a place | done |
 | `destination_choice` | Choosing where to go | done |
-| `jukebox` | The music | next |
+| `jukebox` | The music | done |
 | `curling_hud` | The score of the ice game | next |
 | `tamer_look` | How the player looks | done |
 | `versus` | Two players: teams and results | next |

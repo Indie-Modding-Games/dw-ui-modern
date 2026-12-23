@@ -1,0 +1,119 @@
+.cup-title,
+.cup-grid,
+.cup-info,
+.cup-talk,
+.cup-packs {
+  position: absolute;
+  left: 50%;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  font-size: 22px;
+  line-height: 39px;
+  color: #e9eef5;
+  background-color: #121922f2;
+}
+.cup-title {
+  top: 66px;
+  width: 540px;
+  height: 60px;
+  margin-left: -270px;
+  padding-top: 6px;
+  font-weight: bold;
+  text-align: center;
+  white-space: pre;
+}
+.cup-grid {
+  top: 174px;
+  width: 780px;
+  height: 372px;
+  margin-left: -390px;
+  display: flex;
+}
+.cup-day {
+  position: relative;
+  width: 153px;
+  height: 100%;
+}
+.cup-day-name {
+  position: absolute;
+  left: 39px;
+  top: 6px;
+  width: 60px;
+  text-align: right;
+}
+.cup-grade {
+  position: relative;
+  left: 63px;
+  top: 72px;
+  display: block;
+  width: 36px;
+  height: 48px;
+}
+.cup-grade.closed {
+  color: #e0645a;
+}
+.cup-grade.overlevel {
+  color: #f2a93b;
+}
+.cup-day-line {
+  position: absolute;
+  left: 153px;
+  top: 3px;
+  width: 3px;
+  height: 360px;
+  background-color: #243042;
+}
+.cup-head-line {
+  position: absolute;
+  left: 6px;
+  top: 57px;
+  width: 762px;
+  height: 3px;
+  background-color: #243042;
+}
+.cup-cursor {
+  position: absolute;
+  width: 126px;
+  height: 39px;
+  border: 0 solid #f2a93b;
+  border-left-width: 3px;
+  background-color: #f2a93b29;
+}
+.cup-info {
+  top: 213px;
+  width: 756px;
+  height: 297px;
+  margin-left: -378px;
+  padding: 9px 18px;
+}
+.cup-info.over-talk {
+  top: 123px;
+}
+.cup-talk {
+  top: 486px;
+  width: 786px;
+  height: 177px;
+  margin-left: -393px;
+  padding: 6px 15px;
+}
+.cup-line {
+  display: flex;
+  height: 39px;
+  white-space: pre;
+}
+.cup-line .chosen {
+  background-color: #f2a93b29;
+}
+.cup-packs {
+  top: 564px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 780px;
+  height: 60px;
+  margin-left: -390px;
+}
+.cup-packs .key {
+  margin-right: 12px;
+  line-height: 30px;
+}

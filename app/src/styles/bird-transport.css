@@ -1,0 +1,71 @@
+.place-list {
+  position: absolute;
+  left: 50%;
+  top: 39px;
+  width: 660px;
+  height: 411px;
+  margin-left: -210px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  background-color: #1a2330f0;
+}
+.place-label {
+  position: absolute;
+  left: 24px;
+  top: 18px;
+  font-size: 21px;
+  line-height: 21px;
+}
+.place-label.point {
+  left: 486px;
+}
+.place-list .game-rule {
+  top: 42px;
+  width: 636px;
+}
+.place-list .list-cursor {
+  left: 15px;
+  width: 606px;
+}
+.place-track {
+  position: absolute;
+  left: 648px;
+  top: 84px;
+  width: 3px;
+  height: 282px;
+  background-color: #6b8ca5;
+}
+.place-bar {
+  position: absolute;
+  left: 630px;
+  top: 78px;
+  width: 15px;
+  height: 288px;
+  border: 0 solid #6b8ca5;
+  border-left-width: 3px;
+  background-color: #5a7384;
+}
+.place-rows {
+  position: absolute;
+  left: 24px;
+  top: 60px;
+  width: 564px;
+}
+.place-row {
+  display: flex;
+  height: 54px;
+  font-size: 22px;
+  line-height: 33px;
+  white-space: pre;
+}
+.place-row.stuck {
+  color: #e03028;
+}
+.place-name {
+  width: 480px;
+  overflow: hidden;
+}
+.place-cost {
+  width: 84px;
+  text-align: right;
+}

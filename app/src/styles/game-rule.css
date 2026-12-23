@@ -1,0 +1,10 @@
+/* The original's line between the parts of a box; each box says where. */
+.game-rule {
+  position: absolute;
+  left: 9px;
+  height: 9px;
+  border: 0 solid #020202;
+  border-top-width: 3px;
+  border-bottom-width: 3px;
+  background-color: #6987a0;
+}

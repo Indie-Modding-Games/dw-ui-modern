@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 35 de 68.
+Van 44 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -36,25 +36,25 @@ Van 35 de 68.
 | `world_map` | El mapa del mundo | siguiente |
 | `collections` | La tabla, las medallas y las cartas | siguiente |
 | `care_achievements` | Los logros del cuidador | siguiente |
-| `item_keeper` | El banco de objetos | siguiente |
+| `item_keeper` | El banco de objetos | hecha |
 | `fishing_hud` | La línea al pescar | hecha |
 | `fishing_bait` | Elegir la carnada | hecha |
 | `fishing_notice` | Lo que se pescó | hecha |
-| `tournament_schedule` | Las copas del mes | siguiente |
-| `tournament_bracket` | Las rondas de una copa | siguiente |
-| `tournament_match` | Los dos rivales de una ronda | siguiente |
+| `tournament_schedule` | Las copas del mes | hecha |
+| `tournament_bracket` | Las rondas de una copa | hecha |
+| `tournament_match` | Los dos rivales de una ronda | hecha |
 | `gym_stats` | Lo que dio un entrenamiento | siguiente |
 | `gym_slots` | Los rodillos del entrenamiento | siguiente |
 | `field_numbers` | Los números que saltan del compañero | siguiente |
-| `merit_shop` | La tienda que cobra méritos | siguiente |
-| `card_shop` | La tienda de cartas | siguiente |
-| `trade_menu` | Los trueques | siguiente |
+| `merit_shop` | La tienda que cobra méritos | hecha |
+| `card_shop` | La tienda de cartas | hecha |
+| `trade_menu` | Los trueques | hecha |
 | `shop_haggle` | El regateo | siguiente |
 | `shop_job_rules` | Las reglas del trabajo en la tienda | hecha |
 | `egg_box` | Los huevos guardados | hecha |
-| `bird_transport` | Volar a un lugar | siguiente |
+| `bird_transport` | Volar a un lugar | hecha |
 | `destination_choice` | Elegir el destino | hecha |
-| `jukebox` | La música | siguiente |
+| `jukebox` | La música | hecha |
 | `curling_hud` | El marcador del juego de hielo | siguiente |
 | `tamer_look` | El aspecto del jugador | hecha |
 | `versus` | Dos jugadores: equipos y resultados | siguiente |
