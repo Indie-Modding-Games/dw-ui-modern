@@ -167,7 +167,6 @@ Json host() {
              {"cue", commandType(objectOf({{"cue", text}}), nothing)},
              {"texts", commandType(objectOf({{"keys", listOf(text)}}), listOf(text))},
              {"languages", commandType(nothing, listOf(text))},
-             {"reach", commandType(objectOf({{"classes", listOf(text)}}), nothing)},
              {"prompt", commandType(objectOf({{"action", text}}), objectOf({{"label", text}}))},
              {"image",
               commandType(objectOf({{"reference", text}}),

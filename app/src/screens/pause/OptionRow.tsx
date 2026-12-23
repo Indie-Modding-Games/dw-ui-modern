@@ -51,9 +51,9 @@ export function OptionRow({ option, locked, focused, focus }: OptionRowProps) {
       className={`entry short option ${option.name} ${kind} ${locked ? "locked" : ""}`}
       ref={focus.ref}
       onFocus={focus.onFocus}
+      tabIndex={focus.tabIndex}
       onClick={() => !locked && change(option, 1, false)}
     >
-      <div className="entry-mark" />
       <span className="entry-text">{useText(option.label)}</span>
       <div className="control">
         {kind !== "toggle" && (

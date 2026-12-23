@@ -21,11 +21,14 @@ struct Slot {
   std::uint32_t height = 0;
 };
 
-// The corner of a rounded rectangle, its fill and its border as masks; both are `size` texels
-// square and their last row and column hold for the rest of the sides.
+// A corner of a box: how round it is and the borders that meet in it, the one of its upright side
+// and the one of its level side. `size` is in texels and at least as large as all of them.
 struct Corner {
-  Slot fill;
-  Slot border;
+  float radius = 0.0F;
+  float upright = 0.0F;
+  float level = 0.0F;
+  bool drawsUpright = true;
+  bool drawsLevel = true;
   std::uint32_t size = 0;
 };
 
@@ -46,7 +49,10 @@ public:
   [[nodiscard]] const Slot* glyph(const OrionGlyphKey& key) const;
   // A texel that is always full.
   [[nodiscard]] Slot solid();
-  [[nodiscard]] Corner corner(float radius, float border);
+  // The masks of a corner, `size` texels square; the last row and column hold for the rest of the
+  // sides.
+  [[nodiscard]] Slot cornerFill(const Corner& corner);
+  [[nodiscard]] Slot cornerBorder(const Corner& corner);
   // A mask made once by name, its coverage given per texel.
   [[nodiscard]] Slot shape(int name, std::uint32_t size,
                            const std::function<float(std::uint32_t, std::uint32_t)>& coverage);
@@ -56,6 +62,8 @@ public:
   [[nodiscard]] dwe_ui_tex texture(std::uint32_t page) const { return pages_.at(page).texture; }
 
 private:
+  using CornerKey = std::tuple<bool, int, int, int, bool, bool, std::uint32_t>;
+
   struct Page {
     std::vector<std::uint8_t> texels;
     std::uint32_t x = 1;
@@ -65,13 +73,15 @@ private:
     bool dirty = true;
   };
 
+  [[nodiscard]] Slot cornerMask(const CornerKey& key,
+                                const std::function<float(float, float)>& coverage);
   [[nodiscard]] Slot take(std::uint32_t width, std::uint32_t height);
   void put(const Slot& slot, std::uint32_t x, std::uint32_t y, std::uint8_t alpha);
 
   const dwe_ui_host* host_;
   std::vector<Page> pages_;
   std::map<std::tuple<std::uint16_t, std::uint16_t, std::uint16_t>, Slot> glyphs_;
-  std::map<std::pair<int, int>, Corner> corners_;
+  std::map<CornerKey, Slot> corners_;
   std::map<int, Slot> shapes_;
   std::optional<Slot> solid_;
 };

@@ -50,7 +50,7 @@ interface HeadProps {
 
 export function OptionsHead({ actions, asking, rows }: HeadProps) {
   return (
-    <div className="options-head">
+    <div className="options-head ruled">
       <span className="title tight">{useText("pause_menu.title.options")}</span>
       <div className={`quick ${asking ? "gone" : ""}`}>
         {actions.map(({ id, text, name }) => (

@@ -25,10 +25,5 @@ export function Prompt({ action, text, back }: PromptProps) {
 
 /** The foot of a panel: a line over the keys. */
 export function Prompts({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <div className="prompts-rule" />
-      <div className="prompts">{children}</div>
-    </>
-  );
+  return <div className="prompts">{children}</div>;
 }

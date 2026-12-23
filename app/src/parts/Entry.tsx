@@ -12,7 +12,7 @@ interface EntryProps {
   children?: ReactNode;
 }
 
-/** An entry of a menu: the bar at its left edge shows while it has the focus. */
+/** An entry of a menu. */
 export function Entry({ id, text, focus, onChoose, disabled, look = "", children }: EntryProps) {
   return (
     <button
@@ -20,9 +20,9 @@ export function Entry({ id, text, focus, onChoose, disabled, look = "", children
       disabled={disabled}
       ref={focus.ref}
       onFocus={focus.onFocus}
+      tabIndex={focus.tabIndex}
       onClick={onChoose}
     >
-      <div className="entry-mark" />
       <span className="entry-text">{useText(text)}</span>
       {children}
     </button>

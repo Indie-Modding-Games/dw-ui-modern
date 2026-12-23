@@ -25,6 +25,7 @@
   color: #9aa8ba;
 }
 .shop-job-rules {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   margin-left: 14px;

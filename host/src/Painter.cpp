@@ -1,7 +1,9 @@
 #include "Painter.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <utility>
 
 namespace dw_ui_modern {
 namespace {
@@ -31,22 +33,25 @@ struct Stretch {
   float uvTo;
 };
 
-// One axis of a nine-part box: the corner, the middle that holds its last texel, the corner back.
-std::array<Stretch, 3> stretches(float from, float to, float corner, float texel) {
+// One axis of a nine-part box in texels of a corner: the corner, the middle that holds its last
+// texel, the corner back.
+std::array<Stretch, 3> stretches(float from, float to, float corner) {
   const float half = std::ceil((to - from) / 2.0F);
   const float near = std::min(corner, half);
   const float far = std::min(corner, to - from - near);
-  const float hold = (texel + near - 0.5F) / Page;
-  return {{{from, from + near, texel / Page, (texel + near) / Page},
+  const float hold = near - 0.5F;
+  return {{{from, from + near, 0.0F, near},
            {from + near, to - far, hold, hold},
-           {to - far, to, (texel + far) / Page, texel / Page}}};
+           {to - far, to, far, 0.0F}}};
 }
+
+enum Side : std::uint8_t { Top, Right, Bottom, Left };
 
 } // namespace
 
 Painter::~Painter() {
-  for (const auto& [id, texture] : images_) {
-    host_->gfx->texture_destroy(host_->user, texture);
+  for (const auto& [id, picture] : images_) {
+    host_->gfx->texture_destroy(host_->user, picture.texture);
   }
 }
 
@@ -58,49 +63,89 @@ void Painter::addGlyphs(std::span<const OrionGlyphUpload> glyphs) {
 
 void Painter::addImages(std::span<const OrionImageUpload> images) {
   for (const OrionImageUpload& image : images) {
-    dwe_ui_tex& texture = images_[image.id];
+    auto& [texture, width, height] = images_[image.id];
     if (texture != 0) {
       host_->gfx->texture_destroy(host_->user, texture);
     }
     texture = host_->gfx->texture_create(host_->user, image.width, image.height, image.rgba);
+    width = static_cast<float>(image.width);
+    height = static_cast<float>(image.height);
+  }
+}
+
+void Painter::setLentImage(std::uint32_t image, std::string_view name) {
+  lent_[image] = {.name = std::string{name}};
+}
+
+bool Painter::takeLent() {
+  bool changed = false;
+  for (auto& [image, lent] : lent_) {
+    dwe_ui_borrowed_texture found{};
+    host_->gfx->texture_named(host_->user, lent.name.data(),
+                              static_cast<std::uint32_t>(lent.name.size()), &found);
+    changed = std::exchange(lent.texture, found.texture) != found.texture || changed;
+  }
+  return changed;
+}
+
+// The corner is mirrored for the other three; `mask` gives the one of a row and a column.
+void Painter::nineParts(const Box& box, float size, const Colour& colour, const Box& clip,
+                        bool middle, const std::function<Slot(bool, bool)>& mask) {
+  const auto across = stretches(box.left, box.right, size);
+  const auto down = stretches(box.top, box.bottom, size);
+  for (std::size_t row = 0; row < down.size(); ++row) {
+    for (std::size_t column = 0; column < across.size(); ++column) {
+      if (row == 1 && column == 1 && !middle) {
+        continue;
+      }
+      const Slot slot = mask(row == 2, column == 2);
+      const auto x = static_cast<float>(slot.x);
+      const auto y = static_cast<float>(slot.y);
+      mesh_.usePage(slot.page);
+      mesh_.quad({across[column].from, down[row].from, across[column].to, down[row].to},
+                 {(x + across[column].uvFrom) / Page, (y + down[row].uvFrom) / Page,
+                  (x + across[column].uvTo) / Page, (y + down[row].uvTo) / Page},
+                 colour, clip);
+    }
   }
 }
 
 void Painter::rectangle(const OrionDrawItem& item, const Box& clip) {
-  const Box box = snapped(boxOf(item.rect));
+  const Box box = item.turned ? boxOf(item.rect) : snapped(boxOf(item.rect));
   const float radius =
       std::min({item.radius, (box.right - box.left) / 2.0F, (box.bottom - box.top) / 2.0F});
   const Colour fill = colourOf(item.color);
-  if (radius <= 0.0F && item.border_width <= 0.0F) {
+  const auto& widths = item.border_widths;
+  const float border = *std::ranges::max_element(widths);
+  if (radius <= 0.0F) {
     const Slot solid = atlas_.solid();
-    const Box uv{
-        (static_cast<float>(solid.x) + 1.0F) / Page, (static_cast<float>(solid.y) + 1.0F) / Page,
-        (static_cast<float>(solid.x) + 2.0F) / Page, (static_cast<float>(solid.y) + 2.0F) / Page};
+    const float x = (static_cast<float>(solid.x) + 1.5F) / Page;
+    const float y = (static_cast<float>(solid.y) + 1.5F) / Page;
     mesh_.usePage(solid.page);
-    mesh_.quad(box, uv, fill, clip);
+    mesh_.quad(box, {x, y, x, y}, fill, clip);
+  }
+  const auto size = std::min(static_cast<std::uint32_t>(std::ceil(std::max(radius, border))) + 2U,
+                             (Atlas::PageSize / 2) - 2);
+  if (radius > 0.0F && fill[3] > 0.0F) {
+    const Slot mask = atlas_.cornerFill({.radius = radius, .size = size});
+    nineParts(box, static_cast<float>(size), fill, clip, true,
+              [&mask](bool, bool) { return mask; });
+  }
+  if (border <= 0.0F) {
     return;
   }
-  const Corner corner = atlas_.corner(radius, item.border_width);
-  const auto parts = [&](const Slot& mask, const Colour& colour, bool middle) {
-    const auto size = static_cast<float>(corner.size);
-    const auto across = stretches(box.left, box.right, size, static_cast<float>(mask.x));
-    const auto down = stretches(box.top, box.bottom, size, static_cast<float>(mask.y));
-    mesh_.usePage(mask.page);
-    for (std::size_t row = 0; row < down.size(); ++row) {
-      for (std::size_t column = 0; column < across.size(); ++column) {
-        if (row == 1 && column == 1 && !middle) {
-          continue;
-        }
-        mesh_.quad({across[column].from, down[row].from, across[column].to, down[row].to},
-                   {across[column].uvFrom, down[row].uvFrom, across[column].uvTo, down[row].uvTo},
-                   colour, clip);
-      }
-    }
-  };
-  parts(corner.fill, fill, true);
-  if (item.border_width > 0.0F) {
-    parts(corner.border, colourOf(item.border_color), false);
-  }
+  const auto draws = [&item](Side side) { return ((item.border_sides >> side) & 1U) != 0; };
+  nineParts(box, static_cast<float>(size), colourOf(item.border_color), clip, false,
+            [&](bool bottom, bool right) {
+              const Side level = bottom ? Bottom : Top;
+              const Side upright = right ? Right : Left;
+              return atlas_.cornerBorder({.radius = radius,
+                                          .upright = widths[upright],
+                                          .level = widths[level],
+                                          .drawsUpright = draws(upright),
+                                          .drawsLevel = draws(level),
+                                          .size = size});
+            });
 }
 
 void Painter::glyph(const OrionDrawItem& item, const Box& clip) {
@@ -108,8 +153,8 @@ void Painter::glyph(const OrionDrawItem& item, const Box& clip) {
   if (slot == nullptr) {
     return;
   }
-  const float left = std::round(item.rect[0]);
-  const float top = std::round(item.rect[1]);
+  const float left = item.turned ? item.rect[0] : std::round(item.rect[0]);
+  const float top = item.turned ? item.rect[1] : std::round(item.rect[1]);
   mesh_.usePage(slot->page);
   mesh_.quad(
       {left, top, left + static_cast<float>(slot->width), top + static_cast<float>(slot->height)},
@@ -124,18 +169,32 @@ void Painter::image(const OrionDrawItem& item, const Box& clip, float unit) {
     map_.draw(mesh_, atlas_, boxOf(item.rect), unit, item.color[3]);
     return;
   }
-  const auto found = images_.find(item.image);
-  if (found != images_.end() && found->second != 0) {
-    mesh_.useTexture(found->second);
-    mesh_.quad(snapped(boxOf(item.rect)), {0.0F, 0.0F, 1.0F, 1.0F},
-               {1.0F, 1.0F, 1.0F, item.color[3]}, clip);
+  if (const auto lent = lent_.find(item.image); lent != lent_.end()) {
+    if (lent->second.texture != 0) {
+      mesh_.useTexture(lent->second.texture);
+      mesh_.quad(boxOf(item.rect), {0.0F, 0.0F, 1.0F, 1.0F}, colourOf(item.color), clip);
+    }
+    return;
   }
+  const auto found = images_.find(item.image);
+  if (found == images_.end() || found->second.texture == 0) {
+    return;
+  }
+  const auto& [texture, width, height] = found->second;
+  const Box piece = boxOf(item.source);
+  mesh_.useTexture(texture);
+  mesh_.quad(item.turned ? boxOf(item.rect) : snapped(boxOf(item.rect)),
+             {piece.left / width, piece.top / height, piece.right / width, piece.bottom / height},
+             colourOf(item.color), clip);
 }
 
 void Painter::paint(std::span<const OrionDrawItem> items, float unit) {
   mesh_.clear();
   for (const OrionDrawItem& item : items) {
     const Box clip = boxOf(item.clip);
+    mesh_.setTurn(item.turned ? std::optional{Turn{.matrix = std::to_array(item.matrix),
+                                                   .seen = boxOf(item.screen_clip)}}
+                              : std::nullopt);
     switch (item.kind) {
     case ORION_DRAW_KIND_RECT:
       rectangle(item, clip);
@@ -148,6 +207,7 @@ void Painter::paint(std::span<const OrionDrawItem> items, float unit) {
       break;
     }
   }
+  mesh_.setTurn(std::nullopt);
   atlas_.upload();
   mesh_.build(atlas_);
 }

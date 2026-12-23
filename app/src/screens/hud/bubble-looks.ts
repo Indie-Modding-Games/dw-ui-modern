@@ -35,7 +35,7 @@ const tidyPill: LayoutOf = (count) => {
     high: width,
     frame: { width, height: 64 },
     pill: 0,
-    tail: 61,
+    tail: 53,
     slots: slotsOf(count, (at) => ({
       left: edge + 62 * at,
       top: 6,
@@ -55,7 +55,7 @@ const balloonChips: LayoutOf = (count) => {
     high: count > 1 ? 64 + pill : 72,
     frame: { width: 72, height: 72 },
     pill,
-    tail: 69,
+    tail: 61,
     slots: slotsOf(count, (at) =>
       at === 0
         ? { left: 12, top: 12, width: 48, height: 48, small: false }

@@ -1,6 +1,7 @@
 import { command, type CommandArgs, type CommandName, type StateKey } from "@adoriona/orion-host";
 import { useHostEvent, useHostState } from "@adoriona/orion-react";
 import { useEffect, useState } from "react";
+import { useActive } from "./active";
 import type {
   ActionName,
   Argument,
@@ -36,8 +37,12 @@ export function closeScreen(screen: ScreenName): void {
   void command("host.close", { screen });
 }
 
+/** A menu step, while the screen around takes the input. */
 export function useStep(listener: (step: string) => void): void {
-  useHostEvent("host.step", ({ step }) => listener(step));
+  const active = useActive();
+  useHostEvent("host.step", ({ step }) => {
+    if (active) listener(step);
+  });
 }
 
 /** The name of the key or button of an action, on the device in use. */

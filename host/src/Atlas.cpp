@@ -13,6 +13,51 @@ std::uint8_t alphaOf(float coverage) {
   return static_cast<std::uint8_t>(std::lround(std::clamp(coverage, 0.0F, 1.0F) * 255.0F));
 }
 
+int steps(float length) {
+  return static_cast<int>(std::lround(length * CornerSteps));
+}
+
+float fromSteps(int count) {
+  return static_cast<float>(count) / CornerSteps;
+}
+
+float coverOf(float distance) {
+  return std::clamp(0.5F - distance, 0.0F, 1.0F);
+}
+
+// The coverage below is that of the runtime's own shader (orion-wgpu: shader.wgsl), measured from
+// the corner of the box.
+float outerCover(float radius, float x, float y) {
+  const float across = radius - x;
+  const float down = radius - y;
+  return coverOf(std::hypot(std::max(across, 0.0F), std::max(down, 0.0F)) +
+                 std::min(std::max(across, down), 0.0F) - radius);
+}
+
+float ellipseDistance(float x, float y, float across, float down) {
+  const float scaled = std::hypot(x / across, y / down);
+  return scaled * (scaled - 1.0F) / std::hypot(x / (across * across), y / (down * down));
+}
+
+// To the line between the border and what is inside it.
+float innerDistance(const Corner& corner, float x, float y) {
+  const float edgeX = corner.upright - x;
+  const float edgeY = corner.level - y;
+  const float across = corner.radius - corner.upright;
+  const float down = corner.radius - corner.level;
+  if (across > 0.0F && down > 0.0F && edgeX + across > 0.0F && edgeY + down > 0.0F) {
+    return ellipseDistance(edgeX + across, edgeY + down, across, down);
+  }
+  return std::max(edgeX, edgeY);
+}
+
+// Two sides meet on the line from the outer corner to the inner one.
+bool drawsAt(const Corner& corner, float x, float y) {
+  const bool level =
+      corner.upright <= 0.0F || (corner.level > 0.0F && y / corner.level <= x / corner.upright);
+  return level ? corner.drawsLevel : corner.drawsUpright;
+}
+
 } // namespace
 
 Atlas::~Atlas() {
@@ -89,31 +134,45 @@ Slot Atlas::shape(int name, std::uint32_t size,
   return shapes_.emplace(name, slot).first->second;
 }
 
-// The coverage of the runtime's own shader (orion-wgpu: shader.wgsl), as a mask per corner.
-Corner Atlas::corner(float radius, float border) {
-  const std::pair key{static_cast<int>(std::lround(radius * CornerSteps)),
-                      static_cast<int>(std::lround(border * CornerSteps))};
+Slot Atlas::cornerMask(const CornerKey& key, const std::function<float(float, float)>& coverage) {
   if (const auto known = corners_.find(key); known != corners_.end()) {
     return known->second;
   }
-  const float r = static_cast<float>(key.first) / CornerSteps;
-  const float b = static_cast<float>(key.second) / CornerSteps;
-  const auto size =
-      std::min(static_cast<std::uint32_t>(std::ceil(std::max(r, b))) + 2U, (PageSize / 2) - 2);
-  const Corner made{.fill = take(size, size), .border = take(size, size), .size = size};
-  for (std::uint32_t y = 0; y < size; ++y) {
-    for (std::uint32_t x = 0; x < size; ++x) {
-      const float qx = r - (static_cast<float>(x) + 0.5F);
-      const float qy = r - (static_cast<float>(y) + 0.5F);
-      const float d =
-          std::hypot(std::max(qx, 0.0F), std::max(qy, 0.0F)) + std::min(std::max(qx, qy), 0.0F) - r;
-      const float outer = std::clamp(0.5F - d, 0.0F, 1.0F);
-      const float inner = b > 0.0F ? std::clamp(0.5F - (d + b), 0.0F, 1.0F) : outer;
-      put(made.fill, x, y, alphaOf(outer));
-      put(made.border, x, y, alphaOf(outer - inner));
+  const std::uint32_t size = std::get<std::uint32_t>(key);
+  const Slot slot = take(size, size);
+  for (std::uint32_t y = 0; y < slot.height; ++y) {
+    for (std::uint32_t x = 0; x < slot.width; ++x) {
+      put(slot, x, y,
+          alphaOf(coverage(static_cast<float>(x) + 0.5F, static_cast<float>(y) + 0.5F)));
     }
   }
-  return corners_.emplace(key, made).first->second;
+  return corners_.emplace(key, slot).first->second;
+}
+
+Slot Atlas::cornerFill(const Corner& corner) {
+  const int radius = steps(corner.radius);
+  return cornerMask({true, radius, 0, 0, true, true, corner.size},
+                    [r = fromSteps(radius)](float x, float y) { return outerCover(r, x, y); });
+}
+
+Slot Atlas::cornerBorder(const Corner& corner) {
+  const int radius = steps(corner.radius);
+  const int upright = steps(corner.upright);
+  const int level = steps(corner.level);
+  const Corner made{.radius = fromSteps(radius),
+                    .upright = fromSteps(upright),
+                    .level = fromSteps(level),
+                    .drawsUpright = corner.drawsUpright,
+                    .drawsLevel = corner.drawsLevel,
+                    .size = corner.size};
+  return cornerMask(
+      {false, radius, upright, level, corner.drawsUpright, corner.drawsLevel, corner.size},
+      [&made](float x, float y) {
+        return drawsAt(made, x, y)
+                   ? outerCover(made.radius, x, y) -
+                         std::min(outerCover(made.radius, x, y), coverOf(innerDistance(made, x, y)))
+                   : 0.0F;
+      });
 }
 
 void Atlas::upload() {

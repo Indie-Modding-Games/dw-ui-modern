@@ -37,8 +37,13 @@ premultiplicados:
 - Una lista igual a la anterior conserva su geometría: no se construye ni se sube nada.
 - El minimapa es una imagen `host:minimap` en el layout de CSS; el host dibuja en esa caja su mapa, su marco y sus
   marcadores.
+- Lo que el juego presta por nombre, como la figura del compañero, es una imagen `host:runtime/<nombre>`. El host la pide
+  en cada frame y dibuja la textura del propio juego.
 
 ## Puntero
 
-En una ventana la UI toma todos los clics. Sobre el campo solo toma lo que las pantallas nombran con `host.reach`, y lo
-demás va al juego.
+En una ventana la UI toma todos los clics. Sobre el campo solo toma lo que Orion dice que está bajo el puntero: lo que
+hay ahí es `pointer-events: none` menos sus botones, así que lo demás va al juego.
+
+Un paso del mando o de las teclas va primero a Orion. Cuando una dirección movió el foco, el host pone el sonido de
+mover, y las pantallas oyen cada paso como `host.step`.

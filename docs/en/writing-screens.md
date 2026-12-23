@@ -1,7 +1,7 @@
 # Writing screens
 
 A screen is a component in `app/src/screens`, listed in `SCREENS` (`App.tsx`) under its name in the engine's contract.
-The host opens and closes it; it gets `active`, whether it is the screen that takes the input. A screen missing from the
+The host opens and closes it; `useActive()` says whether it is the screen that takes the input. A screen missing from the
 list still counts as open for the game, and the host logs it once.
 
 ## Talking to the game
@@ -24,8 +24,9 @@ six rounds of questions, so a new screen opens complete.
 
 ## Focus and sounds
 
-`useRows` keeps the focus of a list: it wraps at the ends, starts where it is told and plays the move sound only when the
-focus moved. The host plays the confirm and cancel sounds.
+`useRows` keeps the focus of a page: it starts where it is told, and comes back to its entry when a window over it closes.
+Orion moves it; `data-focus-wrap` on the box makes it go round. The host plays the sounds of moving, confirm and cancel,
+so a screen only cues what it moves itself, such as its tabs.
 
 ## CSS
 

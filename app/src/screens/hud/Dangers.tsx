@@ -1,16 +1,14 @@
 import type { GameEvent, Row } from "../../contract/names";
 import { useQuery } from "../../contract/query";
-import { useBeat, useHang } from "./over-field";
+import { useHang } from "./over-field";
 
 const ON: readonly GameEvent[] = ["field.danger"];
 const MARK = { width: 30, height: 36 };
-const BOB_MS = 700;
 
 function Danger({ mark }: { mark: Row<"field.dangers"> }) {
-  const up = useBeat(BOB_MS);
   return (
     <div className="over-field" style={useHang(mark.x, mark.y, MARK)}>
-      <div className={`danger ${up ? "up" : ""}`}>
+      <div className="danger">
         <span>!</span>
       </div>
     </div>

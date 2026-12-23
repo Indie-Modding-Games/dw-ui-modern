@@ -26,9 +26,6 @@ public:
   // The screens the UI says it has, once it starts.
   void setKnown(std::set<std::string, std::less<>> names);
   [[nodiscard]] bool isKnown(std::uint32_t screen) const;
-  // The classes of what takes the pointer while no window is open.
-  void setReach(std::vector<std::string> classes) { reach_ = std::move(classes); }
-  [[nodiscard]] const std::vector<std::string>& reach() const { return reach_; }
 
 private:
   struct Open {
@@ -47,7 +44,6 @@ private:
   std::vector<Open> open_;
   std::optional<std::set<std::string, std::less<>>> known_;
   std::set<std::uint32_t> warned_;
-  std::vector<std::string> reach_;
 };
 
 } // namespace dw_ui_modern

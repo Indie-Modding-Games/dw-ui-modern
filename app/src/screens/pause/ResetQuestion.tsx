@@ -3,16 +3,13 @@ import { Entry } from "../../parts/Entry";
 import { useRows } from "../../parts/use-rows";
 
 interface ResetQuestionProps {
-  active: boolean;
   tab: string;
   onYes: () => void;
   onNo: () => void;
 }
 
-const ANSWERS = ["reset-yes", "reset-no"];
-
-export function ResetQuestion({ active, tab, onYes, onNo }: ResetQuestionProps) {
-  const rows = useRows(ANSWERS, active, "reset-no");
+export function ResetQuestion({ tab, onYes, onNo }: ResetQuestionProps) {
+  const rows = useRows("reset-no");
   const name = useText(`pause_menu.tab.${tab}`);
   return (
     <div className="reset-question">

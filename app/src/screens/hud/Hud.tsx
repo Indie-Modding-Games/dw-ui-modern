@@ -11,9 +11,6 @@ import { ShopJob } from "./ShopJob";
 import "../../styles/hud.css";
 import "../../styles/over-field.css";
 
-/** What the pointer reaches in the field, where no window takes it. */
-export const HUD_BUTTONS = ["menu-button", "care-badge", "shop-job-rules"] as const;
-
 function Buttons() {
   const menu = useText("hud.menu");
   const care = useText("hud.care.badge");
@@ -21,12 +18,16 @@ function Buttons() {
   const offered = useSetting("care_menu") !== false;
   return (
     <>
-      <button className="hud-button menu-button" onClick={() => send("open_menu")}>
+      <button className="hud-button menu-button" tabIndex={-1} onClick={() => send("open_menu")}>
         <Key action="menu" />
         <span>{menu}</span>
       </button>
       {offered && urgent && (
-        <button className="hud-button care-badge" onClick={() => openScreen("care_menu")}>
+        <button
+          className="hud-button care-badge"
+          tabIndex={-1}
+          onClick={() => openScreen("care_menu")}
+        >
           <Key action="care" />
           <span>{care}</span>
         </button>

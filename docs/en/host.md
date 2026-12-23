@@ -35,8 +35,13 @@ colours:
 - Clips are rectangles and are cut on the CPU, position and texture alike.
 - A list equal to the last one keeps its geometry: nothing is built or uploaded.
 - The minimap is a `host:minimap` picture in the CSS layout; the host draws its map, frame and markers in that box.
+- What the game lends by name, such as the partner's figure, is a `host:runtime/<name>` picture. The host asks for it
+  every frame and draws the game's own texture.
 
 ## Pointer
 
-In a window the UI takes every click. Over the field it takes only what the screens name with `host.reach`, so the rest
-goes to the game.
+In a window the UI takes every click. Over the field it takes only what Orion says the pointer is over: what lies there
+is `pointer-events: none` but for its buttons, so the rest goes to the game.
+
+A step of the pad or the keys goes to Orion first. When a direction moved the focus the host plays the move sound, and
+the screens hear of every step as `host.step`.

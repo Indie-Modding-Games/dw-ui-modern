@@ -1,5 +1,4 @@
 import { useHostState } from "@adoriona/orion-react";
-import { useEffect, useState } from "react";
 
 const MARGIN = 6;
 
@@ -25,14 +24,4 @@ export function useHang(x: number, y: number, { width, height, low, high }: Exte
   const top = (y / 100) * look.height - height;
   const snap = (value: number) => Math.round(value * look.unit) / look.unit;
   return { width, height, transform: `translate(${snap(left)}px, ${snap(top)}px)` };
-}
-
-/** Turns over every `milliseconds`, for what bobs. */
-export function useBeat(milliseconds: number): boolean {
-  const [up, setUp] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setUp(!up), milliseconds);
-    return () => clearTimeout(timer);
-  }, [up, milliseconds]);
-  return up;
 }

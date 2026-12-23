@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { ScreenProps } from "../../App";
 import { closeScreen, send, useSetting, useStep } from "../../contract/game";
 import { MainPage } from "./MainPage";
 import { MinimapPage } from "./MinimapPage";
@@ -8,7 +7,7 @@ import "../../styles/pause.css";
 
 type Page = "main" | "minimap" | "options";
 
-export function PauseMenu({ active }: ScreenProps) {
+export function PauseMenu() {
   const atTitle = useSetting("pause_menu.at_title") === true;
   const direct = useSetting("pause_menu.start_page") === "options" || atTitle;
   const [chosen, setPage] = useState<Page>("main");
@@ -30,7 +29,6 @@ export function PauseMenu({ active }: ScreenProps) {
   };
 
   useStep((step) => {
-    if (!active) return;
     if (step === "menu") leave();
     else if (step === "cancel" && asking) setAsking(false);
     else if (step === "cancel") back();
@@ -38,16 +36,10 @@ export function PauseMenu({ active }: ScreenProps) {
 
   return (
     <div className="scrim">
-      {page === "main" && <MainPage active={active} first={entry} onOpen={setPage} />}
-      {page === "minimap" && <MinimapPage active={active} onBack={back} />}
+      {page === "main" && <MainPage first={entry} onOpen={setPage} />}
+      {page === "minimap" && <MinimapPage onBack={back} />}
       {page === "options" && (
-        <OptionsPage
-          active={active}
-          asking={asking}
-          ask={setAsking}
-          atTitle={atTitle}
-          onBack={back}
-        />
+        <OptionsPage asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
       )}
     </div>
   );

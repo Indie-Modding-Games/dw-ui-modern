@@ -5,6 +5,9 @@
   font-size: 14px;
   color: #9aa8ba;
 }
+.date-line.ruled {
+  margin-bottom: 10px;
+}
 .date-part {
   display: flex;
   gap: 5px;
@@ -54,7 +57,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 10px;
+  padding-bottom: 10px;
 }
 .quick {
   display: flex;
@@ -80,6 +83,7 @@
   display: flex;
   align-items: center;
   margin-bottom: 8px;
+  border-bottom: 1px solid #243042;
 }
 .tab {
   font-weight: bold;
@@ -89,8 +93,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 2px;
-  border-radius: 6px;
+  margin: 0 2px -1px 2px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
   color: #9aa8ba;
 }
 .tab:hover {
@@ -98,19 +103,8 @@
   background-color: #ffffff0d;
 }
 .tab.selected {
+  border-bottom-color: #f2a93b;
   color: #f2a93b;
-}
-.tab-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: #243042;
-}
-.tab.selected .tab-line {
-  height: 3px;
-  background-color: #f2a93b;
 }
 
 .option-list {
@@ -240,6 +234,8 @@
 }
 
 .option-foot {
+  padding-top: 12px;
+  border-top: 1px solid #243042;
   display: flex;
   align-items: center;
 }

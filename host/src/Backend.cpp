@@ -16,6 +16,10 @@ constexpr int Rounds = 6;
 constexpr float WheelStep = 48.0F;
 constexpr const char* MinimapPicture = "host:minimap";
 constexpr std::uint32_t MinimapSize = 160;
+// What the game lends the UI: a figure it draws itself, shown as "host:<name>".
+constexpr std::array LentPictures{"runtime/partner-portrait", "runtime/player-portrait",
+                                  "runtime/medal-figure", "runtime/save-figure"};
+constexpr std::uint32_t LentSize = 1;
 
 constexpr std::array<std::string_view, DWE_UI_NAV_BATTLE_TARGET + 1> StepNames{
     "up",
@@ -105,6 +109,13 @@ Backend::Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime)
       orion_set_image(runtime_.get(), MinimapPicture, MinimapSize, MinimapSize, nullptr, &picture),
       MinimapPicture);
   painter_.setMinimapImage(picture);
+  for (const char* name : LentPictures) {
+    const std::string source = std::format("host:{}", name);
+    runtime_.check(
+        orion_set_image(runtime_.get(), source.c_str(), LentSize, LentSize, nullptr, &picture),
+        source);
+    painter_.setLentImage(picture, name);
+  }
   runtime_.setState("host.map", Json{""});
 }
 
@@ -132,42 +143,33 @@ bool Backend::event(const dwe_ui_event& event) {
   }
   OrionRuntime* runtime = runtime_.get();
   const auto [x, y] = pointer_;
-  if (!pressed_ && !pointed()) {
-    if (event.type == DWE_UI_EV_POINTER_MOVE) {
-      runtime_.check(orion_pointer_move(runtime, x, y), "pointer");
-    }
-    return false;
-  }
+  bool over = false;
   switch (event.type) {
   case DWE_UI_EV_POINTER_MOVE:
-    runtime_.check(orion_pointer_move(runtime, x, y), "pointer");
-    return true;
+    runtime_.check(orion_pointer_move(runtime, x, y, &over), "pointer");
+    return pressed_ || takes(over);
   case DWE_UI_EV_POINTER_DOWN:
-    pressed_ = true;
-    runtime_.check(orion_pointer_down(runtime, x, y), "pointer");
-    return true;
+    runtime_.check(orion_pointer_down(runtime, x, y, &over), "pointer");
+    return pressed_ = takes(over);
   case DWE_UI_EV_POINTER_UP:
-    pressed_ = false;
-    runtime_.check(orion_pointer_up(runtime, x, y), "pointer");
-    return true;
+    runtime_.check(orion_pointer_up(runtime, x, y, nullptr), "pointer");
+    return std::exchange(pressed_, false) || screens_.topModal();
   case DWE_UI_EV_WHEEL:
     return orion_scroll(runtime, x, y, static_cast<float>(-event.dx) * WheelStep,
-                        static_cast<float>(-event.dy) * WheelStep);
+                        static_cast<float>(-event.dy) * WheelStep) ||
+           screens_.topModal();
   case DWE_UI_EV_TOUCH_START:
-    pressed_ = true;
-    runtime_.check(orion_touch_start(runtime, event.finger, x, y), "touch");
-    return true;
+    runtime_.check(orion_touch_start(runtime, event.finger, x, y, &over), "touch");
+    return pressed_ = takes(over);
   case DWE_UI_EV_TOUCH_MOVE:
     runtime_.check(orion_touch_move(runtime, event.finger, x, y), "touch");
-    return true;
+    return pressed_;
   case DWE_UI_EV_TOUCH_END:
-    pressed_ = false;
     runtime_.check(orion_touch_end(runtime, event.finger, x, y), "touch");
-    return true;
+    return std::exchange(pressed_, false);
   case DWE_UI_EV_TOUCH_CANCEL:
-    pressed_ = false;
     runtime_.check(orion_touch_cancel(runtime, event.finger), "touch");
-    return true;
+    return std::exchange(pressed_, false);
   case DWE_UI_EV_TEXT:
     runtime_.check(orion_text_input(runtime, std::string{event.text, event.text_len}.c_str()),
                    "text");
@@ -177,13 +179,8 @@ bool Backend::event(const dwe_ui_event& event) {
   }
 }
 
-bool Backend::pointed() const {
-  return screens_.topModal() || std::ranges::any_of(screens_.reach(), [this](const auto& name) {
-           std::array<float, 4> box{};
-           return orion_box_by_class(runtime_.get(), name.c_str(), box.data()) &&
-                  pointer_.x >= box[0] && pointer_.x < box[0] + box[2] && pointer_.y >= box[1] &&
-                  pointer_.y < box[1] + box[3];
-         });
+bool Backend::takes(bool over) const {
+  return over || screens_.topModal().has_value();
 }
 
 void Backend::tick(std::span<const std::uint8_t> steps, std::uint32_t device) {
@@ -199,7 +196,7 @@ void Backend::tick(std::span<const std::uint8_t> steps, std::uint32_t device) {
   }
 }
 
-// Confirm and cancel always sound; the screens sound a move, since they know when it moved.
+// Confirm and cancel always sound, a direction when it moved the focus.
 void Backend::step(std::uint8_t step) {
   const std::optional<std::uint32_t> top = screens_.topModal();
   if (!top) {
@@ -219,7 +216,11 @@ void Backend::step(std::uint8_t step) {
     return;
   }
   if (const std::optional<std::uint32_t> action = actionOf(step)) {
-    runtime_.check(orion_action(runtime_.get(), *action), "action");
+    bool taken = false;
+    runtime_.check(orion_action(runtime_.get(), *action, &taken), "action");
+    if (taken && step <= DWE_UI_NAV_RIGHT) {
+      host_->game->cue(host_->user, DWE_UI_CUE_MOVE);
+    }
   }
   if (step < StepNames.size()) {
     Json payload = Json::object();
@@ -236,6 +237,7 @@ void Backend::update(double seconds) {
       break;
     }
   }
+  repaint_ = painter_.takeLent() || repaint_;
   if (!std::exchange(repaint_, false)) {
     return;
   }

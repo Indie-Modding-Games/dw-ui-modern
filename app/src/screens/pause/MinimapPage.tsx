@@ -5,20 +5,17 @@ import { useRows } from "../../parts/use-rows";
 import { OptionRow } from "./OptionRow";
 import { MINIMAP_OPTIONS } from "./options";
 
-const IDS = [...MINIMAP_OPTIONS.map(({ name }) => name as string), "minimap-back"];
-
-export function MinimapPage({ active, onBack }: { active: boolean; onBack: () => void }) {
-  const rows = useRows(IDS, active, IDS[0]!);
+export function MinimapPage({ onBack }: { onBack: () => void }) {
+  const rows = useRows(MINIMAP_OPTIONS[0]!.name);
   return (
-    <div className="panel pause_menu">
-      <span className="title">{useText("pause_menu.title.minimap")}</span>
-      <div className="rule" />
+    <div className="panel pause_menu" data-focus-wrap="vertical">
+      <span className="title ruled">{useText("pause_menu.title.minimap")}</span>
       {MINIMAP_OPTIONS.map((option) => (
         <OptionRow
           key={option.name}
           option={option}
           locked={false}
-          focused={active && rows.focused === option.name}
+          focused={rows.focused === option.name}
           focus={rows.row(option.name)}
         />
       ))}

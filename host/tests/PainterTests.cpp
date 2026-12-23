@@ -1,5 +1,6 @@
 #include <doctest/doctest.h>
 
+#include <algorithm>
 #include <array>
 #include <vector>
 
@@ -13,6 +14,7 @@ struct Canvas {
   std::vector<std::vector<dwe_ui_vertex>> geometries;
   int textures = 0;
   int alive = 0;
+  dwe_ui_tex lent = 0;
   dwe_ui_host_gfx gfx{};
   dwe_ui_host host{};
 
@@ -25,6 +27,10 @@ struct Canvas {
       return static_cast<dwe_ui_tex>(++self.textures);
     };
     gfx.texture_destroy = [](void* user, dwe_ui_tex) { --static_cast<Canvas*>(user)->alive; };
+    gfx.texture_named = [](void* user, const char*, std::uint32_t, dwe_ui_borrowed_texture* lent) {
+      lent->texture = static_cast<Canvas*>(user)->lent;
+      return 1;
+    };
     gfx.geometry_create = [](void* user, const dwe_ui_vertex* vertices, std::uint32_t count,
                              const std::int32_t*, std::uint32_t) -> dwe_ui_geom {
       auto& self = *static_cast<Canvas*>(user);
@@ -74,6 +80,70 @@ TEST_CASE("a box is cut by its clip") {
   painter.paint(std::array{item}, 1.0F);
   REQUIRE(canvas.geometries.size() == 1);
   CHECK(std::ranges::max(canvas.geometries.front(), {}, &dwe_ui_vertex::x).x == 50.0F);
+}
+
+dwe_ui_vertex furthest(const Canvas& canvas, float dwe_ui_vertex::*along) {
+  return std::ranges::max(canvas.geometries.front(), {}, along);
+}
+
+TEST_CASE("a side alone is drawn on its side only") {
+  Canvas canvas;
+  Painter painter{canvas.host};
+  OrionDrawItem item = box({10, 10, 100, 40}, {0.0F, 0.0F, 0.0F, 0.0F});
+  item.border_widths[2] = 3.0F;
+  item.border_sides = 0b1111;
+  std::ranges::fill(item.border_color, 1.0F);
+  painter.paint(std::array{item}, 1.0F);
+  REQUIRE(canvas.geometries.size() == 1);
+  CHECK(furthest(canvas, &dwe_ui_vertex::y).y == 50.0F);
+}
+
+TEST_CASE("a piece of a picture keeps to its texels") {
+  Canvas canvas;
+  Painter painter{canvas.host};
+  const std::vector<std::uint8_t> texels(std::size_t{64} * 32 * 4, 255);
+  const OrionImageUpload upload{.id = 4, .width = 64, .height = 32, .rgba = texels.data()};
+  painter.addImages({&upload, 1});
+  OrionDrawItem item = box({0, 0, 32, 32}, {1.0F, 0.0F, 0.0F, 1.0F});
+  item.kind = ORION_DRAW_KIND_IMAGE;
+  item.image = 4;
+  std::ranges::copy(std::array{16.0F, 0.0F, 16.0F, 16.0F}, item.source);
+  painter.paint(std::array{item}, 1.0F);
+  REQUIRE(canvas.geometries.size() == 1);
+  CHECK(canvas.geometries.front().front().u == doctest::Approx(0.25F));
+  CHECK(furthest(canvas, &dwe_ui_vertex::u).u == doctest::Approx(0.5F));
+  CHECK(furthest(canvas, &dwe_ui_vertex::v).v == doctest::Approx(0.5F));
+  CHECK(canvas.geometries.front().front().rgba[1] == 0);
+}
+
+TEST_CASE("a lent picture shows once the game lends it") {
+  Canvas canvas;
+  Painter painter{canvas.host};
+  painter.setLentImage(4, "runtime/figure");
+  OrionDrawItem item = box({0, 0, 60, 60}, {1.0F, 1.0F, 1.0F, 1.0F});
+  item.kind = ORION_DRAW_KIND_IMAGE;
+  item.image = 4;
+  CHECK_FALSE(painter.takeLent());
+  painter.paint(std::array{item}, 1.0F);
+  CHECK(painter.draws().empty());
+  canvas.lent = 99;
+  CHECK(painter.takeLent());
+  painter.paint(std::array{item}, 1.0F);
+  REQUIRE(painter.draws().size() == 1);
+  CHECK(painter.draws().front().tex == 99);
+}
+
+TEST_CASE("a turned box is cut by what is seen of it") {
+  Canvas canvas;
+  Painter painter{canvas.host};
+  OrionDrawItem item = box({0, 0, 40, 10}, {1.0F, 1.0F, 1.0F, 1.0F});
+  item.turned = true;
+  std::ranges::copy(std::array{0.0F, 1.0F, -1.0F, 0.0F, 100.0F, 100.0F}, item.matrix);
+  std::ranges::copy(std::array{0.0F, 0.0F, 640.0F, 120.0F}, item.screen_clip);
+  painter.paint(std::array{item}, 1.0F);
+  REQUIRE(canvas.geometries.size() == 1);
+  CHECK(furthest(canvas, &dwe_ui_vertex::x).x == doctest::Approx(100.0F));
+  CHECK(furthest(canvas, &dwe_ui_vertex::y).y == doctest::Approx(120.0F));
 }
 
 TEST_CASE("a glyph the runtime handed out once is drawn in every later frame") {

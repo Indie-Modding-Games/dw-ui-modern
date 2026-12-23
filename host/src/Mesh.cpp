@@ -10,6 +10,49 @@ std::uint8_t byteOf(float part) {
   return static_cast<std::uint8_t>(std::lround(std::clamp(part, 0.0F, 1.0F) * 255.0F));
 }
 
+struct Placed {
+  Point at;
+  Point uv;
+};
+
+Point between(Point from, Point to, float part) {
+  return {from.x + ((to.x - from.x) * part), from.y + ((to.y - from.y) * part)};
+}
+
+// The part of a convex shape where `inside` is not negative; it is linear along every edge.
+template <class Inside>
+std::vector<Placed> cut(const std::vector<Placed>& shape, Inside inside) {
+  std::vector<Placed> kept;
+  for (std::size_t at = 0; at < shape.size(); ++at) {
+    const Placed& here = shape[at];
+    const Placed& next = shape[(at + 1) % shape.size()];
+    const float from = inside(here.at);
+    const float to = inside(next.at);
+    if (from >= 0.0F) {
+      kept.push_back(here);
+    }
+    if ((from >= 0.0F) != (to >= 0.0F)) {
+      const float part = from / (from - to);
+      kept.push_back({between(here.at, next.at, part), between(here.uv, next.uv, part)});
+    }
+  }
+  return kept;
+}
+
+std::vector<Placed> turned(const std::array<Point, 4>& corners, const std::array<Point, 4>& uv,
+                           const Turn& turn) {
+  const auto& [a, b, c, d, e, f] = turn.matrix;
+  std::vector<Placed> shape;
+  for (std::size_t at = 0; at < corners.size(); ++at) {
+    const auto [x, y] = corners[at];
+    shape.push_back({{(a * x) + (c * y) + e, (b * x) + (d * y) + f}, uv[at]});
+  }
+  shape = cut(shape, [&turn](Point at) { return at.x - turn.seen.left; });
+  shape = cut(shape, [&turn](Point at) { return turn.seen.right - at.x; });
+  shape = cut(shape, [&turn](Point at) { return at.y - turn.seen.top; });
+  return cut(shape, [&turn](Point at) { return turn.seen.bottom - at.y; });
+}
+
 } // namespace
 
 Mesh::~Mesh() {
@@ -52,25 +95,38 @@ void Mesh::vertex(Point at, Point uv, const Colour& colour) {
 }
 
 void Mesh::quad(const Box& box, const Box& uv, const Colour& colour, const Box& clip) {
-  const Box cut{.left = std::max(box.left, clip.left),
-                .top = std::max(box.top, clip.top),
-                .right = std::min(box.right, clip.right),
-                .bottom = std::min(box.bottom, clip.bottom)};
-  if (cut.left >= cut.right || cut.top >= cut.bottom || colour[3] <= 0.0F) {
+  const Box within{.left = std::max(box.left, clip.left),
+                   .top = std::max(box.top, clip.top),
+                   .right = std::min(box.right, clip.right),
+                   .bottom = std::min(box.bottom, clip.bottom)};
+  if (within.left >= within.right || within.top >= within.bottom || colour[3] <= 0.0F) {
     return;
   }
   const auto along = [](float at, float from, float to, float uvFrom, float uvTo) {
     return uvFrom + ((at - from) / (to - from) * (uvTo - uvFrom));
   };
-  const float u0 = along(cut.left, box.left, box.right, uv.left, uv.right);
-  const float u1 = along(cut.right, box.left, box.right, uv.left, uv.right);
-  const float v0 = along(cut.top, box.top, box.bottom, uv.top, uv.bottom);
-  const float v1 = along(cut.bottom, box.top, box.bottom, uv.top, uv.bottom);
-  shape({{{cut.left, cut.top},
-          {cut.right, cut.top},
-          {cut.right, cut.bottom},
-          {cut.left, cut.bottom}}},
-        {{{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}}}, colour);
+  const float u0 = along(within.left, box.left, box.right, uv.left, uv.right);
+  const float u1 = along(within.right, box.left, box.right, uv.left, uv.right);
+  const float v0 = along(within.top, box.top, box.bottom, uv.top, uv.bottom);
+  const float v1 = along(within.bottom, box.top, box.bottom, uv.top, uv.bottom);
+  const std::array<Point, 4> corners{{{within.left, within.top},
+                                      {within.right, within.top},
+                                      {within.right, within.bottom},
+                                      {within.left, within.bottom}}};
+  const std::array<Point, 4> texels{{{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}}};
+  if (!turn_) {
+    shape(corners, texels, colour);
+    return;
+  }
+  Run& run = runs_.back();
+  const auto first = static_cast<std::int32_t>(run.vertices.size());
+  const std::vector<Placed> seen = turned(corners, texels, *turn_);
+  for (const Placed& corner : seen) {
+    vertex(corner.at, corner.uv, colour);
+  }
+  for (std::int32_t at = 2; at < static_cast<std::int32_t>(seen.size()); ++at) {
+    run.indices.insert(run.indices.end(), {first, first + at - 1, first + at});
+  }
 }
 
 void Mesh::shape(const std::array<Point, 4>& corners, const std::array<Point, 4>& uv,

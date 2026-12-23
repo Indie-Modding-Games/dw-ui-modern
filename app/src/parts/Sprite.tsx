@@ -10,22 +10,21 @@ export interface Picture {
   height: number;
 }
 
-/** A piece of a picture, `scale` dp a pixel. */
+/** A piece of a picture, `scale` dp a pixel; in percent, as a pack can draw it at another size. */
 export function Sprite({ of: picture, rect, scale = 1 }: SpriteProps) {
   const [left, top, width, height] = rect;
+  const across = (pixels: number) => `${(pixels / picture.width) * 100}%`;
+  const down = (pixels: number) => `${(pixels / picture.height) * 100}%`;
   return (
-    <div className="sprite" style={{ width: width * scale, height: height * scale }}>
-      <img
-        className="sprite-sheet"
-        src={picture.src}
-        style={{
-          left: -left * scale,
-          top: -top * scale,
-          width: picture.width * scale,
-          height: picture.height * scale,
-        }}
-      />
-    </div>
+    <img
+      className="sprite"
+      src={picture.src}
+      style={{
+        width: width * scale,
+        height: height * scale,
+        objectViewBox: `xywh(${across(left)} ${down(top)} ${across(width)} ${down(height)})`,
+      }}
+    />
   );
 }
 

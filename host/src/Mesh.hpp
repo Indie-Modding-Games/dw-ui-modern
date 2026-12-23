@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <vector>
 
 #include "Atlas.hpp"
@@ -31,6 +32,12 @@ struct Point {
   float y = 0.0F;
 };
 
+// Where a turned shape goes: `a, b, c, d, e, f` of the CSS `matrix()`, and what is seen of it.
+struct Turn {
+  std::array<float, 6> matrix{};
+  Box seen;
+};
+
 // The triangles of a frame, in runs of one texture each.
 class Mesh {
 public:
@@ -45,6 +52,8 @@ public:
   // The texture of what comes next: a page of the atlas, or a texture of its own.
   void usePage(std::uint32_t page);
   void useTexture(dwe_ui_tex texture);
+  // The quads that come next are turned like this, until it is cleared.
+  void setTurn(const std::optional<Turn>& turn) { turn_ = turn; }
   void quad(const Box& box, const Box& uv, const Colour& colour, const Box& clip);
   // Four corners in order round the shape.
   void shape(const std::array<Point, 4>& corners, const std::array<Point, 4>& uv,
@@ -73,6 +82,7 @@ private:
   void vertex(Point at, Point uv, const Colour& colour);
 
   const dwe_ui_host* host_;
+  std::optional<Turn> turn_;
   std::vector<Run> runs_;
   std::vector<dwe_ui_draw> draws_;
 };

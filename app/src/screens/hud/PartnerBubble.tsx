@@ -1,5 +1,4 @@
 import { memo, type ReactNode, useRef } from "react";
-import tail from "../../assets/bubble_tail.png";
 import { useSetting } from "../../contract/game";
 import type { GameEvent } from "../../contract/names";
 import { useQuery, useQueryPart } from "../../contract/query";
@@ -35,7 +34,7 @@ function Frame({ layout }: { layout: BubbleLayout }) {
   return (
     <>
       <div className="bubble-frame" style={{ width, height }} />
-      <img className="bubble-tail" src={tail} style={{ top: layout.tail }} />
+      <div className="bubble-tail" style={{ top: layout.tail }} />
       {layout.pill > 0 && <div className="bubble-pill" style={{ width: layout.pill }} />}
     </>
   );

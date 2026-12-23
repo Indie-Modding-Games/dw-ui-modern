@@ -59,7 +59,7 @@ function Panel({ job }: { job: Job }) {
       <div className="job-head">
         <span className="job-title">{useText("hud.shop_job.title")}</span>
         <span className="job-customers">{useText("hud.shop_job.customers", served)}</span>
-        <button className="shop-job-rules" onClick={() => send("shop_job_rules")}>
+        <button className="shop-job-rules" tabIndex={-1} onClick={() => send("shop_job_rules")}>
           <Key action="help" />
           <span>?</span>
         </button>

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { ScreenProps } from "../../App";
+import { useActive } from "../../contract/active";
 import { closeScreen, openScreen, send, useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
@@ -63,7 +63,8 @@ function useOnlineRoom(): void {
   }, [room]);
 }
 
-export function TitleMenu({ active }: ScreenProps) {
+export function TitleMenu() {
+  const active = useActive();
   const cleared = useSetting("save.cleared") === true;
   const boot = useSetting("title.boot") === true;
   const afterEnding = useSetting("title.after_ending") === true;
@@ -71,15 +72,13 @@ export function TitleMenu({ active }: ScreenProps) {
   useEffect(() => {
     if (boot && !active) remembered = "";
   }, [boot, active]);
-  const ids = entries.filter((entry) => !entry.disabled).map((entry) => entry.id);
-  const rows = useRows(ids, active, firstOf(entries, afterEnding));
+  const rows = useRows(firstOf(entries, afterEnding));
   const title = useText("main_menu.title");
   useOnlineRoom();
   return (
     <div className="scrim dark">
-      <div className={`panel main_menu ${active ? "" : "gone"}`}>
-        <span className="title">{title}</span>
-        <div className="rule" />
+      <div className={`panel main_menu ${active ? "" : "gone"}`} data-focus-wrap="vertical">
+        <span className="title ruled">{title}</span>
         {entries.map((entry) => (
           <Entry
             key={entry.id}

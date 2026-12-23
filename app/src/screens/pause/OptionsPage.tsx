@@ -5,14 +5,7 @@ import { useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useRows } from "../../parts/use-rows";
 import { ActionInfo, OptionInfo } from "./OptionInfo";
-import {
-  FOOT,
-  FOOT_HELP,
-  GAME_ACTIONS,
-  OptionsFoot,
-  OptionsHead,
-  TITLE_ACTIONS,
-} from "./OptionActions";
+import { FOOT_HELP, GAME_ACTIONS, OptionsFoot, OptionsHead, TITLE_ACTIONS } from "./OptionActions";
 import { OptionRow } from "./OptionRow";
 import { Tabs, useTab } from "./OptionTabs";
 import { displayOptions, type Option, optionOf, reset } from "./options";
@@ -50,15 +43,14 @@ function useLocked(): ReadonlySet<string> {
 }
 
 interface OptionsPageProps {
-  active: boolean;
   asking: boolean;
   ask: (asking: boolean) => void;
   atTitle: boolean;
   onBack: () => void;
 }
 
-export function OptionsPage({ active, asking, ask, atTitle, onBack }: OptionsPageProps) {
-  const [tab, setTab] = useTab(active && !asking);
+export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) {
+  const [tab, setTab] = useTab(!asking);
   const options = useOptions();
   const locked = useLocked();
   const height = useHostState("host.look")?.height ?? 0;
@@ -67,17 +59,11 @@ export function OptionsPage({ active, asking, ask, atTitle, onBack }: OptionsPag
   const rowsShown = [...open, ...listed.filter((option) => locked.has(option.name))];
   const quick = atTitle ? TITLE_ACTIONS : GAME_ACTIONS;
   const first = rowsShown[0]?.name ?? "options-reset";
-  const ids = [...quick.map(({ id }) => id), ...rowsShown.map(({ name }) => name), ...FOOT];
-  const rows = useRows(
-    ids,
-    active && !asking && options.length > 0,
-    asking ? FOOT[0]! : first,
-    FOOT,
-  );
+  const rows = useRows(first, !asking && options.length > 0);
   const { focused, focus } = rows;
 
   useEffect(() => {
-    if (active) focus(first);
+    focus(first);
     // A new tab starts at its first row.
   }, [tab]);
 
@@ -85,13 +71,11 @@ export function OptionsPage({ active, asking, ask, atTitle, onBack }: OptionsPag
   const actionHelp = quick.find(({ id }) => id === focused)?.help ?? FOOT_HELP[focused] ?? "";
   const room = ROOM.find(([most]) => height <= most)?.[1] ?? "rows-11";
   return (
-    <div className="panel pause_menu options-panel">
+    <div className="panel pause_menu options-panel" data-focus-wrap="vertical">
       <OptionsHead actions={quick} asking={asking} rows={rows} />
-      <div className="rule" />
       <Tabs tab={tab} onPick={(picked) => !asking && setTab(picked)} />
       {asking && (
         <ResetQuestion
-          active={active}
           tab={tab}
           onNo={() => ask(false)}
           onYes={() => {
@@ -107,7 +91,7 @@ export function OptionsPage({ active, asking, ask, atTitle, onBack }: OptionsPag
               key={row.name}
               option={row}
               locked={locked.has(row.name)}
-              focused={active && !asking && focused === row.name}
+              focused={!asking && focused === row.name}
               focus={rows.row(row.name)}
             />
           ))}
@@ -117,7 +101,6 @@ export function OptionsPage({ active, asking, ask, atTitle, onBack }: OptionsPag
         ) : (
           <ActionInfo text={actionHelp} />
         )}
-        <div className="rule" />
         <OptionsFoot rows={rows} onReset={() => ask(true)} onBack={onBack} />
       </div>
     </div>

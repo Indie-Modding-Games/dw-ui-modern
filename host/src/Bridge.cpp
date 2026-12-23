@@ -200,8 +200,6 @@ void Bridge::serveHost(const OrionCommand& command, std::string_view name, const
     result = texts(args);
   } else if (name == "languages") {
     result = languages();
-  } else if (name == "reach") {
-    screens_->setReach(textsOf(*args.find("classes")));
   } else if (name == "prompt") {
     result = prompt(args);
   } else if (name == "image") {

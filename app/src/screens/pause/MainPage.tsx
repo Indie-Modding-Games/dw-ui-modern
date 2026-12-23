@@ -94,7 +94,7 @@ function DateLine() {
   const season = useSetting("season") ?? "";
   const seasonText = useText(season === "" ? "" : `pause_menu.season.${season}`);
   return (
-    <div className="date-line">
+    <div className="date-line ruled">
       <DatePart part="year" value={clock?.year ?? 0} />
       <DatePart part="day" value={clock?.day ?? 0} />
       {seasonText !== "" && <span>{seasonText}</span>}
@@ -103,24 +103,17 @@ function DateLine() {
 }
 
 interface MainPageProps {
-  active: boolean;
   first: string;
   onOpen: OpenPage;
 }
 
-export function MainPage({ active, first, onOpen }: MainPageProps) {
+export function MainPage({ first, onOpen }: MainPageProps) {
   const groups = useEntries(onOpen);
-  const ids = groups.flat().filter((entry) => !entry.disabled);
-  const rows = useRows(
-    ids.map((entry) => entry.id),
-    active,
-    first,
-  );
+  const rows = useRows(first);
   return (
-    <div className="panel pause_menu">
+    <div className="panel pause_menu" data-focus-wrap="vertical">
       <span className="title tight">{useText("pause_menu.title.main")}</span>
       <DateLine />
-      <div className="rule" />
       {groups.map((group) => (
         <div className="group" key={group[0]?.id}>
           {group.map((entry) => (

@@ -2,9 +2,12 @@
 
 #include <orion.h>
 
+#include <functional>
 #include <map>
 #include <optional>
 #include <span>
+#include <string>
+#include <string_view>
 #include <vector>
 
 #include "Atlas.hpp"
@@ -26,6 +29,10 @@ public:
   [[nodiscard]] Minimap& minimap() { return map_; }
   // The picture the minimap is drawn in.
   void setMinimapImage(std::uint32_t image) { mapImage_ = image; }
+  // The picture that shows what the game lends under a name.
+  void setLentImage(std::uint32_t image, std::string_view name);
+  // Asks for what is lent now; whether any of it changed.
+  bool takeLent();
   void addGlyphs(std::span<const OrionGlyphUpload> glyphs);
   void addImages(std::span<const OrionImageUpload> images);
   // `unit` is the pixels of a logical one.
@@ -33,6 +40,19 @@ public:
   [[nodiscard]] const std::vector<dwe_ui_draw>& draws() const { return mesh_.draws(); }
 
 private:
+  struct Picture {
+    dwe_ui_tex texture = 0;
+    float width = 1.0F;
+    float height = 1.0F;
+  };
+
+  struct Lent {
+    std::string name;
+    dwe_ui_tex texture = 0;
+  };
+
+  void nineParts(const Box& box, float size, const Colour& colour, const Box& clip, bool middle,
+                 const std::function<Slot(bool, bool)>& mask);
   void rectangle(const OrionDrawItem& item, const Box& clip);
   void glyph(const OrionDrawItem& item, const Box& clip);
   void image(const OrionDrawItem& item, const Box& clip, float unit);
@@ -42,7 +62,8 @@ private:
   Mesh mesh_;
   Minimap map_;
   std::optional<std::uint32_t> mapImage_;
-  std::map<std::uint32_t, dwe_ui_tex> images_;
+  std::map<std::uint32_t, Picture> images_;
+  std::map<std::uint32_t, Lent> lent_;
 };
 
 } // namespace dw_ui_modern

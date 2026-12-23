@@ -52,8 +52,8 @@ public:
 private:
   Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime);
   void step(std::uint8_t step);
-  // Whether the pointer is over what the UI takes: all of it in a window, its buttons in the field.
-  [[nodiscard]] bool pointed() const;
+  // Whether the UI keeps the pointer: all of it in a window, what reacts in the field.
+  [[nodiscard]] bool takes(bool over) const;
   [[nodiscard]] dwe_ui_rect pixels(std::span<const float, 4> box) const;
 
   const dwe_ui_host* host_;

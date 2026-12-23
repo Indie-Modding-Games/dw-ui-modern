@@ -4,11 +4,11 @@ import { useText } from "../../contract/text";
 import { Key } from "../../parts/Prompt";
 import { TABS } from "./options";
 
-/** The tab shown and how to pick another; the tab steps turn them while `active`. */
-export function useTab(active: boolean): [string, (tab: string) => void] {
+/** The tab shown and how to pick another; the tab steps turn them while `turns`. */
+export function useTab(turns: boolean): [string, (tab: string) => void] {
   const [tab, setTab] = useState<string>(TABS[0]);
   useStep((step) => {
-    if (!active || (step !== "tab_previous" && step !== "tab_next")) return;
+    if (!turns || (step !== "tab_previous" && step !== "tab_next")) return;
     const at = TABS.indexOf(tab as (typeof TABS)[number]) + (step === "tab_next" ? 1 : -1);
     setTab(TABS[(at + TABS.length) % TABS.length]!);
     cue("move");
@@ -38,7 +38,6 @@ function Tab({ name, selected, onPick }: TabProps) {
   return (
     <div className={`tab ${selected ? "selected" : ""}`} onClick={() => onPick(name)}>
       <span>{useText(`pause_menu.tab.${name}`)}</span>
-      <div className="tab-line" />
     </div>
   );
 }

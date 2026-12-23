@@ -1,7 +1,7 @@
 # Escribir pantallas
 
 Una pantalla es un componente en `app/src/screens`, apuntado en `SCREENS` (`App.tsx`) con su nombre en el contrato del
-motor. El host la abre y la cierra; recibe `active`, si es la pantalla que toma la entrada. Una pantalla que falta en la
+motor. El host la abre y la cierra; `useActive()` dice si es la pantalla que toma la entrada. Una pantalla que falta en la
 lista sigue contando como abierta para el juego, y el host lo dice una vez en el log.
 
 ## Hablar con el juego
@@ -24,8 +24,9 @@ frame, hasta seis rondas de preguntas, así que una pantalla nueva sale completa
 
 ## Foco y sonidos
 
-`useRows` lleva el foco de una lista: da la vuelta en los extremos, empieza donde se le dice y suena solo cuando el foco
-se movió. Los sonidos de aceptar y cancelar los pone el host.
+`useRows` lleva el foco de una página: empieza donde se le dice y vuelve a su entrada cuando se cierra una ventana que
+tenía encima. Lo mueve Orion; `data-focus-wrap` en la caja hace que dé la vuelta. Los sonidos de mover, aceptar y
+cancelar los pone el host, así que una pantalla solo pide el de lo que mueve ella, como sus pestañas.
 
 ## CSS
 
