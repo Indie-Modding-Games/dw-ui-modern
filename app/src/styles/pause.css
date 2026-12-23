@@ -157,6 +157,14 @@
 .entry:focus .option-value {
   color: #f2a93b;
 }
+.minimap-value {
+  margin-left: auto;
+  font-weight: bold;
+  color: #9aa8ba;
+}
+.entry:focus .minimap-value {
+  color: #f2a93b;
+}
 .option.range .option-value {
   min-width: 28px;
 }

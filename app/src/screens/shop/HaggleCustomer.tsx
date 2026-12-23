@@ -37,7 +37,7 @@ function Patience() {
   const most = Math.floor(useSetting("shop_haggle.patience_max") ?? 0);
   return (
     <div className="haggle-patience">
-      <span>{useText("shop_job.haggle.patience")}</span>
+      <span className="haggle-patience-label">{useText("shop_job.haggle.patience")}</span>
       {rowsOf(most).map((at, pip) => (
         <div key={at} className={`patience-pip ${pip < left ? "on" : ""}`} />
       ))}

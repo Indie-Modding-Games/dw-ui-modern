@@ -146,6 +146,9 @@
   line-height: 20px;
   color: #9aa8ba;
 }
+.haggle-patience-label {
+  margin-right: 4px;
+}
 .patience-pip {
   width: 16px;
   height: 16px;
@@ -218,7 +221,7 @@
 .haggle-columns {
   position: relative;
   height: 25px;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
   border-bottom: 1px solid #243042;
   font-size: 14px;
   color: #9aa8ba;
@@ -317,7 +320,7 @@
 .haggle-actions {
   display: flex;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 11px;
 }
 .entry.haggle-action {
   height: 38px;
