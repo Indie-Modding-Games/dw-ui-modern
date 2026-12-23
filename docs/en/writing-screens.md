@@ -23,6 +23,10 @@ it, and `host.d.ts` from that, so a wrong name does not compile.
 Settings arrive in the frame they change. Queries and texts are answered before that frame is drawn, up to
 six rounds of questions, so a new screen opens complete.
 
+A query is asked again on `<module>.changed`, on the event of its own name and on the events given to it. The contract's
+`source` tells which settings raise an event: `carer.changed` tells of the score and the bag, not of the prompt that
+follows the player, so `CareHud` reads that one with `useSetting`.
+
 ## Focus and sounds
 
 `useRows` keeps the focus of a page: it starts where it is told, and comes back to its entry when a window over it closes.

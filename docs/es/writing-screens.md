@@ -23,6 +23,10 @@ Todo sale de `app/src/contract`. Los nombres y los tipos son los del contrato: `
 Los ajustes llegan en el frame en que cambian. Las consultas y los textos se responden antes de dibujar ese
 frame, hasta seis rondas de preguntas, así que una pantalla nueva sale completa.
 
+Una consulta se vuelve a pedir con `<módulo>.changed`, con el evento de su mismo nombre y con los que se le den. El
+`source` del contrato dice qué ajustes levantan un evento: `carer.changed` avisa de la puntuación y la bolsa, no del
+aviso que sigue al jugador, así que `CareHud` lee ese con `useSetting`.
+
 ## Foco y sonidos
 
 `useRows` lleva el foco de una página: empieza donde se le dice y vuelve a su entrada cuando se cierra una ventana que

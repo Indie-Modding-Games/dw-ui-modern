@@ -151,6 +151,24 @@ TEST_CASE("a danger mark comes and goes with the game's") {
   CHECK_FALSE(on.ui->elementRect("hud", "danger").has_value());
 }
 
+TEST_CASE("the carer's prompt and notice come and go without a change of its score") {
+  AppUi on;
+  on.ui->setSetting("poop_care.on", true);
+  on.ui->show("care_hud");
+  on.played.frame();
+  CHECK_FALSE(on.ui->elementRect("care_hud", "prompt").has_value());
+  on.ui->setSetting("poop_care.prompt", "scoop");
+  on.ui->setSetting("poop_care.toast.shown", true);
+  on.played.frame();
+  CHECK(on.ui->elementRect("care_hud", "prompt").has_value());
+  CHECK(on.ui->elementRect("care_hud", "toast").has_value());
+  on.ui->setSetting("poop_care.prompt", "");
+  on.ui->setSetting("poop_care.toast.shown", false);
+  on.played.frame();
+  CHECK_FALSE(on.ui->elementRect("care_hud", "prompt").has_value());
+  CHECK_FALSE(on.ui->elementRect("care_hud", "toast").has_value());
+}
+
 TEST_CASE("the shop job's bar shows while the job runs and its button asks for the rules") {
   AppUi on;
   on.ui->resize(1280, 720);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Answer } from "../../contract/names";
-import { usePrompt } from "../../contract/game";
+import { usePrompt, useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Bar } from "../../parts/Bar";
@@ -17,20 +17,24 @@ const PROMPTS: Readonly<Record<string, string>> = {
 };
 
 const ARROW = 30;
+const OUT = -1;
 
 const inView = (x: number, y: number) => x >= 0 && x <= 1 && y >= 0 && y <= 1;
 const placeOf = (x: number, y: number) => ({ left: `${x * 100}%`, top: `${y * 100}%` });
 
 /** The key that picks up a pile or empties the bag, over the thing or at the foot. */
-function CarePrompt({ carer }: { carer: Carer }) {
-  const text = useText(PROMPTS[carer.prompt] ?? "");
+function CarePrompt() {
+  const text = useText(PROMPTS[useSetting("poop_care.prompt") ?? ""] ?? "");
+  const x = useSetting("poop_care.prompt_x") ?? OUT;
+  const y = useSetting("poop_care.prompt_y") ?? OUT;
   const key = usePrompt("scoop");
   if (text === "") return null;
-  const here = inView(carer.prompt_x, carer.prompt_y);
+  const here = inView(x, y);
   return (
     <div
+      id="prompt"
       className={`care-prompt ${here ? "at-pile" : ""}`}
-      style={here ? placeOf(carer.prompt_x, carer.prompt_y) : {}}
+      style={here ? placeOf(x, y) : {}}
     >
       <span className="care-prompt-key">{key}</span>
       <span>{text}</span>
@@ -39,8 +43,11 @@ function CarePrompt({ carer }: { carer: Carer }) {
 }
 
 /** Points from the player to the next pile, or to a bin. */
-function Hint({ carer }: { carer: Carer }) {
-  const { hint, hint_x: x, hint_y: y, hint_angle: angle } = carer;
+function Hint() {
+  const hint = useSetting("poop_care.hint") ?? "";
+  const x = useSetting("poop_care.hint_x") ?? OUT;
+  const y = useSetting("poop_care.hint_y") ?? OUT;
+  const angle = useSetting("poop_care.hint_angle") ?? 0;
   if (hint === "" || !inView(x, y)) return null;
   return (
     <div className="care-hint" style={{ ...placeOf(x, y), transform: `rotate(${angle}deg)` }}>
@@ -92,25 +99,35 @@ function CarerLevel({ carer, scored }: { carer: Carer; scored: boolean }) {
 }
 
 function Toast() {
-  const toast = useQuery("carer.notice");
-  const name = useText(toast?.name_key ?? "");
-  const thing = useText(toast?.thing_key ?? "");
-  const text = useText(toast?.key ?? "", { name, thing, number: toast?.number ?? 0 });
-  return toast ? <div className="notice-bar">{text}</div> : null;
+  const shown = useSetting("poop_care.toast.shown") === true;
+  const name = useText(useSetting("poop_care.toast.name") ?? "");
+  const thing = useText(useSetting("poop_care.toast.thing") ?? "");
+  const number = useSetting("poop_care.toast.number") ?? 0;
+  const text = useText(useSetting("poop_care.toast.key") ?? "", { name, thing, number });
+  if (!shown) return null;
+  return (
+    <div id="toast" className="notice-bar">
+      {text}
+    </div>
+  );
 }
 
-/** What the carer does over the field: the prompt, the way, the level and its news. */
+/**
+ * What the carer does over the field: the prompt, the way, the level and its news. What moves with
+ * the player is read from its settings, since `carer.changed` only tells of the score and the bag.
+ */
 export function CareHud() {
+  const on = useSetting("poop_care.on") === true;
   const carer = useQuery("carer.state");
-  const panels = useQuery("field.panels_shown") === true;
+  const panels = useSetting("hud.shown") === true;
+  const waits = (useSetting("poop_care.prompt") ?? "") !== "";
   const scored = useJustScored(carer?.popup_revision ?? 0);
+  if (!on) return null;
   return (
     <div className="over-field care-hud">
-      {carer && <CarePrompt carer={carer} />}
-      {carer && <Hint carer={carer} />}
-      {carer?.kit && panels && (scored || carer.prompt !== "") && (
-        <CarerLevel carer={carer} scored={scored} />
-      )}
+      <CarePrompt />
+      <Hint />
+      {carer?.kit && panels && (scored || waits) && <CarerLevel carer={carer} scored={scored} />}
       <Toast />
     </div>
   );
