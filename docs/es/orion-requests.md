@@ -43,3 +43,6 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
 18. **Una caja con texto partido en líneas, tan ancha como se le permite.** Orion la deja del ancho de su línea más
     larga; un navegador, en su `max-width`. *Mientras tanto:* la pista de la mesa de cartas es algo más estrecha que en el
     juego.
+19. **Los dibujos muy por debajo de su tamaño.** El dibujante propio del runtime lee cuatro texeles, así que un dibujo
+    grande en una caja pequeña sale con dientes, en la demo y en la vista previa wasm; un navegador lo promedia. *Mientras
+    tanto:* en el juego no hace falta nada, porque su anfitrión hace mipmaps de los dibujos que enseña enteros.

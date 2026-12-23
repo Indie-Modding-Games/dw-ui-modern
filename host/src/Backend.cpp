@@ -261,7 +261,7 @@ void Backend::update(double seconds) {
   std::size_t images = 0;
   const OrionImageUpload* newImages = orion_take_image_uploads(runtime_.get(), &images);
   painter_.addGlyphs({newGlyphs, glyphs});
-  painter_.addImages({newImages, images});
+  painter_.addImages({newImages, images}, {items, count});
   painter_.paint({items, count}, unit_);
 }
 

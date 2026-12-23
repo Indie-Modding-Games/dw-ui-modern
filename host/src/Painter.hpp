@@ -34,7 +34,8 @@ public:
   // Asks for what is lent now; whether any of it changed.
   bool takeLent();
   void addGlyphs(std::span<const OrionGlyphUpload> glyphs);
-  void addImages(std::span<const OrionImageUpload> images);
+  // `items` is the frame that shows them first.
+  void addImages(std::span<const OrionImageUpload> images, std::span<const OrionDrawItem> items);
   // `unit` is the pixels of a logical one.
   void paint(std::span<const OrionDrawItem> items, float unit);
   [[nodiscard]] const std::vector<dwe_ui_draw>& draws() const { return mesh_.draws(); }

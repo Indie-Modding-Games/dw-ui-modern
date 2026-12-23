@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <utility>
 
 namespace dw_ui_modern {
@@ -45,8 +46,9 @@ std::array<Stretch, 3> stretches(float from, float to, float corner) {
            {to - far, to, far, 0.0F}}};
 }
 
-// One axis of a piece of a picture `size` texels long. The game smooths across the edges of a piece,
-// so the half texel at each of them repeats its middle instead of mixing with the neighbour's.
+// One axis of a piece of a picture `size` texels long. The game smooths across the edges of a
+// piece, so the half texel at each of them repeats its middle instead of mixing with the
+// neighbour's.
 std::array<Stretch, 3> insidePiece(float from, float to, float first, float last, float size) {
   constexpr float Half = 0.5F;
   const float perTexel = (to - from) / (last - first);
@@ -60,6 +62,24 @@ std::array<Stretch, 3> insidePiece(float from, float to, float first, float last
 }
 
 enum Side : std::uint8_t { Top, Right, Bottom, Left };
+
+// A picture shown as one, and not a sheet of small ones, which would run into their neighbours when
+// it is made smaller.
+bool isShownWhole(const OrionImageUpload& image, std::span<const OrionDrawItem> items) {
+  const float half = static_cast<float>(image.width) * static_cast<float>(image.height) / 2.0F;
+  return std::ranges::any_of(items, [&](const OrionDrawItem& item) {
+    return item.kind == ORION_DRAW_KIND_IMAGE && item.image == image.id && !item.pixelated &&
+           item.source[2] * item.source[3] >= half;
+  });
+}
+
+dwe_ui_tex textureOf(const dwe_ui_host& host, const OrionImageUpload& image, bool shrinks) {
+  const dwe_ui_host_gfx& gfx = *host.gfx;
+  const bool can = gfx.size > offsetof(dwe_ui_host_gfx, texture_create_mipmapped) &&
+                   gfx.texture_create_mipmapped != nullptr;
+  const auto create = shrinks && can ? gfx.texture_create_mipmapped : gfx.texture_create;
+  return create(host.user, image.width, image.height, image.rgba);
+}
 
 } // namespace
 
@@ -75,13 +95,14 @@ void Painter::addGlyphs(std::span<const OrionGlyphUpload> glyphs) {
   }
 }
 
-void Painter::addImages(std::span<const OrionImageUpload> images) {
+void Painter::addImages(std::span<const OrionImageUpload> images,
+                        std::span<const OrionDrawItem> items) {
   for (const OrionImageUpload& image : images) {
     auto& [texture, width, height] = images_[image.id];
     if (texture != 0) {
       host_->gfx->texture_destroy(host_->user, texture);
     }
-    texture = host_->gfx->texture_create(host_->user, image.width, image.height, image.rgba);
+    texture = textureOf(*host_, image, isShownWhole(image, items));
     width = static_cast<float>(image.width);
     height = static_cast<float>(image.height);
   }
@@ -199,8 +220,7 @@ void Painter::image(const OrionDrawItem& item, const Box& clip, float unit) {
   const Box box = item.turned ? boxOf(item.rect) : snapped(boxOf(item.rect));
   mesh_.useTexture(texture, item.pixelated);
   for (const Stretch& down : insidePiece(box.top, box.bottom, piece.top, piece.bottom, height)) {
-    for (const Stretch& across :
-         insidePiece(box.left, box.right, piece.left, piece.right, width)) {
+    for (const Stretch& across : insidePiece(box.left, box.right, piece.left, piece.right, width)) {
       mesh_.quad({across.from, down.from, across.to, down.to},
                  {across.uvFrom, down.uvFrom, across.uvTo, down.uvTo}, colourOf(item.color), clip);
     }

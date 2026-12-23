@@ -14,6 +14,7 @@ struct Canvas {
   std::vector<std::vector<dwe_ui_vertex>> geometries;
   int textures = 0;
   int alive = 0;
+  int shrinking = 0;
   dwe_ui_tex lent = 0;
   dwe_ui_host_gfx gfx{};
   dwe_ui_host host{};
@@ -24,6 +25,13 @@ struct Canvas {
                             const std::uint8_t*) -> dwe_ui_tex {
       auto& self = *static_cast<Canvas*>(user);
       ++self.alive;
+      return static_cast<dwe_ui_tex>(++self.textures);
+    };
+    gfx.texture_create_mipmapped = [](void* user, std::uint32_t, std::uint32_t,
+                                      const std::uint8_t*) -> dwe_ui_tex {
+      auto& self = *static_cast<Canvas*>(user);
+      ++self.alive;
+      ++self.shrinking;
       return static_cast<dwe_ui_tex>(++self.textures);
     };
     gfx.texture_destroy = [](void* user, dwe_ui_tex) { --static_cast<Canvas*>(user)->alive; };
@@ -82,7 +90,7 @@ TEST_CASE("a box is cut by its clip") {
   CHECK(std::ranges::max(canvas.geometries.front(), {}, &dwe_ui_vertex::x).x == 50.0F);
 }
 
-dwe_ui_vertex furthest(const Canvas& canvas, float dwe_ui_vertex::*along) {
+dwe_ui_vertex furthest(const Canvas& canvas, float dwe_ui_vertex::* along) {
   return std::ranges::max(canvas.geometries.front(), {}, along);
 }
 
@@ -103,11 +111,11 @@ TEST_CASE("a piece of a picture keeps to its texels") {
   Painter painter{canvas.host};
   const std::vector<std::uint8_t> texels(std::size_t{64} * 32 * 4, 255);
   const OrionImageUpload upload{.id = 4, .width = 64, .height = 32, .rgba = texels.data()};
-  painter.addImages({&upload, 1});
   OrionDrawItem item = box({0, 0, 32, 32}, {1.0F, 0.0F, 0.0F, 1.0F});
   item.kind = ORION_DRAW_KIND_IMAGE;
   item.image = 4;
   std::ranges::copy(std::array{16.0F, 0.0F, 16.0F, 16.0F}, item.source);
+  painter.addImages({&upload, 1}, std::array{item});
   painter.paint(std::array{item}, 1.0F);
   REQUIRE(canvas.geometries.size() == 1);
   CHECK(canvas.geometries.front().front().u == doctest::Approx(16.5F / 64.0F));
@@ -119,6 +127,27 @@ TEST_CASE("a piece of a picture keeps to its texels") {
   painter.paint(std::array{item}, 1.0F);
   CHECK(painter.draws().front().flags == DWE_UI_DRAW_SHARP);
   CHECK(canvas.geometries.front().front().rgba[1] == 0);
+}
+
+TEST_CASE("a picture shown whole can shrink, a sheet and pixel art keep their texels") {
+  Canvas canvas;
+  Painter painter{canvas.host};
+  const std::vector<std::uint8_t> texels(std::size_t{64} * 32 * 4, 255);
+  const OrionImageUpload upload{.id = 4, .width = 64, .height = 32, .rgba = texels.data()};
+  OrionDrawItem item = box({0, 0, 16, 8}, {1.0F, 1.0F, 1.0F, 1.0F});
+  item.kind = ORION_DRAW_KIND_IMAGE;
+  item.image = 4;
+  std::ranges::copy(std::array{0.0F, 0.0F, 16.0F, 16.0F}, item.source);
+  painter.addImages({&upload, 1}, std::array{item});
+  CHECK(canvas.shrinking == 0);
+  std::ranges::copy(std::array{0.0F, 0.0F, 64.0F, 32.0F}, item.source);
+  item.pixelated = true;
+  painter.addImages({&upload, 1}, std::array{item});
+  CHECK(canvas.shrinking == 0);
+  item.pixelated = false;
+  painter.addImages({&upload, 1}, std::array{item});
+  CHECK(canvas.shrinking == 1);
+  CHECK(canvas.alive == 1);
 }
 
 TEST_CASE("a lent picture shows once the game lends it") {

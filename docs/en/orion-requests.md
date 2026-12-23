@@ -37,3 +37,6 @@ needs to know about a game engine. No screen waits for any of them.
     *Meanwhile:* the host does not answer, and both stay where they are, with the windows over the minimap.
 18. **A box round text that breaks into lines as wide as it may be.** Orion makes it as wide as its longest line; a browser
     leaves it at its `max-width`. *Meanwhile:* the hint of the card table is a little narrower than in the game.
+19. **Pictures drawn far under their own size.** The runtime's own renderer reads four texels, so a large picture on a small
+    box gets jagged, in the demo and in the wasm preview; a browser averages it. *Meanwhile:* nothing to do in the game,
+    whose host makes mip maps for the pictures it shows whole.
