@@ -1,0 +1,24 @@
+/* A colour for each stage of growth. */
+.stage-badge {
+  border: 1px solid #ffffff;
+  font-weight: bold;
+  color: #ffffff;
+}
+.stage-badge.fresh {
+  background-color: #2d1a24;
+}
+.stage-badge.in_training {
+  background-color: #241a33;
+}
+.stage-badge.rookie {
+  background-color: #13263a;
+}
+.stage-badge.champion {
+  background-color: #122e1e;
+}
+.stage-badge.ultimate {
+  background-color: #33230f;
+}
+.stage-badge.mega {
+  background-color: #3a1218;
+}

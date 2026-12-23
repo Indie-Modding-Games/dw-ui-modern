@@ -1,11 +1,12 @@
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
+import { stageOf } from "../../parts/stages";
+import "../../styles/stages.css";
 import { FavouriteWeather } from "./FavouriteWeather";
 
 /** How far apart the lines are, by how many of the optional ones show. */
 const PACKING = ["short", "", "close"];
-const STAGES = ["", "fresh", "in_training", "rookie", "champion", "ultimate", "mega"];
 
 export function StatusLine({
   label,
@@ -26,7 +27,7 @@ export function StatusLine({
 
 function Portrait() {
   const level = useSetting("partner.profile.level") ?? 0;
-  const stage = STAGES[level] ?? "";
+  const stage = stageOf(level) ?? "";
   const name = useText(stage === "" ? "" : `pause_menu.chart_level.${level}`);
   return (
     <div className="portrait">

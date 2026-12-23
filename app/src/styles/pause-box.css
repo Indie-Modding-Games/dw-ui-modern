@@ -1,0 +1,33 @@
+.pause-box {
+  position: absolute;
+  left: 50%;
+  top: 318px;
+  width: 170px;
+  height: 74px;
+  margin-left: -78px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 68px;
+  text-align: center;
+  color: #e9eef5;
+  background-color: #121922f2;
+}
+.pause-hint {
+  position: absolute;
+  left: 18px;
+  right: 0;
+  top: 402px;
+  display: flex;
+  justify-content: center;
+}
+.pause-hint-line {
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: pre;
+  color: #c9d3de;
+  background-color: #121922d9;
+}

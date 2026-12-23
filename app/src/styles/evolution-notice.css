@@ -1,0 +1,50 @@
+.evolution-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48px;
+  display: flex;
+  justify-content: center;
+}
+.evolution-stage .stage-badge {
+  padding: 6px 20px;
+  border-radius: 12px;
+  font-size: 22px;
+  line-height: 26px;
+}
+.evolution-life,
+.evolution-cancel {
+  position: absolute;
+  left: 50%;
+  width: 564px;
+  margin-left: -282px;
+  padding: 12px 20px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  text-align: center;
+  color: #e9eef5;
+  background-color: #121922f2;
+}
+.evolution-life {
+  top: 96px;
+  border-left: 3px solid #f2a93b;
+  color: #f2a93b;
+}
+.evolution-cancel {
+  bottom: 48px;
+}
+.evolution-cancel-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.evolution-cancel .bar {
+  flex: none;
+  height: 6px;
+  margin-top: 8px;
+  background-color: #1a2330;
+}
+.evolution-cancel .fill {
+  height: 6px;
+  background-color: #f2a93b;
+}

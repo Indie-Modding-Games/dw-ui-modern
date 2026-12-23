@@ -11,6 +11,7 @@ const KEYS: Readonly<Record<string, string>> = {
   confirm: "Space",
   cancel: "Ctrl",
   menu: "Tab",
+  settings: "Esc",
   care: "C",
   extra: "R",
   tab_previous: "Q",
