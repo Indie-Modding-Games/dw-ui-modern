@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { closeScreen, send, useSetting, useStep } from "../../contract/game";
 import { CityPage } from "./CityPage";
 import { MainPage } from "./MainPage";
@@ -18,6 +18,8 @@ export function PauseMenu() {
   const [left, setLeft] = useState<Page | null>(null);
   const [asking, setAsking] = useState(false);
   const page = opened.at(-1) ?? first;
+  // Esc over a menu that is already open turns it to the options.
+  useEffect(() => setOpened([]), [first]);
 
   const open = (next: Page) => setOpened([...opened, next]);
   const leave = () => {

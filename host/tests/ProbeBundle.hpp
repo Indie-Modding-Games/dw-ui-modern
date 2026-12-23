@@ -20,6 +20,8 @@ globalThis.__orionHostDeliver = (json) => {
   const batch = JSON.parse(json);
   const speaker = batch.s["setting.bird.speaker"];
   if (speaker) call("command.bird_action", { value: speaker });
+  const page = batch.s["setting.pause_menu.start_page"];
+  if (page) call("command.bird_action", { value: page });
   for (const [name, fields] of batch.e) {
     if (name === "host.step") call("command.bird_action", { value: fields.step });
   }

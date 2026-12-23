@@ -17,6 +17,14 @@ constexpr std::size_t FirstRows = 256;
 constexpr std::array<std::string_view, 5> Cues{"move", "confirm", "cancel", "box_open",
                                                "box_close"};
 
+// How the game tells a screen the page to open on: set just before it shows the screen and emptied
+// right after. The UI's scripts run later, so the page stays until the screen closes.
+struct StartPage {
+  std::string_view setting;
+  std::string_view screen;
+};
+constexpr std::array StartPages{StartPage{"pause_menu.start_page", "pause_menu"}};
+
 // A text the host writes into a buffer of ours, asked again when it did not fit.
 template <class Write>
 std::string hostText(Write write) {
@@ -68,11 +76,42 @@ Bridge::Bridge(const dwe_ui_host& host, const Contract& contract, Runtime& runti
 
 void Bridge::settingsChanged(std::span<const dwe_ui_key> keys) {
   for (const dwe_ui_key& key : keys) {
+    if (keepStartPage(key)) {
+      continue;
+    }
     changed_.insert_or_assign(dwe::ui_backend::keyBits(key), key);
   }
 }
 
+bool Bridge::keepStartPage(const dwe_ui_key& key) {
+  const Entry* entry = contract_->entry(key.entry);
+  const auto kept = entry == nullptr
+                        ? StartPages.end()
+                        : std::ranges::find(StartPages, entry->name(), &StartPage::setting);
+  if (kept == StartPages.end()) {
+    return false;
+  }
+  const Json page = read(*entry, key);
+  const std::string* text = page.string();
+  if (text != nullptr && !text->empty()) {
+    runtime_->setState(stateOf(*entry), page);
+    emptied_.erase(dwe::ui_backend::keyBits(key));
+    return true;
+  }
+  emptied_.insert_or_assign(dwe::ui_backend::keyBits(key),
+                            Emptied{.key = key, .screen = contract_->screen(kept->screen)});
+  return true;
+}
+
 void Bridge::publishSettings() {
+  std::erase_if(emptied_, [this](const auto& each) {
+    const Emptied& emptied = each.second;
+    const bool open = emptied.screen && screens_->isOpen(*emptied.screen);
+    if (!open) {
+      changed_.insert_or_assign(each.first, emptied.key);
+    }
+    return !open;
+  });
   std::set<const Entry*> lists;
   for (const auto& [bits, key] : std::exchange(changed_, {})) {
     const Entry* entry = contract_->entry(key.entry);

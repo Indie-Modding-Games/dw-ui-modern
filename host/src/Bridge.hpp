@@ -3,6 +3,7 @@
 #include <dwe_ui_backend.h>
 
 #include <map>
+#include <optional>
 #include <set>
 #include <span>
 #include <string>
@@ -29,6 +30,13 @@ public:
   std::size_t serve();
 
 private:
+  struct Emptied {
+    dwe_ui_key key;
+    std::optional<std::uint32_t> screen;
+  };
+
+  // True when the key is a start page's, which is published here.
+  bool keepStartPage(const dwe_ui_key& key);
   [[nodiscard]] Json read(const Entry& entry, const dwe_ui_key& key) const;
   void serve(const OrionCommand& command);
   void send(const OrionCommand& command, const Entry& entry, const Json& args, bool report);
@@ -46,6 +54,8 @@ private:
   Runtime* runtime_;
   Screens* screens_;
   std::map<std::uint64_t, dwe_ui_key> changed_;
+  // The start pages the game emptied while their screen is open.
+  std::map<std::uint64_t, Emptied> emptied_;
   // The values of the settings with a place, by entry and place.
   std::map<std::uint16_t, std::map<std::string, Json>> placed_;
   std::vector<dwe_ui_field> rows_;
