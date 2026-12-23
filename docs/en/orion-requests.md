@@ -37,3 +37,5 @@ Every request is generic: none needs to know about a game engine. No screen wait
     whose host makes mip maps for the pictures it shows whole.
 18. **An entry that uses the arrows itself.** A slider or a list of values keeps left and right in a browser; here the focus
     leaves for the nearest entry first. *Meanwhile:* the screen puts the focus back (`useSides`).
+19. **The baseline of a text for `align-items: baseline`.** The property is taken, but two texts of different sizes line up
+    by their boxes. *Meanwhile:* the smaller one is moved by hand, as the count beside "Deck" in the duel.

@@ -44,3 +44,5 @@ de esto.
 18. **Una entrada que usa las flechas para sí.** En un navegador, un deslizador o una lista de valores se queda con
     izquierda y derecha; aquí el foco se va antes a la entrada más cercana. *Mientras tanto:* la pantalla devuelve el foco
     (`useSides`).
+19. **La línea base de un texto para `align-items: baseline`.** La propiedad se acepta, pero dos textos de distinto tamaño
+    se alinean por sus cajas. *Mientras tanto:* el más pequeño se mueve a mano, como la cuenta junto a "Deck" en el duelo.
