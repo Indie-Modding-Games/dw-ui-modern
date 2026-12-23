@@ -13,14 +13,7 @@ export function MinimapPage({ onBack }: { onBack: () => void }) {
     <div className="panel pause_menu" data-focus-wrap="vertical">
       <span className="title ruled">{useText("pause_menu.title.minimap")}</span>
       {MINIMAP_OPTIONS.map((option) => (
-        <OptionRow
-          key={option.name}
-          option={option}
-          locked={false}
-          focused={rows.focused === option.name}
-          focus={rows.row(option.name)}
-          column={column}
-        />
+        <OptionRow key={option.name} option={option} locked={false} rows={rows} column={column} />
       ))}
       <Entry
         id="minimap-back"

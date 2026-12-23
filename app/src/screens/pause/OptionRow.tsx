@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
 import { ValueArrow } from "../../parts/ValueArrow";
-import type { RowFocus } from "../../parts/use-rows";
+import { useSides } from "../../parts/use-ring";
+import type { Rows } from "../../parts/use-rows";
 import { change, type Option, STYLE_ROW } from "./options";
 import { useOptionValue } from "./use-option-value";
 import type { ValueColumn } from "./use-value-column";
@@ -11,8 +11,7 @@ import type { ValueColumn } from "./use-value-column";
 interface OptionRowProps {
   option: Option;
   locked: boolean;
-  focused: boolean;
-  focus: RowFocus;
+  rows: Rows;
   column: ValueColumn;
 }
 
@@ -31,7 +30,7 @@ const Rulers = ({ of: texts }: { of: readonly string[] }) =>
     </span>
   ));
 
-export function OptionRow({ option, locked, focused, focus, column }: OptionRowProps) {
+export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
   const value = useOptionValue(option);
   const text = useValueText(option, value);
   const { kind, min, max } = option;
@@ -52,12 +51,11 @@ export function OptionRow({ option, locked, focused, focus, column }: OptionRowP
     return () => report(option.name, "");
   }, [text]);
 
-  useStep((step) => {
-    if (focused && !locked && (step === "left" || step === "right")) {
-      turn(step === "left" ? -1 : 1, true);
-    }
+  useSides(rows, option.name, (by) => {
+    if (!locked) turn(by, true);
   });
 
+  const focus = rows.row(option.name);
   return (
     <button
       className={`entry short option ${option.name} ${kind} ${group} ${locked ? "locked" : ""}`}

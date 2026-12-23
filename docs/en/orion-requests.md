@@ -40,3 +40,5 @@ needs to know about a game engine. No screen waits for any of them.
 19. **Pictures drawn far under their own size.** The runtime's own renderer reads four texels, so a large picture on a small
     box gets jagged, in the demo and in the wasm preview; a browser averages it. *Meanwhile:* nothing to do in the game,
     whose host makes mip maps for the pictures it shows whole.
+20. **An entry that uses the arrows itself.** A slider or a list of values keeps left and right in a browser; here the focus
+    leaves for the nearest entry first. *Meanwhile:* the screen puts the focus back (`useSides`).

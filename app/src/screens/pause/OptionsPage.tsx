@@ -174,8 +174,7 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
                 key={row.name}
                 option={row}
                 locked={locked.has(row.name)}
-                focused={!asking && focused === row.name}
-                focus={rows.row(row.name)}
+                rows={rows}
                 column={column}
               />
             ))}

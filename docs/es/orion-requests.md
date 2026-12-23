@@ -46,3 +46,6 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
 19. **Los dibujos muy por debajo de su tamaño.** El dibujante propio del runtime lee cuatro texeles, así que un dibujo
     grande en una caja pequeña sale con dientes, en la demo y en la vista previa wasm; un navegador lo promedia. *Mientras
     tanto:* en el juego no hace falta nada, porque su anfitrión hace mipmaps de los dibujos que enseña enteros.
+20. **Una entrada que usa las flechas para sí.** En un navegador, un deslizador o una lista de valores se queda con
+    izquierda y derecha; aquí el foco se va antes a la entrada más cercana. *Mientras tanto:* la pantalla devuelve el foco
+    (`useSides`).
