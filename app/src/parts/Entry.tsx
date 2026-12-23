@@ -17,14 +17,7 @@ interface EntryProps {
 export function Entry({ id, text, focus, onChoose, disabled, look = "", children }: EntryProps) {
   const label = useText(text ?? "");
   return (
-    <button
-      className={`entry ${id} ${look}`}
-      disabled={disabled}
-      ref={focus.ref}
-      onFocus={focus.onFocus}
-      tabIndex={focus.tabIndex}
-      onClick={onChoose}
-    >
+    <button className={`entry ${id} ${look}`} disabled={disabled} {...focus} onClick={onChoose}>
       {text !== undefined && <span className="entry-text">{label}</span>}
       {children}
     </button>

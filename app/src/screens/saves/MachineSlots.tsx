@@ -16,9 +16,7 @@ function Slot({ at, taken, name, species, focus }: SlotProps) {
   return (
     <button
       className={`gold-row machine-slot ${taken ? "" : "empty"}`}
-      ref={focus.ref}
-      onFocus={focus.onFocus}
-      tabIndex={focus.tabIndex}
+      {...focus}
       onClick={() => send("save_machine_choose", at)}
     >
       <span className="machine-slot-name">{taken ? name : empty}</span>

@@ -43,5 +43,9 @@ colours:
 In a window the UI takes every click. Over the field it takes only what Orion says the pointer is over: what lies there
 is `pointer-events: none` but for its buttons, so the rest goes to the game.
 
+The mouse takes the focus with it to the entry it enters, so one entry at most is lit. A mouse at rest does not: what the
+keys chose stays when a list moves below it. The rows of a question and the letters of a name are the game's to choose,
+which finds them by their classes (`row-<n>`, `cell-<row>-<column>`).
+
 A step of the pad or the keys goes to Orion first. When a direction moved the focus the host plays the move sound, and
 the screens hear of every step as `host.step`.

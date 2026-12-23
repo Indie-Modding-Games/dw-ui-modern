@@ -19,18 +19,24 @@ function sizeOf({ kind, size }: Textbox) {
   return { width, height, left: -width / 2, top: -height / 2 };
 }
 
-function Row({ row, chosen }: { row: Textbox["rows"][number]; chosen: boolean }) {
+interface RowProps {
+  at: number;
+  row: Textbox["rows"][number];
+  chosen: boolean;
+}
+
+function Row({ at, row, chosen }: RowProps) {
   return (
-    <div className="story-row">
+    <div className={`story-row row-${at}`}>
       {chosen && <div className="choice-mark" />}
-      {row.runs.map(({ text, color }, at) => (
-        <PromptedText key={at} text={text} color={color} originalButtons />
+      {row.runs.map(({ text, color }, run) => (
+        <PromptedText key={run} text={text} color={color} originalButtons />
       ))}
     </div>
   );
 }
 
-/** What someone says, and the answers to choose from. */
+/** What someone says, and the answers to choose from. The game looks for the mouse in the boxes of the `row-<n>`. */
 export function StoryBox() {
   const box = useQuery("story.textbox");
   const naming = useQuery("naming.is_open") === true;
@@ -43,7 +49,9 @@ export function StoryBox() {
       style={{ ...sizeOf(box), transform: `scale(${Math.max(box.opening, SMALLEST)})` }}
     >
       {opened &&
-        box.rows.map((row, at) => <Row key={at} row={row} chosen={at === box.cursor_row} />)}
+        box.rows.map((row, at) => (
+          <Row key={at} at={at} row={row} chosen={at === box.cursor_row} />
+        ))}
       {box.prompt && (
         <div className="story-prompt">
           <Key action="confirm" />

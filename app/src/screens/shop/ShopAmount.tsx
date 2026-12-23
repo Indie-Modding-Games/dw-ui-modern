@@ -1,12 +1,11 @@
+import { useEffect, useState } from "react";
 import { send, useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { type RowFocus, useRows } from "../../parts/use-rows";
 
-/** Up and down change the amount, so only the pointer reaches the other buttons. */
-const pointerOnly = (focus: RowFocus): RowFocus => ({ ...focus, tabIndex: -1 });
-
 const CONFIRM = "amount-confirm";
+const CANCEL = "amount-cancel";
 const OTHERS_BEFORE = [
   { id: "amount-less", text: "shop.less", choose: () => send("shop_amount", -1) },
   { id: "amount-more", text: "shop.more", choose: () => send("shop_amount", 1) },
@@ -25,9 +24,24 @@ function Owned() {
   );
 }
 
+/** Up and down change the amount, so only the pointer reaches the other buttons. */
+function usePointed(): (id: string) => RowFocus {
+  const [pointed, setPointed] = useState(CONFIRM);
+  const { row, focus } = useRows(CONFIRM);
+  useEffect(() => focus(pointed), [pointed]);
+  return (id) => {
+    const own = row(id);
+    return {
+      ...own,
+      tabIndex: id === pointed ? own.tabIndex : -1,
+      onPointerEnter: () => setPointed(id),
+    };
+  };
+}
+
 /** How many of an item to buy or sell. */
 export function ShopAmount() {
-  const rows = useRows(CONFIRM);
+  const row = usePointed();
   const name = useText(useSetting("shop.amount.name") ?? "");
   const price = useText("shop.price", { price: useSetting("shop.amount.price") ?? 0 });
   const value = useSetting("shop.amount.value") ?? 0;
@@ -40,18 +54,18 @@ export function ShopAmount() {
       ))}
       {useSetting("shop_extras") === true && <Owned />}
       {OTHERS_BEFORE.map(({ id, text, choose }) => (
-        <Entry key={id} id={id} text={text} focus={pointerOnly(rows.row(id))} onChoose={choose} />
+        <Entry key={id} id={id} text={text} focus={row(id)} onChoose={choose} />
       ))}
       <Entry
         id={CONFIRM}
         text="common.accept"
-        focus={rows.row(CONFIRM)}
+        focus={row(CONFIRM)}
         onChoose={() => send("shop_confirm", true)}
       />
       <Entry
-        id="amount-cancel"
+        id={CANCEL}
         text="shop.back"
-        focus={pointerOnly(rows.row("amount-cancel"))}
+        focus={row(CANCEL)}
         onChoose={() => send("shop_back", true)}
       />
     </>

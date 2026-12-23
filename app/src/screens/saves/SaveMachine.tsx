@@ -125,9 +125,7 @@ function Answers({ view, asking, first }: { view: MachineView; asking: boolean; 
           <button
             key={id}
             className="gold-row machine-answer"
-            ref={focus.ref}
-            onFocus={focus.onFocus}
-            tabIndex={focus.tabIndex}
+            {...focus}
             onClick={() => send("save_machine_choose", answer)}
           >
             <Line text={text} />

@@ -102,8 +102,7 @@ export function CityPage() {
             <button
               key={at}
               className={`city-cell ${one.here ? `city-level-${one.level}` : ""}`}
-              ref={focus.ref}
-              tabIndex={focus.tabIndex}
+              {...focus}
               onFocus={() => {
                 focus.onFocus();
                 choose(at);

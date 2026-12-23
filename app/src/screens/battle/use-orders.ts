@@ -55,7 +55,9 @@ export function useOrders(): Orders {
   // The bar of a battle of orders is walked here, so nothing else in it can take the focus.
   const place = (id: string) => {
     const own = row(id);
-    return folder && id !== walked ? { ...own, tabIndex: -1 } : own;
+    if (!folder) return own;
+    const tabIndex = id === walked ? own.tabIndex : -1;
+    return { ...own, tabIndex, onPointerEnter: () => setWalked(id) };
   };
 
   const give = (command: Command) => {

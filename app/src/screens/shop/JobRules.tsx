@@ -113,13 +113,7 @@ export function JobRules() {
           {improved && <Haggling />}
         </div>
         <div className="rules-foot">
-          <button
-            className="rules-close"
-            ref={focus.ref}
-            onFocus={focus.onFocus}
-            tabIndex={focus.tabIndex}
-            onClick={close}
-          >
+          <button className="rules-close" {...focus} onClick={close}>
             <Key action="confirm" />
             <span>{useText(`${TEXTS}.close`)}</span>
           </button>
