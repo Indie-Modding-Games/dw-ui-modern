@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Gathers what the preview reads of the game's packs into build/preview: the texts of one language (texts.json) and the
+pictures (pictures/), with every colouring that the recorded states name. Run it again after recording new states.
+
+  content.py --ui <UI pack> <content pack>...      the packs from the lowest to the highest
+
+Needs Pillow and PyYAML. The packs are the player's own: nothing of build/ goes into the repository.
+"""
+import argparse, json, re, shutil
+from pathlib import Path
+
+import yaml
+from PIL import Image
+
+BUILD = Path(__file__).resolve().parents[2] / "build/preview"
+RECOLOURED = re.compile(r"/([\w/.-]+)\?palette=(\d+)")
+SCREEN_PICTURES = ("ui", "texture")
+CHANNEL = 31
+
+
+def flat(prefix, node):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from flat(f"{prefix}.{key}", value)
+    elif node is not None:
+        yield prefix, str(node)
+
+
+def texts(packs, language):
+    found = {}
+    for pack in packs:
+        for folder in ("text", "localization"):
+            for file in sorted((pack / folder / language).glob("*.yaml")):
+                found.update(flat(file.stem, yaml.safe_load(file.read_text()) or {}))
+        for file in sorted(pack.glob(f"digimon/*/text/{language}.yaml")):
+            found.update(flat(f"digimon.{file.parents[1].name}", yaml.safe_load(file.read_text()) or {}))
+    return found
+
+
+def colours(palette):
+    """RGBA of a line of 15-bit colours, the first bits red; 0000 is clear."""
+    for word in palette.split():
+        value = int(word, 16)
+        yield tuple(round((value >> shift & CHANNEL) * 255 / CHANNEL) for shift in (0, 5, 10)) + (255 if value else 0,)
+
+
+def recolour(source, number, target):
+    source = source.resolve()
+    meta = yaml.safe_load(source.with_name(f"{source.stem}_meta.yaml").read_text())
+    table = list(colours(meta["palettes"][number]))
+    picture = Image.open(source)
+    made = Image.new("RGBA", picture.size)
+    made.putdata([table[index] for index in picture.getdata()])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    made.save(target)
+
+
+def pictures(packs, ui):
+    out = BUILD / "pictures"
+    shutil.rmtree(out, ignore_errors=True)
+    for pack in (*packs, ui):
+        for folder in SCREEN_PICTURES:
+            for file in (pack / folder).rglob("*.png"):
+                target = out / file.relative_to(pack)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.unlink(missing_ok=True)
+                target.symlink_to(file.resolve())
+    named = {match for state in (BUILD / "states").glob("*.json") for match in RECOLOURED.findall(state.read_text())}
+    for reference, number in sorted(named):
+        source = out / f"{reference}.png"
+        if source.exists():
+            recolour(source, int(number), out / f"{reference}@{number}.png")
+        else:
+            print(f"no picture {reference}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--ui", type=Path, required=True)
+    parser.add_argument("--language", default="en")
+    parser.add_argument("packs", type=Path, nargs="+")
+    options = parser.parse_args()
+    BUILD.mkdir(parents=True, exist_ok=True)
+    found = texts(options.packs, options.language)
+    (BUILD / "texts.json").write_text(json.dumps(found, ensure_ascii=False))
+    print(f"{len(found)} texts")
+    pictures(options.packs, options.ui)
+
+
+if __name__ == "__main__":
+    main()

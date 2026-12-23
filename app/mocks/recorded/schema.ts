@@ -1,0 +1,33 @@
+import text from "../../host.schema.json";
+
+export type Type = string | readonly [Type] | { readonly [field: string]: Type };
+
+interface Command {
+  args: Type;
+  result: Type;
+}
+
+export interface Module {
+  state?: Record<string, Type>;
+  events?: Record<string, Type>;
+  commands?: Record<string, Command>;
+}
+
+export const MODULES = text.modules as unknown as Record<string, Module>;
+
+const NOTHING: Readonly<Record<string, unknown>> = { number: 0, string: "", boolean: false };
+
+/** A value the schema takes: what the recording lacks is empty, and what the schema lacks is left out. */
+export function conform(type: Type, value: unknown): unknown {
+  if (typeof type === "string") {
+    if (type.endsWith("?")) return value ?? null;
+    return typeof value === type ? value : NOTHING[type];
+  }
+  if (Array.isArray(type)) {
+    return Array.isArray(value) ? value.map((item) => conform(type[0] as Type, item)) : [];
+  }
+  const given = (value ?? {}) as Record<string, unknown>;
+  return Object.fromEntries(
+    Object.entries(type).map(([field, inner]) => [field, conform(inner, given[field])]),
+  );
+}

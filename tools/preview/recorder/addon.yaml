@@ -1,0 +1,8 @@
+# Prints everything the game publishes, for record.py. A plugin, so it runs over the engine's own interface.
+id: recorder
+name: State recorder
+version: 1.0.0
+ui_api: "0.59"
+type: plugin
+documents:
+  - document

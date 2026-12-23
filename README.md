@@ -16,6 +16,7 @@ Read next:
 
 - [Building and running](docs/en/building.md) ([español](docs/es/building.md))
 - [Writing screens](docs/en/writing-screens.md) ([español](docs/es/writing-screens.md))
+- [Seeing the screens without the game](docs/en/preview.md) ([español](docs/es/preview.md))
 - [How the host works](docs/en/host.md) ([español](docs/es/host.md))
 - [What we would ask of Orion](docs/en/orion-requests.md) ([español](docs/es/orion-requests.md))
 

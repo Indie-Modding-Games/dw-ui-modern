@@ -1,0 +1,83 @@
+import type { AnyMock, MockHost } from "@adoriona/orion-host/mock";
+import { load, parameter } from "./recorded/state";
+
+const PICTURES = "/pictures";
+const RECOLOURED = /\?palette=(\d+)$/;
+/** Lines of the window at a scale of one. */
+const LINES = 720;
+
+const texts = await load<Record<string, string>>("texts.json", {});
+const KEYS: Readonly<Record<string, string>> = {
+  confirm: "Space",
+  cancel: "Ctrl",
+  menu: "Tab",
+  care: "C",
+  extra: "R",
+  tab_previous: "Q",
+  tab_next: "E",
+};
+/** The keys the preview gives no action of Orion, and those that are a menu step as well. */
+const STEPS: Readonly<Record<string, string>> = {
+  ArrowUp: "up",
+  ArrowDown: "down",
+  ArrowLeft: "left",
+  ArrowRight: "right",
+  Enter: "confirm",
+  Escape: "cancel",
+  q: "tab_previous",
+  e: "tab_next",
+  m: "menu",
+};
+
+function look() {
+  const unit = innerHeight / LINES;
+  return {
+    width: innerWidth / unit,
+    height: LINES,
+    unit,
+    language: "en",
+    skin: "modern",
+    textFont: 0,
+  };
+}
+
+const setOpen = (host: MockHost, screen: string, open: boolean, modal = true) =>
+  host.set(`screen.${screen}` as never, { open, modal, args: {} } as never);
+
+async function image({ reference }: { reference: string }) {
+  const file = reference.replace(/\.png$/, "").replace(RECOLOURED, "@$1");
+  const src = `${PICTURES}${file}.png`;
+  const found = await fetch(src);
+  if (!found.ok) return { src: "", width: 0, height: 0 };
+  const { width, height } = await createImageBitmap(await found.blob());
+  return { src, width, height };
+}
+
+export default {
+  module: "host",
+  state: { look: look(), device: "keyboard", top: "", map: parameter("map", "") },
+  commands: {
+    ready: () => ({}),
+    cue: () => ({}),
+    open: ({ screen, modal }: { screen: string; modal: boolean }, host: MockHost) => {
+      setOpen(host, screen, true, modal);
+      if (modal) host.set("host.top", screen);
+      return {};
+    },
+    close: ({ screen }: { screen: string }, host: MockHost) => {
+      setOpen(host, screen, false);
+      return {};
+    },
+    texts: ({ keys }: { keys: string[] }) => keys.map((key) => texts[key] ?? key),
+    languages: () => ["en", "es"],
+    prompt: ({ action }: { action: string }) => ({ label: KEYS[action] ?? action }),
+    image,
+  },
+  start: (host) => {
+    addEventListener("keydown", ({ key }) => {
+      const step = STEPS[key];
+      if (step) host.emit("host.step", { step });
+    });
+    addEventListener("resize", () => host.set("host.look", look()));
+  },
+} satisfies AnyMock;

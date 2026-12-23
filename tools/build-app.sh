@@ -12,7 +12,7 @@ fi
 
 packages=$(realpath "$ORION_DIR/apps/hud/node_modules")
 mkdir -p build/node/@adoriona build/node/@types build/node/@vitejs build/fonts
-for name in react vite @types/react @vitejs/plugin-react @adoriona/orion-{host,react,vite}; do
+for name in react vite @types/react @vitejs/plugin-react @adoriona/orion-{host,preview,react,vite}; do
   ln -sfn "$(realpath "$packages/$name")" "build/node/$name"
 done
 ln -sfn ../build/node app/node_modules

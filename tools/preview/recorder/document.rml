@@ -1,0 +1,9 @@
+<rml>
+<head>
+	<title>Recorder</title>
+	<script src="names.lua"></script>
+	<script src="logic.lua"></script>
+</head>
+<body>
+</body>
+</rml>
