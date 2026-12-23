@@ -31,11 +31,7 @@ function CarePrompt() {
   if (text === "") return null;
   const here = inView(x, y);
   return (
-    <div
-      id="prompt"
-      className={`care-prompt ${here ? "at-pile" : ""}`}
-      style={here ? placeOf(x, y) : {}}
-    >
+    <div className={`care-prompt ${here ? "at-pile" : ""}`} style={here ? placeOf(x, y) : {}}>
       <span className="care-prompt-key">{key}</span>
       <span>{text}</span>
     </div>
@@ -105,11 +101,7 @@ function Toast() {
   const number = useSetting("poop_care.toast.number") ?? 0;
   const text = useText(useSetting("poop_care.toast.key") ?? "", { name, thing, number });
   if (!shown) return null;
-  return (
-    <div id="toast" className="notice-bar">
-      {text}
-    </div>
-  );
+  return <div className="notice-bar">{text}</div>;
 }
 
 /**

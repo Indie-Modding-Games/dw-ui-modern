@@ -88,6 +88,7 @@
 }
 .fighter-head {
   display: flex;
+  margin-bottom: 4px;
 }
 .fighter-name {
   font-size: 22px;
@@ -114,9 +115,6 @@
   align-items: center;
   margin-top: 2px;
   font-size: 22px;
-}
-.fighter-head {
-  margin-bottom: 2px;
 }
 .fighter-pool-name {
   width: 40px;

@@ -63,7 +63,7 @@
   white-space: nowrap;
 }
 .price-line .market-icon {
-  margin-right: 0.3em;
+  margin: 3.4px 0.3em 0 0;
 }
 .price-owned {
   font-size: 15px;

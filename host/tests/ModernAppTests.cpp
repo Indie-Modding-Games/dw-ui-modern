@@ -156,17 +156,17 @@ TEST_CASE("the carer's prompt and notice come and go without a change of its sco
   on.ui->setSetting("poop_care.on", true);
   on.ui->show("care_hud");
   on.played.frame();
-  CHECK_FALSE(on.ui->elementRect("care_hud", "prompt").has_value());
-  on.ui->setSetting("poop_care.prompt", "scoop");
+  CHECK_FALSE(on.ui->elementRect("care_hud", "care-prompt").has_value());
+  on.ui->setSetting("poop_care.prompt", std::string{"scoop"});
   on.ui->setSetting("poop_care.toast.shown", true);
   on.played.frame();
-  CHECK(on.ui->elementRect("care_hud", "prompt").has_value());
-  CHECK(on.ui->elementRect("care_hud", "toast").has_value());
-  on.ui->setSetting("poop_care.prompt", "");
+  CHECK(on.ui->elementRect("care_hud", "care-prompt").has_value());
+  CHECK(on.ui->elementRect("care_hud", "notice-bar").has_value());
+  on.ui->setSetting("poop_care.prompt", std::string{});
   on.ui->setSetting("poop_care.toast.shown", false);
   on.played.frame();
-  CHECK_FALSE(on.ui->elementRect("care_hud", "prompt").has_value());
-  CHECK_FALSE(on.ui->elementRect("care_hud", "toast").has_value());
+  CHECK_FALSE(on.ui->elementRect("care_hud", "care-prompt").has_value());
+  CHECK_FALSE(on.ui->elementRect("care_hud", "notice-bar").has_value());
 }
 
 TEST_CASE("the shop job's bar shows while the job runs and its button asks for the rules") {
