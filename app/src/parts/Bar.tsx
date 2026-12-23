@@ -5,7 +5,7 @@ export const percentOf = (value: number, min: number, max: number): number =>
 export function Bar({ fill, high = 0, look = "" }: { fill: number; high?: number; look?: string }) {
   return (
     <div className={`bar ${look}`}>
-      <div className="fill" style={{ width: `${fill}%` }} />
+      {fill > 0 && <div className="fill" style={{ width: `${fill}%` }} />}
       {high > 0 && <div className="fill high" style={{ width: `${high}%` }} />}
     </div>
   );

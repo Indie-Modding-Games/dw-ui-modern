@@ -1,4 +1,4 @@
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import type { Medal } from "./medals";
 
 const WHOLE = "";

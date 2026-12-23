@@ -3,7 +3,7 @@ import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { Prompt, Prompts } from "../../parts/Prompt";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { useRows } from "../../parts/use-rows";
 import { useTicks } from "../../parts/use-ticks";
 

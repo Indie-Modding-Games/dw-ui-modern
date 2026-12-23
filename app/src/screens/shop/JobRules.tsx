@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Key } from "../../parts/Prompt";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { useRows } from "../../parts/use-rows";
 import "../../styles/job-rules.css";
 import { CustomerFace, REACTIONS } from "./CustomerFace";

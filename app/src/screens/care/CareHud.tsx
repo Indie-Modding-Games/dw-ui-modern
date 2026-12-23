@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import arrows from "../../assets/hint_arrows.png";
 import type { Answer } from "../../contract/names";
 import { usePrompt } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Bar } from "../../parts/Bar";
-import { type Rect, Sprite } from "../../parts/Sprite";
+import { ArrowMark } from "../../parts/ArrowMark";
 import "../../styles/care-hud.css";
 import "../../styles/notice-bar.css";
 
@@ -17,10 +16,7 @@ const PROMPTS: Readonly<Record<string, string>> = {
   throw: "poop_care.prompt.throw",
 };
 
-const ARROWS = { src: arrows, width: 24, height: 11 };
-const TO_PILE: Rect = [0, 0, 12, 11];
-const TO_BIN: Rect = [12, 0, 12, 11];
-const ARROW_SCALE = 2.5;
+const ARROW = 30;
 
 const inView = (x: number, y: number) => x >= 0 && x <= 1 && y >= 0 && y <= 1;
 const placeOf = (x: number, y: number) => ({ left: `${x * 100}%`, top: `${y * 100}%` });
@@ -49,7 +45,7 @@ function Hint({ carer }: { carer: Carer }) {
   return (
     <div className="care-hint" style={{ ...placeOf(x, y), transform: `rotate(${angle}deg)` }}>
       <div className="care-hint-nudge">
-        <Sprite of={ARROWS} rect={hint === "bin" ? TO_BIN : TO_PILE} scale={ARROW_SCALE} />
+        <ArrowMark look={hint === "bin" ? "to-bin" : "to-pile"} size={ARROW} />
       </div>
     </div>
   );

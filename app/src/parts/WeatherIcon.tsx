@@ -12,7 +12,7 @@ const KINDS = [
   "storm",
   "wind",
 ];
-const ICON = 64;
+const ICON = 128;
 const ICONS = { src: icons, width: KINDS.length * ICON, height: ICON };
 
 export function WeatherIcon({ kind, size }: { kind: string; size: number }) {

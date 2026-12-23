@@ -1,9 +1,8 @@
-import { useHostState } from "@adoriona/orion-react";
-import type { StateKey } from "@adoriona/orion-host";
 import { usePrompt } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
-import { type Option, valueOf } from "./options";
+import type { Option } from "./options";
+import { useOptionValue } from "./use-option-value";
 
 type Tag = "" | "improvement" | "original" | "locked";
 
@@ -13,24 +12,44 @@ function tagOf(option: Option, locked: boolean, value: string): Tag {
   return option.original !== null && value === option.original ? "original" : "improvement";
 }
 
+interface OptionInfoProps {
+  option: Option;
+  locked: boolean;
+  /** Locked at what the host of the room plays with. */
+  hosted: boolean;
+  /** Beside the list, instead of under it. */
+  beside: boolean;
+}
+
 /** What the focused option does, and whether it plays as the original. */
-export function OptionInfo({ option, locked }: { option: Option; locked: boolean }) {
-  const value = valueOf(option, useHostState(`setting.${option.name}` as StateKey));
-  const tag = tagOf(option, locked, value);
+export function OptionInfo({ option, locked, hosted, beside }: OptionInfoProps) {
+  const tag = tagOf(option, locked, useOptionValue(option));
   const variant = useText(useQuery("options.variant") ?? "");
   const key = usePrompt(option.helpPrompt);
-  const tagText = useText(tag === "" ? "" : `pause_menu.tag.${tag}`, { variant });
-  const help = useText(tag === "locked" ? "pause_menu.help.locked" : option.help, { variant, key });
-  return <Info tag={tag} tagText={tagText} help={help} />;
+  const reason = hosted ? "host" : "locked";
+  const tagKey = tag === "locked" ? reason : tag;
+  const tagText = useText(tagKey === "" ? "" : `pause_menu.tag.${tagKey}`, { variant });
+  const help = useText(tag === "locked" ? `pause_menu.help.${reason}` : option.help, {
+    variant,
+    key,
+  });
+  return <Info tag={tag} tagText={tagText} help={help} beside={beside} />;
 }
 
-export function ActionInfo({ text }: { text: string }) {
-  return <Info tag="" tagText="" help={useText(text)} />;
+export function ActionInfo({ text, beside }: { text: string; beside: boolean }) {
+  return <Info tag="" tagText="" help={useText(text)} beside={beside} />;
 }
 
-function Info({ tag, tagText, help }: { tag: Tag; tagText: string; help: string }) {
+interface InfoProps {
+  tag: Tag;
+  tagText: string;
+  help: string;
+  beside: boolean;
+}
+
+function Info({ tag, tagText, help, beside }: InfoProps) {
   return (
-    <div className="option-info">
+    <div className={`option-info ${beside ? "beside" : ""}`}>
       {tag !== "" && (
         <div className={`option-tag ${tag}`}>
           <span>{tagText}</span>

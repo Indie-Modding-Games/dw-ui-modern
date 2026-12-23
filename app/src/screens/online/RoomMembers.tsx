@@ -1,8 +1,9 @@
-import crown from "../../assets/online/crown.png";
 import { useText } from "../../contract/text";
+import { OnlineIcon } from "./OnlineIcon";
 import type { Room } from "./room-screen";
 
 const SEATS = 4;
+const CROWN = 22;
 
 type Member = Room["members"][number];
 
@@ -23,7 +24,11 @@ function Seat({ member }: { member: Member | undefined }) {
       <div className="seat-face" />
       <span className="seat-name">{member ? member.name : waiting}</span>
       <span className="seat-mark">{mark}</span>
-      {member?.host && <img className="seat-crown" src={crown} />}
+      {member?.host && (
+        <div className="seat-crown">
+          <OnlineIcon name="crown" size={CROWN} />
+        </div>
+      )}
       {member?.ready && !member.host && <span className="seat-ready">{ready}</span>}
     </div>
   );

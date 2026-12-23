@@ -2,8 +2,8 @@ import { useHostState } from "@adoriona/orion-react";
 import type { Answer, GameEvent } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useText, useTexts } from "../../contract/text";
+import { ArrowMark } from "../../parts/ArrowMark";
 import { FloatingNumber } from "../../parts/FloatingNumber";
-import { PowerArrow } from "./BattleWeather";
 import { type Box, boxOf, clearSpot, type Room } from "./clear-spot";
 import { hudBoxes } from "./hud-boxes";
 import { LifeBar, lifeBarBox } from "./LifeBar";
@@ -15,7 +15,7 @@ type Bars = Answer<"battle.hp_bars">["bars"];
 const OVERLAYS: readonly GameEvent[] = ["battle.overlays"];
 const PIXEL = 3;
 const DIGIT = 24;
-const ARROW_SCALE = 2;
+const ARROW = 22;
 const WORD_LETTER = 10;
 const SHOUT = { letter: 36, height: 48, edge: 140, glyph: 12 };
 
@@ -79,7 +79,7 @@ function damage(number: Number, at: number, word: string, places: Places) {
     >
       {Array.from({ length: arrows }, (_, arrow) => (
         <div key={arrow} className="floating-arrow">
-          <PowerArrow up={advantage > 0} scale={ARROW_SCALE} />
+          <ArrowMark look={advantage > 0 ? "stronger" : "weaker"} size={ARROW} />
         </div>
       ))}
     </FloatingNumber>

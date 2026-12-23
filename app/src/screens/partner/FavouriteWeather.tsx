@@ -1,23 +1,16 @@
-import marks from "../../assets/weather_marks.png";
 import { useSetting } from "../../contract/game";
-import { Sprite } from "../../parts/Sprite";
+import { ArrowMark, type ArrowLook } from "../../parts/ArrowMark";
 import { WeatherIcon } from "../../parts/WeatherIcon";
 
 const ICON_SIZE = 24;
 
-const MARK = { width: 11, height: 12 };
-const MARKS = { src: marks, width: 2 * MARK.width, height: MARK.height };
-const MARK_WIDTH = 12;
+const MARK_SIZE = 12;
 
-function Weather({ kind, mark }: { kind: string; mark: number }) {
+function Weather({ kind, look }: { kind: string; look: ArrowLook }) {
   return (
     <div className="weather">
       <WeatherIcon kind={kind} size={ICON_SIZE} />
-      <Sprite
-        of={MARKS}
-        rect={[mark * MARK.width, 0, MARK.width, MARK.height]}
-        scale={MARK_WIDTH / MARK.width}
-      />
+      <ArrowMark look={look} size={MARK_SIZE} />
     </div>
   );
 }
@@ -29,8 +22,8 @@ export function FavouriteWeather() {
   if (likes === "") return null;
   return (
     <div className="favourite-weather">
-      <Weather kind={likes} mark={0} />
-      <Weather kind={dislikes} mark={1} />
+      <Weather kind={likes} look="liked" />
+      <Weather kind={dislikes} look="disliked" />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useText } from "../../contract/text";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { ArrowLines } from "../../parts/ValueArrow";
 import type { TradeItem } from "./trade-items";
 

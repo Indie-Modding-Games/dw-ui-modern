@@ -2,6 +2,7 @@ import type { Rect } from "../../parts/Sprite";
 
 /** The sheet of the stones' game, once for each palette it is drawn with. */
 export const SHEET = {
+  lastChevron: "/map/frzl17/texture4/000?palette=3",
   digits: "/map/frzl17/texture4/000?palette=1",
   player: "/map/frzl17/texture4/000?palette=7",
   opponent: "/map/frzl17/texture4/000?palette=8",

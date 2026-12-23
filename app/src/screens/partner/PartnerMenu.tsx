@@ -13,6 +13,7 @@ import { StatusPage } from "./StatusPage";
 import { TechPage } from "./TechPage";
 import { TraitsPage } from "./TraitsPage";
 import { useBag } from "./use-bag";
+import { useCovered } from "../../contract/covered";
 import { usePortrait } from "./use-portrait";
 import { useTechniques } from "./use-techniques";
 import "../../styles/partner.css";
@@ -34,7 +35,7 @@ export function PartnerMenu() {
   const rows = useRows(first, bag.box === null && !techniques.editing);
   const { focused, focus } = rows;
   const shown = useRef(page);
-  usePortrait(page === "status");
+  usePortrait(page === "status" && !useCovered());
 
   useEffect(() => {
     if (shown.current === page) return;

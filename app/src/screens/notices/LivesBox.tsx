@@ -1,6 +1,6 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import "../../styles/lives-box.css";
 
 const PICTURE = "/texture/etchi/life";

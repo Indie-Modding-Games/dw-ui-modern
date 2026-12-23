@@ -5,7 +5,7 @@ import { DescriptionBox } from "../../parts/DescriptionBox";
 import type { ListColumns } from "../../parts/GameList";
 import { type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { SpeakerBox } from "../../parts/SpeakerBox";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import "../../styles/item-keeper.css";
 
 const ICON = 48;

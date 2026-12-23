@@ -3,7 +3,7 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { pageStep } from "../../parts/use-pages";
 import { type RowFocus, useRows } from "../../parts/use-rows";
 import "../../styles/choices.css";

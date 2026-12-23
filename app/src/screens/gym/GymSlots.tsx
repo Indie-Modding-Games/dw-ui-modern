@@ -2,7 +2,7 @@ import { useSetting } from "../../contract/game";
 import { type Places, usePlaces } from "../../contract/places";
 import { rowsOf } from "../../parts/ListWindow";
 import { Shade } from "../../parts/Shade";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import "../../styles/gym.css";
 import { GrowingBox } from "./GrowingBox";
 

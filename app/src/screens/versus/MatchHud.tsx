@@ -3,7 +3,7 @@ import { useQuery } from "../../contract/query";
 import { useText, useTexts } from "../../contract/text";
 import { act } from "../../contract/game";
 import { Key } from "../../parts/Prompt";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { pick, type StepProps } from "./Setup";
 
 type Fighter = Answer<"versus.fighters">[number];

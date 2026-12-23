@@ -1,6 +1,6 @@
 import type { Answer, GameEvent } from "../../contract/names";
 import { useQuery } from "../../contract/query";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { useHang } from "./over-field";
 
 const ON: readonly GameEvent[] = ["field.farm"];

@@ -5,7 +5,7 @@ import { AmountBox } from "../../parts/AmountBox";
 import { BitsBox } from "../../parts/BitsBox";
 import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { SpeakerBox } from "../../parts/SpeakerBox";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 
 const ICON = 48;
 const CARDS: ListShape = {

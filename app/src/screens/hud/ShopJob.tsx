@@ -5,7 +5,7 @@ import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { percentOf } from "../../parts/Bar";
 import { Key } from "../../parts/Prompt";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import "../../styles/shop-job.css";
 
 const ON: readonly GameEvent[] = ["field.shop_job"];

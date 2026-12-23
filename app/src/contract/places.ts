@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useSetting } from "./game";
 import type { SettingName, SettingValue } from "./names";
 
-type PlacedName = {
+export type PlacedName = {
   [Name in SettingName]: NonNullable<SettingValue<Name>> extends readonly { at: string }[]
     ? Name
     : never;

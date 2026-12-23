@@ -3,7 +3,9 @@ import { act, send } from "../../contract/game";
 import type { Row, SendName, SettingName } from "../../contract/names";
 import type { TextValues } from "../../contract/text";
 
-export type OptionName = SettingName & SendName;
+/** The row that puts several options on one side at once; the game keeps no setting for it. */
+export const STYLE_ROW = "style";
+export type OptionName = (SettingName & SendName) | typeof STYLE_ROW;
 export type Value = boolean | number | string;
 
 export interface ValueText {
@@ -29,6 +31,10 @@ export interface Option {
   tagged: boolean;
   /** Whether the game's options hold it, or it is asked with a command of its own. */
   ofGame: boolean;
+  /** Whether it is one of those the style puts on one side at once. */
+  styled: boolean;
+  /** Instead of the next value. */
+  turn?: (now: string, step: number) => void;
   textOf: (value: string) => ValueText;
 }
 
@@ -54,11 +60,12 @@ export function optionOf(row: Row<"options.list">): Option {
     original: row.original,
     tagged: true,
     ofGame: true,
+    styled: row.classic !== null,
     textOf: (value) => (kind === "list" ? { key: `${texts ?? ""}.${value}` } : yesNo(value)),
   };
 }
 
-const shown = {
+export const shown = {
   helpPrompt: "",
   values: [],
   min: 0,
@@ -67,6 +74,7 @@ const shown = {
   original: null,
   tagged: false,
   ofGame: false,
+  styled: false,
 };
 
 export const MINIMAP_OPTIONS: readonly Option[] = [
@@ -186,7 +194,7 @@ function typed(option: Option, value: string): Value {
 function askFor(option: Option, value: string): void {
   const wanted = typed(option, value);
   if (option.ofGame) act("options.set", option.name, wanted);
-  else send(option.name, wanted as never);
+  else send(option.name as SendName, wanted as never);
 }
 
 function rangeStep(option: Option, now: number, step: number, clamp: boolean): number {

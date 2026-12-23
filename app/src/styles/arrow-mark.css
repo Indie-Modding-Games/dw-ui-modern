@@ -1,0 +1,18 @@
+.arrow-mark.stronger {
+  -orion-tint: #50ff50;
+}
+.arrow-mark.weaker {
+  -orion-tint: #ff5050;
+}
+.arrow-mark.liked {
+  -orion-tint: #5fd38d;
+}
+.arrow-mark.disliked {
+  -orion-tint: #ef6b6b;
+}
+.arrow-mark.to-pile {
+  -orion-tint: #f2a93b;
+}
+.arrow-mark.to-bin {
+  -orion-tint: #e9eef5;
+}

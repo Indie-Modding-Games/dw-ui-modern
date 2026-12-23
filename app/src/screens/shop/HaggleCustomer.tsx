@@ -2,7 +2,7 @@ import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { rowsOf } from "../../parts/ListWindow";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { CustomerFace } from "./CustomerFace";
 
 const SPECIES_ICON = 64;

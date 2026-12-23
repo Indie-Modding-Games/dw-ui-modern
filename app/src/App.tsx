@@ -1,7 +1,8 @@
 import { command } from "@adoriona/orion-host";
 import { useHostState } from "@adoriona/orion-react";
-import { type ComponentType, useEffect } from "react";
+import { type ComponentType, type ReactNode, useEffect } from "react";
 import { Active } from "./contract/active";
+import { useCovered } from "./contract/covered";
 import type { ScreenName } from "./contract/names";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { CareAchievements } from "./screens/care/CareAchievements";
@@ -140,14 +141,23 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["bug_report", BugReport],
 ];
 
+/** The menus that hide while a page of theirs is over them, so it darkens the world and not the menu. */
+const MENUS: ReadonlySet<ScreenName> = new Set(["partner_menu", "pause_menu"]);
+
+function MenuUnderPages({ children }: { children: ReactNode }) {
+  return <div className={`menu-layer ${useCovered() ? "covered" : ""}`}>{children}</div>;
+}
+
 function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
   const open = useHostState(`screen.${name}`)?.open;
   const active = useHostState("host.top") === name;
-  return open ? (
+  if (!open) return null;
+  const shown = (
     <Active value={active}>
       <Shown />
     </Active>
-  ) : null;
+  );
+  return MENUS.has(name) ? <MenuUnderPages>{shown}</MenuUnderPages> : shown;
 }
 
 export function App() {

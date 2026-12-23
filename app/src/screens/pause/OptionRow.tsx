@@ -1,11 +1,10 @@
-import { useHostState } from "@adoriona/orion-react";
-import type { StateKey } from "@adoriona/orion-host";
 import { useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
 import { ValueArrow } from "../../parts/ValueArrow";
 import type { RowFocus } from "../../parts/use-rows";
-import { change, type Option, valueOf } from "./options";
+import { change, type Option, STYLE_ROW } from "./options";
+import { useOptionValue } from "./use-option-value";
 
 interface OptionRowProps {
   option: Option;
@@ -22,27 +21,30 @@ function useValueText(option: Option, value: string): string {
 }
 
 export function OptionRow({ option, locked, focused, focus }: OptionRowProps) {
-  const value = valueOf(option, useHostState(`setting.${option.name}` as StateKey));
+  const value = useOptionValue(option);
   const text = useValueText(option, value);
   const { kind, min, max } = option;
   const number = Number(value);
   const on = kind === "toggle" && value === "true";
 
-  const press = (by: number) => () => change(option, by, true);
+  const turn = (by: number, clamp: boolean) =>
+    option.turn ? option.turn(value, by) : change(option, by, clamp);
+  const press = (by: number) => () => turn(by, true);
+  const group = option.name === STYLE_ROW ? "style-head" : option.styled ? "styled" : "";
 
   useStep((step) => {
     if (focused && !locked && (step === "left" || step === "right")) {
-      change(option, step === "left" ? -1 : 1, true);
+      turn(step === "left" ? -1 : 1, true);
     }
   });
 
   return (
     <button
-      className={`entry short option ${option.name} ${kind} ${locked ? "locked" : ""}`}
+      className={`entry short option ${option.name} ${kind} ${group} ${locked ? "locked" : ""}`}
       ref={focus.ref}
       onFocus={focus.onFocus}
       tabIndex={focus.tabIndex}
-      onClick={() => !locked && change(option, 1, false)}
+      onClick={() => !locked && turn(1, false)}
     >
       <span className="entry-text">{useText(option.label)}</span>
       <div className="control">

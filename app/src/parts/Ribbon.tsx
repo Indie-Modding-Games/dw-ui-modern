@@ -1,4 +1,4 @@
-import { PackIcon } from "./Sprite";
+import { PackIcon } from "./PackIcon";
 
 const SHEET = "/texture/etcdat/sboy?palette=15";
 const MEDAL = "240 176 15 24";

@@ -2,7 +2,7 @@ import { useStep } from "../../contract/game";
 import type { Answer } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { pageStep, usePages } from "../../parts/use-pages";
 
 const TOOLS_A_PAGE = 4;

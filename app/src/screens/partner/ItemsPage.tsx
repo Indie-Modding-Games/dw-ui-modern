@@ -2,7 +2,7 @@ import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Key } from "../../parts/Prompt";
 import type { RowFocus, Rows } from "../../parts/use-rows";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import { ItemBox } from "./ItemBox";
 import { slotEntry } from "./pages";
 import type { Bag, Slot } from "./use-bag";

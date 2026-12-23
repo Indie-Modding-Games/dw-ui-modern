@@ -2,7 +2,7 @@ import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { rowsOf } from "../../parts/ListWindow";
 import { OutlinedText } from "../../parts/OutlinedText";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import "../../styles/tournament-bracket.css";
 import { placeOf } from "./original-screen";
 

@@ -1,4 +1,4 @@
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 
 const SHEET = "/map/gcan11/texture4/000?palette=0";
 const SIZE = 32;

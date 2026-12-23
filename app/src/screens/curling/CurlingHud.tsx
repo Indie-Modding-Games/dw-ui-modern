@@ -1,7 +1,7 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { PromptedText } from "../../parts/PromptedText";
-import { PackIcon } from "../../parts/Sprite";
+import { PackIcon } from "../../parts/PackIcon";
 import "../../styles/curling.css";
 import "../../styles/talk.css";
 import "../../styles/text-colors.css";
@@ -17,6 +17,7 @@ const READY = 453;
 const HAND = 72;
 const CHEVRON = 48;
 const CHEVRON_STEP = 3;
+const CHEVRONS = 10;
 /** Where the gauge of each team is, from the middle of the screen. */
 const GAUGES = [
   { x: -50, icon: SHEET.player },
@@ -74,7 +75,11 @@ function Gauge({ x, icon }: { x: number; icon: string }) {
       <PackIcon icon={icon} rect="0 24 48 16" size={PLATE} />
       {Array.from({ length: chevrons }, (_, at) => (
         <div key={at} className="stones-chevron" style={{ left: at * CHEVRON_STEP * PIXEL }}>
-          <PackIcon icon={SHEET.player} rect="48 24 16 16" size={CHEVRON} />
+          <PackIcon
+            icon={at < CHEVRONS - 1 ? SHEET.player : SHEET.lastChevron}
+            rect="48 24 16 16"
+            size={CHEVRON}
+          />
         </div>
       ))}
     </div>

@@ -1,7 +1,7 @@
 import type { Places } from "../contract/places";
 import { useText } from "../contract/text";
 import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "./ListWindow";
-import { PackIcon } from "./Sprite";
+import { PackIcon } from "./PackIcon";
 
 const ICON = 48;
 const SHAPE: ListShape = { look: "items", shown: LIST_ROWS, cursorTop: 48, row: 54, track: 270 };

@@ -1,28 +1,52 @@
-import crown from "../../assets/online/crown.png";
 import device from "../../assets/online/device.png";
-import dumbbell from "../../assets/online/dumbbell.png";
-import egg from "../../assets/online/egg.png";
-import swords from "../../assets/online/swords.png";
-import tree from "../../assets/online/tree.png";
+import icons from "../../assets/online/icons.png";
+import { type Picture, type Rect, Sprite } from "../../parts/Sprite";
 
-const ICONS: Readonly<Record<string, string>> = { crown, device, dumbbell, egg, swords, tree };
+const SIDE = 128;
+const SHEET: Picture = { src: icons, width: 11 * SIDE, height: SIDE };
+const DEVICE: Picture = { src: device, width: 119, height: 119 };
 
-const MODE_ICONS: Readonly<Record<string, string>> = {
-  campaign: tree,
-  versus: swords,
-  training: dumbbell,
-  free: device,
+interface Drawing {
+  picture: Picture;
+  rect: Rect;
+}
+
+const inSheet = (place: number): Drawing => ({
+  picture: SHEET,
+  rect: [place * SIDE, 0, SIDE, SIDE],
+});
+
+const EGG = inSheet(0);
+const TREE = inSheet(4);
+const DRAWINGS: ReadonlyMap<string, Drawing> = new Map([
+  ["egg", EGG],
+  ["crown", inSheet(1)],
+  ["swords", inSheet(2)],
+  ["dumbbell", inSheet(3)],
+  ["tree", TREE],
+  ["device", { picture: DEVICE, rect: [0, 0, DEVICE.width, DEVICE.height] }],
+]);
+
+const MODES: Readonly<Record<string, string>> = {
+  campaign: "tree",
+  versus: "swords",
+  training: "dumbbell",
+  free: "device",
 };
 
-function Icon({ src, size }: { src: string; size: number }) {
-  return <img className="online-icon" src={src} style={{ width: size, height: size }} />;
+function Icon({ drawing, size }: { drawing: Drawing; size: number }) {
+  return (
+    <div className="online-icon">
+      <Sprite of={drawing.picture} rect={drawing.rect} scale={size / drawing.rect[2]} />
+    </div>
+  );
 }
 
 /** An icon a player can have; one this game does not know is the egg. */
 export function OnlineIcon({ name, size }: { name: string; size: number }) {
-  return <Icon src={ICONS[name] ?? egg} size={size} />;
+  return <Icon drawing={DRAWINGS.get(name) ?? EGG} size={size} />;
 }
 
 export function ModeIcon({ mode, size }: { mode: string; size: number }) {
-  return <Icon src={MODE_ICONS[mode] ?? tree} size={size} />;
+  return <Icon drawing={DRAWINGS.get(MODES[mode] ?? "") ?? TREE} size={size} />;
 }
