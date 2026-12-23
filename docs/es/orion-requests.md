@@ -43,3 +43,6 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
     el minimapa bajo una ventana y subir el aviso de guardado por encima de ella. La interfaz C solo da la primera caja
     de una clase. *Mientras tanto:* el anfitrión no contesta y los dos se quedan en su sitio, con las ventanas sobre el
     minimapa.
+19. **Una caja con texto partido en líneas, tan ancha como se le permite.** Orion la deja del ancho de su línea más
+    larga; un navegador, en su `max-width`. *Mientras tanto:* la pista de la mesa de cartas es algo más estrecha que en el
+    juego.

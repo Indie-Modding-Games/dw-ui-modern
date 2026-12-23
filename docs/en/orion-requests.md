@@ -38,3 +38,5 @@ needs to know about a game engine. No screen waits for any of them.
 18. **The boxes a part of the page draws.** The game asks a backend for everything the other screens draw, to hide the
     minimap under a window and to lift the save notice over it. The C interface only gives the first box of a class.
     *Meanwhile:* the host does not answer, and both stay where they are, with the windows over the minimap.
+19. **A box round text that breaks into lines as wide as it may be.** Orion makes it as wide as its longest line; a browser
+    leaves it at its `max-width`. *Meanwhile:* the hint of the card table is a little narrower than in the game.
