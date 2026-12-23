@@ -13,18 +13,20 @@
 #include "Atlas.hpp"
 #include "Mesh.hpp"
 #include "Minimap.hpp"
+#include "Pictures.hpp"
 
 namespace dw_ui_modern {
 
 // Turns the runtime's display list into the host's triangles.
 class Painter {
 public:
-  explicit Painter(const dwe_ui_host& host) : host_{&host}, atlas_{host}, mesh_{host}, map_{host} {}
+  explicit Painter(const dwe_ui_host& host)
+      : host_{&host}, atlas_{host}, mesh_{host}, map_{host}, pictures_{host} {}
   Painter(const Painter&) = delete;
   Painter& operator=(const Painter&) = delete;
   Painter(Painter&&) = delete;
   Painter& operator=(Painter&&) = delete;
-  ~Painter();
+  ~Painter() = default;
 
   [[nodiscard]] Minimap& minimap() { return map_; }
   // The picture the minimap is drawn in.
@@ -34,19 +36,13 @@ public:
   // Asks for what is lent now; whether any of it changed.
   bool takeLent();
   void addGlyphs(std::span<const OrionGlyphUpload> glyphs);
-  // `items` is the frame that shows them first.
+  // `items` is the frame about to be painted.
   void addImages(std::span<const OrionImageUpload> images, std::span<const OrionDrawItem> items);
   // `unit` is the pixels of a logical one.
   void paint(std::span<const OrionDrawItem> items, float unit);
   [[nodiscard]] const std::vector<dwe_ui_draw>& draws() const { return mesh_.draws(); }
 
 private:
-  struct Picture {
-    dwe_ui_tex texture = 0;
-    float width = 1.0F;
-    float height = 1.0F;
-  };
-
   struct Lent {
     std::string name;
     dwe_ui_tex texture = 0;
@@ -63,7 +59,7 @@ private:
   Mesh mesh_;
   Minimap map_;
   std::optional<std::uint32_t> mapImage_;
-  std::map<std::uint32_t, Picture> images_;
+  Pictures pictures_;
   std::map<std::uint32_t, Lent> lent_;
 };
 

@@ -23,6 +23,7 @@ add_library(ui_backend_orion STATIC
     host/src/Mesh.cpp
     host/src/Minimap.cpp
     host/src/Painter.cpp
+    host/src/Pictures.cpp
     host/src/Runtime.cpp
     host/src/Schema.cpp
     host/src/Screens.cpp

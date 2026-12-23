@@ -35,6 +35,8 @@ premultiplicados:
   dibujo por página.
 - Los recortes son rectángulos y se cortan en la CPU, la posición y la textura a la vez.
 - Una lista igual a la anterior conserva su geometría: no se construye ni se sube nada.
+- Una imagen se sube cuando un cuadro la muestra por primera vez. Mostrada entera o en trozos grandes lleva copias más
+  pequeñas para encoger con suavidad; una hoja de trozos pequeños no, porque sus vecinos se mezclarían.
 - El minimapa es una imagen `host:minimap` en el layout de CSS; el host dibuja en esa caja su mapa, su marco y sus
   marcadores.
 - Lo que el juego presta por nombre, como la figura del compañero, es una imagen `host:runtime/<nombre>`. El host la pide

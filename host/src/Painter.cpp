@@ -63,36 +63,7 @@ std::array<Stretch, 3> insidePiece(float from, float to, float first, float last
 
 enum Side : std::uint8_t { Top, Right, Bottom, Left };
 
-// Texels a side from which a piece of a sheet stands far enough from its neighbours to be averaged.
-constexpr float LargePiece = 140.0F;
-
-// A picture shown as one or in large pieces; the small ones of a sheet would run into their
-// neighbours when it is made smaller.
-bool isPicture(const OrionImageUpload& image, std::span<const OrionDrawItem> items) {
-  const float half = static_cast<float>(image.width) * static_cast<float>(image.height) / 2.0F;
-  return std::ranges::any_of(items, [&](const OrionDrawItem& item) {
-    const float width = item.source[2];
-    const float height = item.source[3];
-    return item.kind == ORION_DRAW_KIND_IMAGE && item.image == image.id && !item.pixelated &&
-           (width * height >= half || std::min(width, height) >= LargePiece);
-  });
-}
-
-dwe_ui_tex textureOf(const dwe_ui_host& host, const OrionImageUpload& image, bool shrinks) {
-  const dwe_ui_host_gfx& gfx = *host.gfx;
-  const bool can = gfx.size > offsetof(dwe_ui_host_gfx, texture_create_mipmapped) &&
-                   gfx.texture_create_mipmapped != nullptr;
-  const auto create = shrinks && can ? gfx.texture_create_mipmapped : gfx.texture_create;
-  return create(host.user, image.width, image.height, image.rgba);
-}
-
 } // namespace
-
-Painter::~Painter() {
-  for (const auto& [id, picture] : images_) {
-    host_->gfx->texture_destroy(host_->user, picture.texture);
-  }
-}
 
 void Painter::addGlyphs(std::span<const OrionGlyphUpload> glyphs) {
   for (const OrionGlyphUpload& glyph : glyphs) {
@@ -102,15 +73,8 @@ void Painter::addGlyphs(std::span<const OrionGlyphUpload> glyphs) {
 
 void Painter::addImages(std::span<const OrionImageUpload> images,
                         std::span<const OrionDrawItem> items) {
-  for (const OrionImageUpload& image : images) {
-    auto& [texture, width, height] = images_[image.id];
-    if (texture != 0) {
-      host_->gfx->texture_destroy(host_->user, texture);
-    }
-    texture = textureOf(*host_, image, isPicture(image, items));
-    width = static_cast<float>(image.width);
-    height = static_cast<float>(image.height);
-  }
+  pictures_.add(images);
+  pictures_.show(items);
 }
 
 void Painter::setLentImage(std::uint32_t image, std::string_view name) {
@@ -216,11 +180,11 @@ void Painter::image(const OrionDrawItem& item, const Box& clip, float unit) {
     }
     return;
   }
-  const auto found = images_.find(item.image);
-  if (found == images_.end() || found->second.texture == 0) {
+  const Pictures::Picture* picture = pictures_.find(item.image);
+  if (picture == nullptr) {
     return;
   }
-  const auto& [texture, width, height] = found->second;
+  const auto& [texture, width, height] = *picture;
   const Box piece = boxOf(item.source);
   const Box box = item.turned ? boxOf(item.rect) : snapped(boxOf(item.rect));
   mesh_.useTexture(texture, item.pixelated);

@@ -34,6 +34,8 @@ colours:
 - Glyphs, rounded corners and flat colour share the pages of one atlas, so a screen takes one draw per page.
 - Clips are rectangles and are cut on the CPU, position and texture alike.
 - A list equal to the last one keeps its geometry: nothing is built or uploaded.
+- A picture is uploaded when a frame first shows it. Shown whole or in large pieces it gets smaller copies to shrink
+  smoothly; a sheet of small pieces does not, since its neighbours would run into each other.
 - The minimap is a `host:minimap` picture in the CSS layout; the host draws its map, frame and markers in that box.
 - What the game lends by name, such as the partner's figure, is a `host:runtime/<name>` picture. The host asks for it
   every frame and draws the game's own texture.

@@ -163,6 +163,28 @@ TEST_CASE("the large pieces of a sheet can shrink") {
   CHECK(canvas.shrinking == 1);
 }
 
+TEST_CASE("a picture that first shows small, or not at all, shrinks once it shows large") {
+  Canvas canvas;
+  Painter painter{canvas.host};
+  const std::vector<std::uint8_t> texels(std::size_t{640} * 320 * 4, 255);
+  const OrionImageUpload upload{.id = 4, .width = 640, .height = 320, .rgba = texels.data()};
+  painter.addImages({&upload, 1}, {});
+  CHECK(canvas.textures == 0);
+  OrionDrawItem item = box({0, 0, 20, 30}, {1.0F, 1.0F, 1.0F, 1.0F});
+  item.kind = ORION_DRAW_KIND_IMAGE;
+  item.image = 4;
+  std::ranges::copy(std::array{0.0F, 0.0F, 40.0F, 60.0F}, item.source);
+  painter.addImages({}, std::array{item});
+  CHECK(canvas.textures == 1);
+  CHECK(canvas.shrinking == 0);
+  std::ranges::copy(std::array{0.0F, 0.0F, 200.0F, 300.0F}, item.source);
+  painter.addImages({}, std::array{item});
+  painter.addImages({}, std::array{item});
+  CHECK(canvas.shrinking == 1);
+  CHECK(canvas.textures == 2);
+  CHECK(canvas.alive == 1);
+}
+
 TEST_CASE("a lent picture shows once the game lends it") {
   Canvas canvas;
   Painter painter{canvas.host};
