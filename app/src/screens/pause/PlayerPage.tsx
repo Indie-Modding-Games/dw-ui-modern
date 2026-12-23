@@ -37,21 +37,21 @@ function Profile() {
   );
 }
 
-export function PlayerPage({ first, onOpen, onBack }: PageProps) {
+export function PlayerPage({ left, onOpen, onBack }: PageProps) {
   const perks = useSetting("player.perks.on") === true;
   const entries = [
-    { id: "open-city", text: "pause_menu.player_tab_city", choose: () => onOpen("city") },
+    { id: "player-city", text: "pause_menu.player_tab_city", choose: () => onOpen("city") },
     ...(perks
-      ? [{ id: "open-perks", text: "pause_menu.player_tab_perks", choose: () => onOpen("perks") }]
+      ? [{ id: "player-perks", text: "pause_menu.player_tab_perks", choose: () => onOpen("perks") }]
       : []),
-    { id: "open-minimap", text: "pause_menu.minimap", choose: () => onOpen("minimap") },
-    { id: "open-options", text: "pause_menu.options", choose: () => onOpen("options") },
-    { id: "quick-save", text: "pause_menu.quick_save", choose: () => send("quick_save") },
-    { id: "to-title", text: "pause_menu.to_title", choose: () => send("to_title") },
-    { id: "quit", text: "pause_menu.quit", choose: () => send("quit") },
+    { id: "player-minimap", text: "pause_menu.minimap", choose: () => onOpen("minimap") },
+    { id: "player-options", text: "pause_menu.options", choose: () => onOpen("options") },
+    { id: "player-save", text: "pause_menu.quick_save", choose: () => send("quick_save") },
+    { id: "player-to-title", text: "pause_menu.to_title", choose: () => send("to_title") },
+    { id: "player-quit", text: "pause_menu.quit", choose: () => send("quit") },
     { id: "player-back", text: "common.back", choose: onBack },
   ];
-  const rows = useRows(first ?? entries[0]!.id);
+  const rows = useRows(`player-${left ?? "city"}`);
   return (
     <div className="panel pause_menu player-page" data-focus-wrap="vertical">
       <span className="title ruled">{useText("pause_menu.title.player")}</span>

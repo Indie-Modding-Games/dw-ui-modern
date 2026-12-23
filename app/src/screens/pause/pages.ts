@@ -1,8 +1,8 @@
 export type Page = "main" | "player" | "city" | "perks" | "minimap" | "options";
 
 export interface PageProps {
-  /** The entry the focus starts on; the page chooses without one. */
-  first?: string | undefined;
+  /** The page the player comes back from. */
+  left: Page | null;
   onOpen: (page: Page) => void;
   onBack: () => void;
 }

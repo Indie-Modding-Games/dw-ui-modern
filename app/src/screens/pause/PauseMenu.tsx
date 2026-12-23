@@ -21,7 +21,10 @@ export function PauseMenu() {
   // Esc over a menu that is already open turns it to the options.
   useEffect(() => setOpened([]), [first]);
 
-  const open = (next: Page) => setOpened([...opened, next]);
+  const open = (next: Page) => {
+    setLeft(null);
+    setOpened([...opened, next]);
+  };
   const leave = () => {
     closeScreen("pause_menu");
     if (atTitle) send("title_options_back");
@@ -41,7 +44,7 @@ export function PauseMenu() {
     else if (step === "cancel") back();
   });
 
-  const props = { first: left ? `open-${left}` : undefined, onOpen: open, onBack: back };
+  const props = { left, onOpen: open, onBack: back };
   return (
     <div className="scrim">
       {page === "main" && <MainPage {...props} />}

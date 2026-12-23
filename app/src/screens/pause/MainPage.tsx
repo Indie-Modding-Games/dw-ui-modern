@@ -100,9 +100,9 @@ function DateLine() {
   );
 }
 
-export function MainPage({ first = "continue", onOpen }: PageProps) {
+export function MainPage({ left, onOpen }: PageProps) {
   const groups = useEntries(onOpen);
-  const rows = useRows(first);
+  const rows = useRows(left ? `open-${left}` : "continue");
   return (
     <div className="panel pause_menu" data-focus-wrap="vertical">
       <span className="title tight">{useText("pause_menu.title.main")}</span>
