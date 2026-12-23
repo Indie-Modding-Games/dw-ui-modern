@@ -16,6 +16,13 @@
   color: #e8edf3;
   background-color: #10161ee0;
 }
+.order-key {
+  width: 26px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .order.unavailable {
   color: #6b7480;
 }
@@ -64,16 +71,30 @@
 .order-flee {
   margin-left: auto;
 }
-.order-note {
+.order-name {
   position: absolute;
-  left: 0;
-  top: 0;
+  top: 40px;
+  max-width: 520px;
+  padding: 2px 10px;
+  border: 1px solid #f0a73a;
+  border-radius: 6px;
+  font-size: 22px;
+  white-space: nowrap;
+  color: #ffffff;
+  background-color: #10161ee0;
+}
+.order-name.under {
+  top: 84px;
+}
+.order-cost {
+  margin-left: 10px;
+  font-size: 18px;
+  color: #6fc3ff;
+}
+.order-note {
   display: flex;
   gap: 10px;
-  padding: 2px 10px;
-  border: 1px solid #5a3a3a;
-  border-radius: 6px;
-  background-color: #10161ee0;
+  font-size: 18px;
 }
 .order-reach {
   color: #b9c6d4;

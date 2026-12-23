@@ -18,11 +18,11 @@ function Kinds({ keys, up }: { keys: readonly string[]; up: boolean }) {
 }
 
 /** The weather, and the techniques it makes stronger and weaker. */
-export function BattleWeather() {
+export function BattleWeather({ led }: { led: boolean }) {
   const weather = useQuery("weather.battle", ["battle.changed", "battle.phase"]);
   if (!weather || weather.kind === "") return null;
   return (
-    <div className="fight-weather">
+    <div className={`fight-weather ${led ? "" : "under-strip"}`}>
       <WeatherIcon kind={weather.kind} size={ICON} />
       <Kinds keys={weather.up} up />
       <Kinds keys={weather.down} up={false} />

@@ -1,8 +1,17 @@
-import { usePrompt } from "../../contract/game";
+import { useControl } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { isDrawn, SmallKey } from "../../parts/SmallKey";
+import { textWidth } from "../../parts/text-width";
+import type { BarRoom } from "./bar-room";
 import { type Command, groupsOf, QUICK_KEYS } from "./commands";
 import type { Orders } from "./use-orders";
+
+const ARROW = 20;
+/** How big a point of a key's pixel art is. */
+const DOT = 2;
+/** The measures of `.order-name` that decide where it goes, in dp. */
+const NAME = { letters: 22, small: 18, gap: 10, sides: 22, after: 24, most: 520 };
 
 const short = (command: Command, mp: number) => command.mp_cost > mp;
 
@@ -14,7 +23,8 @@ interface OrderProps {
 
 /** A command by the key that gives it; one with no key, by its name. */
 function Order({ of: command, orders, mp }: OrderProps) {
-  const key = usePrompt(QUICK_KEYS[command.command] ?? "");
+  const key = QUICK_KEYS[command.command];
+  const control = useControl(key ?? "");
   const name = useText(command.label_key);
   const marks = [
     command.current && "current",
@@ -23,22 +33,47 @@ function Order({ of: command, orders, mp }: OrderProps) {
   ].filter(Boolean);
   return (
     <button className={`order ${marks.join(" ")}`} {...orders.button(command)}>
-      {QUICK_KEYS[command.command] ? key : name}
+      {key ? (
+        <span className={isDrawn(control) ? "order-key" : ""}>
+          <SmallKey of={control} arrow={ARROW} dot={DOT} />
+        </span>
+      ) : (
+        name
+      )}
     </button>
   );
 }
 
-/** Why the focused order cannot be given, and what it reaches. */
-function OrderNote({ of: command }: { of: Command }) {
+const widthOf = (text: string, letters: number, before = 0) =>
+  text === "" ? 0 : textWidth(text) * letters + before;
+
+/** The name of the order with the focus after the bar, or under it when it does not fit there. */
+function OrderName({ of: command, room }: { of: Command; room: BarRoom }) {
+  const named = QUICK_KEYS[command.command] !== undefined;
+  const name = useText(command.label_key);
+  const cost = useText(command.mp_cost > 0 ? "battle.mp_cost" : "", { mp: command.mp_cost });
   const problem = useText(command.problem_key);
   const area = useText(command.area && `battle.folder.area.${command.area}`);
   const own = useText(command.friendly_fire ? "battle.folder.friendly_fire" : "");
   const reach = [area, own].filter((part) => part !== "").join(", ");
-  if (problem === "" && reach === "") return null;
+  if (!named && problem === "" && reach === "") return null;
+  const first = widthOf(name, NAME.letters) + widthOf(cost, NAME.small, NAME.gap);
+  const second = widthOf(reach, NAME.small) + widthOf(problem, NAME.small, NAME.gap);
+  const width = Math.min(NAME.most, Math.max(first, second) + NAME.sides);
+  const fits = room.end + NAME.after + width <= room.limit;
+  const left = fits ? room.end + NAME.after : Math.max(0, room.limit - width);
   return (
-    <div className="order-note">
-      {reach !== "" && <span className="order-reach">{reach}</span>}
-      {problem !== "" && <span className="order-problem">{problem}</span>}
+    <div id="command-name" className={`order-name ${fits ? "" : "under"}`} style={{ left }}>
+      <div>
+        <span>{name}</span>
+        {cost !== "" && <span className="order-cost">{cost}</span>}
+      </div>
+      {(reach !== "" || problem !== "") && (
+        <div className="order-note">
+          {reach !== "" && <span className="order-reach">{reach}</span>}
+          {problem !== "" && <span className="order-problem">{problem}</span>}
+        </div>
+      )}
     </div>
   );
 }
@@ -52,29 +87,29 @@ export function OrderBar({ orders, opening }: { orders: Orders; opening: boolean
   const order = (command: Command | undefined) =>
     command && <Order key={command.command} of={command} orders={orders} mp={mp} />;
   return (
-    <>
-      <div className="order-bar">
-        <div className="order-cross">
-          <div className="order-cross-above">{order(above)}</div>
-          <div className="order-cross-middle">
-            <div className="order-cross-side">{order(left)}</div>
-            <div className="order-cross-side">{order(right)}</div>
-          </div>
-          {order(foot)}
+    <div className="order-bar">
+      <div className="order-cross">
+        <div className="order-cross-above">{order(above)}</div>
+        <div className="order-cross-middle">
+          <div className="order-cross-side">{order(left)}</div>
+          <div className="order-cross-side">{order(right)}</div>
         </div>
-        <div className="order-others">{others.map(order)}</div>
-        <div className="order-techniques">
-          {techniques.map(order)}
+        {order(foot)}
+      </div>
+      <div className="order-others">{others.map(order)}</div>
+      <div className="order-techniques">
+        {techniques.map(order)}
+        {orders.room.bag && (
           <button
             className={`order ${orders.bag.available ? "" : "unavailable"}`}
             {...orders.bagButton}
           >
             {bag}
           </button>
-        </div>
-        <div className="order-flee">{order(flee)}</div>
+        )}
       </div>
-      {!opening && orders.focused && <OrderNote of={orders.focused} />}
-    </>
+      <div className="order-flee">{order(flee)}</div>
+      {!opening && orders.focused && <OrderName of={orders.focused} room={orders.room} />}
+    </div>
   );
 }

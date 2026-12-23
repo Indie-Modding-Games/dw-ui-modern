@@ -3,7 +3,7 @@ import type { Answer } from "../../contract/names";
 export type Command = Answer<"battle.commands">[number];
 
 export const FLEE = 1;
-const CHANGE_TARGET = 7;
+export const CHANGE_TARGET = 7;
 const FINISHER = 12;
 
 /** The stances in the order of the cross: above, left, right and at the foot. */

@@ -5,6 +5,7 @@ import { useText, useTexts } from "../../contract/text";
 import { ArrowMark } from "../../parts/ArrowMark";
 import { FloatingNumber } from "../../parts/FloatingNumber";
 import { type Box, boxOf, clearSpot, type Room } from "./clear-spot";
+import { useInsets } from "../../contract/safe-area";
 import { hudBoxes } from "./hud-boxes";
 import { LifeBar, lifeBarBox } from "./LifeBar";
 
@@ -30,7 +31,15 @@ function useRoom(): Room {
   const width = look?.width ?? 0;
   const height = look?.height ?? 0;
   const enemies = fighters.slice(1).map(({ hp_bar }) => hp_bar || led);
-  return { width, height, taken: hudBoxes({ width, height, enemies, allies, led }) };
+  const { left, top, right, bottom } = useInsets();
+  const inside = { width: width - left - right, height: height - top - bottom };
+  const taken = hudBoxes({ ...inside, enemies, allies, led }).map((box) => ({
+    left: box.left + left,
+    top: box.top + top,
+    right: box.right + left,
+    bottom: box.bottom + top,
+  }));
+  return { width, height, taken };
 }
 
 /** Places boxes one after another, each clear of the ones before. */

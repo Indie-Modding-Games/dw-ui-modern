@@ -1,5 +1,4 @@
-.battle,
-.fight {
+.battle {
   position: absolute;
   inset: 0;
 }
@@ -288,6 +287,9 @@
   border-radius: 12px;
   white-space: nowrap;
   background-color: #000000b0;
+}
+.fight-weather.under-strip {
+  top: 124px;
 }
 .fight-weather-row {
   display: flex;

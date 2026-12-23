@@ -3,6 +3,7 @@ import { act, useStep } from "../../contract/game";
 import type { GameEvent } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { type RowFocus, useRows } from "../../parts/use-rows";
+import { type BarRoom, useBarRoom } from "./bar-room";
 import { type Command, groupsOf, isStance, openingWalk, QUICK_KEYS } from "./commands";
 
 export const STATE_EVENTS: readonly GameEvent[] = ["battle.phase", "battle.speed", "bag.changed"];
@@ -15,15 +16,21 @@ export interface Orders {
   /** The focus and the click of a command's button, and of the bag's. */
   button: (command: Command) => RowFocus & { onClick: () => void };
   bagButton: RowFocus & { onClick: () => void };
+  /** What the bar of a battle of orders leaves free. */
+  room: BarRoom;
   /** The command that has the focus. */
   focused: Command | undefined;
 }
 
 /** Left and right go along the bar in its order and round it, whatever stands above what. */
-function barWalk(commands: readonly Command[]): string[] {
+function barWalk(commands: readonly Command[], bag: boolean): string[] {
   const { stances, others, techniques, flee } = groupsOf(commands);
   const ids = (some: readonly Command[]) => some.map(({ command }) => String(command));
-  return [...ids([...stances, ...others, ...techniques]), BAG, ...ids(flee ? [flee] : [])];
+  return [
+    ...ids([...stances, ...others, ...techniques]),
+    ...(bag ? [BAG] : []),
+    ...ids(flee ? [flee] : []),
+  ];
 }
 
 /** The commands the player can give, and what gives them: the buttons, or a key of their own. */
@@ -41,7 +48,8 @@ export function useOrders(): Orders {
   const here = state?.bag.open !== true;
   const [walked, setWalked] = useState(start);
   const { row, focus, leave, focused } = useRows(folder ? walked : start, here);
-  const walk = picking ? openingWalk(commands) : barWalk(commands);
+  const room = useBarRoom(commands);
+  const walk = picking ? openingWalk(commands) : barWalk(commands, room.bag);
   const placed = walk.includes(walked);
   useEffect(() => {
     if (!folder) return;
@@ -80,11 +88,13 @@ export function useOrders(): Orders {
       setWalked(walk[(walk.indexOf(walked) + way + walk.length) % walk.length] ?? start);
     }
     const quick = commands.find(({ command }) => QUICK_KEYS[command] === key);
-    if (quick) give(quick);
+    // Without a Folder there are no stances: their keys only walk the bar.
+    if (quick && (folder || !isStance(quick))) give(quick);
   });
 
   return {
     commands,
+    room,
     bag: { available: state?.bag.available === true },
     button: (command) => {
       const own = place(String(command.command));
