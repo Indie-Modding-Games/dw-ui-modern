@@ -63,13 +63,18 @@ std::array<Stretch, 3> insidePiece(float from, float to, float first, float last
 
 enum Side : std::uint8_t { Top, Right, Bottom, Left };
 
-// A picture shown as one, and not a sheet of small ones, which would run into their neighbours when
-// it is made smaller.
-bool isShownWhole(const OrionImageUpload& image, std::span<const OrionDrawItem> items) {
+// Texels a side from which a piece of a sheet stands far enough from its neighbours to be averaged.
+constexpr float LargePiece = 140.0F;
+
+// A picture shown as one or in large pieces; the small ones of a sheet would run into their
+// neighbours when it is made smaller.
+bool isPicture(const OrionImageUpload& image, std::span<const OrionDrawItem> items) {
   const float half = static_cast<float>(image.width) * static_cast<float>(image.height) / 2.0F;
   return std::ranges::any_of(items, [&](const OrionDrawItem& item) {
+    const float width = item.source[2];
+    const float height = item.source[3];
     return item.kind == ORION_DRAW_KIND_IMAGE && item.image == image.id && !item.pixelated &&
-           item.source[2] * item.source[3] >= half;
+           (width * height >= half || std::min(width, height) >= LargePiece);
   });
 }
 
@@ -102,7 +107,7 @@ void Painter::addImages(std::span<const OrionImageUpload> images,
     if (texture != 0) {
       host_->gfx->texture_destroy(host_->user, texture);
     }
-    texture = textureOf(*host_, image, isShownWhole(image, items));
+    texture = textureOf(*host_, image, isPicture(image, items));
     width = static_cast<float>(image.width);
     height = static_cast<float>(image.height);
   }

@@ -150,6 +150,19 @@ TEST_CASE("a picture shown whole can shrink, a sheet and pixel art keep their te
   CHECK(canvas.alive == 1);
 }
 
+TEST_CASE("the large pieces of a sheet can shrink") {
+  Canvas canvas;
+  Painter painter{canvas.host};
+  const std::vector<std::uint8_t> texels(std::size_t{640} * 320 * 4, 255);
+  const OrionImageUpload upload{.id = 4, .width = 640, .height = 320, .rgba = texels.data()};
+  OrionDrawItem item = box({0, 0, 20, 30}, {1.0F, 1.0F, 1.0F, 1.0F});
+  item.kind = ORION_DRAW_KIND_IMAGE;
+  item.image = 4;
+  std::ranges::copy(std::array{0.0F, 0.0F, 200.0F, 300.0F}, item.source);
+  painter.addImages({&upload, 1}, std::array{item});
+  CHECK(canvas.shrinking == 1);
+}
+
 TEST_CASE("a lent picture shows once the game lends it") {
   Canvas canvas;
   Painter painter{canvas.host};
