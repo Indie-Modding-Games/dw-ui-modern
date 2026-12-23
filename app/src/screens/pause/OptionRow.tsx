@@ -58,7 +58,7 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
   const focus = rows.row(option.name);
   return (
     <button
-      className={`entry short option ${option.name} ${kind} ${group} ${locked ? "locked" : ""}`}
+      className={`entry short option option-${option.name} ${kind} ${group} ${locked ? "locked" : ""}`}
       ref={focus.ref}
       onFocus={focus.onFocus}
       tabIndex={focus.tabIndex}
