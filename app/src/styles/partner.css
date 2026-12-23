@@ -170,7 +170,7 @@
   color: #e8edf3;
 }
 .profile.close .conditions {
-  margin-top: 0;
+  margin-top: -2px;
 }
 .profile.short .conditions {
   margin-top: 16px;
@@ -432,7 +432,7 @@
 .box {
   position: absolute;
   left: 250px;
-  top: 138px;
+  top: 133px;
   width: 278px;
   display: flex;
   flex-direction: column;

@@ -1,6 +1,6 @@
 import { useText } from "../../contract/text";
 import type { RowFocus, Rows } from "../../parts/use-rows";
-import type { PageName } from "./pages";
+import { LEAVE, type PageName, tabEntry } from "./pages";
 
 interface PageTabsProps {
   pages: readonly PageName[];
@@ -18,11 +18,11 @@ export function PageTabs({ pages, page, rows, onPick, onBack }: PageTabsProps) {
           key={name}
           text={`partner_menu.tab.${name}`}
           look={name === page ? "selected" : ""}
-          focus={rows.row(`tab-${name}`)}
+          focus={rows.row(tabEntry(name))}
           onChoose={() => onPick(name)}
         />
       ))}
-      <PageTab text="common.back" look="leave" focus={rows.row("leave")} onChoose={onBack} />
+      <PageTab text="common.back" look="leave" focus={rows.row(LEAVE)} onChoose={onBack} />
     </div>
   );
 }

@@ -3,11 +3,12 @@ import { useActive } from "../../contract/active";
 import { closeScreen, openScreen, useSetting, useStep } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { AcceptPrompts } from "../../parts/Prompt";
+import { useStepFrom } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
 import { CarePage } from "./CarePage";
 import { CarerBar } from "./CarerBar";
 import { ItemsPage } from "./ItemsPage";
-import { firstEntry, pagesOf, type PageName } from "./pages";
+import { firstEntry, pageBeside, pagesOf, type PageName, tabEntry } from "./pages";
 import { PageTabs } from "./PageTabs";
 import { StatusPage } from "./StatusPage";
 import { TechPage } from "./TechPage";
@@ -35,22 +36,25 @@ export function PartnerMenu() {
   const rows = useRows(first, bag.box === null && !techniques.editing);
   const { focused, focus } = rows;
   const shown = useRef(page);
+  const arrival = useRef<string | null>(null);
+  const pages = pagesOf(traits);
   const covered = useCovered();
   usePortrait(page === "status" && !covered);
 
   useEffect(() => {
     if (shown.current === page) return;
     shown.current = page;
-    focus(first);
-    // A new page starts at its first entry.
+    focus(arrival.current ?? first);
+    arrival.current = null;
+    // A new page starts at its first entry, or on its tab when a step along the tabs opened it.
   }, [page]);
 
   const back = () => {
     if (techniques.editing) techniques.finish();
     else if (bag.box) bag.back();
     else if (bag.moving !== null) bag.stopMoving();
-    else if (inBattle || focused === `tab-${page}`) close();
-    else focus(`tab-${page}`);
+    else if (inBattle || focused === tabEntry(page)) close();
+    else focus(tabEntry(page));
   };
 
   useStep((step) => {
@@ -59,12 +63,21 @@ export function PartnerMenu() {
     else if (step === "tab_next" && page === "status" && carer) openScreen("care_achievements");
   });
 
+  useStepFrom(rows, (step, from) => {
+    if (inBattle || techniques.editing || bag.box) return;
+    const next = pageBeside(pages, from, step);
+    if (!next) return;
+    if (next === page) focus(tabEntry(next));
+    else arrival.current = tabEntry(next);
+    setPage(next);
+  });
+
   return (
     <div className={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
       <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
         {!inBattle && (
           <PageTabs
-            pages={pagesOf(traits)}
+            pages={pages}
             page={page}
             rows={rows}
             onPick={(picked) => !techniques.editing && setPage(picked)}
