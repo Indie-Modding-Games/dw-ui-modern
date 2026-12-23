@@ -36,44 +36,45 @@ void Pictures::drop(std::uint32_t image) {
   }
 }
 
-void Pictures::add(std::span<const OrionImageUpload> images) {
+void Pictures::take(std::span<const OrionImageUpload> images,
+                    std::span<const OrionDrawItem> items) {
   for (const OrionImageUpload& image : images) {
     drop(image.id);
-    const std::span texels{image.rgba, std::size_t{image.width} * image.height * TexelBytes};
-    unsettled_[image.id].assign(texels.begin(), texels.end());
+    unsettled_.erase(image.id);
+  }
+  std::erase_if(unsettled_, [&](const auto& kept) {
+    return settle(kept.first, kept.second.data(), items);
+  });
+  for (const OrionImageUpload& image : images) {
     made_[image.id] = {.width = static_cast<float>(image.width),
                        .height = static_cast<float>(image.height)};
+    if (!settle(image.id, image.rgba, items)) {
+      const std::span texels{image.rgba, std::size_t{image.width} * image.height * TexelBytes};
+      unsettled_[image.id].assign(texels.begin(), texels.end());
+    }
   }
 }
 
-void Pictures::show(std::span<const OrionDrawItem> items) {
+bool Pictures::settle(std::uint32_t image, const std::uint8_t* texels,
+                      std::span<const OrionDrawItem> items) {
   const dwe_ui_host_gfx& gfx = *host_->gfx;
   const bool canShrink = gfx.size > offsetof(dwe_ui_host_gfx, texture_create_mipmapped) &&
                          gfx.texture_create_mipmapped != nullptr;
-  for (const OrionDrawItem& item : items) {
-    if (unsettled_.empty()) {
-      return;
-    }
-    if (item.kind != ORION_DRAW_KIND_IMAGE) {
-      continue;
-    }
-    const auto texels = unsettled_.find(item.image);
-    if (texels == unsettled_.end()) {
-      continue;
-    }
-    Picture& picture = made_[item.image];
-    const bool shrinks = canShrink && !item.pixelated && isLarge(item, picture);
-    if (picture.texture != 0 && !shrinks) {
-      continue;
-    }
-    drop(item.image);
-    picture.texture = (shrinks ? gfx.texture_create_mipmapped : gfx.texture_create)(
-        host_->user, static_cast<std::uint32_t>(picture.width),
-        static_cast<std::uint32_t>(picture.height), texels->second.data());
-    if (shrinks || !canShrink) {
-      unsettled_.erase(texels);
-    }
+  Picture& picture = made_[image];
+  const auto shows = [image](const OrionDrawItem& item) {
+    return item.kind == ORION_DRAW_KIND_IMAGE && item.image == image;
+  };
+  const bool shrinks = canShrink && std::ranges::any_of(items, [&](const OrionDrawItem& item) {
+                         return shows(item) && !item.pixelated && isLarge(item, picture);
+                       });
+  if (!shrinks && (picture.texture != 0 || std::ranges::none_of(items, shows))) {
+    return false;
   }
+  drop(image);
+  picture.texture = (shrinks ? gfx.texture_create_mipmapped : gfx.texture_create)(
+      host_->user, static_cast<std::uint32_t>(picture.width),
+      static_cast<std::uint32_t>(picture.height), texels);
+  return shrinks || !canShrink;
 }
 
 const Pictures::Picture* Pictures::find(std::uint32_t image) const {

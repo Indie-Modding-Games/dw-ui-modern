@@ -73,8 +73,7 @@ void Painter::addGlyphs(std::span<const OrionGlyphUpload> glyphs) {
 
 void Painter::addImages(std::span<const OrionImageUpload> images,
                         std::span<const OrionDrawItem> items) {
-  pictures_.add(images);
-  pictures_.show(items);
+  pictures_.take(images, items);
 }
 
 void Painter::setLentImage(std::uint32_t image, std::string_view name) {

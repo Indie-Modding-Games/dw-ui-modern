@@ -63,7 +63,11 @@ std::string stateOf(const Entry& entry) {
 
 Bridge::Bridge(const dwe_ui_host& host, const Contract& contract, Runtime& runtime,
                Screens& screens)
-    : host_{&host}, contract_{&contract}, runtime_{&runtime}, screens_{&screens}, rows_(FirstRows) {
+    : host_{&host}, contract_{&contract}, runtime_{&runtime}, screens_{&screens}, rows_(FirstRows),
+      pictures_{[this](const std::string& reference) { return texelsOf(reference); },
+                [this](const PictureQueue::Wanted& picture) {
+                  runtime_->reply(picture.command, image(picture.reference));
+                }} {
   for (const std::uint8_t kind : {DWE_UI_K_SETTING, DWE_UI_K_OPTION}) {
     for (const Entry* entry : contract.named(kind)) {
       const dwe_ui_key key{.entry = entry->desc->entry, .index = {0, 0, 0}};
@@ -244,7 +248,8 @@ void Bridge::serveHost(const OrionCommand& command, std::string_view name, const
   } else if (name == "prompt") {
     result = prompt(args);
   } else if (name == "image") {
-    result = image(args);
+    pictures_.want({.command = command.id, .reference = std::string{args.text("reference")}});
+    return;
   } else if (name == "cue") {
     const auto cue = std::ranges::find(Cues, args.text("cue"));
     if (cue != Cues.end()) {
@@ -312,9 +317,15 @@ Json Bridge::prompt(const Json& args) const {
   return made;
 }
 
+std::size_t Bridge::texelsOf(const std::string& reference) const {
+  std::uint32_t width = 0;
+  std::uint32_t height = 0;
+  host_->files->image_size(host_->user, reference.data(), lengthOf(reference), &width, &height);
+  return std::size_t{width} * height;
+}
+
 // The picture's name in the runtime is its reference in the packs.
-Json Bridge::image(const Json& args) {
-  const std::string_view reference = args.text("reference");
+Json Bridge::image(const std::string& reference) {
   const std::string source = std::format("host:{}", reference);
   dwe_ui_image image{};
   Json made = Json::object();

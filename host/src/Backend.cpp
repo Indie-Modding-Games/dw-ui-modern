@@ -259,6 +259,7 @@ void Backend::step(std::uint8_t step) {
 
 void Backend::update(double seconds) {
   bridge_.publishSettings();
+  bridge_.loadWaiting();
   for (int round = 0; round < Rounds; ++round) {
     repaint_ = runtime_.update(seconds * 1000.0) || repaint_;
     if (bridge_.serve() == 0) {

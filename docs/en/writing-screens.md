@@ -41,7 +41,8 @@ The script runs without a JIT, so what a step of the cursor renders is most of i
 - A small part repeated many times (`Cut`, `MarketIcon`, `PriceTag`) is a `memo`.
 - A list or an object made on each render goes through `useKept`, which keeps what did not change, so a `memo` sees it
   equal.
-- Large pictures are read before the screen that shows them opens: name them in `EarlyPictures`.
+- Large pictures are read before the screen that shows them opens: name them in `EarlyPictures`. The
+  others share the frames (`PictureQueue`), so a picture may show some frames after its screen.
 
 ## CSS
 

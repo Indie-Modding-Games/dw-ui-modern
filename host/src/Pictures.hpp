@@ -27,14 +27,16 @@ public:
   Pictures& operator=(Pictures&&) = delete;
   ~Pictures();
 
-  void add(std::span<const OrionImageUpload> images);
-  // Makes the textures of what a frame shows.
-  void show(std::span<const OrionDrawItem> items);
+  // Makes the textures of what a frame shows, of the new pictures and of the ones before.
+  void take(std::span<const OrionImageUpload> images, std::span<const OrionDrawItem> items);
   // Null while no frame has shown it.
   [[nodiscard]] const Picture* find(std::uint32_t image) const;
 
 private:
   void drop(std::uint32_t image);
+  // True once the texels are no longer needed.
+  bool settle(std::uint32_t image, const std::uint8_t* texels,
+              std::span<const OrionDrawItem> items);
 
   const dwe_ui_host* host_;
   std::map<std::uint32_t, Picture> made_;

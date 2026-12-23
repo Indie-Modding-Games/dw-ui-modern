@@ -1,7 +1,7 @@
 import { useHostState } from "@adoriona/orion-react";
 import table from "../../assets/cards/table.png";
 import { useStep } from "../../contract/game";
-import { usePicture } from "../../parts/Sprite";
+import { useSourceOr } from "../../parts/Sprite";
 import { Stage, STAGE } from "../../parts/Stage";
 import "../../styles/duel-table.css";
 import "../../styles/duel-sides.css";
@@ -37,13 +37,14 @@ const ACTIONS: Readonly<Record<string, string>> = {
 function Cloth() {
   const { width = STAGE.width, height = STAGE.height } = useHostState("host.look") ?? {};
   const path = useWord("table");
-  const own = usePicture(path === "" ? "" : `${path}?downscale=smooth`);
+  const source = useSourceOr(path === "" ? "" : `${path}?downscale=smooth`, table);
   const scale = Math.max(width / STAGE.width, height / STAGE.height);
   const [across, down] = [STAGE.width * scale, STAGE.height * scale];
+  if (source === null) return null;
   return (
     <img
       className="table-cloth"
-      src={own?.src ?? table}
+      src={source}
       style={{
         left: (width - across) / 2,
         top: (height - down) / 2,

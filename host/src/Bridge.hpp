@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "Contract.hpp"
+#include "PictureQueue.hpp"
 #include "Runtime.hpp"
 #include "Screens.hpp"
 
@@ -21,11 +22,18 @@ namespace dw_ui_modern {
 class Bridge {
 public:
   Bridge(const dwe_ui_host& host, const Contract& contract, Runtime& runtime, Screens& screens);
+  Bridge(const Bridge&) = delete;
+  Bridge& operator=(const Bridge&) = delete;
+  Bridge(Bridge&&) = delete;
+  Bridge& operator=(Bridge&&) = delete;
+  ~Bridge() = default;
 
   void settingsChanged(std::span<const dwe_ui_key> keys);
   // Reads the settings that changed since the last call and publishes them.
   void publishSettings();
   void fireEvent(const dwe_ui_key& event, std::span<const dwe_ui_field> fields);
+  // Loads pictures that the frames before left waiting.
+  void loadWaiting() { pictures_.startFrame(); }
   // Does what the scripts asked for; how many there were.
   std::size_t serve();
 
@@ -47,7 +55,8 @@ private:
   [[nodiscard]] Json text(const Json& args) const;
   [[nodiscard]] Json languages() const;
   [[nodiscard]] Json prompt(const Json& args) const;
-  [[nodiscard]] Json image(const Json& args);
+  [[nodiscard]] std::size_t texelsOf(const std::string& reference) const;
+  [[nodiscard]] Json image(const std::string& reference);
 
   const dwe_ui_host* host_;
   const Contract* contract_;
@@ -59,6 +68,7 @@ private:
   // The values of the settings with a place, by entry and place.
   std::map<std::uint16_t, std::map<std::string, Json>> placed_;
   std::vector<dwe_ui_field> rows_;
+  PictureQueue pictures_;
 };
 
 } // namespace dw_ui_modern

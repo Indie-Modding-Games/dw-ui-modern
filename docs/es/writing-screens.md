@@ -43,7 +43,9 @@ mantienen pequeño:
 - Una parte pequeña que se repite mucho (`Cut`, `MarketIcon`, `PriceTag`) es un `memo`.
 - Una lista o un objeto que se crea en cada dibujado pasa por `useKept`, que conserva lo que no ha cambiado para que el
   `memo` lo vea igual.
-- Los dibujos grandes se leen antes de que se abra la pantalla que los enseña: se nombran en `EarlyPictures`.
+- Los dibujos grandes se leen antes de que se abra la pantalla que los enseña: se nombran en `EarlyPictures`. Los
+  demás se reparten entre los fotogramas (`PictureQueue`), así que un dibujo puede salir unos fotogramas después que su
+  pantalla.
 
 ## CSS
 
