@@ -1,7 +1,7 @@
-import { usePrompt } from "../../contract/game";
+import { usePrompt, useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
-import type { Option } from "./options";
+import { DEVICE_ROW, type Option } from "./options";
 import { useOptionValue } from "./use-option-value";
 
 type Tag = "" | "improvement" | "original" | "locked";
@@ -10,6 +10,13 @@ function tagOf(option: Option, locked: boolean, value: string): Tag {
   if (!option.tagged) return "";
   if (locked) return "locked";
   return option.original !== null && value === option.original ? "original" : "improvement";
+}
+
+/** Why the game itself chose how it draws, when it did. */
+function useDeviceReason(option: Option): string {
+  const reason = useSetting("graphics.auto_reason") ?? "";
+  const chosen = useSetting("auto_quality") === true && reason !== "";
+  return useText(chosen && option.name === DEVICE_ROW ? `pause_menu.graphics_auto.${reason}` : "");
 }
 
 interface OptionInfoProps {
@@ -26,14 +33,17 @@ export function OptionInfo({ option, locked, hosted, beside }: OptionInfoProps) 
   const tag = tagOf(option, locked, useOptionValue(option));
   const variant = useText(useQuery("options.variant") ?? "");
   const key = usePrompt(option.helpPrompt);
+  const gpu = useSetting("graphics.gpu") ?? "";
+  const why = useDeviceReason(option);
   const reason = hosted ? "host" : "locked";
   const tagKey = tag === "locked" ? reason : tag;
   const tagText = useText(tagKey === "" ? "" : `pause_menu.tag.${tagKey}`, { variant });
   const help = useText(tag === "locked" ? `pause_menu.help.${reason}` : option.help, {
     variant,
     key,
+    gpu,
   });
-  return <Info tag={tag} tagText={tagText} help={help} beside={beside} />;
+  return <Info tag={tag} tagText={tagText} help={`${help} ${why}`.trim()} beside={beside} />;
 }
 
 export function ActionInfo({ text, beside }: { text: string; beside: boolean }) {

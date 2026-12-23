@@ -46,8 +46,8 @@
   justify-content: center;
 }
 .duel-hub-button {
-  min-width: 172px;
-  height: 44px;
+  min-width: 202px;
+  height: 46px;
   margin: 0 6px;
   padding: 0 14px;
   border: 1px solid #3a4a5e;
@@ -75,4 +75,13 @@
   left: 28px;
   right: 28px;
   bottom: 14px;
+}
+.duel-hub-keys .prompts {
+  margin-top: 0;
+  font-size: 18px;
+  line-height: 28px;
+}
+.duel-hub-keys .key {
+  font-size: 18px;
+  line-height: 22px;
 }

@@ -158,7 +158,8 @@
 .option.range .option-value {
   min-width: 28px;
 }
-.option.toggle .control {
+.option.toggle .control,
+.option.info .control {
   width: 184px;
   justify-content: center;
 }
@@ -244,7 +245,7 @@
   margin: 0 0 10px 0;
 }
 .options-panel.wide {
-  width: 1080px;
+  width: 1122px;
 }
 .wide .option-room {
   height: 455px;
@@ -256,12 +257,18 @@
   margin-bottom: 0;
 }
 .pictured .option-info {
-  min-height: 56px;
+  min-height: 60px;
 }
 .wide .option-list {
   flex: none;
   width: 548px;
   max-height: 100%;
+}
+.wide .option-list.scrolls {
+  width: 536px;
+}
+.narrow .option.toggle .control {
+  width: 140px;
 }
 .style-picture {
   position: relative;
@@ -303,6 +310,8 @@
   color: #f2a93b;
 }
 .styled .entry-text {
+  height: 34px;
+  line-height: 34px;
   margin-left: 8px;
   padding-left: 14px;
   border-left: 2px solid #2f3c4d;

@@ -1,6 +1,6 @@
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
-import { AcceptPrompts } from "../../parts/Prompt";
+import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
 import "../../styles/duel-hub.css";
 
@@ -68,7 +68,10 @@ export function DuelHub() {
           ))}
         </div>
         <div className="duel-hub-keys">
-          <AcceptPrompts />
+          <Prompts>
+            <Prompt action="confirm" text="card_duel.prompt.choose" />
+            <Prompt action="cancel" text="main_menu.quit" />
+          </Prompts>
         </div>
       </div>
     </div>

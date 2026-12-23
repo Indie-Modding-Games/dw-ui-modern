@@ -25,6 +25,7 @@ export function OptionRow({ option, locked, focused, focus }: OptionRowProps) {
   const text = useValueText(option, value);
   const { kind, min, max } = option;
   const number = Number(value);
+  const turns = kind === "list" || kind === "range";
   const on = kind === "toggle" && value === "true";
 
   const turn = (by: number, clamp: boolean) =>
@@ -48,14 +49,14 @@ export function OptionRow({ option, locked, focused, focus }: OptionRowProps) {
     >
       <span className="entry-text">{useText(option.label)}</span>
       <div className="control">
-        {kind !== "toggle" && (
+        {turns && (
           <ValueArrow to="left" onPress={press(-1)} ended={kind === "range" && number <= min} />
         )}
         {kind === "range" && <Bar look="range-bar" fill={percentOf(number, min, max)} />}
         <div className={`option-value ${on ? "on" : ""}`}>
           <span>{text}</span>
         </div>
-        {kind !== "toggle" && (
+        {turns && (
           <ValueArrow to="right" onPress={press(1)} ended={kind === "range" && number >= max} />
         )}
       </div>

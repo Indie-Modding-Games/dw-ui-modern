@@ -25,5 +25,12 @@ enlaces), apunta `DWE_UI_PACKS` a esa carpeta y arranca el juego. La interfaz se
 
 - `dw_ui_modern_tests` corre el host con bundles pequeños y con las pantallas de verdad, sobre un renderizador que no
   dibuja nada. Un test repite una sesión grabada en el backend de grabación del motor y compara lo que vuelve.
-- `tools/build-app.sh` falla con un error de tipos, y el plugin de Vite de Orion con el CSS que no admite.
+- `tools/build-app.sh` falla con un error de tipos y con un hook que se llama solo a veces, y el plugin de Vite de Orion
+  con el CSS que no admite.
 - `dw_ui_modern_schema <archivo>` vuelve a escribir `app/host.schema.json` cuando cambia el contrato del motor.
+
+## Imágenes
+
+`tools/art/make_icons.py <carpeta de dw-ui-classic>` copia los iconos dibujados de la interfaz clásica y dibuja los
+nuestros en `app/src/assets`. `tools/measure_letters.py <fuente normal> <fuente negrita>` escribe
+`app/src/parts/letter-widths.ts`. Los dos se corren a mano cuando cambia lo que leen.

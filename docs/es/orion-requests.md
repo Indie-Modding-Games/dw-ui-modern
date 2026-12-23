@@ -1,6 +1,7 @@
 # Lo que le pediríamos a Orion
 
-Lo que este host echa en falta en Orion `3effdb2` (`73939e8` con el arreglo del `line-height` en px heredado), primero lo que más bloquea, y qué hace mientras tanto. Todo lo que se
+Lo que este host echa en falta en Orion `a8dd9fc` (`73939e8` con el arreglo del `line-height` en px
+heredado, y tamaños de letra y capas en el estilo en línea), primero lo que más bloquea, y qué hace mientras tanto. Todo lo que se
 pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla espera por nada de esto.
 
 1. **Un radio por esquina.** Las pestañas son redondas solo por arriba. *Mientras tanto:* son rectas.
@@ -15,7 +16,8 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
 6. **Fuentes que pasen `noUncheckedIndexedAccess`.** Los paquetes son fuentes de TypeScript, así que pasan por nuestra
    revisión. *Mientras tanto:* está apagada.
 7. **Un texto que se achique hasta caber.** Los nombres tienen un sitio fijo y crecen con el idioma. *Mientras tanto:* el
-   texto termina en puntos suspensivos.
+   texto termina en puntos suspensivos; el mapa y la tienda de cartas lo estrechan con `transform`, según una tabla con
+   el ancho de las letras.
 8. **`color` y márgenes en un estilo en línea**, como los tamaños y los lugares. *Mientras tanto:* una clase por color y
    una caja alrededor para el lugar.
 9. **`:nth-child`.** *Mientras tanto:* la fila dice en su clase cuál es.
@@ -23,11 +25,12 @@ pide es genérico: nada necesita saber de un motor de juego. Ninguna pantalla es
     corre solo con el núcleo.
 11. **Un borde o una sombra para el texto.** Hay números y letreros sobre el campo. *Mientras tanto:* el mismo texto se
     dibuja hasta ocho veces debajo de sí mismo.
-12. **Degradados.** *Mientras tanto:* una barra se hace con tiras finas, cada una con su opacidad.
+12. **Degradados.** *Mientras tanto:* una caja que se desvanece de arriba abajo es una tira de una imagen, estirada.
 13. **La caja de un elemento**, leída después de colocarlo. Lo que flota sobre un combate esquiva los paneles. *Mientras
     tanto:* los tamaños de esos paneles son constantes, y los nombres de los jugadores cercanos se apilan con un ancho
     estimado.
-14. **Un tinte para una imagen.** *Mientras tanto:* las flechas pequeñas son una imagen por color y una medalla conserva
-    el suyo en cada nivel.
+14. **Que una caja sin ancho no se dibuje.** Una barra al 0 % muestra una línea de un píxel en el juego, aunque no en el
+    navegador. *Mientras tanto:* una barra vacía no tiene relleno.
 15. **`image-rendering: pixelated`.** Las imágenes pequeñas del juego se dibujan al triple de su tamaño. *Mientras tanto:*
-    se ven algo suaves.
+    se ven algo suaves. Lleva una propiedad en la herramienta de compilación, el
+    motor y el modo DOM de la vista previa, una marca por imagen dibujada, un segundo filtro y un campo en la interfaz C.

@@ -5,7 +5,9 @@ import type { TextValues } from "../../contract/text";
 
 /** The row that puts several options on one side at once; the game keeps no setting for it. */
 export const STYLE_ROW = "style";
-export type OptionName = (SettingName & SendName) | typeof STYLE_ROW;
+/** How the game draws, which the player only reads. */
+export const DEVICE_ROW = "graphics.mode";
+export type OptionName = (SettingName & SendName) | typeof STYLE_ROW | typeof DEVICE_ROW;
 export type Value = boolean | number | string;
 
 export interface ValueText {
@@ -113,8 +115,21 @@ const percent = (value: string): ValueText => ({
 });
 
 /** The machine's own choices, which the game's list of options leaves out. */
-export function displayOptions(languages: readonly string[], addons: readonly string[]): Option[] {
+export function displayOptions(
+  languages: readonly string[],
+  addons: readonly string[],
+  device: string,
+): Option[] {
   const options: Option[] = [
+    {
+      ...shown,
+      name: DEVICE_ROW,
+      kind: "info",
+      label: "pause_menu.graphics_device",
+      help: "pause_menu.help.graphics_device",
+      tab: "graphics",
+      textOf: (value) => ({ key: `pause_menu.graphics_device.${value || "card"}` }),
+    },
     {
       ...shown,
       name: "fullscreen",
@@ -167,7 +182,8 @@ export function displayOptions(languages: readonly string[], addons: readonly st
       textOf: () => ({ key: "language.name" }),
     },
   ];
-  return options.filter((option) => option.name !== "ui_addon" || addons.length > 1);
+  const absent = [device === "" && DEVICE_ROW, addons.length < 2 && "ui_addon"];
+  return options.filter((option) => !absent.includes(option.name));
 }
 
 const DEFAULT_ADDON = "default";

@@ -33,7 +33,10 @@ nothing yet and says so once in the log.
 | `new_game_mode` | A new game: its mode | done |
 | `new_game_rules` | A new game: its rules | done |
 | `new_game_randomizer` | A new game: what is shuffled | done |
-| `world_map` | The map of the world | waits for the new map in the contract |
+| `world_map` | The map of the world | done |
+| `card_market` | The shop of card packs | done |
+| `card_duel_hub` | The first screen of the card mode | done |
+| `card_duel` | The table of the card game | done |
 | `collections` | The chart, medals and cards | done |
 | `care_achievements` | The carer's achievements | done |
 | `item_keeper` | The bank of items | done |

@@ -19,6 +19,7 @@ Read next:
 - [The screens, done and to do](docs/en/screens.md) ([español](docs/es/screens.md))
 - [Seeing the screens without the game](docs/en/preview.md) ([español](docs/es/preview.md))
 - [How the host works](docs/en/host.md) ([español](docs/es/host.md))
+- [What we would ask of the engine](docs/en/engine-requests.md) ([español](docs/es/engine-requests.md))
 - [What we would ask of Orion](docs/en/orion-requests.md) ([español](docs/es/orion-requests.md))
 
 ## License

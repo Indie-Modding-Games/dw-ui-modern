@@ -25,5 +25,12 @@ Put a copy of `packs/ui_modern` next to the engine's `ui_classic` in one folder 
 
 - `dw_ui_modern_tests` runs the host with small bundles and the real screens, on a renderer that draws nothing. One test
   replays a session recorded on the engine's recording backend and compares what comes back.
-- `tools/build-app.sh` fails on a type error, and Orion's Vite plugin on CSS it does not support.
+- `tools/build-app.sh` fails on a type error and on a hook called only sometimes, and Orion's Vite plugin on CSS it does
+  not support.
 - `dw_ui_modern_schema <file>` writes `app/host.schema.json` again after the engine's contract changes.
+
+## Pictures
+
+`tools/art/make_icons.py <dw-ui-classic folder>` copies the drawn icons of the classic UI and draws the ones that are ours
+into `app/src/assets`. `tools/measure_letters.py <regular font> <bold font>` writes `app/src/parts/letter-widths.ts`. Both
+are run by hand when their source changes.

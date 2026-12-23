@@ -25,10 +25,13 @@ const ROOM: readonly (readonly [number, number])[] = [
   [660, 9],
 ];
 const MOST_ROWS = 11;
+/** The rows whose value takes a wide column, which the switches of the tab share. */
+const WIDE_VALUES: readonly string[] = ["list", "info"];
 
 function useOptions(): Option[] {
   const list = useQuery("options.list");
   const addons = useSetting("ui_addons") ?? "";
+  const device = useSetting("graphics.gpu") ?? "";
   const [languages, setLanguages] = useState<string[]>([]);
   useEffect(() => {
     void command("host.languages", {}).then(setLanguages);
@@ -36,9 +39,12 @@ function useOptions(): Option[] {
   return useMemo(
     () =>
       list
-        ? [...displayOptions(languages, addons.split(" ").filter(Boolean)), ...list.map(optionOf)]
+        ? [
+            ...displayOptions(languages, addons.split(" ").filter(Boolean), device),
+            ...list.map(optionOf),
+          ]
         : [],
-    [list, addons, languages],
+    [list, addons, device, languages],
   );
 }
 
@@ -103,6 +109,12 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
       : WIDE_ROWS
     : (ROOM.find(([most]) => height <= most)?.[1] ?? MOST_ROWS);
   const top = useTopRow(option ? rowsShown.indexOf(option) : -1, room, rowsShown.length);
+  const listLook = [
+    rowsShown.length > room && "scrolls",
+    !rowsShown.some(({ kind }) => WIDE_VALUES.includes(kind)) && "narrow",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const info = option ? (
     <OptionInfo
       option={option}
@@ -132,7 +144,7 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
       )}
       <div className={asking ? "gone" : ""}>
         <div className="option-room">
-          <div className={`option-list rows-${room}`}>
+          <div className={`option-list rows-${room} ${listLook}`}>
             {rowsShown.map((row) => (
               <OptionRow
                 key={row.name}

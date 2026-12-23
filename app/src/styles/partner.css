@@ -350,6 +350,12 @@
 .slot.empty {
   color: #5d6a7c;
 }
+.slot:focus .slot-count {
+  color: #ffffff;
+}
+.slot.dimmed .slot-count {
+  color: #5d6a7c;
+}
 .slot.favourite,
 .slot.favourite .slot-count {
   color: #ffd34a;
@@ -389,8 +395,10 @@
 }
 .slot-name {
   flex: 1;
+  font-size: 22px;
 }
 .slot-count {
+  font-size: 18px;
   font-weight: bold;
   color: #9aa8ba;
 }

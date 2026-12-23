@@ -33,7 +33,10 @@ Van 66 de 68.
 | `new_game_mode` | Partida nueva: el modo | hecha |
 | `new_game_rules` | Partida nueva: las reglas | hecha |
 | `new_game_randomizer` | Partida nueva: lo que se baraja | hecha |
-| `world_map` | El mapa del mundo | espera el mapa nuevo en el contrato |
+| `world_map` | El mapa del mundo | hecha |
+| `card_market` | La tienda de sobres de cartas | hecha |
+| `card_duel_hub` | La primera pantalla del modo de cartas | hecha |
+| `card_duel` | La mesa del juego de cartas | hecha |
 | `collections` | La tabla, las medallas y las cartas | hecha |
 | `care_achievements` | Los logros del cuidador | hecha |
 | `item_keeper` | El banco de objetos | hecha |

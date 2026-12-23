@@ -1,7 +1,7 @@
-import { useEffect } from "react";
 import { useText } from "../../contract/text";
 import { useCardName } from "../../parts/cards/card-texts";
 import { OutlinedText } from "../../parts/OutlinedText";
+import { useSeenFor } from "../../parts/use-seen-for";
 import {
   press,
   pressing,
@@ -32,7 +32,6 @@ const STAYS: Readonly<Record<string, number>> = {
   knockout: 1.8,
   revived: 1.8,
 };
-const SECOND = 1000;
 /** What the game tells across the table and not beside a side. */
 const BANDS = ["stage", "rival_turn"];
 
@@ -46,12 +45,7 @@ export function useNotes(): void {
   const menu = useNumber("menu") >= 0;
   const asked = useWord("ask") !== "";
   const covered = looking || menu || asked;
-  const stays = STAYS[kind];
-  useEffect(() => {
-    if (stays === undefined || covered) return undefined;
-    const timer = setTimeout(() => press("next"), stays * SECOND);
-    return () => clearTimeout(timer);
-  }, [kind, left, covered, stays]);
+  useSeenFor(`${kind} ${left}`, covered ? null : (STAYS[kind] ?? null), () => press("next"));
 }
 
 /** The three stages of a turn. */

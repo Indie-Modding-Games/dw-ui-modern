@@ -1,5 +1,5 @@
 #include <LogRing.hpp>
-
+#include <algorithm>
 #include <string>
 #include <variant>
 
@@ -57,6 +57,18 @@ TEST_CASE("the steps of the player reach the UI while a window is open") {
   CHECK(saidBy(made->takeCommands()) == std::vector<std::string>{"down", "cancel"});
   CHECK(made->isVisible("pause_menu"));
   CHECK(made->takeCues() == std::vector<ui::UiCue>{ui::UiCue::Cancel});
+}
+
+TEST_CASE("the keys of the card duel and of the map reach the UI by their names") {
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  Played played{*made};
+  made->show("pause_menu", true);
+  played.frame();
+  static_cast<void>(made->takeCommands());
+
+  played.press(platform::GamepadButton::West);
+  CHECK(std::ranges::contains(saidBy(made->takeCommands()), "card_look"));
 }
 
 TEST_CASE("a screen the UI does not have shows nothing, says so once and closes with cancel") {
