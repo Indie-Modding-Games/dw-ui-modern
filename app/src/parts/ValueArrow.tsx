@@ -3,7 +3,7 @@ import "../styles/value-arrow.css";
 
 type Way = "left" | "right";
 
-function ArrowLines({ to }: { to: Way }) {
+export function ArrowLines({ to }: { to: Way }) {
   return (
     <div className={`arrow-lines ${to}`}>
       <div className="arrow-line shaft" />

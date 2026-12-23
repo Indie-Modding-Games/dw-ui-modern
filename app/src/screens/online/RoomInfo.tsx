@@ -1,0 +1,59 @@
+import { useSetting } from "../../contract/game";
+import { useText } from "../../contract/text";
+import { ModeIcon } from "./OnlineIcon";
+import type { Room } from "./room-screen";
+
+function InfoRow({ name, value, look = "" }: { name: string; value: string; look?: string }) {
+  return (
+    <div className="info-row">
+      <span className="info-label">{useText(`online.info.${name}`)}</span>
+      <span className={`info-value ${look}`}>{value}</span>
+    </div>
+  );
+}
+
+/** The difficulty is the host's; a guest with another one sees that theirs is not used. */
+function DifficultyRow({ room, textKey }: { room: Room; textKey: string }) {
+  const own = useSetting("coop_difficulty");
+  const host = useText(textKey);
+  const ownText = useText(own ? `pause_menu.coop_difficulty.${own}` : "");
+  const both = useText("online.info.difficulty_own", { host, own: ownText });
+  const differs = !room.host && own && own !== room.coop_difficulty;
+  return <InfoRow name="difficulty" value={differs ? both : host} look={differs ? "long" : ""} />;
+}
+
+function RoamRow({ textKey }: { textKey: string }) {
+  return <InfoRow name="roam" value={useText(textKey)} />;
+}
+
+/** The card of the room. */
+export function RoomInfo({ room, code }: { room: Room; code: string }) {
+  const host = room.members.find((member) => member.host)?.name ?? "";
+  const mode = useText(room.mode_key);
+  const phase = useText(room.phase_key);
+  const { length: players } = room.members;
+  const count = useText("online.players", { players, capacity: room.capacity });
+  const access = useText("online.visibility.joining", {
+    visibility: useText(room.listed ? "online.visibility.public" : "online.visibility.private"),
+    joining: useText(room.open_to_join ? "online.join_open" : "online.join_closed"),
+  });
+  const campaign = room.mode === "campaign";
+  return (
+    <div className="online-box info-box">
+      <div className="mode-scene">
+        <ModeIcon mode={room.mode} size={60} />
+      </div>
+      <InfoRow name="room" value={room.name} />
+      <InfoRow name="code" value={code} />
+      <InfoRow name="host" value={host} />
+      <InfoRow name="mode" value={mode} look="accent" />
+      <InfoRow name="state" value={phase} />
+      <InfoRow name="players" value={count} />
+      <InfoRow name="visibility" value={access} />
+      {campaign && room.coop_difficulty_key !== null && (
+        <DifficultyRow room={room} textKey={room.coop_difficulty_key} />
+      )}
+      {campaign && room.coop_roam_key !== null && <RoamRow textKey={room.coop_roam_key} />}
+    </div>
+  );
+}

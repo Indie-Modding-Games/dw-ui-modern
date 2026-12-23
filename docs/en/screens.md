@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-53 of 68 are done.
+58 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -58,11 +58,11 @@ nothing yet and says so once in the log.
 | `curling_hud` | The score of the ice game | done |
 | `tamer_look` | How the player looks | done |
 | `versus` | Two players: teams and results | done |
-| `online_hub` | The way in to online play | next |
-| `online_rooms` | The rooms | next |
-| `online_room` | A room | next |
-| `online_profile` | The player's online card | next |
-| `online_status` | The state of the connection | next |
+| `online_hub` | The way in to online play | done |
+| `online_rooms` | The rooms | done |
+| `online_room` | A room | done |
+| `online_profile` | The player's online card | done |
+| `online_status` | The state of the connection | done |
 | `coop_hud` | The other players over the field | next |
 | `coop_battle` | A fight with other players | next |
 | `coop_trade` | A trade between players | next |

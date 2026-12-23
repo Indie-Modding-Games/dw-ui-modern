@@ -1,0 +1,64 @@
+.room-status {
+  width: 680px;
+  height: 360px;
+  padding: 20px 28px;
+}
+.dots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  height: 16px;
+  margin-bottom: 14px;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background-color: #263243;
+  transition: background-color 120ms ease-out;
+}
+.dot.lit {
+  background-color: #f2a93b;
+}
+.status-text {
+  margin: 0;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 22px;
+  line-height: 30px;
+}
+.status-text.why {
+  text-align: left;
+  color: #e9a08f;
+}
+.status-detail {
+  margin: 8px 0 0 0;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 24px;
+  color: #9aa8ba;
+}
+.status-detail.why {
+  text-align: left;
+}
+.status-buttons {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 67px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.status-buttons .online-button {
+  width: 222px;
+  height: 46px;
+  font-weight: normal;
+  line-height: 44px;
+}
+.online-panel.room-status .prompts {
+  left: 28px;
+  right: 28px;
+}

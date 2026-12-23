@@ -44,6 +44,11 @@ import { MoneyBox } from "./screens/notices/MoneyBox";
 import { PauseBox } from "./screens/notices/PauseBox";
 import { SaveIndicator } from "./screens/notices/SaveIndicator";
 import { UiNotice } from "./screens/notices/UiNotice";
+import { OnlineHub } from "./screens/online/OnlineHub";
+import { OnlineProfile } from "./screens/online/OnlineProfile";
+import { OnlineRoom } from "./screens/online/OnlineRoom";
+import { OnlineRooms } from "./screens/online/OnlineRooms";
+import { OnlineStatus } from "./screens/online/OnlineStatus";
 import { PartnerMenu } from "./screens/partner/PartnerMenu";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
@@ -96,6 +101,11 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["pause_box", PauseBox],
   ["naming_box", NamingBox],
   ["main_menu", TitleMenu],
+  ["online_hub", OnlineHub],
+  ["online_profile", OnlineProfile],
+  ["online_rooms", OnlineRooms],
+  ["online_status", OnlineStatus],
+  ["online_room", OnlineRoom],
   ["save_slots", SaveSlots],
   ["new_game_mode", ModeList],
   ["new_game_rules", RuleList],

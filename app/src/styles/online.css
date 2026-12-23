@@ -1,0 +1,232 @@
+.scrim.online {
+  background-color: #06090de8;
+  color: #e9eef5;
+}
+
+.online-panel {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  background-color: #121922f2;
+}
+.online-title {
+  flex-shrink: 0;
+  margin-bottom: 14px;
+  padding: 0 4px 10px 4px;
+  border-bottom: 1px solid #243042;
+  font-weight: bold;
+  font-size: 30px;
+  line-height: 40px;
+}
+.online-panel .prompts {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 14px;
+}
+.online .prompt {
+  font-size: 18px;
+  line-height: 28px;
+  color: #9aa8ba;
+}
+.online .prompt .key {
+  min-width: 18px;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.online-icon {
+  flex-shrink: 0;
+}
+.online-record {
+  font-weight: bold;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 22px;
+  line-height: 36px;
+  color: #f2a93b;
+}
+
+.choice {
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  transition:
+    background-color 100ms ease-out,
+    border-color 100ms ease-out;
+}
+.choice:hover {
+  background-color: #ffffff0d;
+}
+.choice.at {
+  border-left-color: #f2a93b;
+  background-color: #f2a93b29;
+  color: #ffffff;
+}
+
+.online-button {
+  height: 42px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 22px;
+  line-height: 40px;
+  color: #c9d3de;
+}
+.online-button:hover {
+  background-color: #ffffff0d;
+}
+.online-button.off {
+  color: #5d6a7c;
+}
+.online-button.at {
+  border-color: #f2a93b;
+  background-color: #f2a93b;
+  color: #1a1f27;
+}
+
+.online-toast {
+  position: absolute;
+  border-left: 3px solid #f2a93b;
+  border-radius: 8px;
+  background-color: #1a2330;
+}
+
+.hub {
+  width: 680px;
+  height: 540px;
+}
+.hub-player {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 84px;
+  margin-bottom: 14px;
+  padding: 0 18px 0 14px;
+  border-radius: 8px;
+  background-color: #1a2330;
+}
+.hub-player-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 18px;
+  padding-bottom: 4px;
+}
+.playing-as {
+  margin-bottom: 2px;
+  font-size: 18px;
+  line-height: 24px;
+  color: #9aa8ba;
+}
+.online-name {
+  max-width: 340px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 22px;
+  line-height: 34px;
+}
+.hub-player .online-record {
+  margin-top: 22px;
+}
+.entry.way {
+  height: 70px;
+  margin-bottom: 4px;
+  padding: 0 0 0 12px;
+}
+.way-text {
+  display: flex;
+  flex-direction: column;
+  margin-left: 14px;
+}
+.way-name {
+  font-weight: bold;
+  font-size: 22px;
+  line-height: 32px;
+}
+.way-hint {
+  font-size: 18px;
+  line-height: 24px;
+  color: #9aa8ba;
+}
+.way:focus .way-hint {
+  color: #d5dce5;
+}
+.entry.hub-back {
+  height: 48px;
+  margin-top: 2px;
+  padding-left: 70px;
+  font-size: 22px;
+}
+
+.online-stage {
+  position: relative;
+  flex-shrink: 0;
+  width: 1232px;
+  height: 680px;
+}
+.stage-title {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  font-weight: bold;
+  white-space: nowrap;
+  font-size: 30px;
+  line-height: 64px;
+}
+.sample-badge {
+  position: absolute;
+  left: 330px;
+  top: 18px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 28px;
+  color: #f2a93b;
+  background-color: #f2a93b29;
+}
+.online-box {
+  position: absolute;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  background-color: #121922f2;
+}
+.stage-prompts {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  white-space: nowrap;
+}
+.stage-prompts .prompt {
+  margin-right: 18px;
+}
+.stage-notice {
+  border-left-color: #3a4a5e;
+}
+.stage-notice.warning {
+  border-left-color: #f2a93b;
+}
+.notice-ring {
+  position: absolute;
+  left: 14px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #9aa8ba;
+  border-radius: 13px;
+}
+.stage-notice.warning .notice-ring {
+  border-color: #f2a93b;
+}

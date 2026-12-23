@@ -10,6 +10,8 @@ const LINES = 720;
 const texts = await load<Record<string, string>>("texts.json", {});
 const KEYS: Readonly<Record<string, string>> = {
   confirm: "Space",
+  "key:enter": "Enter",
+  "key:backspace": "Backspace",
   cancel: "Ctrl",
   menu: "Tab",
   settings: "Esc",

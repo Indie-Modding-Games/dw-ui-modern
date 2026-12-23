@@ -1,0 +1,357 @@
+.list-box {
+  left: 0;
+  top: 84px;
+  width: 800px;
+  height: 488px;
+  padding: 12px 52px 12px 16px;
+}
+.list-head {
+  position: relative;
+  height: 41px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #243042;
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 40px;
+  color: #9aa8ba;
+}
+.room-column {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.col-room {
+  left: 60px;
+  width: 292px;
+}
+.col-mode {
+  left: 366px;
+  width: 132px;
+}
+.col-players {
+  left: 508px;
+  width: 112px;
+  text-align: center;
+}
+.col-ping {
+  left: 640px;
+  width: 70px;
+  text-align: center;
+}
+
+.room-entry {
+  position: relative;
+  height: 72px;
+  margin-bottom: 6px;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 72px;
+  background-color: #1a2330;
+  transition:
+    background-color 100ms ease-out,
+    border-color 100ms ease-out;
+}
+.room-entry:hover {
+  background-color: #1f2a39;
+}
+.room-entry.full {
+  color: #5d6a7c;
+}
+.room-entry.at {
+  border-left-color: #f2a93b;
+  background-color: #f2a93b29;
+  color: #ffffff;
+}
+.room-entry .online-icon {
+  position: absolute;
+  left: 12px;
+  top: 16px;
+}
+.room-entry.full .online-icon {
+  opacity: 0.45;
+}
+.room-entry.at .online-icon {
+  opacity: 1;
+}
+.room-entry .col-mode {
+  color: #9aa8ba;
+}
+.room-entry.full .col-mode {
+  color: #5d6a7c;
+}
+.room-entry.at .col-mode {
+  color: #f2a93b;
+}
+.room-entry.full .col-players {
+  color: #ef7a6a;
+}
+
+.room-ping {
+  position: absolute;
+  left: 640px;
+  top: 0;
+  width: 70px;
+  height: 72px;
+}
+.ping-bar {
+  position: absolute;
+  bottom: 23px;
+  width: 7px;
+  border-radius: 2px;
+  background-color: #2f3c4d;
+}
+.ping-bar.step-1 {
+  left: 14px;
+  height: 8px;
+}
+.ping-bar.step-2 {
+  left: 24px;
+  height: 13px;
+}
+.ping-bar.step-3 {
+  left: 34px;
+  height: 18px;
+}
+.ping-bar.step-4 {
+  left: 44px;
+  height: 24px;
+}
+.ping-bar.on {
+  background-color: #7ad37a;
+}
+.level-2 .ping-bar.on {
+  background-color: #f2a93b;
+}
+.level-1 .ping-bar.on {
+  background-color: #ef7a6a;
+}
+
+.list-message {
+  position: absolute;
+  left: 16px;
+  top: 120px;
+  width: 712px;
+  text-align: center;
+}
+.list-message-text {
+  margin: 0 0 16px 0;
+  font-size: 22px;
+  line-height: 30px;
+}
+.list-message-hint {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  color: #9aa8ba;
+}
+
+.list-scroll {
+  position: absolute;
+  right: 10px;
+  top: 64px;
+  width: 30px;
+  height: 402px;
+}
+.scroll-arrow {
+  height: 30px;
+  border-radius: 6px;
+  background-color: #1a2330;
+}
+.scroll-arrow:hover {
+  background-color: #263243;
+}
+.scroll-arrow.up {
+  transform: rotate(90deg);
+}
+.scroll-arrow.down {
+  transform: rotate(-90deg);
+}
+.scroll-arrow.ended {
+  background-color: #141c26;
+}
+.scroll-arrow.ended .arrow-line {
+  background-color: #3b4552;
+}
+.scroll-arrow .arrow-lines {
+  transform: scale(-1, 1);
+}
+.scroll-track {
+  position: relative;
+  width: 4px;
+  height: 326px;
+  margin: 8px 13px;
+  border-radius: 2px;
+  background-color: #1a2330;
+}
+.scroll-thumb {
+  position: absolute;
+  left: 0;
+  width: 4px;
+  border-radius: 2px;
+  background-color: #3a4a5e;
+}
+
+.search-box,
+.code-box,
+.own-box {
+  left: 824px;
+  width: 408px;
+  padding: 12px 20px;
+}
+.search-box {
+  top: 84px;
+  height: 128px;
+}
+.code-box {
+  top: 228px;
+  height: 216px;
+}
+.own-box {
+  top: 460px;
+  height: 112px;
+  padding-top: 13px;
+}
+.own-box .online-button {
+  margin-bottom: 8px;
+}
+.side-title {
+  margin: 0 0 8px 0;
+  font-weight: bold;
+  white-space: nowrap;
+  font-size: 18px;
+  line-height: 26px;
+  color: #9aa8ba;
+}
+.online-field {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 22px;
+  line-height: 50px;
+  background-color: #0c1118;
+  transition:
+    background-color 100ms ease-out,
+    border-color 100ms ease-out;
+}
+.online-field:hover {
+  border-color: #5d6a7c;
+}
+.online-field.at {
+  border-color: #f2a93b;
+  background-color: #f2a93b14;
+}
+.online-field.editing {
+  border-color: #f2a93b;
+  background-color: #0c1118;
+}
+.lens {
+  width: 22px;
+  height: 22px;
+  margin-right: 12px;
+  border: 2px solid #9aa8ba;
+  border-radius: 11px;
+}
+.online-field.at .lens {
+  border-color: #f2a93b;
+}
+.placeholder {
+  color: #5d6a7c;
+}
+.online-field.code {
+  justify-content: center;
+}
+.code-cell {
+  width: 40px;
+  height: 43px;
+  margin: 0 7px;
+  border-bottom: 3px solid #3a4a5e;
+  font-weight: bold;
+  text-align: center;
+  font-size: 30px;
+  line-height: 40px;
+}
+.code-cell.current {
+  border-bottom-color: #f2a93b;
+  color: #f2a93b;
+}
+.side-hint {
+  height: 24px;
+  margin: 6px 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 24px;
+  color: #9aa8ba;
+}
+.online-button.enter {
+  width: 200px;
+  margin: 8px auto 0 auto;
+}
+
+.stage-prompts.of-rooms {
+  top: 588px;
+  width: 800px;
+  padding: 4px 8px 0 8px;
+}
+.stage-notice.of-rooms {
+  left: 824px;
+  top: 588px;
+  width: 408px;
+  min-height: 52px;
+  padding: 8px 14px 8px 50px;
+  font-size: 18px;
+  line-height: 24px;
+}
+.stage-notice.of-rooms .notice-ring {
+  top: 13px;
+}
+
+.room-dialog {
+  position: absolute;
+  left: 316px;
+  top: 170px;
+  width: 600px;
+  padding: 20px 24px;
+  border: 1px solid #3a4a5e;
+  border-radius: 12px;
+  background-color: #121922;
+}
+.room-dialog-title {
+  margin: 0 0 12px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #243042;
+  font-weight: bold;
+  font-size: 22px;
+  line-height: 30px;
+}
+.room-dialog-text {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  line-height: 24px;
+  color: #9aa8ba;
+}
+.dialog-option {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0;
+  padding: 8px 12px 8px 9px;
+  color: #c9d3de;
+}
+.option-name {
+  font-weight: bold;
+  font-size: 22px;
+  line-height: 30px;
+}
+.option-hint {
+  font-size: 18px;
+  line-height: 24px;
+  color: #9aa8ba;
+}

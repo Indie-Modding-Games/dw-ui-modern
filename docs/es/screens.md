@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 53 de 68.
+Van 58 de 68.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -58,11 +58,11 @@ Van 53 de 68.
 | `curling_hud` | El marcador del juego de hielo | hecha |
 | `tamer_look` | El aspecto del jugador | hecha |
 | `versus` | Dos jugadores: equipos y resultados | hecha |
-| `online_hub` | La entrada al juego en línea | siguiente |
-| `online_rooms` | Las salas | siguiente |
-| `online_room` | Una sala | siguiente |
-| `online_profile` | La ficha en línea | siguiente |
-| `online_status` | El estado de la conexión | siguiente |
+| `online_hub` | La entrada al juego en línea | hecha |
+| `online_rooms` | Las salas | hecha |
+| `online_room` | Una sala | hecha |
+| `online_profile` | La ficha en línea | hecha |
+| `online_status` | El estado de la conexión | hecha |
 | `coop_hud` | Los otros jugadores sobre el campo | siguiente |
 | `coop_battle` | Un combate con otros jugadores | siguiente |
 | `coop_trade` | Un trueque entre jugadores | siguiente |

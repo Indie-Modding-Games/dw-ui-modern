@@ -2,7 +2,8 @@ import { useHostState } from "@adoriona/orion-react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
-import { AcceptPrompts, Prompt, Prompts } from "../../parts/Prompt";
+import { Prompts } from "../../parts/Prompt";
+import { TextFieldPrompts } from "../../parts/TextFieldPrompts";
 import { useRows } from "../../parts/use-rows";
 import { RuleEntry, SwitchEntry } from "./RuleEntry";
 import "../../styles/new-game.css";
@@ -40,17 +41,6 @@ function aboutOf(row: string, { active, chaos, editing, invalid }: AboutState): 
   if (row === "seed" && invalid) return "seed_invalid";
   if (row === "seed" && editing) return "seed_typing";
   return row === "" || row === "back" ? "" : `about_${row.replaceAll("-", "_")}`;
-}
-
-function SeedPrompts({ editing }: { editing: boolean }) {
-  const typing = useHostState("host.device") !== "gamepad";
-  if (!editing) return <AcceptPrompts />;
-  return (
-    <Prompts>
-      <Prompt action={typing ? "key:enter" : "confirm"} text="common.accept" />
-      <Prompt action={typing ? "key:backspace" : "cancel"} text="common.erase" />
-    </Prompts>
-  );
 }
 
 /** What a new game shuffles, and the seed it does it with. */
@@ -130,7 +120,9 @@ export function Randomizer() {
         <span className="rule-about">{useText(about === "" ? "" : `${TEXTS}.${about}`)}</span>
         {plain("start", "new_game_rules.start")}
         {plain("back", "common.back")}
-        <SeedPrompts editing={editing} />
+        <Prompts>
+          <TextFieldPrompts editing={editing} confirm="common.accept" cancel="common.back" />
+        </Prompts>
       </div>
     </div>
   );

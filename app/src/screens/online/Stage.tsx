@@ -1,0 +1,34 @@
+import type { ReactNode } from "react";
+import { useQuery } from "../../contract/query";
+import { useText } from "../../contract/text";
+import "../../styles/online.css";
+
+/** The place of the rooms and of a room: a title and its boxes over the whole window. */
+export function Stage({ title, children }: { title: string; children: ReactNode }) {
+  const sample = useQuery("online.state")?.sample === true;
+  const badge = useText("online.sample_badge");
+  return (
+    <div className="scrim online">
+      <div className="online-stage">
+        <span className="stage-title">{useText(title)}</span>
+        {sample && <span className="sample-badge">{badge}</span>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+interface StageNoticeProps {
+  text: string;
+  warning: boolean;
+  of: "rooms" | "room";
+}
+
+export function StageNotice({ text, warning, of: screen }: StageNoticeProps) {
+  return (
+    <div className={`online-toast stage-notice of-${screen} ${warning ? "warning" : ""}`}>
+      <div className="notice-ring" />
+      <p>{useText(text)}</p>
+    </div>
+  );
+}
