@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { act, useSetting, useStep } from "../../contract/game";
 import type { Answer } from "../../contract/names";
 import { useQuery } from "../../contract/query";
-import { useText, useTexts } from "../../contract/text";
+import { useMarkedTexts, useText, useTexts } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
 import { Key } from "../../parts/Prompt";
 import { PromptedText } from "../../parts/PromptedText";
@@ -136,11 +136,11 @@ export function BattleEnd({ frame }: { frame: number }) {
   const result = useQuery("battle.result", ["battle.phase"]);
   const fast = useSetting("fast_tallies") === true;
   const keys = result ? keysOf(result.lines) : [];
-  const texts = useTexts(keys);
+  const texts = useMarkedTexts(keys);
   const [rows, setRows] = useState<EndRow[] | null>(null);
-  const ready = result !== undefined && keys.every((key, at) => key === "" || texts[at] !== "");
+  const ready = result !== undefined && texts?.length === keys.length;
   useEffect(() => {
-    if (ready && result) setRows(rowsOf(result.lines, texts));
+    if (ready && result && texts) setRows(rowsOf(result.lines, texts));
     // The rows stay as they were when the box opened.
   }, [ready]);
   if (!result || !rows) return null;
