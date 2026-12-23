@@ -26,7 +26,7 @@ function Pay({ improved }: { improved: boolean }) {
   const rect = useSetting("shop_job_rules.bonus_icon_rect") ?? "";
   const bonusText = useText(`${TEXTS}.pay_bonus`, { tally: bonus, item });
   return (
-    <div className="rules-group">
+    <div className="rules-group rules-pay">
       <Tier look="lowest">
         <span>{useText(`${TEXTS}.pay_lowest`, { tally: better })}</span>
       </Tier>

@@ -41,6 +41,9 @@
   flex-direction: column;
   margin-bottom: 14px;
 }
+.rules-group.rules-pay {
+  margin-bottom: 18px;
+}
 .rules-tier {
   display: flex;
   align-items: center;
