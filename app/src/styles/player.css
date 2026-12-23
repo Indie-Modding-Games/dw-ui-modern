@@ -1,8 +1,3 @@
-.pause_menu .title.ruled,
-.city-page .title {
-  line-height: 36px;
-}
-
 .player-card {
   display: flex;
   flex-direction: column;

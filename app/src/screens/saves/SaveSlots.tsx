@@ -3,8 +3,9 @@ import { useEffect, useRef } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
+import { PageTurn } from "../../parts/PageTurn";
 import { AcceptPrompts } from "../../parts/Prompt";
-import { type Pages, pageStep, usePages } from "../../parts/use-pages";
+import { pageStep, usePages } from "../../parts/use-pages";
 import { useRows } from "../../parts/use-rows";
 import "../../styles/save-slots.css";
 import { SlotLabel, useSlots } from "./SlotLabel";
@@ -37,24 +38,6 @@ function useFirstSlot(count: number, isNew: boolean): number {
   if (fresh) taken = NOTHING_CHOSEN;
   if (taken !== NOTHING_CHOSEN && taken < count) return taken;
   return !isNew && newest < count ? newest : NOTHING_CHOSEN;
-}
-
-function PageTurn({ pages }: { pages: Pages }) {
-  const { page, pages: count, turn } = pages;
-  const label = useText("exploration.page", { page: page + 1, pages: count });
-  const previous = useText("exploration.previous");
-  const next = useText("exploration.next");
-  return (
-    <div className="page-turn">
-      <button className="page-turn-button" tabIndex={-1} onClick={() => turn(-1)}>
-        <span>{previous}</span>
-      </button>
-      <span className="page-turn-label">{label}</span>
-      <button className="page-turn-button next" tabIndex={-1} onClick={() => turn(1)}>
-        <span>{next}</span>
-      </button>
-    </div>
-  );
 }
 
 /** The saves to go on with, or the slot of a new game. */
@@ -90,7 +73,7 @@ export function SaveSlots() {
             <SlotLabel slots={slots} slot={slot} />
           </Entry>
         ))}
-        {pages.pages > 1 && <PageTurn pages={pages} />}
+        <PageTurn pages={pages} />
         {isNew && (
           <Entry
             id="no-save"

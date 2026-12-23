@@ -10,6 +10,16 @@ import { Hud } from "./screens/hud/Hud";
 import { ModeList } from "./screens/newgame/ModeList";
 import { Randomizer } from "./screens/newgame/Randomizer";
 import { RuleList } from "./screens/newgame/RuleList";
+import { DestinationChoice } from "./screens/choices/DestinationChoice";
+import { EggBox } from "./screens/choices/EggBox";
+import { PlayerLook } from "./screens/choices/PlayerLook";
+import { FishingBait } from "./screens/fishing/FishingBait";
+import { FishingHud } from "./screens/fishing/FishingHud";
+import { FishingNotice } from "./screens/fishing/FishingNotice";
+import { ScreenshotNotice } from "./screens/notices/ScreenshotNotice";
+import { SoftwareNotice } from "./screens/notices/SoftwareNotice";
+import { StreamNotice } from "./screens/notices/StreamNotice";
+import { JobRules } from "./screens/shop/JobRules";
 import { AwardNotice } from "./screens/notices/AwardNotice";
 import { EvolutionNotice } from "./screens/notices/EvolutionNotice";
 import { FieldItemNotice } from "./screens/notices/FieldItemNotice";
@@ -31,6 +41,7 @@ import { TitleMenu } from "./screens/title/TitleMenu";
 
 const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["hud", Hud],
+  ["fishing_hud", FishingHud],
   ["evolution_notice", EvolutionNotice],
   ["lives_box", LivesBox],
   ["story_textbox", StoryBox],
@@ -39,6 +50,12 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["award_notice", AwardNotice],
   ["discard_menu", DiscardMenu],
   ["shop_menu", ShopMenu],
+  ["shop_job_rules", JobRules],
+  ["destination_choice", DestinationChoice],
+  ["egg_box", EggBox],
+  ["tamer_look", PlayerLook],
+  ["fishing_bait", FishingBait],
+  ["fishing_notice", FishingNotice],
   ["care_menu", CareMenu],
   ["sleep_menu", SleepMenu],
   ["save_machine", SaveMachine],
@@ -55,6 +72,9 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["care_hud", CareHud],
   ["ui_notice", UiNotice],
   ["save_indicator", SaveIndicator],
+  ["software_notice", SoftwareNotice],
+  ["stream_notice", StreamNotice],
+  ["screenshot_notice", ScreenshotNotice],
 ];
 
 function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {

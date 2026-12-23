@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-25 of 68 are done.
+35 of 68 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -37,9 +37,9 @@ nothing yet and says so once in the log.
 | `collections` | The chart, medals and cards | next |
 | `care_achievements` | The carer's achievements | next |
 | `item_keeper` | The bank of items | next |
-| `fishing_hud` | The line while fishing | next |
-| `fishing_bait` | Choosing the bait | next |
-| `fishing_notice` | What was caught | next |
+| `fishing_hud` | The line while fishing | done |
+| `fishing_bait` | Choosing the bait | done |
+| `fishing_notice` | What was caught | done |
 | `tournament_schedule` | The cups of the month | next |
 | `tournament_bracket` | The rounds of a cup | next |
 | `tournament_match` | The two rivals of a round | next |
@@ -50,13 +50,13 @@ nothing yet and says so once in the log.
 | `card_shop` | The shop of cards | next |
 | `trade_menu` | Trading things | next |
 | `shop_haggle` | Haggling | next |
-| `shop_job_rules` | The rules of the shop job | next |
-| `egg_box` | The eggs kept | next |
+| `shop_job_rules` | The rules of the shop job | done |
+| `egg_box` | The eggs kept | done |
 | `bird_transport` | Flying to a place | next |
-| `destination_choice` | Choosing where to go | next |
+| `destination_choice` | Choosing where to go | done |
 | `jukebox` | The music | next |
 | `curling_hud` | The score of the ice game | next |
-| `tamer_look` | How the player looks | next |
+| `tamer_look` | How the player looks | done |
 | `versus` | Two players: teams and results | next |
 | `online_hub` | The way in to online play | next |
 | `online_rooms` | The rooms | next |
@@ -68,9 +68,9 @@ nothing yet and says so once in the log.
 | `coop_trade` | A trade between players | next |
 | `coop_duel` | A challenge between players | next |
 | `skin_picker` | Choosing the look of the screens | next |
-| `software_notice` | A computer without a graphics card | next |
-| `stream_notice` | A new game with a stream | next |
-| `screenshot_notice` | A picture taken | next |
+| `software_notice` | A computer without a graphics card | done |
+| `stream_notice` | A new game with a stream | done |
+| `screenshot_notice` | A picture taken | done |
 | `bug_report` | Reporting a problem | next |
 | `ds_settings` | The second screen | next |
 | `touch_layout_editor` | Moving the touch buttons | next |

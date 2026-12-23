@@ -12,7 +12,9 @@ from pathlib import Path
 import yaml
 from PIL import Image
 
-BUILD = Path(__file__).resolve().parents[2] / "build/preview"
+ROOT = Path(__file__).resolve().parents[2]
+BUILD = ROOT / "build/preview"
+APP = ROOT / "app/src"
 RECOLOURED = re.compile(r"(\w[\w/.-]*)\?palette=(\d+)")
 SCREEN_PICTURES = ("ui", "texture")
 CHANNEL = 31
@@ -76,12 +78,13 @@ def pictures(packs, ui):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.unlink(missing_ok=True)
                 target.symlink_to(file.resolve())
-    named = {match for state in (BUILD / "states").glob("*.json") for match in RECOLOURED.findall(state.read_text())}
+    users = [*(BUILD / "states").glob("*.json"), *APP.rglob("*.tsx")]
+    named = {match for user in users for match in RECOLOURED.findall(user.read_text())}
     for reference, number in sorted(named):
-        source = out / f"{reference}.png"
-        if source.exists():
+        found = [file for pack in packs if (file := pack / f"{reference}.png").exists()]
+        if found:
             recoloured = out / f"{reference}@{number}.png"
-            recolour(source, int(number), recoloured)
+            recolour(found[-1], int(number), recoloured)
             greyed(recoloured, out / f"{reference}@{number}@grey.png")
         else:
             print(f"no picture {reference}")

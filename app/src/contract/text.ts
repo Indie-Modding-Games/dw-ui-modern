@@ -27,6 +27,27 @@ function want(language: string, key: string): void {
   void askWaiting(language);
 }
 
+const LIST_SEPARATOR = "\0";
+
+/** Several texts at once, for a list compared as a whole. */
+export function useTexts(keys: readonly string[]): string[] {
+  const language = useHostState("host.look")?.language ?? "";
+  const all = keys.join(LIST_SEPARATOR);
+  const subscribe = useCallback(
+    (notify: Notify) => {
+      const asked = all.split(LIST_SEPARATOR);
+      const places = asked.map((key) => language + KEY_SEPARATOR + key);
+      places.forEach((place) => texts.listen(place, notify));
+      asked.forEach((key) => want(language, key));
+      return () => places.forEach((place) => void texts.leave(place, notify));
+    },
+    [all, language],
+  );
+  const read = () =>
+    keys.map((key) => texts.get(language + KEY_SEPARATOR + key) ?? "").join(LIST_SEPARATOR);
+  return useSyncExternalStore(subscribe, read).split(LIST_SEPARATOR);
+}
+
 /** A text whose words depend on a number: "{days:day|days}". */
 const COUNTED = /\{\w+:[^}]*\|/;
 

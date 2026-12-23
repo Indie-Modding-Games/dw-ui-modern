@@ -40,6 +40,9 @@
   line-height: 38px;
   color: #e9eef5;
 }
+.title.ruled {
+  line-height: 36px;
+}
 .title.tight {
   padding-bottom: 0;
 }

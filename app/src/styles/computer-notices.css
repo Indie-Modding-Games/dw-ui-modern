@@ -1,0 +1,61 @@
+.computer-notice {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border: 1px solid #263243;
+  border-left: 3px solid #f2a93b;
+  border-radius: 12px;
+  background-color: #121922f2;
+  color: #e9eef5;
+  pointer-events: none;
+}
+.computer-notice-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+.software {
+  left: 12%;
+  right: 12%;
+  top: 24px;
+  gap: 6px;
+  padding: 14px 20px;
+  text-align: center;
+}
+.software .computer-notice-title {
+  font-size: 22px;
+}
+.faint {
+  color: #9aa8ba;
+}
+.screenshot {
+  right: 16px;
+  top: 16px;
+  width: 40%;
+  gap: 4px;
+}
+.computer-notice-file {
+  font-size: 14px;
+  color: #9aa8ba;
+}
+.stream {
+  left: 16px;
+  top: 96px;
+  min-width: 200px;
+  max-width: 32%;
+}
+.vote {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  font-size: 14px;
+}
+.votes {
+  margin-left: 12px;
+  color: #9aa8ba;
+}
+.vote-fired {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #f2a93b;
+}
