@@ -1,0 +1,279 @@
+.table-panel {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid #d8a94e;
+  border-radius: 14px;
+  background-color: #121922f5;
+}
+
+.deck-heading {
+  position: absolute;
+  left: 60px;
+  top: 22px;
+  display: flex;
+  align-items: baseline;
+  font-size: 26px;
+  font-weight: bold;
+  line-height: 40px;
+  white-space: nowrap;
+}
+.deck-count {
+  margin-left: 16px;
+  color: #b9c6da;
+  font-size: 17px;
+  font-weight: normal;
+}
+
+.detail-panel {
+  left: 553px;
+  top: 153px;
+  width: 507px;
+}
+.detail-name {
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  width: 290px;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 40px;
+  white-space: nowrap;
+}
+.detail-name.tight {
+  font-size: 23px;
+}
+.detail-name.long {
+  top: 14px;
+  font-size: 20px;
+  line-height: 25px;
+}
+.card-what {
+  position: absolute;
+  right: 24px;
+  top: 28px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.of-specialty-0 {
+  color: #ff9a77;
+}
+.of-specialty-1 {
+  color: #7db8ff;
+}
+.of-specialty-2 {
+  color: #8ee07a;
+}
+.of-specialty-3 {
+  color: #c9b2ef;
+}
+.of-specialty-4 {
+  color: #ffd968;
+}
+.card-fact {
+  position: absolute;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  width: 147px;
+  height: 58px;
+  padding: 7px 0 0 10px;
+  border-radius: 6px;
+  background-color: #1c2733;
+}
+.fact-0 {
+  left: 24px;
+}
+.fact-1 {
+  left: 180px;
+}
+.fact-2 {
+  left: 336px;
+}
+.fact-label {
+  color: #aebbd0;
+  font-size: 12px;
+  line-height: 16px;
+}
+.fact-value {
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 26px;
+}
+.known-attacks {
+  position: absolute;
+  left: 24px;
+  top: 145px;
+  width: 459px;
+}
+.known-attack {
+  position: relative;
+  height: 39px;
+  border-bottom: 1px solid #ffffff1a;
+}
+.attack-sign {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 28px;
+  height: 28px;
+}
+.known-attack .attack-name {
+  left: 39px;
+  width: 180px;
+  height: 38px;
+  font-size: 17px;
+  line-height: 38px;
+}
+.known-attack .attack-name.tight {
+  font-size: 12px;
+}
+.known-attack .attack-name.long {
+  font-size: 11px;
+  line-height: 14.5px;
+}
+.known-attack .attack-value {
+  right: 0;
+  height: 38px;
+  line-height: 38px;
+}
+.known-cross {
+  position: absolute;
+  left: 205px;
+  top: 0;
+  width: 200px;
+  height: 38px;
+  color: #b9c6da;
+  font-size: 12px;
+  line-height: 38px;
+  white-space: nowrap;
+}
+.detail-support {
+  position: absolute;
+  left: 24px;
+  top: 272px;
+  color: #ffd685;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 18px;
+}
+.detail-text {
+  width: 459px;
+  min-height: 22px;
+  margin: 292px 24px 24px 24px;
+  font-size: 16px;
+  line-height: 22px;
+}
+.no-attacks .detail-text {
+  margin-top: 74px;
+}
+.detail-keys {
+  position: absolute;
+  left: 553px;
+  top: 566px;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background-color: #080b12d9;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.detail-turn {
+  display: flex;
+  align-items: center;
+  margin-right: 14px;
+}
+.detail-close {
+  pointer-events: auto;
+}
+
+.table-choice {
+  border: 1px solid #2c3a4d;
+  border-radius: 9px;
+  background-color: #18212c;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.table-choice.focused,
+.table-choice:hover {
+  border-color: #f2a93b;
+  background-color: #4a3410;
+}
+.table-question {
+  left: 410px;
+  top: 254px;
+  width: 460px;
+  height: 190px;
+}
+.question-text {
+  position: absolute;
+  left: 24px;
+  top: 26px;
+  width: 408px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 28px;
+  text-align: center;
+}
+.answer-yes,
+.answer-no {
+  position: absolute;
+  top: 122px;
+  width: 196px;
+  height: 44px;
+  line-height: 42px;
+}
+.answer-yes {
+  left: 24px;
+}
+.answer-no {
+  right: 24px;
+}
+.table-menu {
+  left: 480px;
+  top: 226px;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  height: 252px;
+}
+.menu-heading {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 34px;
+  text-align: center;
+}
+.menu-choice {
+  height: 46px;
+  margin: 12px 24px 0 24px;
+  line-height: 44px;
+}
+.table-end {
+  left: 390px;
+  top: 268px;
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  height: 130px;
+  text-align: center;
+  pointer-events: auto;
+}
+.end-result {
+  margin-top: 18px;
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 52px;
+}
+.end-hint {
+  color: #b9c6da;
+  font-size: 15px;
+  line-height: 24px;
+}

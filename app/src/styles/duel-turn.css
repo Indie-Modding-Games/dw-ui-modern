@@ -1,0 +1,202 @@
+.turn-stage {
+  position: absolute;
+  top: 562px;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  width: 80px;
+  height: 46px;
+}
+.turn-prepare {
+  left: 1022.5px;
+}
+.turn-evolve {
+  left: 1100.5px;
+}
+.turn-battle {
+  left: 1178.5px;
+}
+.turn-icon {
+  position: absolute;
+  left: 23px;
+  top: 0;
+  width: 34px;
+  height: 34px;
+}
+.turn-stage.current .turn-icon {
+  left: 16px;
+  top: -13px;
+  width: 48px;
+  height: 48px;
+}
+.turn-name {
+  position: relative;
+  flex: none;
+  height: 13px;
+  margin-top: 36px;
+  padding: 0 5px;
+  border-radius: 7px;
+  background-color: #080b12d9;
+  color: #dfe6f2;
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+.turn-name.long {
+  padding: 0 3px;
+  font-size: 9px;
+}
+.turn-stage.current .turn-name {
+  color: #ffd685;
+  font-weight: bold;
+}
+
+.table-next {
+  position: absolute;
+  left: 1014.7px;
+  top: 601px;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  width: 252px;
+  height: 84px;
+  pointer-events: auto;
+}
+.next-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 252px;
+  height: 84px;
+}
+.next-lit {
+  opacity: 0;
+}
+.table-next.focused .next-lit,
+.table-next:hover .next-lit {
+  opacity: 1;
+}
+.next-word {
+  margin-top: 16px;
+  height: 52px;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 52px;
+}
+.next-word .outlined-edge {
+  color: #00000024;
+}
+.table-next.off .outlined-face {
+  color: #dfe6f2;
+}
+.table-goal {
+  position: absolute;
+  right: 14px;
+  top: 677px;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  min-width: 253px;
+  font-size: 13px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.goal-said {
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 11px;
+  background-color: #080b12b8;
+}
+
+.table-hint {
+  position: absolute;
+  left: 174.7px;
+  top: 269px;
+  z-index: 0;
+  min-width: 180px;
+  max-width: 250px;
+  padding: 7px 10px 8px 10px;
+  border-radius: 7px;
+  background-color: #080b12d9;
+}
+.table-hint.over-attacks {
+  top: auto;
+  bottom: 460px;
+  padding: 4px 10px;
+}
+.hint-title {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 20px;
+}
+.hint-row {
+  display: flex;
+  align-items: center;
+  height: 23px;
+  font-size: 13px;
+  line-height: 23px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.table-note {
+  position: absolute;
+  z-index: 0;
+  width: 200px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background-color: #080b12e6;
+  font-size: 14px;
+  line-height: 19px;
+}
+.table-note.rival {
+  left: 908px;
+  top: 269px;
+}
+.table-note.rival.under-attacks {
+  top: 434px;
+}
+.table-note.you {
+  left: 174.7px;
+  top: 212px;
+}
+
+.table-band {
+  position: absolute;
+  left: 0;
+  top: 278.7px;
+  z-index: 0;
+  width: 1280px;
+  height: 113.3px;
+  border-top: 2px solid #ff9d3c;
+  border-bottom: 2px solid #ff9d3c;
+  background-color: #0a0f19ec;
+  white-space: nowrap;
+}
+.table-band.rival {
+  border-color: #7fb4ff;
+}
+.band-icon {
+  position: absolute;
+  left: 352px;
+  top: -7px;
+  width: 123px;
+  height: 123px;
+}
+.band-title {
+  position: absolute;
+  left: 500px;
+  top: 8px;
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 66px;
+}
+.band-text {
+  position: absolute;
+  left: 502px;
+  top: 76px;
+  color: #ffd685;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 24px;
+}

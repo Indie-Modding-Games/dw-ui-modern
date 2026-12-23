@@ -1,0 +1,78 @@
+.duel-hub {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #06090de8;
+}
+.duel-hub-panel {
+  position: relative;
+  width: 860px;
+  height: 360px;
+  padding: 20px 28px;
+  border: 1px solid #263243;
+  border-radius: 12px;
+  background-color: #121922f2;
+  color: #e9eef5;
+}
+.duel-hub-title {
+  height: 51px;
+  margin-bottom: 14px;
+  padding: 0 4px 10px 4px;
+  border-bottom: 1px solid #243042;
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 40px;
+}
+.duel-hub-words {
+  padding: 0 4px;
+  font-size: 22px;
+  line-height: 30px;
+}
+.duel-hub-missing {
+  margin-top: 8px;
+  padding: 0 4px;
+  color: #9aa8ba;
+  font-size: 18px;
+  line-height: 24px;
+}
+.duel-hub-row {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 66px;
+  display: flex;
+  justify-content: center;
+}
+.duel-hub-button {
+  min-width: 172px;
+  height: 44px;
+  margin: 0 6px;
+  padding: 0 14px;
+  border: 1px solid #3a4a5e;
+  border-radius: 8px;
+  color: #c9d3de;
+  font-size: 22px;
+  line-height: 42px;
+  text-align: center;
+  white-space: nowrap;
+}
+.duel-hub-button:focus,
+.duel-hub-button:hover {
+  border-color: #f2a93b;
+  background-color: #f2a93b;
+  color: #1a1f27;
+}
+.duel-hub-button:disabled {
+  border-color: #3a4a5e;
+  background-color: transparent;
+  color: #c9d3de;
+  opacity: 0.45;
+}
+.duel-hub-keys {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 14px;
+}

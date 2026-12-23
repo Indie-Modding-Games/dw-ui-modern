@@ -58,6 +58,8 @@ import { OnlineRooms } from "./screens/online/OnlineRooms";
 import { OnlineStatus } from "./screens/online/OnlineStatus";
 import { PartnerMenu } from "./screens/partner/PartnerMenu";
 import { WorldMap } from "./screens/map/WorldMap";
+import { CardDuel } from "./screens/duel/CardDuel";
+import { DuelHub } from "./screens/duel/DuelHub";
 import { CardMarket } from "./screens/market/CardMarket";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
@@ -122,6 +124,8 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["pause_menu", PauseMenu],
   ["world_map", WorldMap],
   ["card_market", CardMarket],
+  ["card_duel_hub", DuelHub],
+  ["card_duel", CardDuel],
   ["collections", Collections],
   ["dialog", Dialog],
   ["ds_settings", SecondScreen],

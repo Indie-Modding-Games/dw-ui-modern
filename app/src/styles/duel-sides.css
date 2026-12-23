@@ -1,0 +1,449 @@
+.table-face {
+  position: absolute;
+  z-index: 0;
+}
+.table-face.rival {
+  left: 640px;
+  top: 64px;
+}
+.table-face.you {
+  left: 640px;
+  top: 528px;
+}
+.face-halo {
+  position: absolute;
+  left: -127px;
+  top: -127px;
+  width: 254px;
+  height: 254px;
+}
+.face-portrait {
+  position: absolute;
+  left: -48px;
+  top: -48px;
+  width: 96px;
+  height: 96px;
+}
+.face-ring {
+  position: absolute;
+  left: -57px;
+  top: -57px;
+  width: 114px;
+  height: 114px;
+}
+.gem {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+}
+.gem-0 {
+  left: -91px;
+  top: -42px;
+}
+.gem-1 {
+  left: -101px;
+  top: -17px;
+}
+.gem-2 {
+  left: -91px;
+  top: 8px;
+}
+.face-points {
+  position: absolute;
+  left: -35px;
+  top: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  width: 70px;
+  height: 48px;
+  line-height: 46px;
+}
+.points-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  height: 48px;
+}
+.points-word {
+  position: relative;
+  color: #ffd685;
+  font-size: 11px;
+  font-weight: bold;
+}
+.points-number {
+  position: relative;
+  margin-left: 3px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.table-who {
+  position: absolute;
+  z-index: 0;
+  margin: -3px 0 0 -9px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background-color: #080b12b8;
+  white-space: nowrap;
+}
+.table-who.rival {
+  left: 753px;
+  top: 34px;
+}
+.table-who.you {
+  left: 235px;
+  top: 648px;
+}
+.who-name {
+  height: 26px;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 26px;
+}
+.who-deck {
+  height: 18px;
+  color: #dfe6f2;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.table-pile {
+  position: absolute;
+  z-index: 0;
+  pointer-events: auto;
+}
+.table-pile.rival {
+  top: 24px;
+  width: 74.7px;
+  height: 101.6px;
+}
+.table-pile.you {
+  width: 88px;
+  height: 119.7px;
+}
+.table-pile.deck.rival {
+  left: 1026.7px;
+}
+.table-pile.discard.rival {
+  left: 1117.3px;
+}
+.table-pile.deck.you {
+  left: 30.7px;
+  top: 564px;
+}
+.table-pile.discard.you {
+  left: 130.7px;
+  top: 572px;
+}
+.pile-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.pile-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.deck-tag.rival {
+  left: 1035px;
+  top: 132px;
+}
+.discard-tag.rival {
+  left: 1119px;
+  top: 132px;
+}
+.deck-tag.you {
+  left: 41px;
+  top: 690px;
+}
+.discard-tag.you {
+  left: 141px;
+  top: 696px;
+}
+.points-tag.rival {
+  left: 904px;
+  top: 230px;
+}
+.points-tag.you {
+  left: 313px;
+  top: 572px;
+}
+.table-points {
+  position: absolute;
+  z-index: 0;
+  pointer-events: auto;
+}
+.table-points.rival {
+  left: 890.7px;
+  top: 110.7px;
+}
+.table-points.you {
+  left: 269.3px;
+  top: 437.3px;
+}
+
+.table-fighter {
+  position: absolute;
+  top: 221px;
+  z-index: 0;
+  width: 164px;
+  height: 223px;
+  pointer-events: auto;
+}
+.table-fighter.you {
+  left: 431.3px;
+}
+.table-fighter.rival {
+  left: 684.7px;
+}
+.fighter-below {
+  position: absolute;
+  width: 164px;
+  height: 223px;
+  -orion-tint: #a8b0c0;
+}
+.below-0 {
+  left: -5px;
+  top: 4px;
+}
+.below-1 {
+  left: -10px;
+  top: 8px;
+}
+.table-fighter.rival .below-0 {
+  left: 5px;
+}
+.table-fighter.rival .below-1 {
+  left: 10px;
+}
+.empty-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 164px;
+  height: 223px;
+}
+.fighter-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.empty-word {
+  font-size: 14px;
+}
+.empty-word .outlined-edge {
+  color: #000000c0;
+}
+.fighter-life {
+  position: absolute;
+  left: 0.7px;
+  top: -18px;
+  z-index: 2;
+  width: 162.7px;
+  height: 10.7px;
+  border: 2px solid #05070c;
+  border-radius: 5px;
+  background-color: #23262e;
+}
+.life-before,
+.life-now {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 6.7px;
+  border-radius: 3px;
+}
+.life-before {
+  background-color: #ffdf6b;
+}
+.life-now {
+  border-top: 2px solid #b9f2a0;
+  background-color: #4fbf56;
+}
+.life-now.low {
+  border-top-color: #ffd08a;
+  background-color: #e0872c;
+}
+.life-now.last {
+  border-top-color: #ff9d8a;
+  background-color: #d23a2c;
+}
+.fighter-first {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  z-index: 2;
+  width: 140px;
+  height: 18px;
+  border-radius: 5px;
+  background-color: #c74309e6;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+}
+.table-fighter.rival .fighter-first {
+  top: 230px;
+}
+
+.table-damage {
+  position: absolute;
+  top: 280px;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  width: 260px;
+  font-size: 66px;
+  font-weight: bold;
+  line-height: 78px;
+}
+.table-damage.you {
+  left: 383px;
+}
+.table-damage.rival {
+  left: 637px;
+}
+.damage-number .outlined-edge {
+  color: #a01408;
+}
+
+.table-support {
+  position: absolute;
+  z-index: 0;
+  width: 86px;
+  height: 117px;
+  pointer-events: auto;
+}
+.table-support.you {
+  left: 416px;
+  top: 456px;
+}
+.table-support.rival {
+  left: 772px;
+  top: 80px;
+}
+.support-tag {
+  left: 0;
+  top: 98px;
+  z-index: 2;
+  justify-content: center;
+  width: 86px;
+  padding: 0;
+  background-color: #080b12f0;
+}
+
+.table-attacks {
+  position: absolute;
+  top: 266.7px;
+  z-index: 0;
+  width: 200px;
+  height: 142px;
+}
+.table-attacks.you {
+  left: 174.7px;
+}
+.table-attacks.rival {
+  left: 908px;
+}
+.attack-row {
+  position: absolute;
+  left: 0;
+  width: 200px;
+  height: 41.3px;
+  pointer-events: auto;
+}
+.attack-row.row-0 {
+  top: 0;
+}
+.attack-row.row-1 {
+  top: 50.7px;
+}
+.attack-row.row-2 {
+  top: 101.3px;
+}
+.attack-row.passed {
+  opacity: 0.45;
+}
+.attack-pill {
+  position: absolute;
+  left: -12px;
+  top: -12.3px;
+  width: 224px;
+  height: 66px;
+}
+.table-attacks.rival .attack-pill {
+  transform: scale(-1, 1);
+}
+.attack-row .table-key {
+  position: absolute;
+  left: -30px;
+  top: 11px;
+  margin: 0;
+}
+.attack-name {
+  position: absolute;
+  left: 45px;
+  top: 0;
+  width: 100px;
+  height: 41.3px;
+  font-size: 14.5px;
+  font-weight: bold;
+  line-height: 41.3px;
+  white-space: nowrap;
+}
+.attack-name.tight {
+  font-size: 12px;
+}
+.attack-name.long {
+  top: 6px;
+  font-size: 11px;
+  line-height: 14.5px;
+}
+.attack-cross {
+  position: absolute;
+  left: 20px;
+  top: 43px;
+  width: 160px;
+  height: 17px;
+  border-radius: 8px;
+  background-color: #0a0d15f2;
+  color: #b9c6da;
+  font-size: 11px;
+  line-height: 17px;
+  text-align: center;
+  white-space: nowrap;
+}
+.attack-value {
+  position: absolute;
+  right: 14px;
+  top: 0;
+  width: 48px;
+  height: 41.3px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 41.3px;
+  text-align: right;
+}
+.attack-value.up {
+  color: #8dffa0;
+}
+.attack-value.down {
+  color: #ff9d8a;
+}
+.table-attacks.rival .attack-name {
+  left: 55px;
+  text-align: right;
+}
+.table-attacks.rival .attack-value {
+  left: 14px;
+  right: auto;
+  text-align: left;
+}
