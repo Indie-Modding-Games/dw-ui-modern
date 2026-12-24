@@ -293,16 +293,20 @@
   height: 24px;
   padding-left: 12px;
 }
+.cancel-line.picking {
+  margin-top: 1px;
+}
 .tech-picker {
   display: flex;
   flex-wrap: wrap;
-  row-gap: 10px;
-  padding-top: 3px;
+  row-gap: 9.8px;
+  margin-bottom: 6px;
+  padding-top: 1px;
 }
 .tech-choice {
-  width: 84px;
+  width: 83.6px;
   height: 32px;
-  padding: 4px;
+  padding: 2px 4px;
   overflow: hidden;
   border-radius: 8px;
   font-size: 14px;

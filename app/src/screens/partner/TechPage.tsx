@@ -84,9 +84,9 @@ function ChangeButton({ rows, onChange }: { rows: Rows; onChange: () => void }) 
   );
 }
 
-function CancelLine() {
+function CancelLine({ picking }: { picking: boolean }) {
   return (
-    <div className="cancel-line">
+    <div className={`cancel-line ${picking ? "picking" : ""}`}>
       <span className="action-key">
         <KeyFace of={useControl("cancel")} />
       </span>
@@ -113,7 +113,7 @@ export function TechPage({ techniques, rows }: { techniques: Techniques; rows: R
           <ChangeButton rows={rows} onChange={techniques.start} />
         </>
       )}
-      <CancelLine />
+      <CancelLine picking={editing} />
       {editing && <TechPicker techniques={techniques} />}
       <span className="tech-message">{useText(message)}</span>
     </>
