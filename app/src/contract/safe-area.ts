@@ -32,6 +32,14 @@ export function centredInsets({ left, top, right, bottom }: Insets): Insets {
   return { left: side, top, right: side, bottom };
 }
 
+/** The least a box keeps from the side of the room that is left when both sides give way alike. */
+const EDGE = 6;
+
+/** Where a box that hangs `from` the left stands, for one that also keeps clear of the other side's cut-out. */
+export function boxLeft({ left, right }: Insets, from: number): number {
+  return Math.max(from, Math.max(left, right) + EDGE - left);
+}
+
 /** How far the part of the window that a screen stands in is from each side of it. */
 export const Area = createContext<Insets>({ left: 0, top: 0, right: 0, bottom: 0 });
 

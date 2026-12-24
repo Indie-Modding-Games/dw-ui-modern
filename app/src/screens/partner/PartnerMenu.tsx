@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useActive } from "../../contract/active";
 import { closeScreen, openScreen, useSetting, useStep } from "../../contract/game";
 import { useQuery } from "../../contract/query";
+import { boxLeft, useInsets } from "../../contract/safe-area";
 import { AcceptPrompts } from "../../parts/Prompt";
 import { useStepFrom } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
@@ -21,10 +22,14 @@ import { SafeArea } from "../../parts/SafeArea";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/partner.css";
 
+/** How far the bag of a battle stands from the left, in dp. */
+const BAG_LEFT = 24;
+
 const close = () => closeScreen("partner_menu");
 
 export function PartnerMenu() {
   const active = useActive();
+  const insets = useInsets();
   const inBattle = useSetting("partner_menu.context") === "battle";
   const startsAtItems = useSetting("partner_menu.start_page") === "items";
   const traits = useSetting("partner.traits.on") === true;
@@ -83,7 +88,10 @@ export function PartnerMenu() {
   return (
     <SafeArea centred={!inBattle}>
       <Scrim look={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
-        <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
+        <div
+          className={`panel partner-menu ${extras ? "with-extras" : ""}`}
+          style={inBattle ? { left: boxLeft(insets, BAG_LEFT) } : undefined}
+        >
           {!inBattle && (
             <PageTabs
               pages={pages}

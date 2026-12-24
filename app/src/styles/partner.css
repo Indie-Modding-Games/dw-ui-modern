@@ -541,8 +541,9 @@
   background-color: #05080c40;
 }
 .battle-bag .partner-menu {
+  position: absolute;
+  top: 120px;
   width: 670px;
-  margin: 120px 0 0 24px;
 }
 .battle-bag .page {
   min-height: 0;
