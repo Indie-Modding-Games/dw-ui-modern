@@ -32,7 +32,7 @@ export function SafeArea({
 export function Middle({ children }: { children: ReactNode }) {
   const { left, right } = useInsets();
   return (
-    <div className="safe-middle" style={{ marginLeft: (right - left) / 2 }}>
+    <div className="safe-middle" style={{ transform: `translate(${(right - left) / 2}px, 0)` }}>
       {children}
     </div>
   );
