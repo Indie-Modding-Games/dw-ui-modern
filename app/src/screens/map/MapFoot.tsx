@@ -1,9 +1,8 @@
 import { useHostState } from "@adoriona/orion-react";
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
-import { ButtonArt } from "../../parts/SmallKey";
-import { Key } from "../../parts/Prompt";
-import { type FootHint, KEY_ART, useFootLetters, useIsDrawnHere } from "./foot-room";
+import { FlatKey } from "../../parts/FlatKey";
+import { type FootHint, useFootLetters } from "./foot-room";
 import { useLevel } from "./MapBars";
 import { MapIcon } from "./MapIcon";
 import { useMates } from "./map-texts";
@@ -29,12 +28,6 @@ const TOOLS: readonly ToolLook[] = [
 const MOVE = "nav_up";
 
 const usePad = () => useHostState("host.device") === "gamepad";
-
-/** A pad's button with a long name is drawn, as the names take more room than there is. */
-function FootKey({ action }: { action: string }) {
-  if (useIsDrawnHere(action)) return <ButtonArt action={action} height={KEY_ART} />;
-  return <Key action={action} />;
-}
 
 function useLevels() {
   const manyLands = useSetting("world_map.world") ?? false;
@@ -104,7 +97,7 @@ function Hints({ hints }: { hints: readonly FootHint[] }) {
               <MapIcon name="arrows" />
             </span>
           ) : (
-            <FootKey action={action} />
+            <FlatKey action={action} />
           )}
           <span>{text}</span>
         </div>
@@ -119,7 +112,7 @@ function Tool({ tool, icon, action, onPadOnly, opens }: ToolLook) {
   return (
     <div className={`map-choice map-tool ${open ? "chosen" : ""}`} onClick={() => pickTool(tool)}>
       <MapIcon name={icon} />
-      {(pad || !onPadOnly) && <FootKey action={action} />}
+      {(pad || !onPadOnly) && <FlatKey action={action} />}
     </div>
   );
 }

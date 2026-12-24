@@ -1,8 +1,8 @@
 import { useHostState } from "@adoriona/orion-react";
-import { type Control, useControl, useControls } from "../../contract/game";
+import { type Control, useControls } from "../../contract/game";
 import { useRoom } from "../../contract/safe-area";
-import { arrowOf } from "../../parts/key-art";
-import { isDrawn } from "../../parts/SmallKey";
+import { isShortened } from "../../parts/FlatKey";
+import { capOf, isFace } from "../../parts/key-art";
 import { STAGE } from "../../parts/Stage";
 import { boldWidth, textWidth } from "../../parts/text-width";
 
@@ -18,24 +18,20 @@ interface Foot {
   tools: readonly string[];
 }
 
-/** How tall a drawn button is, in letters. */
-export const KEY_ART = 1.7;
-/** The points of a drawn button with a short sign. */
-const ART = { width: 16, height: 12 };
 /** The measures of world-map.css: the first ones in dp, the others in letters. */
 const ROW = { letters: 14, sides: 24, gap: 12, border: 1 };
 const LEVEL = { sides: 1.2, after: 0.15 };
 const HINTS = { sides: 0.7, after: 1.2 };
 const TOOL = { sides: 0.66, before: 0.15, icon: 1.25, key: 0.35 };
-const KEY = { least: 1.75, sides: 0.7, after: 0.45, art: (KEY_ART * ART.width) / ART.height };
+const KEY = { least: 1.75, sides: 0.7, after: 0.45, sign: 1 };
 
-const drawnHere = (control: Control, device: string | undefined): boolean =>
-  device === "gamepad" && isDrawn(control) && arrowOf(control) === "";
-
-/** Whether the foot of the map draws the button of `action` in place of its name. */
-export function useIsDrawnHere(action: string): boolean {
-  const device = useHostState("host.device");
-  return drawnHere(useControl(action), device);
+/** How wide a key is; its sign and its name are in one line. */
+function keyWidth(control: Control, device: string | undefined): number {
+  if (isFace(control)) return KEY.least;
+  const { text, sign } = isShortened(control, device)
+    ? capOf(control)
+    : { text: control.label, sign: "" };
+  return Math.max(KEY.least, boldWidth(text) + (sign ? KEY.sign : 0) + KEY.sides);
 }
 
 const total = (widths: readonly number[]) => widths.reduce((sum, width) => sum + width, 0);
@@ -46,12 +42,7 @@ export function useFootLetters({ levels, hints, tools }: Foot): number | undefin
   const { width, height } = useRoom(STAGE);
   const controls = useControls([...hints.map(({ action }) => action), ...tools]);
   if (device === "touch" || height > width) return undefined;
-  const keyOf = (at: number): number => {
-    const control = controls[at];
-    if (!control) return 0;
-    if (drawnHere(control, device)) return KEY.art;
-    return Math.max(KEY.least, boldWidth(control.label) + KEY.sides);
-  };
+  const keyOf = (at: number): number => (controls[at] ? keyWidth(controls[at], device) : 0);
   const toolOf = (action: string, at: number): number =>
     TOOL.before + TOOL.sides + TOOL.icon + (action ? TOOL.key + keyOf(hints.length + at) : 0);
   const letters =

@@ -52,12 +52,3 @@ export function HintKey({ action, arrow }: { action: string; arrow: number }) {
     </span>
   );
 }
-
-/** The whole button of `action` as pixel art, `height` letters tall. */
-export function ButtonArt({ action, height }: { action: string; height: number }) {
-  const control = useControl(action);
-  const picture = usePicture(smallOf(control));
-  if (!picture) return <span className="key">{control.label}</span>;
-  const size = { width: `${(height * picture.width) / picture.height}em`, height: `${height}em` };
-  return <img className="key-small key-button" src={picture.src} style={size} />;
-}

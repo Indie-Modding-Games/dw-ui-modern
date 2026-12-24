@@ -4,28 +4,33 @@ const FACES: Readonly<Record<string, string>> = {
   cancel: "east",
   extra: "west",
   care: "north",
+  map_goal: "north",
+  map_filters: "west",
 };
 const MARKS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   letters: { south: "A", east: "B", west: "X", north: "Y" },
   shapes: { south: "@cross", east: "@circle", west: "@square", north: "@triangle" },
   positions: { south: "B", east: "A", west: "Y", north: "X" },
 };
-const NAMES: Readonly<Record<string, string>> = {
-  menu: "Start",
-  settings: "Back",
-  tab_previous: "LB",
-  tab_next: "RB",
+/** The other buttons: their name, then what a small cap has. */
+const OTHERS: Readonly<Record<string, readonly [label: string, symbol: string, kind: string]>> = {
+  menu: ["Start", "@menu", "button"],
+  settings: ["Back", "@view", "button"],
+  tab_previous: ["LB", "LB", "button"],
+  tab_next: ["RB", "RB", "button"],
+  map_zoom_out: ["Left trigger", "LT", "stick"],
+  map_zoom_in: ["Right trigger", "RT", "stick"],
+  map_home: ["Left stick press", "LS", "button"],
+  map_search: ["Right stick press", "RS", "button"],
+  map_legend: ["Back", "@view", "button"],
 };
+const STICK = ["Left stick", "LS", "stick"] as const;
 
 export function padControl(action: string, face: string) {
   const position = FACES[action] ?? "";
-  const symbol = MARKS[face]?.[position] ?? "";
-  return {
-    label: symbol.replace("@", "") || NAMES[action] || "Left stick",
-    symbol,
-    kind: position ? "face" : "key",
-    face,
-    touch: false,
-    position,
-  };
+  const mark = MARKS[face]?.[position] ?? "";
+  const [label, symbol, kind] = position
+    ? [mark.replace("@", ""), mark, "face"]
+    : (OTHERS[action] ?? STICK);
+  return { label, symbol, kind, face, touch: false, position };
 }

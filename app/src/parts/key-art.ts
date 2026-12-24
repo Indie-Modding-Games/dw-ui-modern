@@ -27,3 +27,20 @@ export function arrowOf({ symbol }: Control): string {
   const way = WAYS.find((name) => symbol === `@${name}` || symbol === `@dpad_${name}`);
   return way ? `glyph/modern/@${way}` : "";
 }
+
+/** What a small flat cap has inside: a short name, a white sign after it, or both. */
+export interface Cap {
+  text: string;
+  sign: string;
+}
+
+/** A stick that is pressed, which some families name as the stick that is tilted. */
+const isPressedStick = ({ kind, symbol }: Control): boolean =>
+  kind === "button" && /^[LR]S$/.test(symbol);
+
+export function capOf(control: Control): Cap {
+  const { symbol } = control;
+  if (symbol.startsWith("@"))
+    return { text: "", sign: arrowOf(control) || `glyph/modern/${symbol}` };
+  return { text: symbol, sign: isPressedStick(control) ? "glyph/modern/@down" : "" };
+}
