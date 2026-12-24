@@ -10,6 +10,7 @@ import { Lineup, SavePick } from "./Partners";
 import { Intermission, Match, Result } from "./Rounds";
 import { ScoreBoard } from "./ScoreBoard";
 import { HostSetup, Menu, type StepProps } from "./Setup";
+import { SafeArea } from "../../parts/SafeArea";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/battle.css";
 import "../../styles/versus.css";
@@ -39,7 +40,11 @@ function Arena({ state }: StepProps) {
     <>
       {WITH_HUD.includes(shown) && <MatchHud state={state} />}
       {shown === "banner" && pieces && <Banner pieces={pieces} />}
-      {shown === "score" && <ScoreBoard state={state} />}
+      {shown === "score" && (
+        <SafeArea centred>
+          <ScoreBoard state={state} />
+        </SafeArea>
+      )}
     </>
   );
 }
@@ -48,13 +53,15 @@ function Steps({ state }: StepProps) {
   const title = useText("versus.title");
   const Step = STEPS[state.view];
   return (
-    <Scrim look="scrim versus-scrim">
-      <div className="panel">
-        <span className="title ruled">{title}</span>
-        {Step && <Step state={state} />}
-        <AcceptPrompts />
-      </div>
-    </Scrim>
+    <SafeArea centred>
+      <Scrim look="scrim versus-scrim">
+        <div className="panel">
+          <span className="title ruled">{title}</span>
+          {Step && <Step state={state} />}
+          <AcceptPrompts />
+        </div>
+      </Scrim>
+    </SafeArea>
   );
 }
 

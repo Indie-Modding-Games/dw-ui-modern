@@ -1,8 +1,8 @@
 .touch-layout {
   position: absolute;
   top: 12px;
-  left: 154px;
-  right: 154px;
+  left: 12%;
+  right: 12%;
   display: flex;
   flex-direction: column;
   align-items: center;

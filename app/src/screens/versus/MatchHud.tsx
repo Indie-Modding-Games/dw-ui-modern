@@ -3,6 +3,7 @@ import { useQuery } from "../../contract/query";
 import { useText, useTexts } from "../../contract/text";
 import { act } from "../../contract/game";
 import { Key } from "../../parts/Prompt";
+import { Middle, SafeArea } from "../../parts/SafeArea";
 import { PackIcon } from "../../parts/PackIcon";
 import { pick, type StepProps } from "./Setup";
 
@@ -130,7 +131,7 @@ export function MatchHud({ state }: StepProps) {
   const fighters = useQuery("versus.fighters");
   const [stalled, leave] = useTexts(["versus.match.stalled", "versus.match.leave"]);
   return (
-    <>
+    <SafeArea>
       {SIDES.map((side) => {
         const fighter = fighters?.[side];
         return (
@@ -146,9 +147,11 @@ export function MatchHud({ state }: StepProps) {
           )
         );
       })}
-      <Clock seconds={state.clock} />
-      {state.stalled && <span className="arena-warning">{stalled}</span>}
-      {state.leave_asked && <span className="arena-warning">{leave}</span>}
-    </>
+      <Middle>
+        <Clock seconds={state.clock} />
+        {state.stalled && <span className="arena-warning">{stalled}</span>}
+        {state.leave_asked && <span className="arena-warning">{leave}</span>}
+      </Middle>
+    </SafeArea>
   );
 }

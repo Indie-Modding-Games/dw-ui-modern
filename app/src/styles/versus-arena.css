@@ -165,9 +165,9 @@
 }
 .arena-warning {
   position: absolute;
-  left: 0;
+  left: -480px;
   top: 45%;
-  width: 100%;
+  width: 960px;
   text-align: center;
   color: #ffb070;
 }

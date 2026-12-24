@@ -17,6 +17,7 @@ import { useBag } from "./use-bag";
 import { useCovered } from "../../contract/covered";
 import { usePortrait } from "./use-portrait";
 import { useTechniques } from "./use-techniques";
+import { SafeArea } from "../../parts/SafeArea";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/partner.css";
 
@@ -80,27 +81,29 @@ export function PartnerMenu() {
   };
 
   return (
-    <Scrim look={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
-      <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
-        {!inBattle && (
-          <PageTabs
-            pages={pages}
-            page={page}
-            rows={rows}
-            onPick={pick}
-            onBack={() => (techniques.editing ? techniques.finish() : close())}
-          />
-        )}
-        <div className={`page page-${page}`}>
-          {page === "status" && <StatusPage extras={extras} />}
-          {page === "tech" && <TechPage techniques={techniques} rows={rows} />}
-          {page === "items" && <ItemsPage bag={bag} rows={rows} inBattle={inBattle} />}
-          {page === "care" && <CarePage rows={rows} />}
-          {page === "traits" && <TraitsPage />}
+    <SafeArea centred={!inBattle}>
+      <Scrim look={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
+        <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
+          {!inBattle && (
+            <PageTabs
+              pages={pages}
+              page={page}
+              rows={rows}
+              onPick={pick}
+              onBack={() => (techniques.editing ? techniques.finish() : close())}
+            />
+          )}
+          <div className={`page page-${page}`}>
+            {page === "status" && <StatusPage extras={extras} />}
+            {page === "tech" && <TechPage techniques={techniques} rows={rows} />}
+            {page === "items" && <ItemsPage bag={bag} rows={rows} inBattle={inBattle} />}
+            {page === "care" && <CarePage rows={rows} />}
+            {page === "traits" && <TraitsPage />}
+          </div>
+          <AcceptPrompts />
         </div>
-        <AcceptPrompts />
-      </div>
-      {active && carer && page === "status" && <CarerBar />}
-    </Scrim>
+        {active && carer && page === "status" && <CarerBar />}
+      </Scrim>
+    </SafeArea>
   );
 }

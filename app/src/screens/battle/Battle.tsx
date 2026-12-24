@@ -2,7 +2,7 @@ import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Prompt, useSameControl } from "../../parts/Prompt";
 import { HintKey } from "../../parts/SmallKey";
-import { SafeArea } from "../../parts/SafeArea";
+import { Middle, SafeArea } from "../../parts/SafeArea";
 import "../../styles/battle.css";
 import "../../styles/battle-end.css";
 import "../../styles/battle-folder.css";
@@ -79,12 +79,16 @@ function Fight({ opening }: { opening: boolean }) {
           <AllyCard key={ally.id} of={ally} compact={allies.length >= COMPACT_FROM} />
         ))}
       </div>
-      <Charge />
+      <Middle>
+        <Charge />
+        {state.match_seconds !== null && (
+          <div className="fight-clock">
+            {Math.min(MOST_SECONDS, Math.floor(state.match_seconds))}
+          </div>
+        )}
+      </Middle>
       {state.revive_seconds !== null && <Revive seconds={state.revive_seconds} />}
       <BattleWeather led={led} />
-      {state.match_seconds !== null && (
-        <div className="fight-clock">{Math.min(MOST_SECONDS, Math.floor(state.match_seconds))}</div>
-      )}
       {led && !bagOpen && (
         <>
           <FolderNotice folder={folder} />
@@ -120,7 +124,7 @@ export function Battle() {
       {(phase === "fight" || opening) && <Fight opening={opening} />}
       {opening && <Opening />}
       {phase === "end" && (
-        <SafeArea>
+        <SafeArea centred>
           <BattleEnd frame={state.frame_seconds} />
         </SafeArea>
       )}

@@ -72,7 +72,7 @@ export function Hud() {
           {running && <FieldStatus />}
         </SafeArea>
       </FadedPanels>
-      <SafeArea>
+      <SafeArea centred>
         <ShopJob />
       </SafeArea>
       <MapTitle />

@@ -155,7 +155,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
 /** The menus that hide while a page of theirs is over them, so it darkens the world and not the menu. */
 const MENUS: ReadonlySet<ScreenName> = new Set(["partner_menu", "pause_menu"]);
 
-/** The screens that follow the picture, and keep off a cut-out by themselves what does not. */
+/** The screens that follow the picture, take a share of the window or change place: they keep off a cut-out by themselves. */
 const ON_THE_PICTURE: ReadonlySet<ScreenName> = new Set([
   "hud",
   "field_numbers",
@@ -165,6 +165,25 @@ const ON_THE_PICTURE: ReadonlySet<ScreenName> = new Set([
   "coop_hud",
   "world_map",
   "ds_settings",
+  "curling_hud",
+  "versus",
+  "partner_menu",
+  "software_notice",
+  "ui_notice",
+  "touch_layout_editor",
+  "coop_battle",
+  "coop_trade",
+  "coop_duel",
+]);
+
+/** The screens at a side of the window: only a cut-out on that side moves them. */
+const AT_A_SIDE: ReadonlySet<ScreenName> = new Set([
+  "fishing_hud",
+  "tamer_look",
+  "save_indicator",
+  "stream_notice",
+  "screenshot_notice",
+  "bug_report",
 ]);
 
 /** One screen over the ones before it. Only the one that takes the input is in the mouse's way. */
@@ -199,7 +218,7 @@ function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
         {ON_THE_PICTURE.has(name) ? (
           <Shown />
         ) : (
-          <SafeArea>
+          <SafeArea centred={!AT_A_SIDE.has(name)}>
             <Shown />
           </SafeArea>
         )}

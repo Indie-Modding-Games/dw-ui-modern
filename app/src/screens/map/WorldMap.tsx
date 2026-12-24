@@ -66,11 +66,13 @@ export function WorldMap() {
         <MapClock />
         <MapClose />
         <MapMates />
-        <MapRoute />
         <MapLegend />
         <MapFoot />
         <MapFilters />
         <MapCard />
+      </SafeArea>
+      <SafeArea centred>
+        <MapRoute />
         <MapSearch />
         <MapNotice />
       </SafeArea>

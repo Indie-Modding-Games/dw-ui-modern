@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import { useHostState } from "@adoriona/orion-react";
 import { useSetting } from "./game";
 
@@ -25,16 +26,26 @@ export function useInsets(): Insets {
   };
 }
 
-/** The part of the window that nothing covers; `unknown` before the host says how large it is. */
-export function useRoom(unknown: Room): Room {
+/** As much on the left as on the right, so what stands in the middle of the window stays there. */
+export function centredInsets({ left, top, right, bottom }: Insets): Insets {
+  const side = Math.max(left, right);
+  return { left: side, top, right: side, bottom };
+}
+
+/** How far the part of the window that a screen stands in is from each side of it. */
+export const Area = createContext<Insets>({ left: 0, top: 0, right: 0, bottom: 0 });
+
+/** The size of `area`, the one this stands in when left out; `unknown` before the host says the window's. */
+export function useRoom(unknown: Room, area?: Insets): Room {
   const { width, height } = useHostState("host.look") ?? unknown;
-  const { left, top, right, bottom } = useInsets();
+  const around = useContext(Area);
+  const { left, top, right, bottom } = area ?? around;
   return { width: width - left - right, height: height - top - bottom };
 }
 
-/** Takes a background out of the safe part up to the window's edges; undefined when nothing is cut. */
+/** Takes a background out of its area up to the window's edges; undefined when nothing is cut. */
 export function useSpill(): Insets | undefined {
-  const { left, top, right, bottom } = useInsets();
+  const { left, top, right, bottom } = useContext(Area);
   if (left + top + right + bottom === 0) return undefined;
   return { left: -left, top: -top, right: -right, bottom: -bottom };
 }

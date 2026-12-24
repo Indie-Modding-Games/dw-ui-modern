@@ -1,3 +1,10 @@
 .safe-area {
   position: absolute;
 }
+.safe-middle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 0;
+}

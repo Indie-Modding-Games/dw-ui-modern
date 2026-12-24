@@ -125,8 +125,8 @@ export function CareHud() {
       <Hint />
       <SafeArea>
         {carer?.kit && panels && (scored || waits) && <CarerLevel carer={carer} scored={scored} />}
-        <Toast />
       </SafeArea>
+      <Toast />
     </div>
   );
 }

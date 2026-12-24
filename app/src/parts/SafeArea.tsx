@@ -1,18 +1,38 @@
 import type { ReactNode } from "react";
-import { useInsets } from "../contract/safe-area";
+import { Area, centredInsets, useInsets } from "../contract/safe-area";
 import "../styles/safe-area.css";
 
 interface SafeAreaProps {
   className?: string;
   opacity?: number;
+  /** For what stands in the middle of the window, and stays there. */
+  centred?: boolean;
   children: ReactNode;
 }
 
 /** The part of the window that nothing covers. What stands at a side of the window goes inside. */
-export function SafeArea({ className = "", opacity = 1, children }: SafeAreaProps) {
+export function SafeArea({
+  className = "",
+  opacity = 1,
+  centred = false,
+  children,
+}: SafeAreaProps) {
   const insets = useInsets();
+  const area = centred ? centredInsets(insets) : insets;
   return (
-    <div className={`safe-area ${className}`} style={{ ...insets, opacity }}>
+    <Area.Provider value={area}>
+      <div className={`safe-area ${className}`} style={{ ...area, opacity }}>
+        {children}
+      </div>
+    </Area.Provider>
+  );
+}
+
+/** The middle of the window inside a SafeArea, with no width, for what is drawn around it. */
+export function Middle({ children }: { children: ReactNode }) {
+  const { left, right } = useInsets();
+  return (
+    <div className="safe-middle" style={{ marginLeft: (right - left) / 2 }}>
       {children}
     </div>
   );

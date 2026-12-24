@@ -133,8 +133,8 @@ export function CoopHud() {
       <NameTags />
       <SafeArea>
         <PlayersAway />
-        {noticed && <CoopNotice />}
       </SafeArea>
+      {noticed && <CoopNotice />}
     </div>
   );
 }
