@@ -76,6 +76,9 @@ function useDialog(quick: string | undefined) {
   return [dialog, setDialog] as const;
 }
 
+/** Where the cursor was beside the list the last time the search was open. */
+let lastSide: SideItem = "code";
+
 /** The public rooms, a room by its code, and a room of one's own. */
 export function OnlineRooms() {
   useRoomOf("online_rooms");
@@ -84,7 +87,10 @@ export function OnlineRooms() {
   const rooms = list?.rooms ?? [];
   const cursor = useCursor(rooms.length, SHOWN_ROOMS);
   const [zone, setZone] = useState<Zone>("list");
-  const [side, setSide] = useState<SideItem>("code");
+  const [side, setSide] = useState<SideItem>(lastSide);
+  useEffect(() => {
+    lastSide = side;
+  }, [side]);
   const { field, settled } = useTyping();
   const { padLetter, write } = useWriting(state, field);
   const [dialog, setDialog] = useDialog(state?.quick);
