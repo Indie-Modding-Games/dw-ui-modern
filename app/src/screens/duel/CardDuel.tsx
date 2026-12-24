@@ -35,25 +35,28 @@ const ACTIONS: Readonly<Record<string, string>> = {
   battle_slot_3: "attack:2",
 };
 
-function Cloth() {
-  const { width = STAGE.width, height = STAGE.height } = useHostState("host.look") ?? {};
+const TABLE = { left: 0, top: 0, ...STAGE };
+
+interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+function Cloth({ box }: { box: Box }) {
   const path = useWord("table");
   const source = useSourceOr(path === "" ? "" : `${path}?downscale=smooth`, table);
+  return source === null ? null : <img className="table-cloth" src={source} style={box} />;
+}
+
+/** The table again, as large as the window, for what the one with the cards leaves free. */
+function ClothBehind() {
+  const { width = STAGE.width, height = STAGE.height } = useHostState("host.look") ?? {};
   const scale = Math.max(width / STAGE.width, height / STAGE.height);
   const [across, down] = [STAGE.width * scale, STAGE.height * scale];
-  if (source === null) return null;
-  return (
-    <img
-      className="table-cloth"
-      src={source}
-      style={{
-        left: (width - across) / 2,
-        top: (height - down) / 2,
-        width: across,
-        height: down,
-      }}
-    />
-  );
+  const box = { left: (width - across) / 2, top: (height - down) / 2, width: across, height: down };
+  return <Cloth box={box} />;
 }
 
 function TableSide({ who }: { who: Who }) {
@@ -116,8 +119,9 @@ export function CardDuel() {
   });
   if (view === "" || view === "closed") return null;
   return (
-    <Scrim look="table-scrim" back={<Cloth />}>
+    <Scrim look="table-scrim" back={<ClothBehind />}>
       <Stage>
+        <Cloth box={TABLE} />
         {!deck && <DuelTable />}
         {covered && <div className="table-shade" />}
         {deck && <DeckView />}
