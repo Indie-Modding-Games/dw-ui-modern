@@ -40,7 +40,6 @@
 }
 .answer-bar.selected {
   height: 42px;
-  padding-top: 0;
   border: 0 solid #b5b5b5;
   border-top-width: 3px;
   background-color: #525a63;
@@ -51,5 +50,6 @@
 .answer-bar.hugs.selected {
   height: 30px;
   margin-top: 4px;
+  padding-top: 0;
   line-height: 24px;
 }

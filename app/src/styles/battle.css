@@ -89,6 +89,9 @@
   display: flex;
   margin-bottom: 4px;
 }
+.fighter-head:last-child {
+  margin-bottom: 2px;
+}
 .fighter-name {
   font-size: 22px;
 }

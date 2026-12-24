@@ -214,7 +214,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  height: 2.1em;
+  height: 2.24em;
 }
 .map-level {
   height: 1.7em;
@@ -256,7 +256,7 @@
   bottom: 80px;
   display: flex;
   flex-wrap: wrap;
-  width: 29.4em;
+  width: 29.56em;
   padding: 0.5em;
   font-size: 0.875em;
 }
@@ -264,8 +264,8 @@
   display: flex;
   align-items: center;
   width: 50%;
-  margin-bottom: 0.29em;
-  padding: 0.33em 0.45em 0.33em 0.5em;
+  margin-bottom: 0.28em;
+  padding: 0.37em 0.45em 0.37em 0.5em;
 }
 .service-name {
   flex: 1;
@@ -274,7 +274,7 @@
 }
 
 .map-search {
-  width: 26.2em;
+  width: 26.34em;
   padding: 0.6em;
 }
 .search-line {

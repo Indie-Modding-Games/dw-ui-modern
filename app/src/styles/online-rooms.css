@@ -156,6 +156,7 @@
   height: 402px;
 }
 .scroll-arrow {
+  position: relative;
   height: 30px;
   border-radius: 6px;
   background-color: #1a2330;
@@ -164,9 +165,11 @@
   background-color: #263243;
 }
 .scroll-arrow.up {
+  top: 3px;
   transform: rotate(90deg);
 }
 .scroll-arrow.down {
+  top: -3px;
   transform: rotate(-90deg);
 }
 .scroll-arrow.ended {
