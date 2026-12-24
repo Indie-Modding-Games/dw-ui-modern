@@ -246,6 +246,18 @@ TEST_CASE("a menu stays in the middle beside a cut-out while its background goes
   }
 }
 
+TEST_CASE("a player without a room goes from the room's screens to the search") {
+  for (const char* screen : {"online_room", "online_status"}) {
+    CAPTURE(screen);
+    AppUi on;
+    on.ui->show(screen);
+    on.played.frame();
+    on.played.frame();
+    CHECK_FALSE(on.ui->isVisible(screen));
+    CHECK(on.ui->isVisible("online_rooms"));
+  }
+}
+
 TEST_CASE("the carer's prompt and notice come and go without a change of its score") {
   AppUi on;
   on.ui->setSetting("poop_care.on", true);
