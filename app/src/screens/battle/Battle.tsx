@@ -1,7 +1,7 @@
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Prompt, useSameControl } from "../../parts/Prompt";
-import { HintKey, useDrawnWhole } from "../../parts/SmallKey";
+import { FlatKey } from "../../parts/FlatKey";
 import { Across, Middle, SafeArea } from "../../parts/SafeArea";
 import "../../styles/battle.css";
 import "../../styles/battle-end.css";
@@ -20,7 +20,6 @@ import { STATE_EVENTS, useOrders } from "./use-orders";
 
 const MOST_SECONDS = 99;
 const COMPACT_FROM = 3;
-const HINT_ARROW = 15;
 
 function Revive({ seconds }: { seconds: number }) {
   return <div className="fight-revive">{useText("battle.revive_countdown", { seconds })}</div>;
@@ -46,7 +45,7 @@ function ChooseHint() {
   return (
     <div className="prompt">
       {(once ? ["nav_left"] : ["nav_left", "nav_right"]).map((way) => (
-        <HintKey key={way} action={way} arrow={HINT_ARROW} />
+        <FlatKey key={way} action={way} />
       ))}
       <span>{useText("battle.prompt.choose")}</span>
     </div>
@@ -54,9 +53,8 @@ function ChooseHint() {
 }
 
 function Hints({ helper, canTarget }: { helper: boolean; canTarget: boolean }) {
-  const drawn = useDrawnWhole("nav_left");
   return (
-    <div className={`fight-prompts ${drawn && !helper ? "with-art" : ""}`}>
+    <div className="fight-prompts">
       {!helper && (
         <div className="fight-prompts-orders">
           <ChooseHint />

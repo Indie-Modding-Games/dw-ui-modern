@@ -1,19 +1,12 @@
-import { type Control, useControl } from "../contract/game";
+import type { Control } from "../contract/game";
 import { KeyFace } from "./KeyFace";
 import { arrowOf, signOf, smallOf } from "./key-art";
 import { usePicture } from "./Sprite";
 
 const LETTERS = 2;
-/** How big a point of the pixel art is in a hint. */
-const HINT_DOT = 3;
 
 /** Whether the key is drawn, as its name is too long for a small place. */
 export const isDrawn = ({ label }: Control): boolean => [...label].length > LETTERS;
-
-const isWhole = (control: Control): boolean => isDrawn(control) && arrowOf(control) === "";
-
-/** Whether a hint draws the key of `action` as a whole cap of pixel art. */
-export const useDrawnWhole = (action: string): boolean => isWhole(useControl(action));
 
 function SmallArt({ of: control, dot }: { of: Control; dot: number }) {
   const picture = usePicture(smallOf(control));
@@ -41,14 +34,4 @@ export function SmallKey({ of: control, arrow, dot }: SmallKeyProps) {
   if (arrowOf(control) !== "") return <WayArt of={control} size={arrow} />;
   if (control.face === "shapes" && signOf(control) !== "") return <KeyFace of={control} />;
   return <SmallArt of={control} dot={dot} />;
-}
-
-/** A key of a hint with little room; the pixel art has a cap of its own. */
-export function HintKey({ action, arrow }: { action: string; arrow: number }) {
-  const control = useControl(action);
-  return (
-    <span className={isWhole(control) ? "key-whole" : "key"}>
-      <SmallKey of={control} arrow={arrow} dot={HINT_DOT} />
-    </span>
-  );
 }

@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { cue, send, tell, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Key, useSameControl } from "../../parts/Prompt";
-import { HintKey } from "../../parts/SmallKey";
+import { FlatKey } from "../../parts/FlatKey";
 import { useCursor } from "../../parts/use-cursor";
 import { CupCard } from "./CupCard";
 import { CUP_FILTERS, type Cup } from "./cups";
 
 const ROWS = 8;
-const HINT_ARROW = 15;
 
 const askFilter = (filter: string) => tell("report.collections.cup_filter", { value: filter });
 
@@ -53,7 +52,7 @@ export function CupsPage({ cups, counter }: { cups: Cup[]; counter: boolean }) {
     <div className="collection-page">
       <div className="cup-list">
         <div className="cup-filter">
-          {stick ? <HintKey action="move_left" arrow={HINT_ARROW} /> : <Key action="move_left" />}
+          {stick ? <FlatKey action="move_left" /> : <Key action="move_left" />}
           <span className="filter-name">{useText(`collections.filter.${filter}`)}</span>
           {!stick && <Key action="move_right" />}
         </div>
