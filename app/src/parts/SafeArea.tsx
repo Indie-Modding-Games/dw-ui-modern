@@ -37,3 +37,13 @@ export function Middle({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+/** The whole width of the window inside a SafeArea, for a row that stands in its middle. */
+export function Across({ children }: { children: ReactNode }) {
+  const { left, right } = useInsets();
+  return (
+    <div className="safe-across" style={{ left: -left, right: -right }}>
+      {children}
+    </div>
+  );
+}

@@ -2,7 +2,7 @@ import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Prompt, useSameControl } from "../../parts/Prompt";
 import { HintKey } from "../../parts/SmallKey";
-import { Middle, SafeArea } from "../../parts/SafeArea";
+import { Across, Middle, SafeArea } from "../../parts/SafeArea";
 import "../../styles/battle.css";
 import "../../styles/battle-end.css";
 import "../../styles/battle-folder.css";
@@ -32,7 +32,12 @@ function SpeedPlate() {
 
 function Commands({ led, opening }: { led: boolean; opening: boolean }) {
   const orders = useOrders();
-  return led ? <OrderBar orders={orders} opening={opening} /> : <CommandStrip orders={orders} />;
+  if (led) return <OrderBar orders={orders} opening={opening} />;
+  return (
+    <Across>
+      <CommandStrip orders={orders} />
+    </Across>
+  );
 }
 
 /** The keys along the orders; a stick, which gives both, shows once. */
@@ -65,6 +70,11 @@ function Fight({ opening }: { opening: boolean }) {
   return (
     <SafeArea opacity={veiled ? 0 : 1}>
       <Commands led={led} opening={opening} />
+      {state.revive_seconds !== null && (
+        <Across>
+          <Revive seconds={state.revive_seconds} />
+        </Across>
+      )}
       <div className="fight-enemies">
         {enemies.map((enemy) => (
           <EnemyCard key={enemy.id} of={enemy} led={led} />
@@ -87,7 +97,6 @@ function Fight({ opening }: { opening: boolean }) {
           </div>
         )}
       </Middle>
-      {state.revive_seconds !== null && <Revive seconds={state.revive_seconds} />}
       <BattleWeather led={led} />
       {led && !bagOpen && (
         <>

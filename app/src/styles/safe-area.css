@@ -8,3 +8,8 @@
   bottom: 0;
   width: 0;
 }
+.safe-across {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
