@@ -1,8 +1,5 @@
-.key.face,
-.prompts .key.face {
-  min-width: 28px;
-}
 .key.face {
+  min-width: 28px;
   padding: 1px 4px;
   border-radius: 10px;
 }

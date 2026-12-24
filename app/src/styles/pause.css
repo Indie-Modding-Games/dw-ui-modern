@@ -91,7 +91,6 @@
   border-bottom: 1px solid #243042;
 }
 .tabs .key {
-  min-width: 36px;
   margin: 0 4px;
 }
 .tab {
@@ -358,7 +357,6 @@
   color: #e9a08f;
 }
 .hints .key {
-  min-width: 36px;
   margin-right: 4px;
 }
 .hints {

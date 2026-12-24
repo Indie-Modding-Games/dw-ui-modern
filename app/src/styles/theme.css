@@ -96,7 +96,7 @@
 
 .key {
   font-weight: bold;
-  min-width: 18px;
+  min-width: 36px;
   margin-right: 6px;
   padding: 1px 8px;
   border: 1px solid #5d6a7c;
@@ -115,9 +115,6 @@
   border-top: 1px solid #243042;
   font-size: 14px;
   color: #9aa8ba;
-}
-.prompts .key {
-  min-width: 36px;
 }
 .prompt {
   display: flex;
