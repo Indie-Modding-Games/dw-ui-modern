@@ -353,7 +353,8 @@
   height: 36px;
   margin: 0 8px 0 0;
 }
-.entry.warn {
+.entry.warn,
+.entry.warn:focus {
   color: #e9a08f;
 }
 .hints .key {
