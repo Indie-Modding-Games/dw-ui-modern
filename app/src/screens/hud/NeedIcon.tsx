@@ -35,6 +35,12 @@ const PARTS: Readonly<Record<string, readonly Part[]>> = {
   sleep: [part(14, 12, 576, 0, 32, 32), part(2, 8, 576, 32, 32, 32), part(10, 2, 608, 0, 32, 32)],
 };
 
+/** The picture of the HP or the MP of a bar, `side` dp wide. */
+export function VitalIcon({ of, side }: { of: "hp" | "mp"; side: number }) {
+  const [{ rect }] = PARTS[`low_${of}`];
+  return <Sprite of={SHEET} rect={rect} scale={side / rect[2]} />;
+}
+
 interface NeedIconProps {
   need: string;
   small: boolean;

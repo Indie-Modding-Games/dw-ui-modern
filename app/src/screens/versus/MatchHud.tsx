@@ -4,7 +4,8 @@ import { useText, useTexts } from "../../contract/text";
 import { act } from "../../contract/game";
 import { Key } from "../../parts/Prompt";
 import { Middle, SafeArea } from "../../parts/SafeArea";
-import { PackIcon } from "../../parts/PackIcon";
+import { VitalIcon } from "../hud/NeedIcon";
+import { OrderIcon } from "./OrderIcon";
 import { pick, type StepProps } from "./Setup";
 
 type Fighter = Answer<"versus.fighters">[number];
@@ -15,13 +16,17 @@ const MOST_COMMANDS = 11;
 const MOST_SECONDS = 99;
 const GAUGE = { steps: 50, pixel: 3 };
 const PLACE = { width: 42, icon: 3, cursor: -9, frame: 24, firstFrame: -9 };
-const ICON = 42;
+const VITAL = 33;
+const VITALS = { hp: "", mp: "arena-power" } as const;
 
-function Gauge({ look, value, most }: { look: string; value: number; most: number }) {
+function Gauge({ of, value, most }: { of: keyof typeof VITALS; value: number; most: number }) {
   const steps =
     most > 0 ? Math.floor((Math.max(0, Math.min(value, most)) * GAUGE.steps) / most) : 0;
   return (
-    <div className={`arena-gauge ${look}`}>
+    <div className={`arena-gauge ${VITALS[of]}`}>
+      <div className="arena-vital">
+        <VitalIcon of={of} side={VITAL} />
+      </div>
       <div className="arena-track">
         <div className="arena-fill" style={{ width: steps * GAUGE.pixel }} />
       </div>
@@ -78,8 +83,7 @@ function Strip({ of: fighter, mine, fighting, blink }: StripProps) {
       ))}
       {icons.map((icon, at) => {
         const place = count - 1 - at;
-        const image = fighter.icon_images[at] ?? "";
-        if (icon === "" || (fighting && at === hover && blink)) return null;
+        if (icon === "") return null;
         return (
           <div
             key={at}
@@ -87,7 +91,11 @@ function Strip({ of: fighter, mine, fighting, blink }: StripProps) {
             style={{ left: PLACE.icon + PLACE.width * place }}
             onClick={() => mine && pick(at)}
           >
-            {image !== "" && <PackIcon icon={image} rect="" size={ICON} />}
+            <OrderIcon
+              icon={icon}
+              image={fighter.icon_images[at] ?? ""}
+              blink={fighting && at === hover && blink}
+            />
           </div>
         );
       })}
@@ -106,8 +114,8 @@ function Side({ side, ...shown }: StripProps & { side: number }) {
   const order = useText(fighter.command_key);
   return (
     <div className={`arena-side side-${side}`}>
-      <Gauge look="" value={fighter.hp} most={fighter.max_hp} />
-      <Gauge look="arena-power" value={fighter.mp} most={fighter.max_mp} />
+      <Gauge of="hp" value={fighter.hp} most={fighter.max_hp} />
+      <Gauge of="mp" value={fighter.mp} most={fighter.max_mp} />
       <FinisherWord of={fighter} mine={mine} />
       {fighting && <span className="arena-order">{order}</span>}
       <Strip {...shown} />

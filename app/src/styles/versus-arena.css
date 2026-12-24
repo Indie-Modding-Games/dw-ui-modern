@@ -20,6 +20,11 @@
 .arena-gauge.arena-power {
   top: 78px;
 }
+.arena-vital {
+  position: absolute;
+  left: 12px;
+  top: -6px;
+}
 .arena-track {
   position: absolute;
   left: 54px;
@@ -124,7 +129,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #c0c0c080;
 }
 .arena-command.down,
 .arena-cursor.down {
