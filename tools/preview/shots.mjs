@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Pictures of the screens in the preview beside the game's own of the same moment.
 //
-//   shots.mjs <state[:Key,Key,...]>...
+//   shots.mjs <state[:Key,Key,...]>...     (640@205 instead of a key clicks there, in points of the page)
 //
 // Opens on each recorded state the screens the game had open (or those of OPEN=<screen,...>, the last with the input),
 // presses the keys, leaves out what CUT=<left,top,right,bottom> covers, and writes
@@ -132,6 +132,15 @@ async function press(call, key) {
   await sleep(KEY_MS);
 }
 
+async function click(call, at) {
+  const [x, y] = at.split("@").map(Number);
+  const event = { x, y, button: "left", clickCount: 1 };
+  await call("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+  await call("Input.dispatchMouseEvent", { type: "mousePressed", ...event });
+  await call("Input.dispatchMouseEvent", { type: "mouseReleased", ...event });
+  await sleep(KEY_MS);
+}
+
 /** Empty while the page is being replaced. */
 const picture = async (call) =>
   (await call("Page.captureScreenshot", { format: "png" }))?.data ?? "";
@@ -192,7 +201,9 @@ async function main() {
       url: `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}`,
     });
     await settled(call);
-    for (const key of keys.split(",").filter(Boolean)) await press(call, key);
+    for (const key of keys.split(",").filter(Boolean)) {
+      await (key.includes("@") ? click : press)(call, key);
+    }
     writeFileSync(`${OUT}orion/${state}.png`, Buffer.from(await settled(call), "base64"));
     pair(state);
   }
