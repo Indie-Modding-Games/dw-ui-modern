@@ -1495,6 +1495,10 @@ declare module "@adoriona/orion-host" {
     "setting.world_map.player.<n>.picked": ({ at: string; value: boolean | null })[];
     "setting.world_map.player.<n>.left": ({ at: string; value: number | null })[];
     "setting.world_map.player.<n>.top": ({ at: string; value: number | null })[];
+    "setting.safe_area.left": number | null;
+    "setting.safe_area.top": number | null;
+    "setting.safe_area.right": number | null;
+    "setting.safe_area.bottom": number | null;
     "setting.minimap": string | null;
     "setting.minimap_size": string | null;
     "setting.digital_time": boolean | null;
@@ -1671,7 +1675,7 @@ declare module "@adoriona/orion-host" {
     "screen.fishing_hud": { open: boolean; modal: boolean; args: Record<string, never> };
     "screen.story_textbox": { open: boolean; modal: boolean; args: Record<string, never> };
     "screen.naming_box": { open: boolean; modal: boolean; args: Record<string, never> };
-    "screen.pause_box": { open: boolean; modal: boolean; args: Record<string, never> };
+    "screen.pause_box": { open: boolean; modal: boolean; args: { options: boolean | null } };
     "screen.panel_home": { open: boolean; modal: boolean; args: Record<string, never> };
     "screen.care_hud": { open: boolean; modal: boolean; args: Record<string, never> };
     "screen.care_achievements": { open: boolean; modal: boolean; args: Record<string, never> };
@@ -2134,7 +2138,7 @@ declare module "@adoriona/orion-host" {
     "host.texts": { args: { keys: string[] }; result: string[] };
     "host.text": { args: { key: string; values: { name: string; value: string }[] }; result: string };
     "host.languages": { args: Record<string, never>; result: string[] };
-    "host.prompt": { args: { action: string }; result: { label: string } };
+    "host.prompt": { args: { action: string }; result: { label: string; symbol: string; kind: string; face: string; touch: boolean; position: string } };
     "host.image": { args: { reference: string }; result: { src: string; width: number; height: number } };
   }
 }
