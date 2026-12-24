@@ -36,10 +36,10 @@ function Turn({ pages: { page, pages, turn } }: { pages: Pages }) {
   return (
     <div className="dev-pages">
       <span className="dev-page">{label}</span>
-      <button className="entry dev-turn" tabIndex={-1} onClick={() => turn(-1)}>
+      <button className="entry" tabIndex={-1} onClick={() => turn(-1)}>
         <span>{previous}</span>
       </button>
-      <button className="entry dev-turn" tabIndex={-1} onClick={() => turn(1)}>
+      <button className="entry" tabIndex={-1} onClick={() => turn(1)}>
         <span>{next}</span>
       </button>
     </div>
