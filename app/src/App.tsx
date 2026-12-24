@@ -5,6 +5,7 @@ import { useCovered } from "./contract/covered";
 import { tell } from "./contract/game";
 import type { ScreenName } from "./contract/names";
 import { SafeArea } from "./parts/SafeArea";
+import { useKeptFocus } from "./parts/use-kept-focus";
 import { EarlyPictures } from "./screens/EarlyPictures";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { CareAchievements } from "./screens/care/CareAchievements";
@@ -177,8 +178,14 @@ function Layer({
   children: ReactNode;
 }) {
   const covered = useCovered() && covers;
+  const keptFocus = useKeptFocus();
   return (
-    <div className={`layer ${active ? "" : "idle"} ${covered ? "covered" : ""}`}>{children}</div>
+    <div
+      className={`layer ${active ? "" : "idle"} ${covered ? "covered" : ""}`}
+      {...(active ? keptFocus : {})}
+    >
+      {children}
+    </div>
   );
 }
 

@@ -86,6 +86,20 @@ TEST_CASE("the mouse takes the focus once it is known where it was") {
   CHECK(confirmed() == std::vector<std::string>{"quit"});
 }
 
+TEST_CASE("a press on nothing leaves the focus on its row") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->show("main_menu", true);
+  on.played.frame();
+  const auto quit = on.ui->elementRect("main_menu", "quit");
+  REQUIRE(quit.has_value());
+  on.played.point(1.0F, 1.0F);
+  on.played.point(quit->left + 10.0F, quit->top + 10.0F);
+  on.played.click(2.0F, 2.0F);
+  on.played.press(GamepadButton::South);
+  CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"quit"});
+}
+
 TEST_CASE("the save notice has its place before the game shows it") {
   AppUi on;
   on.ui->setSetting("save_indicator.opacity", 0.0);
