@@ -80,6 +80,11 @@
   padding: 0 3px;
   line-height: 21px;
 }
+.arena-push .key.face {
+  min-width: 25px;
+  height: 25px;
+  padding: 1px 4px;
+}
 .arena-push-word {
   min-width: 81px;
   font-size: 22px;

@@ -4,9 +4,11 @@
   border-radius: 10px;
 }
 .key-sign {
-  margin: 2px 0 0 1px;
   width: 1.1em;
   height: 1.1em;
+}
+.key .key-sign {
+  margin: 2px 0 0 1px;
 }
 .key-small {
   image-rendering: pixelated;

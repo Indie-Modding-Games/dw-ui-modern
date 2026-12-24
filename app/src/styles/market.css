@@ -157,6 +157,11 @@
   color: #e8edf3;
   background-color: #1c2635;
 }
+.market-key.face {
+  min-width: 35px;
+  padding: 0 4px;
+  border-radius: 10px;
+}
 .market-hint .market-key.worded {
   margin-top: -3px;
 }
