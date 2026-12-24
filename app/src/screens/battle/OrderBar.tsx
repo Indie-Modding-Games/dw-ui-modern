@@ -84,24 +84,31 @@ export function OrderBar({ orders, opening }: { orders: Orders; opening: boolean
   const bag = useText("battle.bag.open");
   const { stances, others, techniques, flee } = groupsOf(orders.commands);
   const [above, left, right, foot] = stances;
+  const { cross } = orders.room;
   const order = (command: Command | undefined) =>
     command && <Order key={command.command} of={command} orders={orders} mp={mp} />;
   return (
     <div className="order-bar">
-      <div className="order-cross">
-        <div className="order-cross-above">{order(above)}</div>
-        <div className="order-cross-middle">
-          <div className="order-cross-side">{order(left)}</div>
-          <div className="order-cross-side">{order(right)}</div>
+      <div className="order-stances" style={{ width: cross.width }}>
+        <div className="order-cross" style={{ left: cross.left }}>
+          <div className="order-cross-above">{order(above)}</div>
+          <div className="order-cross-middle">
+            <div className="order-cross-side" style={{ width: cross.side }}>
+              {order(left)}
+            </div>
+            <div className="order-cross-side" style={{ width: cross.side }}>
+              {order(right)}
+            </div>
+          </div>
+          {order(foot)}
         </div>
-        {order(foot)}
       </div>
       <div className="order-others">{others.map(order)}</div>
       <div className="order-techniques">
         {techniques.map(order)}
         {orders.room.bag && (
           <button
-            className={`order ${orders.bag.available ? "" : "unavailable"}`}
+            className={`order bag ${orders.bag.available ? "" : "unavailable"}`}
             {...orders.bagButton}
           >
             {bag}
