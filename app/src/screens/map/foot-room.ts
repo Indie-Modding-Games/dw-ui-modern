@@ -26,11 +26,9 @@ const TOOL = { sides: 0.66, before: 0.15, icon: 1.25, key: 0.35 };
 const KEY = { least: 1.75, sides: 0.7, after: 0.45, sign: 1 };
 
 /** How wide a key is; its sign and its name are in one line. */
-function keyWidth(control: Control, device: string | undefined): number {
+function keyWidth(control: Control): number {
   if (isFace(control)) return KEY.least;
-  const { text, sign } = isShortened(control, device)
-    ? capOf(control)
-    : { text: control.label, sign: "" };
+  const { text, sign } = isShortened(control) ? capOf(control) : { text: control.label, sign: "" };
   return Math.max(KEY.least, boldWidth(text) + (sign ? KEY.sign : 0) + KEY.sides);
 }
 
@@ -42,7 +40,7 @@ export function useFootLetters({ levels, hints, tools }: Foot): number | undefin
   const { width, height } = useRoom(STAGE);
   const controls = useControls([...hints.map(({ action }) => action), ...tools]);
   if (device === "touch" || height > width) return undefined;
-  const keyOf = (at: number): number => (controls[at] ? keyWidth(controls[at], device) : 0);
+  const keyOf = (at: number): number => (controls[at] ? keyWidth(controls[at]) : 0);
   const toolOf = (action: string, at: number): number =>
     TOOL.before + TOOL.sides + TOOL.icon + (action ? TOOL.key + keyOf(hints.length + at) : 0);
   const letters =
