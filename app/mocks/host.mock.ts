@@ -1,9 +1,11 @@
 import type { AnyMock, MockHost } from "@adoriona/orion-host/mock";
+import { padControl } from "./pad";
 import { load, parameter } from "./recorded/state";
 
 const PICTURES = "/pictures";
 const RECOLOURED = /\?palette=(\d+)/;
 const GREYED = /[?&]tone=grey$/;
+const PAD = parameter("pad", "");
 
 const texts = await load<Record<string, string>>("texts.json", {});
 const KEYS: Readonly<Record<string, string>> = {
@@ -46,6 +48,15 @@ const STEPS: Readonly<Record<string, string>> = {
   e: "tab_next",
   m: "menu",
 };
+
+const keyOf = (action: string) => ({
+  label: KEYS[action] ?? action,
+  symbol: "",
+  kind: "key",
+  face: "letters",
+  touch: false,
+  position: "",
+});
 
 function look() {
   return {
@@ -90,7 +101,7 @@ function filled(text: string, values: ReadonlyMap<string, string>): string {
 
 export default {
   module: "host",
-  state: { look: look(), device: "keyboard", top: "", map: parameter("map", "") },
+  state: { look: look(), device: PAD ? "gamepad" : "keyboard", top: "", map: parameter("map", "") },
   commands: {
     ready: () => ({}),
     cue: () => ({}),
@@ -107,14 +118,7 @@ export default {
     text: ({ key, values }: { key: string; values: { name: string; value: string }[] }) =>
       filled(texts[key] ?? key, new Map(values.map(({ name, value }) => [name, value]))),
     languages: () => ["en", "es"],
-    prompt: ({ action }: { action: string }) => ({
-      label: KEYS[action] ?? action,
-      symbol: "",
-      kind: "key",
-      face: "letters",
-      touch: false,
-      position: "",
-    }),
+    prompt: ({ action }: { action: string }) => (PAD ? padControl(action, PAD) : keyOf(action)),
     image,
   },
   start: (host) => {

@@ -7,6 +7,7 @@
 // presses the keys, leaves out what CUT=<left,top,right,bottom> covers, and writes
 // build/preview/orion/<state>.png, and build/preview/pairs/<state>.png with today's on the left, the preview's in the
 // middle and what differs on the right. Needs Chrome and ffmpeg. MODE=dom lets the browser draw it instead of Orion.
+// PAD=<letters|shapes|positions> writes the buttons of a pad in the hints in place of the keys.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -30,6 +31,7 @@ const ANSWER_MS = 10_000;
 const states = process.argv.slice(2);
 const OPEN = process.env.OPEN ? `&open=${process.env.OPEN}` : "";
 const CUT = process.env.CUT ? `&cut=${process.env.CUT}` : "";
+const PAD = process.env.PAD ? `&pad=${process.env.PAD}` : "";
 const children = [];
 
 function unitOf(width, height) {
@@ -198,7 +200,7 @@ async function main() {
     const [state, keys = ""] = entry.split(":");
     console.log(state);
     await call("Page.navigate", {
-      url: `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}`,
+      url: `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}${PAD}`,
     });
     await settled(call);
     for (const key of keys.split(",").filter(Boolean)) {
