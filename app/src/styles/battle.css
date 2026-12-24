@@ -271,12 +271,27 @@
   right: 24px;
   bottom: 16px;
   display: flex;
-  gap: 14px;
   padding: 4px 10px;
   border-radius: 8px;
   font-size: 15px;
   color: #9aa7b6;
   background-color: #10161ee0;
+}
+
+/* The line keeps this much under the drawn key. */
+.fight-prompts.with-art {
+  padding-bottom: 7px;
+}
+.fight-prompts-orders,
+.fight-prompts-others {
+  display: flex;
+  gap: 14px;
+}
+.fight-prompts-orders {
+  margin-right: 14px;
+}
+.fight-prompts-others {
+  margin-left: 14px;
 }
 
 .fight-weather {

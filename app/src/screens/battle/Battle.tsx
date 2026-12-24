@@ -1,7 +1,7 @@
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Prompt, useSameControl } from "../../parts/Prompt";
-import { HintKey } from "../../parts/SmallKey";
+import { HintKey, useDrawnWhole } from "../../parts/SmallKey";
 import { Across, Middle, SafeArea } from "../../parts/SafeArea";
 import "../../styles/battle.css";
 import "../../styles/battle-end.css";
@@ -49,6 +49,25 @@ function ChooseHint() {
         <HintKey key={way} action={way} arrow={HINT_ARROW} />
       ))}
       <span>{useText("battle.prompt.choose")}</span>
+    </div>
+  );
+}
+
+function Hints({ helper, canTarget }: { helper: boolean; canTarget: boolean }) {
+  const drawn = useDrawnWhole("nav_left");
+  return (
+    <div className={`fight-prompts ${drawn && !helper ? "with-art" : ""}`}>
+      {!helper && (
+        <div className="fight-prompts-orders">
+          <ChooseHint />
+          <Prompt action="confirm" text="battle.prompt.command" />
+          {canTarget && <Prompt action="battle_target" text="battle.folder.target" />}
+        </div>
+      )}
+      <div className="fight-prompts-others">
+        <Prompt action="menu" text="battle.prompt.bag" />
+        {helper && <Prompt action="extra" text="battle.prompt.cheer" />}
+      </div>
     </div>
   );
 }
@@ -105,17 +124,7 @@ function Fight({ opening }: { opening: boolean }) {
         </>
       )}
       {state.fast && <SpeedPlate />}
-      <div className="fight-prompts">
-        {!state.helper && (
-          <>
-            <ChooseHint />
-            <Prompt action="confirm" text="battle.prompt.command" />
-            {canTarget && <Prompt action="battle_target" text="battle.folder.target" />}
-          </>
-        )}
-        <Prompt action="menu" text="battle.prompt.bag" />
-        {state.helper && <Prompt action="extra" text="battle.prompt.cheer" />}
-      </div>
+      <Hints helper={state.helper} canTarget={canTarget} />
     </SafeArea>
   );
 }

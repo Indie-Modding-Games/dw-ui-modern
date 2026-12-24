@@ -19,6 +19,9 @@ export const isDrawn = ({ label }: Control): boolean => [...label].length > LETT
 
 const isWhole = (control: Control): boolean => isDrawn(control) && turnsOf(control) < 0;
 
+/** Whether a hint draws the key of `action` as a whole cap of pixel art. */
+export const useDrawnWhole = (action: string): boolean => isWhole(useControl(action));
+
 function SmallArt({ of: control, dot }: { of: Control; dot: number }) {
   const picture = usePicture(smallOf(control));
   if (!picture) return <>{control.label}</>;
