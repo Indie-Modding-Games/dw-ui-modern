@@ -1,13 +1,21 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
+import { FitText } from "../../parts/FitText";
 import { ModeIcon } from "./OnlineIcon";
 import type { Room } from "./room-screen";
 
+const VALUE = { room: 184, size: 22 };
+/** A longer name would be squeezed past reading, so it is cut. */
+const SQUEEZED_LETTERS = 24;
+
 function InfoRow({ name, value, look = "" }: { name: string; value: string; look?: string }) {
+  const fits = look !== "long" && [...value].length <= SQUEEZED_LETTERS;
   return (
     <div className="info-row">
       <span className="info-label">{useText(`online.info.${name}`)}</span>
-      <span className={`info-value ${look}`}>{value}</span>
+      <span className={`info-value ${look}`}>
+        {fits ? <FitText text={value} bold {...VALUE} /> : value}
+      </span>
     </div>
   );
 }

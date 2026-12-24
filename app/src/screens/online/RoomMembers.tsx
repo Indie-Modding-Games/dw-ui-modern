@@ -1,4 +1,5 @@
 import { useText } from "../../contract/text";
+import { FitText } from "../../parts/FitText";
 import { OnlineIcon } from "./OnlineIcon";
 import type { Room } from "./room-screen";
 
@@ -12,6 +13,8 @@ function markOf(member: Member | undefined): string {
   return member?.arriving ? "online.arriving_mark" : "";
 }
 
+const NAME = { room: 178, size: 22 };
+
 function Seat({ member }: { member: Member | undefined }) {
   const waiting = useText("online.waiting_player");
   const ready = useText("online.ready_mark");
@@ -22,7 +25,9 @@ function Seat({ member }: { member: Member | undefined }) {
   return (
     <div className={`seat ${look.filter(Boolean).join(" ")}`}>
       <div className="seat-face" />
-      <span className="seat-name">{member ? member.name : waiting}</span>
+      <span className="seat-name">
+        {member ? <FitText text={member.name} bold {...NAME} /> : waiting}
+      </span>
       <span className="seat-mark">{mark}</span>
       {member?.host && (
         <div className="seat-crown">

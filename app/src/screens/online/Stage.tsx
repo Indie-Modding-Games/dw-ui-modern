@@ -19,6 +19,8 @@ export function Stage({ title, children }: { title: string; children: ReactNode 
   );
 }
 
+const MARK = "i";
+
 interface StageNoticeProps {
   text: string;
   warning: boolean;
@@ -28,7 +30,7 @@ interface StageNoticeProps {
 export function StageNotice({ text, warning, of: screen }: StageNoticeProps) {
   return (
     <div className={`online-toast stage-notice of-${screen} ${warning ? "warning" : ""}`}>
-      <div className="notice-ring" />
+      <div className="notice-ring">{screen === "room" && <span>{MARK}</span>}</div>
       <p>{useText(text)}</p>
     </div>
   );

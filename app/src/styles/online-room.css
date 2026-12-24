@@ -294,6 +294,14 @@
 }
 .stage-notice.of-room .notice-ring {
   top: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+  color: #e8edf3;
+}
+.stage-notice.of-room.warning .notice-ring {
+  color: #f2a93b;
 }
 .stage-prompts.of-room {
   top: 568px;
