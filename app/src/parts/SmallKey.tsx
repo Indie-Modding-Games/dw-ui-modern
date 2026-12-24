@@ -8,7 +8,8 @@ const LETTERS = 2;
 /** Whether the key is drawn, as its name is too long for a small place. */
 export const isDrawn = ({ label }: Control): boolean => [...label].length > LETTERS;
 
-function SmallArt({ of: control, dot }: { of: Control; dot: number }) {
+/** The whole key as pixel art, or its name while the game has no picture of it. */
+export function SmallArt({ of: control, dot }: { of: Control; dot: number }) {
   const picture = usePicture(smallOf(control));
   if (!picture) return <>{control.label}</>;
   const size = { width: picture.width * dot, height: picture.height * dot };

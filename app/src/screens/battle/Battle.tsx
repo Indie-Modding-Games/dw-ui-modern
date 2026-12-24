@@ -1,7 +1,7 @@
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Prompt, useSameControl } from "../../parts/Prompt";
-import { FlatKey } from "../../parts/FlatKey";
+import { HintKey, useDrawnWhole } from "../../parts/HintKey";
 import { Across, Middle, SafeArea } from "../../parts/SafeArea";
 import "../../styles/battle.css";
 import "../../styles/battle-end.css";
@@ -45,7 +45,7 @@ function ChooseHint() {
   return (
     <div className="prompt">
       {(once ? ["nav_left"] : ["nav_left", "nav_right"]).map((way) => (
-        <FlatKey key={way} action={way} />
+        <HintKey key={way} action={way} />
       ))}
       <span>{useText("battle.prompt.choose")}</span>
     </div>
@@ -53,8 +53,9 @@ function ChooseHint() {
 }
 
 function Hints({ helper, canTarget }: { helper: boolean; canTarget: boolean }) {
+  const drawn = useDrawnWhole("nav_left");
   return (
-    <div className="fight-prompts">
+    <div className={`fight-prompts ${drawn && !helper ? "with-art" : ""}`}>
       {!helper && (
         <div className="fight-prompts-orders">
           <ChooseHint />

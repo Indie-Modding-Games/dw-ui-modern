@@ -278,6 +278,10 @@
   background-color: #10161ee0;
 }
 
+/* The line keeps this much under the drawn key. */
+.fight-prompts.with-art {
+  padding-bottom: 7px;
+}
 .fight-prompts-orders,
 .fight-prompts-others {
   display: flex;
