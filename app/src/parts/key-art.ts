@@ -19,3 +19,11 @@ export function signOf({ kind, face, touch, position, symbol }: Control): string
 /** The whole button or cap in small, as pixel art. */
 export const smallOf = ({ kind, symbol }: Control): string =>
   symbol === "" ? "" : `glyph/classic/${kind === "face" ? "button" : "cap"}/${symbol}/0`;
+
+const WAYS = ["up", "right", "down", "left"];
+
+/** The white arrow of a key of a direction or a side of the cross; "" for any other. */
+export function arrowOf({ symbol }: Control): string {
+  const way = WAYS.find((name) => symbol === `@${name}` || symbol === `@dpad_${name}`);
+  return way ? `glyph/modern/@${way}` : "";
+}
