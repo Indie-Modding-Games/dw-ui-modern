@@ -23,6 +23,11 @@
   align-items: center;
   justify-content: center;
 }
+.order-key .key {
+  flex-shrink: 0;
+  margin-right: 0;
+  background-color: #10161e;
+}
 .order.bag {
   color: #c9d3de;
 }

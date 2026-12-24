@@ -1,10 +1,11 @@
 import { useControls } from "../../contract/game";
 import { useInsets, useRoom } from "../../contract/safe-area";
-import { useText, useTexts } from "../../contract/text";
+import { useText } from "../../contract/text";
 import { isDrawn } from "../../parts/SmallKey";
 import { STAGE } from "../../parts/Stage";
 import { textWidth } from "../../parts/text-width";
 import { type Command, groupsOf, QUICK_KEYS } from "./commands";
+import { useOrderNames } from "./order-names";
 
 /** The measures of battle-folder.css that decide what fits in the row of orders, in dp. */
 const ROW = { left: 408, right: 32 };
@@ -29,13 +30,13 @@ const total = (widths: readonly number[], gap: number) =>
 export function useBarRoom(commands: readonly Command[]): BarRoom {
   const { width } = useRoom(STAGE, useInsets());
   const bagName = useText("battle.bag.open");
-  const names = useTexts(commands.map(({ label_key }) => label_key));
+  const names = useOrderNames(commands);
   const controls = useControls(commands.map(({ command }) => QUICK_KEYS[command] ?? ""));
   const widthOf = (order: Command) => {
     const at = commands.indexOf(order);
     const control = QUICK_KEYS[order.command] ? controls[at] : undefined;
     if (control && isDrawn(control)) return ORDER.arrow + ORDER.sides;
-    return textWidth(control?.label ?? names[at] ?? "") * ORDER.letters + ORDER.sides;
+    return textWidth(control?.label || names[at] || "") * ORDER.letters + ORDER.sides;
   };
   const { stances, others, techniques, flee } = groupsOf(commands);
   const [, left, right] = stances;
