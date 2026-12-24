@@ -29,17 +29,11 @@
   color: #9aa8ba;
 }
 .info-value {
-  width: 184px;
+  width: 172px;
   font-weight: bold;
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 22px;
-}
-.info-value.long {
-  white-space: normal;
-  padding-top: 2px;
-  font-size: 14px;
-  line-height: 18px;
 }
 .info-value.accent {
   color: #f2a93b;

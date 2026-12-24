@@ -4,17 +4,23 @@ import { FitText } from "../../parts/FitText";
 import { ModeIcon } from "./OnlineIcon";
 import type { Room } from "./room-screen";
 
-const VALUE = { room: 184, size: 22 };
-/** A longer name would be squeezed past reading, so it is cut. */
+const VALUE = { room: 172, size: 22 };
+/** A longer room name would be squeezed past reading, so it is cut. */
 const SQUEEZED_LETTERS = 24;
 
-function InfoRow({ name, value, look = "" }: { name: string; value: string; look?: string }) {
-  const fits = look !== "long" && [...value].length <= SQUEEZED_LETTERS;
+interface InfoRowProps {
+  name: string;
+  value: string;
+  look?: string;
+  cut?: boolean;
+}
+
+function InfoRow({ name, value, look = "", cut = false }: InfoRowProps) {
   return (
     <div className="info-row">
       <span className="info-label">{useText(`online.info.${name}`)}</span>
       <span className={`info-value ${look}`}>
-        {fits ? <FitText text={value} bold {...VALUE} /> : value}
+        {cut ? value : <FitText text={value} bold {...VALUE} />}
       </span>
     </div>
   );
@@ -27,7 +33,7 @@ function DifficultyRow({ room, textKey }: { room: Room; textKey: string }) {
   const ownText = useText(own ? `pause_menu.coop_difficulty.${own}` : "");
   const both = useText("online.info.difficulty_own", { host, own: ownText });
   const differs = !room.host && own && own !== room.coop_difficulty;
-  return <InfoRow name="difficulty" value={differs ? both : host} look={differs ? "long" : ""} />;
+  return <InfoRow name="difficulty" value={differs ? both : host} />;
 }
 
 function RoamRow({ textKey }: { textKey: string }) {
@@ -51,7 +57,7 @@ export function RoomInfo({ room, code }: { room: Room; code: string }) {
       <div className="mode-scene">
         <ModeIcon mode={room.mode} size={60} />
       </div>
-      <InfoRow name="room" value={room.name} />
+      <InfoRow name="room" value={room.name} cut={[...room.name].length > SQUEEZED_LETTERS} />
       <InfoRow name="code" value={code} />
       <InfoRow name="host" value={host} />
       <InfoRow name="mode" value={mode} look="accent" />
