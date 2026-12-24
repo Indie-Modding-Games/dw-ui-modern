@@ -46,3 +46,5 @@ de esto.
     (`useSides`).
 19. **La línea base de un texto para `align-items: baseline`.** La propiedad se acepta, pero dos textos de distinto tamaño
     se alinean por sus cajas. *Mientras tanto:* el más pequeño se mueve a mano, como la cuenta junto a "Deck" en el duelo.
+20. **Un radio para cada esquina.** La compilación rechaza `border-radius: 6px 6px 0 0`. *Mientras tanto:* las pestañas del
+    menú del compañero llevan detrás una pieza redondeada más larga que la pestaña, que le corta el pie.

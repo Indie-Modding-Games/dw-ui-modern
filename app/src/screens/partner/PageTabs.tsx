@@ -37,7 +37,8 @@ interface PageTabProps {
 function PageTab({ text, look, focus, onChoose }: PageTabProps) {
   return (
     <button className={`page-tab ${look}`} {...focus} onClick={onChoose}>
-      <span>{useText(text)}</span>
+      <div className="page-tab-back" />
+      <span className="page-tab-name">{useText(text)}</span>
     </button>
   );
 }

@@ -22,25 +22,47 @@
   border-bottom: 1px solid #243042;
 }
 .page-tab {
-  height: 36px;
-  padding: 0 14px 4px 14px;
+  position: relative;
+  height: 38px;
+  padding: 2px 14px 4px 14px;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   line-height: 30px;
+  overflow: hidden;
   color: #9aa8ba;
   background-color: transparent;
 }
-.page-tab:hover {
-  background-color: #ffffff0d;
+/* Rounded above only: its foot is cut off with the tab. */
+.page-tab-back {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 48px;
+  border-radius: 6px;
 }
-.page-tab:focus {
-  color: #ffffff;
-  background-color: #f2a93b29;
+.page-tab-name {
+  position: relative;
+}
+.page-tab:hover,
+.page-tab:focus,
+.page-tab.selected:focus {
+  background-color: transparent;
+}
+.page-tab:hover .page-tab-back {
+  background-color: #ffffff0d;
 }
 .page-tab.selected {
   font-weight: bold;
   border-bottom-color: #f2a93b;
   color: #e9eef5;
+}
+.page-tab:focus,
+.page-tab.selected:focus {
+  color: #ffffff;
+}
+.page-tab:focus .page-tab-back {
+  background-color: #f2a93b29;
 }
 .page-tab.leave {
   margin-left: auto;

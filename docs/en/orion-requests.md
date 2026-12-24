@@ -39,3 +39,5 @@ Every request is generic: none needs to know about a game engine. No screen wait
     leaves for the nearest entry first. *Meanwhile:* the screen puts the focus back (`useSides`).
 19. **The baseline of a text for `align-items: baseline`.** The property is taken, but two texts of different sizes line up
     by their boxes. *Meanwhile:* the smaller one is moved by hand, as the count beside "Deck" in the duel.
+20. **A radius for each corner.** The build refuses `border-radius: 6px 6px 0 0`. *Meanwhile:* the tabs of the partner's
+    menu have a rounded piece behind them that is longer than the tab, which cuts its foot off.
