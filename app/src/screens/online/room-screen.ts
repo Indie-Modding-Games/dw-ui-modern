@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { closeScreen, openScreen } from "../../contract/game";
 import type { Answer } from "../../contract/names";
-import { useQuery } from "../../contract/query";
+import { useQueryOrNull } from "../../contract/query";
 
 type RoomScreen = "online_rooms" | "online_status" | "online_room";
 export type Room = NonNullable<Answer<"online.room">>;
@@ -15,7 +15,7 @@ function screenOf(room: Room | null): RoomScreen {
 
 /** The player's room, for the screen `here`; when it belongs to another screen, that one opens. */
 export function useRoomOf(here: RoomScreen): Room | null {
-  const room = useQuery("online.room");
+  const room = useQueryOrNull("online.room");
   const screen = room === undefined ? here : screenOf(room);
   useEffect(() => {
     if (screen === here) return;

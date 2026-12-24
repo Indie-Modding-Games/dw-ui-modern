@@ -10,6 +10,9 @@ interface Question {
   leave: Notify[];
 }
 
+/** The game answered that there is nothing, which is not the same as no answer yet. */
+const NOTHING: unique symbol = Symbol("nothing");
+
 const answers = new AnswerStore<unknown>();
 const questions = new Map<string, Question>();
 
@@ -37,7 +40,7 @@ async function ask(name: QueryName, args: string, key: string): Promise<void> {
     const text = JSON.stringify(reply);
     if (text !== question.text) {
       question.text = text;
-      answers.set(key, reuse(answers.get(key), reply[0]));
+      answers.set(key, reply.length === 0 ? NOTHING : reuse(answers.get(key), reply[0]));
     }
   } while (question.again);
   question.asking = false;
@@ -54,7 +57,10 @@ function useAnswer<Name extends QueryName>(
   name: Name,
   args: readonly Argument[],
   on: readonly GameEvent[],
-): [subscribe: (notify: Notify) => () => void, read: () => Answer<Name> | undefined] {
+): [
+  subscribe: (notify: Notify) => () => void,
+  read: () => Answer<Name> | typeof NOTHING | undefined,
+] {
   const text = JSON.stringify(args);
   const key = name + text;
   const subscribe = useCallback(
@@ -68,12 +74,16 @@ function useAnswer<Name extends QueryName>(
       }
       return () => {
         if (!answers.leave(key, notify)) return;
-        for (const leave of questionOf(key).leave) leave();
+        const question = questionOf(key);
+        for (const leave of question.leave) leave();
+        if (answers.get(key) !== NOTHING) return;
+        answers.set(key, undefined);
+        question.text = "";
       };
     },
     [name, text, key, on],
   );
-  return [subscribe, () => answers.get(key) as Answer<Name> | undefined];
+  return [subscribe, () => answers.get(key) as Answer<Name> | typeof NOTHING | undefined];
 }
 
 export function useQueryWith<Name extends QueryName>(
@@ -82,7 +92,21 @@ export function useQueryWith<Name extends QueryName>(
   on: readonly GameEvent[] = NO_EVENTS,
 ): Answer<Name> | undefined {
   const [subscribe, read] = useAnswer(name, args, on);
-  return useSyncExternalStore(subscribe, read);
+  return useSyncExternalStore(subscribe, () => {
+    const answer = read();
+    return answer === NOTHING ? undefined : answer;
+  });
+}
+
+/** Like `useQuery`, with null once the game answered that there is nothing. */
+export function useQueryOrNull<Name extends QueryName>(
+  name: Name,
+): Answer<Name> | null | undefined {
+  const [subscribe, read] = useAnswer(name, NO_ARGUMENTS, NO_EVENTS);
+  return useSyncExternalStore(subscribe, () => {
+    const answer = read();
+    return answer === NOTHING ? null : answer;
+  });
 }
 
 const NO_ARGUMENTS: readonly Argument[] = [];
@@ -103,6 +127,6 @@ export function useQueryPart<Name extends QueryName, Part>(
   const [subscribe, read] = useAnswer(name, NO_ARGUMENTS, on);
   return useSyncExternalStore(subscribe, () => {
     const answer = read();
-    return answer === undefined ? undefined : part(answer);
+    return answer === undefined || answer === NOTHING ? undefined : part(answer);
   });
 }
