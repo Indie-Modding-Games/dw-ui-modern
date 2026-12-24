@@ -17,18 +17,8 @@
 }
 
 .danger {
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid #050c1a;
-  border-radius: 15px;
-  background-color: #d8443a;
-  font-size: 20px;
-  line-height: 24px;
-  font-weight: bold;
-  color: #ffffff;
+  width: 32px;
+  height: 32px;
   animation: bob 700ms ease-in-out infinite alternate;
 }
 .farm-balloon {
