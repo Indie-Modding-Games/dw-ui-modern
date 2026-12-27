@@ -1,6 +1,7 @@
 import { closeScreen, openScreen, send, useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { useTouch } from "../../contract/touch";
 import { Entry } from "../../parts/Entry";
 import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
@@ -8,8 +9,8 @@ import type { PageProps } from "./pages";
 import { Vitals } from "./Vitals";
 
 const FISHING_READY = 2;
-/** More entries than these get lower rows, so the page stays inside a window 720 lines high. */
-const ENTRIES = 13;
+/** With this many entries or fewer the rows keep the menu's usual height; each one more lowers them. */
+const USUAL_ENTRIES = 12;
 
 interface PageEntry {
   id: string;
@@ -106,11 +107,17 @@ function DateLine() {
 export function MainPage({ left, onOpen }: PageProps) {
   const groups = useEntries(onOpen);
   const rows = useRows(left ? `open-${left}` : "continue");
-  const many = groups.flat().length > ENTRIES;
+  const touch = useTouch();
+  const entries = Math.max(USUAL_ENTRIES, groups.flat().length);
   return (
-    <div className="panel pause_menu" data-focus-wrap="vertical">
-      <span className="title tight">{useText("pause_menu.title.main")}</span>
-      <DateLine />
+    <div
+      className={`panel pause_menu main-page of-${entries} ${touch ? "touch" : ""}`}
+      data-focus-wrap="vertical"
+    >
+      <div className="main-head">
+        <span className="title tight">{useText("pause_menu.title.main")}</span>
+        <DateLine />
+      </div>
       {groups.map((group) => (
         <div className="group" key={group[0]?.id}>
           {group.map((entry) => (
@@ -118,7 +125,6 @@ export function MainPage({ left, onOpen }: PageProps) {
               key={entry.id}
               id={entry.id}
               text={entry.text}
-              look={many ? "shorter" : "short"}
               disabled={entry.disabled}
               focus={rows.row(entry.id)}
               onChoose={entry.choose}
@@ -127,7 +133,7 @@ export function MainPage({ left, onOpen }: PageProps) {
         </div>
       ))}
       <Vitals />
-      <AcceptPrompts />
+      {!touch && <AcceptPrompts />}
     </div>
   );
 }

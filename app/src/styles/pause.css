@@ -22,6 +22,64 @@
   margin-bottom: 8px;
 }
 
+/* The page stays off the window's edges, 720 lines apart, whatever entries it has. */
+.main-page .entry {
+  height: 34px;
+}
+.main-page.of-13 .entry {
+  height: 32px;
+}
+.main-page.of-14 .entry {
+  height: 30px;
+}
+.main-page.of-15 .entry {
+  height: 28px;
+}
+/* Under a finger the keys go, and the rows take the room. */
+.main-page.touch {
+  padding-bottom: 20px;
+}
+.main-page.touch .main-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #243042;
+}
+.main-page.touch .title {
+  padding-bottom: 8px;
+}
+.main-page.touch .date-line {
+  margin: 0;
+  padding: 0 12px 8px 12px;
+  border: none;
+}
+.main-page.touch .entry {
+  height: 42px;
+}
+.main-page.touch.of-13 .entry {
+  height: 39px;
+}
+.main-page.touch.of-14 .entry {
+  height: 36px;
+}
+.main-page.touch.of-15 .entry {
+  height: 34px;
+}
+.main-page.touch .vitals {
+  flex-direction: row;
+  gap: 24px;
+}
+.main-page.touch .vital {
+  flex: 1;
+}
+.main-page.touch .vital-label {
+  width: 30px;
+}
+.main-page.touch .vital-value {
+  width: 84px;
+}
+
 .vitals {
   display: flex;
   flex-direction: column;
