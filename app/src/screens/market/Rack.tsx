@@ -137,7 +137,7 @@ function SetInfo({ pack }: { pack: Pack }) {
     <div className="info-set">
       <SetSign set={pack.id} look="info-sign" />
       <div className="info-name market-title">
-        <FitText text={name} room={220} size={20} bold />
+        <FitText text={name} room={220} size={20} />
       </div>
       <div className="info-inside market-small soft">
         <FitText text={inside} room={116} size={15} />

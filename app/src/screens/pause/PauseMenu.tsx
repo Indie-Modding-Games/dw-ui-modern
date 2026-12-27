@@ -56,7 +56,7 @@ export function PauseMenu() {
   const props = { left, onOpen: open, onBack: back };
   return (
     <Fitted need={page === "options" && !touch ? OPTIONS : MENU}>
-      <Scrim look="scrim pause-pages">
+      <Scrim look={`scrim pause-pages ${page === "main" ? "bare" : ""}`}>
         {page === "main" && <MainPage {...props} />}
         {page === "player" && <PlayerPage {...props} />}
         {page === "city" && <CityPage />}

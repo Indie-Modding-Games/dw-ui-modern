@@ -1,0 +1,139 @@
+.field-menu {
+  top: 50%;
+  width: 390px;
+  margin: -181px 0 0 -195px;
+}
+.main-page {
+  width: 390px;
+  height: 313px;
+  padding: 0;
+  border-image-source: url("./art/window_half.png");
+}
+.date-line {
+  top: 14px;
+  left: 22px;
+  right: 22px;
+  font-size: 22px;
+  line-height: 22px;
+  color: $focus;
+}
+.date-part {
+  gap: 9px;
+}
+.date-number {
+  color: $text;
+}
+.date-rule {
+  top: 43px;
+  left: 14px;
+  right: 14px;
+  height: 9px;
+  border-top: 3px solid $on-focus;
+  border-bottom: 3px solid $on-focus;
+  background-color: $blue;
+}
+.season-plate {
+  top: -38px;
+  left: 50%;
+  width: 138px;
+  height: 30px;
+  margin-left: -69px;
+  border: 2px solid $blue;
+  font-size: 22px;
+  line-height: 26px;
+  color: $focus;
+  background-color: #181f2c;
+}
+.menu-commands {
+  top: 56px;
+  left: 13px;
+  grid-template-columns: 121px 121px 121px;
+  grid-auto-rows: 79px;
+}
+.command-corners {
+  top: 0;
+  left: 29px;
+  width: 64px;
+  height: 55px;
+  border-image: url("./art/corners.png") 52 fill / 26px;
+  image-rendering: pixelated;
+}
+.command-icon {
+  top: 4px;
+  left: 38px;
+  width: 46px;
+  height: 46px;
+}
+.command-icon.of-carer {
+  border-image-source: url("./art/carer.png");
+}
+.command-name {
+  top: 56px;
+  left: 0;
+  right: 0;
+  font-family: $small-font;
+  font-size: 19px;
+  line-height: 19px;
+  color: #e4e8ee;
+}
+.menu-command:focus .command-name {
+  color: $focus;
+}
+.menu-command.off .command-icon,
+.menu-command.off .command-name {
+  opacity: 0.45;
+}
+
+.vitals {
+  top: 319px;
+  left: 0;
+  width: 390px;
+  height: 72px;
+  padding: 15px 22px;
+  border-image: url("./art/box.png") 32 fill / 16px;
+  image-rendering: pixelated;
+}
+.vital {
+  height: 23px;
+  font-family: $small-font;
+  font-size: 19px;
+  line-height: 19px;
+}
+.vital-label {
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 19px;
+  border: 1.5px solid $blue;
+  line-height: 16px;
+  text-align: center;
+  color: #8fe08a;
+  background-color: $on-focus;
+}
+.vital.of-mp .vital-label {
+  color: #7cc4ff;
+}
+.vital .bar {
+  left: 40px;
+  top: 3px;
+  width: 208px;
+  height: 13px;
+  padding: 1.5px;
+  border: 1.5px solid #557ea8;
+  border-radius: 0;
+  background-color: $on-focus;
+}
+.vital .fill {
+  height: 7px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/strip_hp.png") 0 fill / 0;
+}
+.vital.of-mp .fill {
+  border-image-source: url("./art/strip_mp.png");
+}
+.vital-value {
+  top: 0;
+  right: 0;
+  color: $text;
+}

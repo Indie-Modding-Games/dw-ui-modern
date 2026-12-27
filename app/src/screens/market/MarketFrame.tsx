@@ -22,7 +22,7 @@ export function MarketHead({ title, text }: { title: string; text: string }) {
   return (
     <MarketBox look="market-head">
       <div className="market-title">
-        <FitText text={title} room={HEAD_ROOM} size={20} bold />
+        <FitText text={title} room={HEAD_ROOM} size={20} />
       </div>
       <div className="market-small mut">
         <FitText text={text} room={HEAD_ROOM} size={15} />

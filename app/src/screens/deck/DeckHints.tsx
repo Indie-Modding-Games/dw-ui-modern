@@ -4,7 +4,7 @@ import { useTexts } from "../../contract/text";
 import { isShortened } from "../../parts/FlatKey";
 import { capOf, isFace } from "../../parts/key-art";
 import { RowText, rowShare } from "../../parts/RowText";
-import { boldWidth } from "../../parts/text-width";
+import { textWidth } from "../../parts/text-width";
 import { MarketKey } from "../market/MarketParts";
 import { useWord } from "./deck";
 
@@ -59,7 +59,7 @@ function keyRoom(control: Control | undefined): number {
   if (isFace(control)) return KEY.face + KEY.after;
   if (control.symbol.startsWith("@")) return KEY.arrow + KEY.after;
   const { text, sign } = isShortened(control) ? capOf(control) : { text: control.label, sign: "" };
-  const inside = boldWidth(text) * KEY.letters + (sign === "" ? 0 : KEY.letters);
+  const inside = textWidth(text) * KEY.letters + (sign === "" ? 0 : KEY.letters);
   return Math.max(KEY.least, inside + KEY.sides) + KEY.after;
 }
 

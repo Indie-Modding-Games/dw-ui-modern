@@ -1,0 +1,132 @@
+.field-menu {
+  top: 120px;
+  width: 390px;
+  margin-left: -198px;
+}
+.main-page {
+  width: 396px;
+  height: 447px;
+  padding: 0;
+}
+.date-line {
+  top: 13px;
+  left: 23px;
+  right: 47px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+  color: #9cbad0;
+}
+.date-part {
+  gap: 36px;
+}
+.date-number {
+  color: $bright;
+}
+.date-rule {
+  top: 47px;
+  left: 15px;
+  right: 15px;
+  height: 1px;
+  background-color: $line;
+}
+.season-plate {
+  top: -54px;
+  left: 50%;
+  min-width: 160px;
+  height: 42px;
+  padding: 0 9px;
+  transform: translate(-50%, 0);
+  border: 1px solid $blue;
+  font-size: 27px;
+  line-height: 40px;
+  color: #ffffff;
+  background-color: #0b1c2df5;
+}
+.menu-commands {
+  top: 84px;
+  left: 37px;
+  grid-template-columns: 108px 108px 108px;
+  grid-auto-rows: 120px;
+}
+.command-corners {
+  top: 0;
+  left: 8px;
+  width: 87px;
+  height: 78px;
+  border-image: url("./art/corners.png") 5 fill / 15px;
+  image-rendering: pixelated;
+}
+.command-icon {
+  top: 9px;
+  left: 21px;
+  width: 60px;
+  height: 60px;
+}
+.command-name {
+  top: 84px;
+  left: 0;
+  right: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: #9cbad0;
+}
+.menu-command:focus .command-name {
+  color: $bright;
+}
+.menu-command.off .command-icon,
+.menu-command.off .command-name {
+  opacity: 0.45;
+}
+
+.vitals {
+  top: 447px;
+  left: 0;
+  width: 396px;
+  height: 102px;
+  padding: 9px 21px;
+  border-image: url("./art/window.png") 5 fill / 15px;
+  image-rendering: pixelated;
+}
+.vital {
+  height: 39px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+}
+.vital-label {
+  left: 0;
+  top: 3px;
+  width: 33px;
+  height: 33px;
+  color: transparent;
+  border-image: url("./art/stat_hp.png") 0 fill / 0;
+}
+.vital.of-mp .vital-label {
+  border-image-source: url("./art/stat_mp.png");
+}
+.vital .bar {
+  left: 45px;
+  right: 0;
+  top: 24px;
+  height: 15px;
+  border: 3px solid #020202;
+  border-right-color: $edge;
+  border-bottom-color: $edge;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.vital .fill {
+  height: 9px;
+  border-radius: 0;
+  background-color: #32c8c8;
+}
+.vital.of-mp .fill {
+  background-color: $blue;
+}
+.vital-value {
+  top: -3px;
+  right: 0;
+  color: $text;
+}

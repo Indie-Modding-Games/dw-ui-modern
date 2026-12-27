@@ -6,7 +6,7 @@ import { isShortened } from "../../parts/FlatKey";
 import { capOf } from "../../parts/key-art";
 import { KeyFace } from "../../parts/KeyFace";
 import { usePicture } from "../../parts/Sprite";
-import { boldWidth, textWidth } from "../../parts/text-width";
+import { textWidth } from "../../parts/text-width";
 import { CupMark } from "./CupMark";
 import { cupsOn, dayAfter, daysUntil, useCupNames, useWhen, type Year } from "./cups";
 import { STRIP_SIZE } from "./touch-size";
@@ -35,7 +35,6 @@ function DayStrip({ year, name, day }: { year: Year; name: "today" | "tomorrow";
           text={useText(`collections.${name}`)}
           room={WIDTHS[name] - (MARGINS + MARK * held.length) * size}
           size={HEADING * size}
-          bold
         />
       </div>
       <div className="calendar-marks">
@@ -65,7 +64,6 @@ function EntryStrip({ year }: { year: Year }) {
           text={useText("calendar.signed")}
           room={room * SIGNED_SHARE}
           size={HEADING * size}
-          bold
         />
       </div>
       <div className="calendar-line calendar-signed-cup">
@@ -114,7 +112,7 @@ function KeyCap({ of: control }: { of: Control }) {
 
 function keyWidth(control: Control): number {
   const { text, sign } = isShortened(control) ? capOf(control) : { text: control.label, sign: "" };
-  return Math.max(KEY.least, boldWidth(text) + (sign ? 1 : 0) + KEY.sides) + KEY.after;
+  return Math.max(KEY.least, textWidth(text) + (sign ? 1 : 0) + KEY.sides) + KEY.after;
 }
 
 /** The keys of a hint; a stick or a cross that has all of its ways is told once. */

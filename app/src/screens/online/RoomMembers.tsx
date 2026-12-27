@@ -26,7 +26,7 @@ function Seat({ member }: { member: Member | undefined }) {
     <div className={`seat ${look.filter(Boolean).join(" ")}`}>
       <div className="seat-face" />
       <span className="seat-name">
-        {member ? <FitText text={member.name} bold {...NAME} /> : waiting}
+        {member ? <FitText text={member.name} {...NAME} /> : waiting}
       </span>
       <span className="seat-mark">{mark}</span>
       {member?.host && (

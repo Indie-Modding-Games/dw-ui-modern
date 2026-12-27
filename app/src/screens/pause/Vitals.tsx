@@ -7,7 +7,7 @@ import { Bar, percentOf } from "../../parts/Bar";
 function Vital({ pool }: { pool: Answer<"partner.status">["pools"][number] }) {
   const value = Math.max(0, Math.min(pool.value, pool.max));
   return (
-    <div className="vital">
+    <div className={`vital of-${pool.id}`}>
       <span className="vital-label">{useText(pool.label_key)}</span>
       <Bar look={pool.id} fill={percentOf(value, 0, pool.max)} />
       <span className="vital-value">{`${value}/${pool.max}`}</span>

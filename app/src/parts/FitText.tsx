@@ -1,6 +1,5 @@
 import { memo } from "react";
-import { BOLD_WIDTHS, PLAIN_WIDTHS } from "./letter-widths";
-import { textWidth } from "./text-width";
+import { type Face, textWidth } from "./text-width";
 
 /** Where a squeezed text stays. */
 type Held = "left" | "center" | "right";
@@ -10,7 +9,7 @@ interface FitTextProps {
   /** The width it may take, and the size of its letters, in dp. */
   room: number;
   size: number;
-  bold?: boolean;
+  face?: Face;
   held?: Held;
 }
 
@@ -19,10 +18,10 @@ export const FitText = memo(function FitText({
   text,
   room,
   size,
-  bold = false,
+  face = "body",
   held = "left",
 }: FitTextProps) {
-  const width = textWidth(text, bold ? BOLD_WIDTHS : PLAIN_WIDTHS) * size;
+  const width = textWidth(text, face) * size;
   const squeeze = Math.min(1, room / Math.max(1, width));
   return (
     <div

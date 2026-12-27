@@ -79,7 +79,7 @@ function Contents() {
   return (
     <MarketBox look="pack-has">
       <div className="market-box-title market-title ruled-title">
-        <FitText text={useShopText("has.title")} room={380} size={20} bold />
+        <FitText text={useShopText("has.title")} room={380} size={20} />
       </div>
       {useCardGroups().map((group, at) => (
         <Group key={at} group={group} at={at} />
@@ -247,7 +247,7 @@ export function PackInside() {
         <LastPacks />
         <MarketBox look="pack-luck">
           <div className="market-box-title market-title ruled-title">
-            <FitText text={useShopText("luck.title", { pack: name })} room={390} size={20} bold />
+            <FitText text={useShopText("luck.title", { pack: name })} room={390} size={20} />
           </div>
           {lucky ? <Luck card={featured} /> : <PlainLuck />}
         </MarketBox>

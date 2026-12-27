@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Draws the frames of the two skins into app/src/skins/<skin>/art.
-
-Retro's come from the frame sheet of the classic UI's pixel skin (2 pixels per dp):
-    tools/art/make_skin_frames.py <dw-ui-classic>/packs/ui_classic/ui/skins/pixel/assets
+"""Makes the frames and the icons of the two skins in app/src/skins/<skin>/art, from the sheets of the classic UI
+(2 pixels per dp) and with Astra's windows drawn here:
+    tools/art/make_skin_frames.py <dw-ui-classic>/packs/ui_classic/ui
 """
 
 import sys
@@ -10,7 +9,9 @@ from pathlib import Path
 
 from PIL import Image
 
-SKINS = Path(__file__).resolve().parents[2] / "app/src/skins"
+SOURCES = Path(__file__).resolve().parents[2] / "app/src"
+SKINS = SOURCES / "skins"
+MENU = SOURCES / "assets/menu"
 RETRO = SKINS / "pixel/art"
 ASTRA = SKINS / "astra/art"
 
@@ -38,6 +39,34 @@ RETRO_PARTS = {
 }
 
 
+MENU_ICONS = ("partner", "items", "player", "praise", "scold", "settings", "sleep")
+MENU_ICON = 128
+ROD = (384, 672, 96, 96)
+RETRO_CARER = (0, 192, 64, 64)
+STATS = {"stat_hp": (330, 240, 66, 66), "stat_mp": (396, 240, 66, 66), "stat_off": (462, 240, 66, 66)}
+
+
+def opened(path):
+    return Image.open(path).convert("RGBA")
+
+
+def save(pictures, folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, picture in pictures.items():
+        picture.save(folder / f"{name}.png", optimize=True)
+
+
+def menu_icons(ui):
+    """The commands of the pause menu, the same in both skins but for the carer."""
+    sheet = opened(ui / "skins/devvago/assets/menu_icons.png")
+    icons = {name: cut(sheet, at * MENU_ICON, 0, MENU_ICON, MENU_ICON) for at, name in enumerate(MENU_ICONS)}
+    icons["calendar"] = opened(ui / "icons/calendar.png")
+    icons["carer"] = opened(ui / "icons/carer.png")
+    icons["fish"] = cut(opened(ui / "icons/items.png"), *ROD)
+    del icons["settings"]
+    save(icons, MENU)
+
+
 def cut(sheet, left, top, width, height):
     return sheet.crop((left, top, left + width, top + height))
 
@@ -54,18 +83,23 @@ def stretched(box, size):
     return out
 
 
-def retro(assets):
-    sheet = Image.open(assets / "frames.png").convert("RGBA")
+def retro(ui):
+    assets = ui / "skins/pixel/assets"
+    sheet = opened(assets / "frames.png")
     pictures = {name: cut(sheet, *rect) for name, rect in RETRO_PARTS.items()}
     for column, name in enumerate(("box", "half", "over", "thin")):
         pictures[name] = cut(sheet, column * BOX, 0, BOX, BOX)
     size = 2 * BRACKET + 8
-    window = stretched(pictures["box"], size)
-    window.alpha_composite(cut(sheet, 128, 96, BRACKET, BRACKET))
-    window.alpha_composite(cut(sheet, 200, 96, BRACKET, BRACKET), (size - BRACKET, size - BRACKET))
-    pictures["window"] = window
-    for name, picture in pictures.items():
-        picture.save(RETRO / f"{name}.png", optimize=True)
+    for name, box in (("window", "box"), ("window_half", "half")):
+        window = stretched(pictures[box], size)
+        window.alpha_composite(cut(sheet, 128, 96, BRACKET, BRACKET))
+        window.alpha_composite(cut(sheet, 200, 96, BRACKET, BRACKET), (size - BRACKET, size - BRACKET))
+        pictures[name] = window
+    strips = opened(assets / "bar_fills.png")
+    for row, name in enumerate(("strip_hp", "strip_mp", "strip_rd")):
+        pictures[name] = cut(strips, 0, 20 * row, 400, 20)
+    pictures["carer"] = cut(opened(assets / "icons.png"), *RETRO_CARER)
+    save(pictures, RETRO)
 
 
 BLACK = (0, 0, 0, 255)
@@ -73,11 +107,15 @@ CYAN = (0x90, 0xD9, 0xFA, 255)
 DEEP_CYAN = (0x4A, 0x9F, 0xC5, 255)
 
 
-def lined(fill, size=16):
-    """A window with three lines above and below and four at the sides, one pixel each."""
+GOLD = (0xFF, 0xD6, 0x00, 255)
+DEEP_GOLD = (0xBD, 0x84, 0x00, 255)
+
+
+def lined(fill, light=CYAN, deep=DEEP_CYAN, size=16):
+    """A frame with three lines above and below and four at the sides, one pixel each."""
     out = Image.new("RGBA", (size, size), fill)
     last = size - 1
-    rings = [(0, BLACK, BLACK, BLACK), (1, CYAN, DEEP_CYAN, DEEP_CYAN), (2, BLACK, CYAN, CYAN), (3, None, BLACK, BLACK)]
+    rings = [(0, BLACK, BLACK, BLACK), (1, light, deep, deep), (2, BLACK, light, light), (3, None, BLACK, BLACK)]
     for at, level, left, right in reversed(rings):
         for along in range(at, size - at):
             if level:
@@ -89,7 +127,7 @@ def lined(fill, size=16):
     for x, y, inner_x, inner_y in [(0, 0, 1, 1), (last, 0, -1, 1), (0, last, 1, -1), (last, last, -1, -1)]:
         out.putpixel((x, y), (0, 0, 0, 0))
         out.putpixel((x + inner_x, y + inner_y), BLACK)
-        out.putpixel((x + 2 * inner_x, y + 2 * inner_y), CYAN)
+        out.putpixel((x + 2 * inner_x, y + 2 * inner_y), light)
     return out
 
 
@@ -104,12 +142,16 @@ def shaded(line, top, bottom, width=2, height=128):
     return out
 
 
-def astra():
-    lined((0x0B, 0x1C, 0x2D, 0xE8)).save(ASTRA / "window.png", optimize=True)
-    lined((0x2D, 0x38, 0x40, 0x80)).save(ASTRA / "half.png", optimize=True)
-    plate = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 0xF5), (0x0A, 0x19, 0x29, 0xF5))
-    plate.save(ASTRA / "plate.png", optimize=True)
+def astra(ui):
+    glyphs = opened(ui / "skins/devvago/assets/glyphs.png")
+    pictures = {name: cut(glyphs, *rect) for name, rect in STATS.items()}
+    pictures["window"] = lined((0x0B, 0x1C, 0x2D, 0xF2))
+    pictures["corners"] = lined((0, 0, 0, 0), GOLD, DEEP_GOLD)
+    pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 0xF5), (0x0A, 0x19, 0x29, 0xF5))
+    save(pictures, ASTRA)
 
 
-retro(Path(sys.argv[1]))
-astra()
+UI = Path(sys.argv[1])
+menu_icons(UI)
+retro(UI)
+astra(UI)

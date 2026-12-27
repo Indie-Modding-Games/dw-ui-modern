@@ -4,7 +4,7 @@ import { useText, useTexts } from "../../contract/text";
 import { Mover, useLanding } from "../../parts/motion/mover";
 import { isStill } from "../../parts/motion/timeline";
 import { Prompt, Prompts } from "../../parts/Prompt";
-import { boldWidth } from "../../parts/text-width";
+import { textWidth } from "../../parts/text-width";
 import { useRows } from "../../parts/use-rows";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/duel-hub.css";
@@ -61,7 +61,7 @@ const ROOM = 802;
 /** How much a row with long names is squeezed to stay inside the panel. */
 function squeezeOf(names: readonly string[]): number {
   const widths = names.map((name) =>
-    Math.max(BUTTON.least, boldWidth(name) * BUTTON.size + BUTTON.sides),
+    Math.max(BUTTON.least, textWidth(name) * BUTTON.size + BUTTON.sides),
   );
   return Math.min(1, ROOM / widths.reduce((sum, width) => sum + width + BUTTON.apart, 0));
 }

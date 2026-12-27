@@ -172,7 +172,7 @@ function AttackLine({ card, slot }: { card: DuelCardFace; slot: 0 | 1 | 2 }) {
     <div className={`guide-attack guide-attack-${slot}`}>
       <Piece rect={SIGNS[slot]!} look="guide-sign" />
       <div className="guide-attack-name">
-        <FitText text={name} bold {...ATTACK} />
+        <FitText text={name} {...ATTACK} />
       </div>
       <div className="guide-bar" style={{ width: Math.min(1, power / most) * BAR_WIDTH }} />
       <div className="guide-power">{power}</div>
@@ -209,7 +209,7 @@ function Tab({ page, on, choose }: { page: GuidePage; on: boolean; choose: () =>
   const name = useText(`card_duel.guide.${page}.title`);
   return (
     <div className={`table-choice guide-tab ${on ? "focused" : ""}`} onClick={choose}>
-      <FitText text={name} bold {...TAB} />
+      <FitText text={name} {...TAB} />
     </div>
   );
 }

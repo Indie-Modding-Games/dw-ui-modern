@@ -2,7 +2,7 @@ import { memo } from "react";
 import { type Control, useControls } from "../../contract/game";
 import { isFace } from "../../parts/key-art";
 import { KeyFace } from "../../parts/KeyFace";
-import { boldWidth } from "../../parts/text-width";
+import { textWidth } from "../../parts/text-width";
 
 const MOST = 4;
 /** Keys are drawn down to this part of their width; past it the last ones become a count. */
@@ -14,7 +14,7 @@ const COUNT = 26;
 
 function widthOf(control: Control): number {
   if (isFace(control)) return KEY.face + KEY.gap;
-  return Math.max(KEY.least, boldWidth(control.label) * LETTERS + KEY.around) + KEY.gap;
+  return Math.max(KEY.least, textWidth(control.label) * LETTERS + KEY.around) + KEY.gap;
 }
 
 /** How many of the keys fit the room, and how much of their width they keep. */

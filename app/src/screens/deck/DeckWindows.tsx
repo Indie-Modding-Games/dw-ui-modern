@@ -56,7 +56,7 @@ function Dialog({ title, lines, children }: { title: string; lines: number; chil
         style={{ top: MIDDLE - height / 2, height }}
       >
         <div className="dialog-title market-title">
-          <FitText text={title} room={ROOM.title} size={20} bold />
+          <FitText text={title} room={ROOM.title} size={20} />
         </div>
         {children}
       </div>

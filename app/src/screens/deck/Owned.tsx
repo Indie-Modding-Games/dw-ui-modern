@@ -178,7 +178,7 @@ export function Owned() {
   return (
     <>
       <div className="deck-title">
-        <FitText text={title} bold {...TITLE} />
+        <FitText text={title} {...TITLE} />
       </div>
       <div className="deck-range soft">
         <FitText text={total > 0 ? range : ""} room={RANGE_ROOM} size={SMALL} />

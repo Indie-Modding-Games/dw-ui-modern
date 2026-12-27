@@ -1,115 +1,98 @@
-.date-line {
-  display: flex;
-  gap: 14px;
-  padding: 2px 12px 10px 12px;
-  font-size: 14px;
-  color: $soft;
+.field-menu {
+  position: absolute;
+  left: 50%;
 }
-.date-line.ruled {
-  margin-bottom: 10px;
+.main-page {
+  position: relative;
+}
+.date-line {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
 }
 .date-part {
   display: flex;
-  gap: 5px;
 }
-.date-number {
-  font-weight: bold;
-  color: $text;
+.date-rule {
+  position: absolute;
 }
-.group {
+.season-plate {
+  position: absolute;
+  text-align: center;
+  white-space: nowrap;
+}
+.menu-commands {
+  position: absolute;
+  display: grid;
+}
+.menu-command {
+  position: relative;
+}
+.command-corners {
+  display: none;
+  position: absolute;
+}
+.menu-command:focus .command-corners {
+  display: block;
+}
+.command-icon,
+.command-name {
+  position: absolute;
+}
+.command-icon {
+  border-image-slice: 0 fill;
+  border-image-width: 0;
+}
+.command-icon.of-items {
+  border-image-source: url("../assets/menu/items.png");
+}
+.command-icon.of-partner {
+  border-image-source: url("../assets/menu/partner.png");
+}
+.command-icon.of-player {
+  border-image-source: url("../assets/menu/player.png");
+}
+.command-icon.of-praise {
+  border-image-source: url("../assets/menu/praise.png");
+}
+.command-icon.of-scold {
+  border-image-source: url("../assets/menu/scold.png");
+}
+.command-icon.of-sleep {
+  border-image-source: url("../assets/menu/sleep.png");
+}
+.command-icon.of-carer {
+  border-image-source: url("../assets/menu/carer.png");
+}
+.command-icon.of-calendar {
+  border-image-source: url("../assets/menu/calendar.png");
+}
+.command-icon.of-fish {
+  border-image-source: url("../assets/menu/fish.png");
+}
+.command-name {
   display: flex;
-  flex-direction: column;
-  margin-bottom: 8px;
+  justify-content: center;
+  white-space: nowrap;
 }
-
-/* The page stays off the window's edges, 720 lines apart, whatever entries it has. */
-.main-page .entry {
-  height: 34px;
-}
-.main-page.of-13 .entry {
-  height: 32px;
-}
-.main-page.of-14 .entry {
-  height: 30px;
-}
-.main-page.of-15 .entry {
-  height: 28px;
-}
-/* Under a finger the keys go, and the rows take the room. */
-.main-page.touch {
-  padding-bottom: 20px;
-}
-.main-page.touch .main-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  border-bottom: 1px solid $rule;
-}
-.main-page.touch .title {
-  padding-bottom: 8px;
-}
-.main-page.touch .date-line {
-  margin: 0;
-  padding: 0 12px 8px 12px;
-  border: none;
-}
-.main-page.touch .entry {
-  height: 42px;
-}
-.main-page.touch.of-13 .entry {
-  height: 39px;
-}
-.main-page.touch.of-14 .entry {
-  height: 36px;
-}
-.main-page.touch.of-15 .entry {
-  height: 34px;
-}
-.main-page.touch .vitals {
-  flex-direction: row;
-  gap: 24px;
-}
-.main-page.touch .vital {
-  flex: 1;
-}
-.main-page.touch .vital-label {
-  width: 30px;
-}
-.main-page.touch .vital-value {
-  width: 84px;
+.command-name .fit-text {
+  flex-shrink: 0;
 }
 
 .vitals {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 12px;
-  border: 1px solid $rule;
-  border-radius: 6px;
-  background-color: #0f1722e8;
+  position: absolute;
 }
 .vital {
-  display: flex;
-  align-items: center;
-  height: 30px;
-  font-size: 16px;
+  position: relative;
 }
-.vital-label {
-  width: 44px;
-  color: $soft;
-}
-.vital .bar {
-  margin: 0 10px;
-  background-color: $rule;
-}
+.vital-label,
 .vital .bar,
-.vital .fill {
-  border-radius: 0;
+.vital-value {
+  position: absolute;
 }
 .vital-value {
-  width: 110px;
   text-align: right;
-  color: $text;
 }
 
 .options-panel {
@@ -454,12 +437,6 @@
   gap: 12px;
 }
 
-.pause-pages .entry:hover {
-  color: $text;
-}
-.pause-pages .entry:focus {
-  color: #ffffff;
-}
 .pause-pages .quick-action:focus {
   color: $on-focus;
 }

@@ -4,7 +4,7 @@ import { useRoom } from "../../contract/safe-area";
 import { isShortened } from "../../parts/FlatKey";
 import { capOf, isFace } from "../../parts/key-art";
 import { STAGE } from "../../parts/Stage";
-import { boldWidth, textWidth } from "../../parts/text-width";
+import { textWidth } from "../../parts/text-width";
 
 export interface FootHint {
   action: string;
@@ -29,7 +29,7 @@ const KEY = { least: 1.75, sides: 0.7, after: 0.45, sign: 1 };
 function keyWidth(control: Control): number {
   if (isFace(control)) return KEY.least;
   const { text, sign } = isShortened(control) ? capOf(control) : { text: control.label, sign: "" };
-  return Math.max(KEY.least, boldWidth(text) + (sign ? KEY.sign : 0) + KEY.sides);
+  return Math.max(KEY.least, textWidth(text) + (sign ? KEY.sign : 0) + KEY.sides);
 }
 
 const total = (widths: readonly number[]) => widths.reduce((sum, width) => sum + width, 0);

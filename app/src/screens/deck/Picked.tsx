@@ -103,7 +103,7 @@ function PickedFacts({ card, pairs }: { card: DeckCard; pairs: number }) {
   return (
     <>
       <div className="picked-name market-title">
-        <FitText text={useNameOf(card.id)} room={ROOM.name} size={20} bold />
+        <FitText text={useNameOf(card.id)} room={ROOM.name} size={20} />
       </div>
       <div className={`picked-kind ${creature ? `type-${card.specialty}` : ""}`}>
         <FitText text={kind} room={ROOM.kind} size={SMALL} />

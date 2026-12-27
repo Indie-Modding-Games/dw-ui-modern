@@ -4,7 +4,7 @@ import { tell, useSetting, useStep } from "../../contract/game";
 import { useTouch } from "../../contract/touch";
 import { usePlaces } from "../../contract/places";
 import { useTexts } from "../../contract/text";
-import { boldWidth } from "../../parts/text-width";
+import { textWidth } from "../../parts/text-width";
 import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/world-map.css";
 import "../../styles/world-map-card.css";
@@ -38,7 +38,7 @@ function useMeasuredNames(): void {
   const names = useTexts(rows.map((row) => keys.text(row))).map((name) => name.trim());
   const ready = names.every((name) => name !== "");
   const report = rows
-    .map((row, at) => `${ids.text(row)}\t${boldWidth(names[at]!).toFixed(3)}\t${names[at]}`)
+    .map((row, at) => `${ids.text(row)}\t${textWidth(names[at]!).toFixed(3)}\t${names[at]}`)
     .join("\n");
   useEffect(() => {
     if (ready) tell("report.world_map.names", { value: report });

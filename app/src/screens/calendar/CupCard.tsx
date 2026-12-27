@@ -48,7 +48,6 @@ function PlateText({ text, room, heading = false, end = false }: TextProps) {
       text={text}
       room={room * size}
       size={(heading ? HEADING : LINE) * size}
-      bold={heading}
       held={end ? "right" : "left"}
     />
   );

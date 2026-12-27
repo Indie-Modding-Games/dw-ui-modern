@@ -20,7 +20,7 @@ function InfoRow({ name, value, look = "", cut = false }: InfoRowProps) {
     <div className="info-row">
       <span className="info-label">{useText(`online.info.${name}`)}</span>
       <span className={`info-value ${look}`}>
-        {cut ? value : <FitText text={value} bold {...VALUE} />}
+        {cut ? value : <FitText text={value} {...VALUE} />}
       </span>
     </div>
   );
