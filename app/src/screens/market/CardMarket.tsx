@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { useStep } from "../../contract/game";
+import { Leaving } from "../../parts/motion/Leaving";
 import { Stage } from "../../parts/Stage";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/market.css";
@@ -18,11 +19,14 @@ import { Haul } from "./Haul";
 import { isTab, useWord } from "./market";
 import { pressStep } from "./market-steps";
 import { MarketMoney, MarketNote, MarketTabs } from "./MarketFrame";
+import { MONEY, shop, TABS_ID } from "./motion/shop";
+import { BARE } from "./motion/shop-motion";
 import { OpenedPack } from "./OpenedPack";
 import { Opening } from "./Opening";
 import { PackInside } from "./PackInside";
 import { PackOdds } from "./PackOdds";
 import { Rack } from "./Rack";
+import { ShopFollower } from "./ShopFollower";
 import { Spares } from "./Spares";
 
 const VIEWS: Readonly<Record<string, ComponentType>> = {
@@ -37,9 +41,6 @@ const VIEWS: Readonly<Record<string, ComponentType>> = {
   card: CardFacts,
   complete: Complete,
 };
-/** The views without the player's money. */
-const BARE = ["opening", "complete"];
-
 /** The shop of card packs: its rack, its packs opened, the spare copies and the album. */
 export function CardMarket() {
   const view = useWord("view");
@@ -49,9 +50,14 @@ export function CardMarket() {
     <Scrim look="market-scrim">
       <Stage>
         {View && <View />}
-        {!BARE.includes(view) && <MarketMoney />}
-        {isTab(view) && <MarketTabs view={view} />}
+        <Leaving mover={shop} id={MONEY} on={!BARE.includes(view)}>
+          <MarketMoney />
+        </Leaving>
+        <Leaving mover={shop} id={TABS_ID} on={isTab(view)}>
+          {isTab(view) && <MarketTabs view={view} />}
+        </Leaving>
         <MarketNote view={view} />
+        <ShopFollower />
       </Stage>
     </Scrim>
   );

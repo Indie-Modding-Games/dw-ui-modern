@@ -6,6 +6,7 @@ import { CardBack } from "../../parts/cards/DuelCard";
 import { Lights } from "./Lights";
 import { SCARCEST, useMarketPlaces, useNumber } from "./market";
 import { Hints, MarketBox, Trophy, useShopText } from "./MarketParts";
+import { ViewPanel } from "./ViewPanel";
 
 /** Where the back of each set lies round the trophy, and how it is turned. */
 const BACKS = [
@@ -43,7 +44,7 @@ export function Complete() {
     total: useNumber("album.total"),
   });
   return (
-    <>
+    <ViewPanel>
       <Lights light={SCARCEST} look="complete" />
       {BACKS.map(({ left, top, turn }, set) => (
         <div
@@ -66,6 +67,6 @@ export function Complete() {
         ))}
       </MarketBox>
       <Hints look="complete" hints={[{ step: "confirm", text: "next" }]} />
-    </>
+    </ViewPanel>
   );
 }

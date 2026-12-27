@@ -20,6 +20,7 @@ import {
   useShopText,
 } from "./MarketParts";
 import { type ShownCard, useShownCards } from "./shown-cards";
+import { ViewPanel } from "./ViewPanel";
 
 const CARD = { left: 220, top: 100, width: 340 };
 const ATTACKS = [0, 1, 2] as const;
@@ -148,10 +149,12 @@ function CloseCard({ card }: { card: ShownCard }) {
   const [title, text] = useCardHead();
   return (
     <>
-      <Facts card={card} />
+      <ViewPanel>
+        <Facts card={card} />
+        <MarketHead title={title} text={text} />
+        <Hints hints={useCardHints(card)} />
+      </ViewPanel>
       <MarketCard card={card} {...CARD} rim={card.rarity} />
-      <MarketHead title={title} text={text} />
-      <Hints hints={useCardHints(card)} />
     </>
   );
 }

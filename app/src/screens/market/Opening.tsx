@@ -1,17 +1,24 @@
 import glow from "../../assets/market/glow.png";
+import { Leaving } from "../../parts/motion/Leaving";
 import { useCardName } from "../../parts/cards/card-texts";
+import { useBackOf } from "./back-of";
 import { Lights } from "./Lights";
-import {
-  RARITIES,
-  type Rarity,
-  SCARCEST,
-  useChosenPack,
-  useMarketPlaces,
-  useNumber,
-  useWord,
-} from "./market";
+import { RARITIES, type Rarity, SCARCEST, useChosenPack, useNumber, useWord } from "./market";
 import { MarketCard } from "./MarketCard";
 import { type Hint, Hints, MarketBox, PackPicture, RarityIcon, useShopText } from "./MarketParts";
+import {
+  BADGE,
+  BODY,
+  FLASH,
+  LEFT_WORDS,
+  RIGHT_WORDS,
+  shop,
+  STRIP,
+  TEAR,
+  TELLS,
+  TITLE,
+  TORN,
+} from "./motion/shop";
 import { type ShownCard, useShownCards } from "./shown-cards";
 
 const TEAR_WIDTH = 310.7;
@@ -19,7 +26,6 @@ const CENTRE = 640;
 /** The cards face down, in a fan; the last one is larger. */
 const FAN = { width: 176, large: 193.3, across: 212, top: 207, drop: 9.3, raise: 31, turn: 3 };
 const SHOWN = { left: 466.7, top: 78.7, width: 346.7 };
-const DEFAULT_BACK = "book";
 
 const SKIP: Hint = { step: "menu", text: "skip" };
 
@@ -36,16 +42,16 @@ function Sealed({ pack }: { pack: string }) {
   const tear = useNumber("open.tear");
   return (
     <>
-      <MarketBox look="light-tells market-small">
+      <MarketBox look="light-tells market-small" moves={TELLS}>
         <div className="tells-title gold">{useShopText("light.title")}</div>
         {RARITIES.map((light) => (
           <TellLight key={light} light={light} />
         ))}
       </MarketBox>
-      <div className="open-pack">
+      <div className="open-pack" ref={shop.poses.ref(BODY)}>
         <PackPicture pack={pack} part="hero" />
       </div>
-      <div className="tear">
+      <div className="tear" ref={shop.poses.ref(TEAR)}>
         <div className="tear-line" />
         <div className="tear-done" style={{ width: (TEAR_WIDTH * tear) / 100 }} />
       </div>
@@ -57,26 +63,15 @@ function Sealed({ pack }: { pack: string }) {
 function Torn({ pack }: { pack: string }) {
   return (
     <>
-      <div className="open-pack torn">
+      <div className="open-pack torn" ref={shop.poses.ref(BODY)}>
         <PackPicture pack={pack} part="body" />
       </div>
-      <img className="open-flash" src={glow} />
-      <div className="open-strip">
+      <img className="open-flash" ref={shop.poses.ref(FLASH)} src={glow} />
+      <div className="open-strip" ref={shop.poses.ref(STRIP)}>
         <PackPicture pack={pack} part="strip" />
       </div>
-      <Hints look="opening" hints={[SKIP]} />
     </>
   );
-}
-
-/** The back that a set gives, which its packs' cards have. */
-function useBackOf(pack: string): string {
-  const ids = useMarketPlaces("album.set.<n>.id");
-  const backs = useMarketPlaces("album.set.<n>.back");
-  for (let set = 0; set < ids.rows; set++) {
-    if (ids.text(`${set}`) === pack) return backs.text(`${set}`);
-  }
-  return DEFAULT_BACK;
 }
 
 function Backs({ pack, cards }: { pack: string; cards: readonly ShownCard[] }) {
@@ -104,7 +99,9 @@ function Backs({ pack, cards }: { pack: string; cards: readonly ShownCard[] }) {
           />
         );
       })}
-      <div className="opening-title market-title">{title}</div>
+      <div className="opening-title market-title" ref={shop.poses.ref(TITLE)}>
+        {title}
+      </div>
       <Hints
         look="opening"
         hints={[
@@ -127,12 +124,14 @@ function Shown({ card }: { card: ShownCard }) {
   return (
     <>
       <MarketCard card={card} {...SHOWN} rim={SCARCEST} plain />
-      <RarityIcon rarity={SCARCEST} look="shown-badge" />
-      <div className="shown-left">
+      <div className="shown-badge" ref={shop.poses.ref(BADGE)}>
+        <RarityIcon rarity={SCARCEST} look="shown-sign" />
+      </div>
+      <div className="shown-left" ref={shop.poses.ref(LEFT_WORDS)}>
         <div className="market-big">{word}</div>
         <div className="market-body gold">{news}</div>
       </div>
-      <div className="shown-right">
+      <div className="shown-right" ref={shop.poses.ref(RIGHT_WORDS)}>
         <div className="market-big">{name}</div>
         <div className="shown-text market-small">{text}</div>
       </div>
@@ -159,7 +158,10 @@ export function Opening() {
       <Lights light={useNumber("open.light")} look={stage} />
       {stage !== "shown" && <PackCount />}
       {stage === "sealed" && <Sealed pack={id} />}
-      {stage === "torn" && <Torn pack={id} />}
+      <Leaving mover={shop} id={TORN} on={stage === "torn"}>
+        <Torn pack={id} />
+      </Leaving>
+      {stage === "torn" && <Hints look="opening" hints={[SKIP]} />}
       {stage === "backs" && <Backs pack={id} cards={cards} />}
       {stage === "shown" && card && <Shown card={card} />}
     </>

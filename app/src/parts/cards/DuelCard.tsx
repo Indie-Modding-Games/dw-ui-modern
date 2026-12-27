@@ -1,6 +1,9 @@
 import { memo, type ReactNode } from "react";
 import { useText } from "../../contract/text";
 import "../../styles/duel-card.css";
+import { useHeld } from "../motion/held";
+import { type Mover, type Shade, shadeOf } from "../motion/mover";
+import { backOf as backId, coverOf } from "../motion/poses";
 import { Cut, type Picture, type Rect, usePicture } from "../Sprite";
 import { backOf, CARD_SHEET, frameOf } from "./card-sheet";
 import { useCardName } from "./card-texts";
@@ -30,6 +33,14 @@ export interface CardFace {
 
 export type CardGlow = "shadow" | "play" | "chosen";
 
+/** A card that something moves. */
+export interface Moved {
+  mover: Mover;
+  id: string;
+  /** What it shows from behind, for one that turns. */
+  back?: string;
+}
+
 interface DuelCardProps {
   card: CardFace;
   left: number;
@@ -48,7 +59,10 @@ interface DuelCardProps {
   down?: string;
   /** Whether it has its words even where a small window cannot show them. */
   worded?: boolean;
+  moved?: Moved;
   onChoose?: () => void;
+  /** The mouse comes over it or leaves. */
+  onPoint?: (over: boolean) => void;
   /** Over the card. */
   children?: ReactNode;
 }
@@ -149,6 +163,19 @@ export function CardBack({ name }: { name: string }) {
   return <Cut of={CARD_SHEET} rect={backOf(name)} look="duel-back" />;
 }
 
+/** The light or shadow over a card that moves. */
+function MovedCover({ mover, id }: Moved) {
+  const shade = useHeld<Shade>(mover.held, shadeOf(id));
+  return <div className={`card-cover ${shade ?? ""}`} ref={mover.poses.ref(coverOf(id))} />;
+}
+
+const OtherSide = ({ mover, id, back }: Moved) =>
+  back === undefined ? null : (
+    <div className="card-other-side" ref={mover.poses.ref(backId(id))}>
+      <CardBack name={back} />
+    </div>
+  );
+
 /** A card of the card game at a place of its table, `width` dp wide. */
 export function DuelCard(props: DuelCardProps) {
   const {
@@ -163,17 +190,23 @@ export function DuelCard(props: DuelCardProps) {
     look = "",
     down,
     worded = false,
+    moved,
+    onPoint,
   } = props;
+  const lies = `translate(0px, ${-rise}px) rotate(${turn}deg)`;
   return (
     <div
+      ref={moved?.mover.poses.ref(moved.id, lies)}
       className={`duel-card ${look}`}
       style={{
         left,
         top,
         fontSize: width / CARD_WIDTH,
         zIndex: layer,
-        transform: `translate(0px, ${-rise}px) rotate(${turn}deg)`,
+        ...(!moved && { transform: lies }),
       }}
+      onPointerEnter={onPoint && (() => onPoint(true))}
+      onPointerLeave={onPoint && (() => onPoint(false))}
       onClick={props.onChoose}
     >
       {props.light ?? <div className={`duel-glow ${glow}`} />}
@@ -182,7 +215,9 @@ export function DuelCard(props: DuelCardProps) {
       ) : (
         <CardBack name={down} />
       )}
+      {moved && <MovedCover {...moved} />}
       {props.children}
+      {moved && <OtherSide {...moved} />}
     </div>
   );
 }

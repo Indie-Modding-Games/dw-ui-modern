@@ -16,6 +16,7 @@ import {
   useWord,
 } from "./deck";
 import { type DeckCard, useDeckCards } from "./deck-cards";
+import { ownedId } from "./motion/builder";
 import { PlacedCard } from "./PlacedCard";
 
 const SMALL = 15;
@@ -124,6 +125,7 @@ function OwnedCard({ card, focused }: { card: DeckCard; focused: boolean }) {
   return (
     <PlacedCard
       card={card}
+      moves={ownedId(slot)}
       left={PLACE.left + (slot % COLUMNS) * PLACE.across}
       top={PLACE.top + Math.floor(slot / COLUMNS) * PLACE.down}
       width={PLACE.width}

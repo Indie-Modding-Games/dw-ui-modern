@@ -1,10 +1,10 @@
 import { useText } from "../../contract/text";
 import { useCardName } from "../../parts/cards/card-texts";
+import { isFast, isStill } from "../../parts/motion/timeline";
 import { OutlinedText } from "../../parts/OutlinedText";
 import { useSeenFor } from "../../parts/use-seen-for";
 import {
-  press,
-  pressing,
+  tellDuel,
   type StageName,
   STAGES,
   useDuelPlaces,
@@ -12,32 +12,43 @@ import {
   useWord,
   type Who,
 } from "./duel";
+import { pressing } from "./press";
+import { table } from "./motion/table";
+import { leavePage } from "./motion/table-motion";
 import { Piece, PIECES, STAGE_ICONS, STAGE_ICONS_LIT, TableKey, Word } from "./TableParts";
 
 const LONG_STAGE = 10;
 const BUTTON_LINE = 1;
 
-/** How long each thing the game tells stays, in seconds, before the next one. */
-const STAYS: Readonly<Record<string, number>> = {
-  stage: 1.1,
-  rival_turn: 1.1,
-  rival_redrew: 1.3,
-  rival_placed: 1.4,
-  rival_charged: 1.3,
-  rival_evolved: 1.6,
-  rival_support: 1.8,
-  you_evolved: 1.4,
-  support_failed: 1.6,
-  strike: 1.6,
-  knockout: 1.8,
-  revived: 1.8,
+/** How long each thing the game tells stays once what moves is still, and with nothing moving. */
+const STAYS: Readonly<Record<string, readonly [moved: number, still: number]>> = {
+  stage: [0.75, 1.1],
+  rival_turn: [0.75, 1.1],
+  rival_redrew: [0.5, 1.3],
+  rival_placed: [0.7, 1.4],
+  rival_charged: [0.7, 1.3],
+  rival_evolved: [0.8, 1.6],
+  rival_support: [1.1, 1.8],
+  you_evolved: [0.6, 1.4],
+  support_failed: [1, 1.6],
+  strike: [0.75, 1.6],
+  knockout: [0.7, 1.8],
+  revived: [0.8, 1.8],
+  over: [0.9, 1.6],
 };
+const FAST_READING = 0.6;
 /** What the game tells across the table and not beside a side. */
 const BANDS = ["stage", "rival_turn"];
 
 const useStage = (): number => STAGES.indexOf(useWord("stage") as StageName);
 
-/** Goes to the next thing told by itself, while nothing is over the table. */
+function readingTime(kind: string): number | null {
+  const stays = STAYS[kind];
+  if (!stays) return null;
+  return isStill() ? stays[1] : stays[0] * (isFast() ? FAST_READING : 1);
+}
+
+/** Goes to the next thing told by itself, while nothing moves nor is over the table. */
 export function useNotes(): void {
   const kind = useWord("note.kind");
   const left = useNumber("notes");
@@ -45,7 +56,10 @@ export function useNotes(): void {
   const menu = useNumber("menu") >= 0;
   const asked = useWord("ask") !== "";
   const covered = looking || menu || asked;
-  useSeenFor(`${kind} ${left}`, covered ? null : (STAYS[kind] ?? null), () => press("next"));
+  const waits = () => !table.timeline.isBusy();
+  const turnPage = () => leavePage(() => tellDuel("next"));
+  const stays = covered ? null : readingTime(kind);
+  useSeenFor(`${kind} ${left}`, stays, turnPage, waits);
 }
 
 /** The three stages of a turn. */
@@ -89,6 +103,7 @@ export function NextButton() {
   const word = useText(BUTTON_WORDS[button] ?? "card_duel.button.skip");
   const missing = choosing ? (button === "blocked" ? "blocked" : goal) : "page";
   const goalText = useText(missing === "" ? "" : `card_duel.goal.${missing}`);
+  const teaching = useWord("lesson.line") !== "";
   const told = kind !== "";
   if (!choosing && !told) return null;
   const off = told || button === "blocked";
@@ -104,7 +119,7 @@ export function NextButton() {
         {!off && <Piece rect={PIECES.buttonLit} look="next-box next-lit" />}
         <OutlinedText text={word} line={BUTTON_LINE} look="next-word" />
       </div>
-      {(told || missing !== "") && (
+      {(told || missing !== "") && !teaching && (
         <div className="table-goal">
           <span className="goal-said">
             {confirms && <TableKey action="confirm" />}
@@ -138,10 +153,11 @@ export function Hint() {
   const charges = useNumber("can_charge") === 1;
   const redraws = useNumber("can_redraw") === 1;
   const battle = useWord("stage") === "battle";
+  const teaching = useWord("lesson.line") !== "";
   const title = useText(`card_duel.ask.${PREPARING.includes(step) ? "prepare" : step}`);
-  if (!choosing) return null;
+  if (!choosing || teaching) return null;
   return (
-    <div className={`table-hint ${battle ? "over-attacks" : ""}`}>
+    <div className={`table-hint ${battle ? "over-attacks" : ""}`} ref={table.poses.ref("hint")}>
       <div className="hint-title">{title}</div>
       {use !== "" && <HintRow action="confirm" press="confirm" text={`card_duel.option.${use}`} />}
       {charges && <HintRow action="card_charge" press="charge" text="card_duel.hint.charge" />}
@@ -150,6 +166,11 @@ export function Hint() {
         <HintRow action="confirm" press="deck" text="card_duel.option.from_deck" />
       )}
       {step !== "attack" && <HintRow action="card_look" press="view" text="card_duel.hint.look" />}
+      <HintRow
+        action="cancel"
+        press="cancel"
+        text={step === "evolve_target" ? "common.back" : "hud.menu"}
+      />
     </div>
   );
 }
@@ -166,7 +187,15 @@ export function Note() {
   const told = kind !== "" && !BANDS.includes(kind);
   const text = useText(told ? `card_duel.note.${key}` : "", { card, value });
   if (!told) return null;
-  return <div className={`table-note ${who} ${battle ? "under-attacks" : ""}`}>{text}</div>;
+  return (
+    <div
+      key={who}
+      className={`table-note ${who} ${battle ? "under-attacks" : ""}`}
+      ref={table.poses.ref(`${who}-note`)}
+    >
+      {text}
+    </div>
+  );
 }
 
 /** The stage that starts, or the rival's turn, across the table. */
@@ -182,10 +211,18 @@ export function Band() {
   const words = useText(`card_duel.band.${stage}_text`, { turn, points });
   if (!BANDS.includes(kind)) return null;
   return (
-    <div className={`table-band ${rival ? "rival" : ""}`}>
-      {at >= 0 && <Piece rect={STAGE_ICONS_LIT[at]!} look="band-icon" />}
-      <div className="band-title">{title}</div>
-      <div className="band-text">{rival || stage === "prepare" ? round : words}</div>
+    <div className={`table-band ${rival ? "rival" : ""}`} ref={table.poses.ref("band")}>
+      {at >= 0 && (
+        <div className="band-icon" ref={table.poses.ref("band-icon")}>
+          <Piece rect={STAGE_ICONS_LIT[at]!} look="band-picture" />
+        </div>
+      )}
+      <div className="band-title" ref={table.poses.ref("band-title")}>
+        {title}
+      </div>
+      <div className="band-text" ref={table.poses.ref("band-text")}>
+        {rival || stage === "prepare" ? round : words}
+      </div>
     </div>
   );
 }

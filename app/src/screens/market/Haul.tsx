@@ -11,6 +11,7 @@ import { CardLabel, MarketCard } from "./MarketCard";
 import { MarketHead } from "./MarketFrame";
 import { Hints, MarketBox, RarityIcon, usePackName, useShopText } from "./MarketParts";
 import { Progress } from "./Progress";
+import { ViewPanel } from "./ViewPanel";
 import { type ShownCard, useDeckHint, useShownCards } from "./shown-cards";
 
 const CARD_SHAPE = 1.36;
@@ -45,7 +46,23 @@ interface HaulGroupProps {
   beside: boolean;
 }
 
-function HaulGroup({ rarity, cards, beside }: HaulGroupProps) {
+function HaulBox({ rarity, cards, beside }: HaulGroupProps) {
+  const total = cards.reduce((sum, { count }) => sum + count, 0);
+  const text = useShopText("result.group", {
+    rarity: useShopText(`rarity.${rarity}`),
+    count: total,
+  });
+  const distinct = useShopText("result.distinct", { count: cards.length });
+  return (
+    <MarketBox look={`haul-group of-${rarity} ${beside ? "beside" : ""}`}>
+      <RarityIcon rarity={rarity} />
+      <span className="market-body">{text}</span>
+      {total > cards.length && <span className="market-small lab">{distinct}</span>}
+    </MarketBox>
+  );
+}
+
+function HaulCards({ rarity, cards, beside }: HaulGroupProps) {
   const place = beside ? BESIDE : PLACES[rarity];
   const line = place.line ?? Math.max(SHORTEST_ROW, Math.ceil(cards.length / 2));
   const across = Math.min(
@@ -56,19 +73,8 @@ function HaulGroup({ rarity, cards, beside }: HaulGroupProps) {
   const last = useNumber("card.count") - 1;
   const box = useFlag("result.box");
   const boxText = useShopText("tag.box");
-  const total = cards.reduce((sum, { count }) => sum + count, 0);
-  const text = useShopText("result.group", {
-    rarity: useShopText(`rarity.${rarity}`),
-    count: total,
-  });
-  const distinct = useShopText("result.distinct", { count: cards.length });
   return (
     <>
-      <MarketBox look={`haul-group of-${rarity} ${beside ? "beside" : ""}`}>
-        <RarityIcon rarity={rarity} />
-        <span className="market-body">{text}</span>
-        {total > cards.length && <span className="market-small lab">{distinct}</span>}
-      </MarketBox>
       {cards.map((card, at) => {
         const left = place.left + (at % line) * across;
         const top = place.top + Math.floor(at / line) * place.down;
@@ -96,6 +102,7 @@ function HaulGroup({ rarity, cards, beside }: HaulGroupProps) {
               top={place.top + place.width * CARD_SHAPE + 6}
               width={place.width}
               look="of-box"
+              of={slot}
             >
               {boxText}
             </CardLabel>
@@ -109,6 +116,11 @@ export function Haul() {
   const cards = useShownCards();
   const deck = useDeckHint(cards);
   const groups = RARITIES.map((rarity) => cards.filter((card) => card.rarity === rarity));
+  const shown = RARITIES.filter((rarity) => groups[rarity]!.length > 0).map((rarity) => ({
+    rarity,
+    cards: groups[rarity]!,
+    beside: rarity === SCARCE && groups[SCARCEST]!.length > 0,
+  }));
   const pack = usePackName(useChosenPack().id);
   const count = useNumber("result.packs");
   const spares = useNumber("result.spares");
@@ -123,36 +135,36 @@ export function Haul() {
   const title = useFlag("result.box") ? "box_title" : "packs_title";
   return (
     <>
-      {RARITIES.filter((rarity) => groups[rarity]!.length > 0).map((rarity) => (
-        <HaulGroup
-          key={rarity}
-          rarity={rarity}
-          cards={groups[rarity]!}
-          beside={rarity === SCARCE && groups[SCARCEST]!.length > 0}
+      <ViewPanel>
+        {shown.map((group) => (
+          <HaulBox key={group.rarity} {...group} />
+        ))}
+        <Progress
+          left={useShopText("result.spares", { count: spares })}
+          middle={worth}
+          right={whole}
+          rooms={[380, 420]}
         />
+        <MarketHead
+          title={useShopText(title, { pack, count })}
+          text={useShopText("result.cards", {
+            count: useNumber("result.cards"),
+            new: useNumber("result.new"),
+          })}
+        />
+        <Hints
+          hints={[
+            { step: "nav_left", text: "choose", other: "nav_right" },
+            { step: "card_look", text: "look" },
+            deck,
+            { step: "confirm", text: "next" },
+            { step: "cancel", text: "shop" },
+          ]}
+        />
+      </ViewPanel>
+      {shown.map((group) => (
+        <HaulCards key={group.rarity} {...group} />
       ))}
-      <Progress
-        left={useShopText("result.spares", { count: spares })}
-        middle={worth}
-        right={whole}
-        rooms={[380, 420]}
-      />
-      <MarketHead
-        title={useShopText(title, { pack, count })}
-        text={useShopText("result.cards", {
-          count: useNumber("result.cards"),
-          new: useNumber("result.new"),
-        })}
-      />
-      <Hints
-        hints={[
-          { step: "nav_left", text: "choose", other: "nav_right" },
-          { step: "card_look", text: "look" },
-          deck,
-          { step: "confirm", text: "next" },
-          { step: "cancel", text: "shop" },
-        ]}
-      />
     </>
   );
 }

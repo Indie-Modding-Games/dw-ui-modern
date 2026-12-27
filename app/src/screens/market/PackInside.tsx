@@ -31,6 +31,7 @@ import {
   useShopText,
 } from "./MarketParts";
 import { type ShownCard, useShownCards } from "./shown-cards";
+import { ViewPanel } from "./ViewPanel";
 import { useStock } from "./stock";
 
 const PILLAR = { across: 13, low: 6.7, room: 54.7 };
@@ -236,34 +237,36 @@ export function PackInside() {
   const buying = useBuyHint({ step: "confirm", text: "buy" });
   return (
     <>
-      <img className={`hero-light of-${pack.id}`} src={glow} />
-      <div className="hero-pack">
-        <PackPicture pack={pack.id} part="hero" />
-      </div>
-      <Contents />
-      <LastPacks />
-      <MarketBox look="pack-luck">
-        <div className="market-box-title market-title ruled-title">
-          <FitText text={useShopText("luck.title", { pack: name })} room={390} size={20} bold />
+      <ViewPanel>
+        <img className={`hero-light of-${pack.id}`} src={glow} />
+        <div className="hero-pack">
+          <PackPicture pack={pack.id} part="hero" />
         </div>
-        {lucky ? <Luck card={featured} /> : <PlainLuck />}
-      </MarketBox>
+        <Contents />
+        <LastPacks />
+        <MarketBox look="pack-luck">
+          <div className="market-box-title market-title ruled-title">
+            <FitText text={useShopText("luck.title", { pack: name })} room={390} size={20} bold />
+          </div>
+          {lucky ? <Luck card={featured} /> : <PlainLuck />}
+        </MarketBox>
+        <Amounts look="pack-order" nameRooms={[170, 170, 170]} waitRoom={255} />
+        <Notes />
+        <MarketHead
+          title={useShopText("pack_title", { pack: name })}
+          text={useShopText(pack.id === "" ? "" : `set.${pack.id}`)}
+        />
+        <Hints
+          hints={[
+            sold ? { step: "nav_left", text: "amount", other: "nav_right" } : null,
+            buying,
+            { step: "card_look", text: "odds" },
+            { step: "menu", text: "cards" },
+            { step: "cancel", text: "back" },
+          ]}
+        />
+      </ViewPanel>
       {lucky && featured && <MarketCard card={featured} {...FEATURED} />}
-      <Amounts look="pack-order" nameRooms={[170, 170, 170]} waitRoom={255} />
-      <Notes />
-      <MarketHead
-        title={useShopText("pack_title", { pack: name })}
-        text={useShopText(pack.id === "" ? "" : `set.${pack.id}`)}
-      />
-      <Hints
-        hints={[
-          sold ? { step: "nav_left", text: "amount", other: "nav_right" } : null,
-          buying,
-          { step: "card_look", text: "odds" },
-          { step: "menu", text: "cards" },
-          { step: "cancel", text: "back" },
-        ]}
-      />
     </>
   );
 }

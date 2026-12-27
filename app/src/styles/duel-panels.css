@@ -26,6 +26,12 @@
   font-weight: normal;
 }
 
+/* A press anywhere closes the closer look. */
+.table-part.detail {
+  width: 1280px;
+  height: 720px;
+  pointer-events: auto;
+}
 .detail-panel {
   left: 553px;
   top: 153px;
@@ -188,9 +194,6 @@
   align-items: center;
   margin-right: 14px;
 }
-.detail-close {
-  pointer-events: auto;
-}
 
 .table-choice {
   border: 1px solid #2c3a4d;
@@ -239,11 +242,11 @@
 }
 .table-menu {
   left: 480px;
-  top: 226px;
+  top: 196px;
   display: flex;
   flex-direction: column;
   width: 320px;
-  height: 252px;
+  height: 310px;
 }
 .menu-heading {
   margin-top: 16px;

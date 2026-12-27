@@ -70,12 +70,10 @@
 
 .rival-back {
   position: absolute;
+  left: 0;
+  top: 0;
   width: 85.3px;
   height: 116px;
-}
-.hand-card {
-  transform-origin: 50% 120%;
-  transition: transform 0.12s ease-out;
 }
 .hand-mark {
   position: absolute;
@@ -92,4 +90,35 @@
 }
 .hand-mark.bad {
   color: #ff9d8a;
+}
+
+/* What moves over the table and is no card of a place: copies of cards, light and dust. */
+.table-loose {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.table-effect {
+  position: absolute;
+  left: -130px;
+  top: -130px;
+  width: 260px;
+  height: 260px;
+}
+.effect-picture {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.table-curtain {
+  position: absolute;
+  left: -640px;
+  top: -360px;
+  z-index: 0;
+  width: 2560px;
+  height: 1440px;
+  background-color: #05070c;
+  pointer-events: none;
 }

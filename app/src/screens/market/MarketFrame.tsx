@@ -2,6 +2,7 @@ import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
 import { type MarketTab, press, spaced, TABS, useFlag, useNumber, useWord } from "./market";
 import { MarketBox, MarketIcon, MarketKey, useShopText } from "./MarketParts";
+import { MONEY, NOTE, shop, TABS_ID } from "./motion/shop";
 
 const HEAD_ROOM = 310;
 const NOTES = [
@@ -32,7 +33,7 @@ export function MarketHead({ title, text }: { title: string; text: string }) {
 
 export function MarketMoney() {
   return (
-    <MarketBox look="market-money market-body">
+    <MarketBox look="market-money market-body" moves={MONEY}>
       <div className="market-line">
         <MarketIcon name="bits" />
         <span>{spaced(useNumber("money"))}</span>
@@ -53,7 +54,7 @@ export function MarketTabs({ view }: { view: MarketTab }) {
   };
   const exchange = useFlag("exchange");
   return (
-    <div className="market-tabs">
+    <div className="market-tabs" ref={shop.poses.ref(TABS_ID)}>
       <MarketKey step="tab_previous" />
       {TABS.map((tab, at) =>
         tab === "buy" && exchange ? null : (
@@ -77,5 +78,12 @@ export function MarketNote({ view }: { view: string }) {
   const known = NOTES.includes(note);
   const text = useShopText(known ? `note.${note}` : "");
   if (!known) return null;
-  return <div className={`market-note market-body ${view === "buy" ? "high" : ""}`}>{text}</div>;
+  return (
+    <div
+      className={`market-note market-body ${view === "buy" ? "high" : ""}`}
+      ref={shop.poses.ref(NOTE)}
+    >
+      {text}
+    </div>
+  );
 }

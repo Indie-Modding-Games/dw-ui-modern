@@ -6,6 +6,7 @@ import { useSides } from "../../parts/use-ring";
 import type { Rows } from "../../parts/use-rows";
 import { change, type Option, STYLE_ROW } from "./options";
 import { useOptionValue } from "./use-option-value";
+import { useStilled } from "./use-stilled";
 import type { ValueColumn } from "./use-value-column";
 import { useValueText } from "./use-value-text";
 
@@ -26,7 +27,9 @@ const Rulers = ({ of: texts }: { of: readonly string[] }) =>
 
 export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
   const value = useOptionValue(option);
-  const text = useValueText(option, value);
+  const stilled = useStilled(option);
+  const fixed = locked || stilled;
+  const text = useValueText(option, stilled ? "off" : value);
   const { kind, min, max } = option;
   const number = Number(value);
   const turns = kind === "list" || kind === "range";
@@ -35,7 +38,9 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
   const turn = (by: number, clamp: boolean) =>
     option.turn ? option.turn(value, by) : change(option, by, clamp);
   const choose = option.open ?? (() => turn(1, false));
-  const press = (by: number) => () => turn(by, true);
+  const press = (by: number) => () => {
+    if (!fixed) turn(by, true);
+  };
   const group = option.name === STYLE_ROW ? "style-head" : option.styled ? "styled" : "";
 
   const { rulers, report } = column;
@@ -47,7 +52,7 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
   }, [text]);
 
   useSides(rows, option.name, (by) => {
-    if (!locked) turn(by, true);
+    if (!fixed) turn(by, true);
   });
 
   const focus = rows.row(option.name);
@@ -55,7 +60,7 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
     <button
       className={`entry short option option-${option.name} ${kind} ${group} ${locked ? "locked" : ""}`}
       {...focus}
-      onClick={() => !locked && choose()}
+      onClick={() => !fixed && choose()}
     >
       <span className="entry-text">{useText(option.label)}</span>
       <div className="control">

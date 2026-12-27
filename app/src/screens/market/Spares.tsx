@@ -11,6 +11,7 @@ import {
 import { MarketCard } from "./MarketCard";
 import { MarketHead, usePlaceName } from "./MarketFrame";
 import { Hints, MarketBox, MarketIcon, RarityIcon, useShopText } from "./MarketParts";
+import { ViewPanel } from "./ViewPanel";
 import { type ShownCard, useShownCards } from "./shown-cards";
 
 const GRID = { columns: 6, left: 39.3, top: 136, across: 132, down: 257.3, width: 121.3 };
@@ -116,33 +117,35 @@ export function Spares() {
   const none = useShopText("sell.none", { count });
   return (
     <>
-      <MarketBox look="spares-box">
-        <div className="market-box-title market-body gold">
-          <FitText text={useShopText("sell.title")} room={400} size={18} />
-        </div>
-        <div className="spares-note market-small mut">
-          <FitText text={useShopText("sell.note", { count })} room={390} size={15} held="right" />
-        </div>
-        {cards.length === 0 && <div className="spares-none market-body soft">{none}</div>}
-      </MarketBox>
+      <ViewPanel>
+        <MarketBox look="spares-box">
+          <div className="market-box-title market-body gold">
+            <FitText text={useShopText("sell.title")} room={400} size={18} />
+          </div>
+          <div className="spares-note market-small mut">
+            <FitText text={useShopText("sell.note", { count })} room={390} size={15} held="right" />
+          </div>
+          {cards.length === 0 && <div className="spares-none market-body soft">{none}</div>}
+        </MarketBox>
+        <Marked />
+        {TRADES.map((trade) => (
+          <TradeChoice key={trade} trade={trade} />
+        ))}
+        <MarketBox look="trade-about market-small soft">{useShopText("sell.about")}</MarketBox>
+        <MarketHead title={useShopText("sell.title")} text={usePlaceName()} />
+        <Hints
+          hints={[
+            { step: "nav_left", text: "choose", other: "nav_right" },
+            { step: "confirm", text: choosing ? "mark" : "trade" },
+            { step: "menu", text: "mark_all" },
+            { step: "card_look", text: "to_trade" },
+            { step: "cancel", text: "leave" },
+          ]}
+        />
+      </ViewPanel>
       {cards.map((card) => (
         <SpareCard key={card.slot} card={card} focused={choosing && card.slot === cursor} />
       ))}
-      <Marked />
-      {TRADES.map((trade) => (
-        <TradeChoice key={trade} trade={trade} />
-      ))}
-      <MarketBox look="trade-about market-small soft">{useShopText("sell.about")}</MarketBox>
-      <MarketHead title={useShopText("sell.title")} text={usePlaceName()} />
-      <Hints
-        hints={[
-          { step: "nav_left", text: "choose", other: "nav_right" },
-          { step: "confirm", text: choosing ? "mark" : "trade" },
-          { step: "menu", text: "mark_all" },
-          { step: "card_look", text: "to_trade" },
-          { step: "cancel", text: "leave" },
-        ]}
-      />
     </>
   );
 }

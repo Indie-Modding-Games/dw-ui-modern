@@ -6,6 +6,7 @@ import "../../styles/market.css";
 import "../../styles/market-deck.css";
 import "../../styles/market-deck-windows.css";
 import { press, useNumber, useWord } from "./deck";
+import { DeckFollower } from "./DeckFollower";
 import { DeckHints } from "./DeckHints";
 import { DeckPanel } from "./DeckPanel";
 import { DeckNote, DeckWindow } from "./DeckWindows";
@@ -65,6 +66,7 @@ export function CardDeck() {
         <DeckWindow />
         <DeckNote />
         <DeckHints onPress={(action) => press(named(action))} />
+        <DeckFollower />
       </Stage>
     </Scrim>
   );

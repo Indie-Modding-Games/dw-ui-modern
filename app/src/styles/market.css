@@ -5,6 +5,16 @@
   background-color: #05091448;
   color: #e9eef5;
 }
+.view-panel {
+  position: absolute;
+  inset: 0;
+}
+.leaving-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
 .market-box {
   position: absolute;
   border: 1px solid #263243;

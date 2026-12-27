@@ -4,6 +4,7 @@ import { useText } from "../../contract/text";
 import { PromptedText } from "../../parts/PromptedText";
 import { DEVICE_ROW, type Option } from "./options";
 import { useOptionValue } from "./use-option-value";
+import { useStilled } from "./use-stilled";
 
 type Tag = "" | "improvement" | "original" | "locked";
 
@@ -39,7 +40,8 @@ export function OptionInfo({ option, locked, hosted, beside }: OptionInfoProps) 
   const reason = hosted ? "host" : "locked";
   const tagKey = tag === "locked" ? reason : tag;
   const tagText = useText(tagKey === "" ? "" : `pause_menu.tag.${tagKey}`, { variant });
-  const help = useText(tag === "locked" ? `pause_menu.help.${reason}` : option.help, {
+  const own = useStilled(option) ? "pause_menu.help.card_motion_still" : option.help;
+  const help = useText(tag === "locked" ? `pause_menu.help.${reason}` : own, {
     variant,
     key,
     gpu,

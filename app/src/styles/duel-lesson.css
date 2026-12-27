@@ -1,0 +1,64 @@
+.lesson {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+}
+.lesson-dark {
+  position: absolute;
+  background-color: #040812b0;
+  pointer-events: auto;
+}
+.lesson-ring {
+  position: absolute;
+  border: 3px solid #ffd685;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.lesson-box {
+  width: 480px;
+  min-height: 138px;
+  padding: 14px 18px 12px 128px;
+  pointer-events: auto;
+}
+.lesson-face {
+  position: absolute;
+  left: 19px;
+  top: 14px;
+  width: 90px;
+  height: 90px;
+}
+.lesson-step {
+  position: absolute;
+  left: 19px;
+  top: 107px;
+  width: 90px;
+  color: #b9c6da;
+  font-size: 13px;
+  line-height: 15px;
+  text-align: center;
+}
+.lesson-text {
+  font-size: 17px;
+  line-height: 24px;
+}
+.lesson-foot {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.lesson-ask {
+  color: #ffd685;
+  font-weight: bold;
+}
+.lesson-menu {
+  display: flex;
+  align-items: center;
+  margin-left: 16px;
+  color: #b9c6da;
+  pointer-events: auto;
+}

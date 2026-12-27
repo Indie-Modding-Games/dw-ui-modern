@@ -27,6 +27,9 @@ export const useDeckPlaces = (name: Placed): Places => usePlaces(`card_deck.${na
 
 export const press = (action: string): void => send("card_deck_action", action);
 
+/** Whether what the game says is open is a window at all. */
+export const isOpen = (dialog: string): boolean => dialog !== "" && dialog !== "none";
+
 /** A text of the deck builder, "" for no key. */
 export const useDeckText = (key: string, values?: TextValues): string =>
   useText(key === "" ? "" : `card_deck.${key}`, values);

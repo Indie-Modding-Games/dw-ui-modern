@@ -24,9 +24,8 @@ export const useWord = (name: Named<string>): string =>
   (useSetting(`card_duel.${name}` as SettingName) as string | null | undefined) ?? "";
 export const useDuelPlaces = (name: Placed): Places => usePlaces(`card_duel.${name}` as PlacedName);
 
-export const press = (action: string): void => send("card_duel_action", action);
-/** What a click on a part of the table does. */
-export const pressing = (action: string) => () => press(action);
+/** Tells the duel something at once, whatever moves (see `press.ts` for what the player presses). */
+export const tellDuel = (action: string): void => send("card_duel_action", action);
 
 export type Who = "you" | "rival";
 /** The number the game gives each side. */

@@ -9,7 +9,7 @@
 .duel-hub-panel {
   position: relative;
   width: 860px;
-  height: 360px;
+  height: 380px;
   padding: 20px 28px;
   border: 1px solid #263243;
   border-radius: 12px;
@@ -37,18 +37,25 @@
   font-size: 18px;
   line-height: 24px;
 }
-.duel-hub-row {
+.duel-hub-rows {
   position: absolute;
   left: 28px;
   right: 28px;
   bottom: 66px;
+}
+.duel-hub-row {
   display: flex;
   justify-content: center;
+  margin-top: 8px;
+  transform-origin: center;
+}
+.duel-hub-place {
+  flex: none;
+  margin: 0 6px;
 }
 .duel-hub-button {
-  min-width: 202px;
-  height: 46px;
-  margin: 0 6px;
+  min-width: 172px;
+  height: 44px;
   padding: 0 14px;
   border: 1px solid #3a4a5e;
   border-radius: 8px;
@@ -75,9 +82,13 @@
   left: 28px;
   right: 28px;
   bottom: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #243042;
 }
 .duel-hub-keys .prompts {
   margin-top: 0;
+  padding-top: 0;
+  border-width: 0;
   font-size: 18px;
   line-height: 28px;
 }

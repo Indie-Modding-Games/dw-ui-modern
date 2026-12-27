@@ -180,6 +180,12 @@
   z-index: 1;
   pointer-events: auto;
 }
+.deck-flights {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+}
 .card-behind {
   position: absolute;
   left: 0.25em;

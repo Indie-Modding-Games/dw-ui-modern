@@ -15,6 +15,7 @@ import { capOf, isFace } from "../../parts/key-art";
 import { usePicture } from "../../parts/Sprite";
 import { type Odds, RARITIES, useWord } from "./market";
 import { pressStep } from "./market-steps";
+import { shop } from "./motion/shop";
 import { ICONS, OWN_PACKS, SET_SIGNS } from "./market-pictures";
 
 export type IconName = keyof typeof ICONS;
@@ -187,6 +188,17 @@ export function Trophy({ look }: { look: string }) {
   return <img className={look} src={given?.src ?? trophy} />;
 }
 
-export function MarketBox({ look, children }: { look: string; children?: ReactNode }) {
-  return <div className={`market-box ${look}`}>{children}</div>;
+interface BoxProps {
+  look: string;
+  /** What moves it. */
+  moves?: string;
+  children?: ReactNode;
+}
+
+export function MarketBox({ look, moves, children }: BoxProps) {
+  return (
+    <div className={`market-box ${look}`} ref={moves ? shop.poses.ref(moves) : undefined}>
+      {children}
+    </div>
+  );
 }

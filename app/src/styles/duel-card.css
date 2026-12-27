@@ -50,6 +50,23 @@
   color: #ffffff80;
 }
 
+/* Of a card that moves: its other side, which the way it turns shows, and the light or shadow over it. */
+.card-other-side {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.card-cover {
+  position: absolute;
+  inset: 0.1em;
+  background-color: #fffbe8;
+  opacity: 0;
+  pointer-events: none;
+}
+.card-cover.shadow {
+  background-color: #05070c;
+}
+
 /* Darker cards: one the player lacks, one left out, one that waits. */
 .lacking .duel-picture,
 .lacking .duel-frame {

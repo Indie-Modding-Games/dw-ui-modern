@@ -33,6 +33,7 @@ import {
   useShopText,
 } from "./MarketParts";
 import { type ShownCard, useShownCards } from "./shown-cards";
+import { ViewPanel } from "./ViewPanel";
 import { useStock } from "./stock";
 
 const CENTRE = 640;
@@ -252,9 +253,13 @@ function PackInfo() {
         <LuckInfo />
         {featured ? <FeaturedInfo card={featured} /> : <PlainInfo won={won} />}
       </MarketBox>
-      {featured && <MarketCard card={featured} {...FEATURED} />}
     </>
   );
+}
+
+function FeaturedCard() {
+  const [featured] = useShownCards();
+  return featured ? <MarketCard card={featured} {...FEATURED} /> : null;
 }
 
 function RackHead() {
@@ -282,12 +287,15 @@ function RackHints() {
 export function Rack() {
   return (
     <>
-      <PacksOnRack />
-      <PackInfo />
-      <StockBox />
-      <Amounts look="amount" nameRooms={[210, 210, 140]} waitRoom={200} waitHeld="right" />
-      <RackHead />
-      <RackHints />
+      <ViewPanel>
+        <PacksOnRack />
+        <PackInfo />
+        <StockBox />
+        <Amounts look="amount" nameRooms={[210, 210, 140]} waitRoom={200} waitHeld="right" />
+        <RackHead />
+        <RackHints />
+      </ViewPanel>
+      <FeaturedCard />
     </>
   );
 }

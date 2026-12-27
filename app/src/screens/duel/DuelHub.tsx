@@ -1,9 +1,18 @@
+import { useLayoutEffect } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
-import { useText } from "../../contract/text";
+import { useText, useTexts } from "../../contract/text";
+import { Mover, useLanding } from "../../parts/motion/mover";
+import { isStill } from "../../parts/motion/timeline";
 import { Prompt, Prompts } from "../../parts/Prompt";
+import { boldWidth } from "../../parts/text-width";
 import { useRows } from "../../parts/use-rows";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/duel-hub.css";
+
+const hub = new Mover();
+const ENTERS = { title: 0.26, button: 0.24, apart: 0.05 };
+const quit = () => send("quit");
+const asking = (action: string) => () => send("card_duel_hub_action", action);
 
 interface HubEntry {
   id: string;
@@ -13,59 +22,90 @@ interface HubEntry {
   choose: () => void;
 }
 
-const quit = () => send("quit");
+const DUEL: HubEntry = {
+  id: "duel",
+  text: "card_duel_hub.duel",
+  cards: true,
+  choose: asking("duel"),
+};
+const LESSON: HubEntry = {
+  id: "lesson",
+  text: "card_duel_hub.lesson",
+  cards: true,
+  choose: asking("lesson"),
+};
+const HELP: HubEntry = {
+  id: "help",
+  text: "card_duel.guide.title",
+  cards: true,
+  choose: asking("help"),
+};
+const DECK: HubEntry = {
+  id: "deck",
+  text: "card_duel_hub.deck",
+  cards: true,
+  choose: asking("deck"),
+};
+const QUIT: HubEntry = { id: "quit", text: "main_menu.quit", cards: false, choose: quit };
 
-const ENTRIES: readonly HubEntry[] = [
-  {
-    id: "duel",
-    text: "card_duel_hub.duel",
-    cards: true,
-    choose: () => send("card_duel_hub_action", "duel"),
-  },
-  {
-    id: "deck",
-    text: "card_duel_hub.deck",
-    cards: true,
-    choose: () => send("card_duel_hub_action", "deck"),
-  },
-  { id: "quit", text: "main_menu.quit", cards: false, choose: quit },
+const ROWS: readonly (readonly HubEntry[])[] = [
+  [DUEL, LESSON, HELP],
+  [DECK, QUIT],
 ];
+const ENTRIES = ROWS.flat();
 
-/** The runtime itself moves the focus to the sides; here up and down do the same. */
-const STEPS: Readonly<Record<string, number>> = { up: -1, down: 1 };
+/** Of a button and of the panel's row, as in the style sheet. */
+const BUTTON = { least: 172, sides: 30, size: 22, apart: 12 };
+const ROOM = 802;
 
-/** The first screen of the card mode: a duel, the deck, or out. */
+/** How much a row with long names is squeezed to stay inside the panel. */
+function squeezeOf(names: readonly string[]): number {
+  const widths = names.map((name) =>
+    Math.max(BUTTON.least, boldWidth(name) * BUTTON.size + BUTTON.sides),
+  );
+  return Math.min(1, ROOM / widths.reduce((sum, width) => sum + width + BUTTON.apart, 0));
+}
+
+/** The hub comes in from its title down. */
+function enterHub(entries: readonly HubEntry[]): void {
+  if (isStill()) return;
+  hub.open();
+  hub.poses.enter("title", ENTERS.title, { y: -10, opacity: 0 });
+  for (const entry of entries) {
+    const at = (ENTRIES.indexOf(entry) + 1) * ENTERS.apart;
+    hub.poses.enter(entry.id, ENTERS.button, { y: 14, opacity: 0 }, at);
+  }
+  hub.play("shuffle");
+}
+
+/** The first screen of the card mode: a duel, its lesson, how to play, the deck, or out. */
 export function DuelHub() {
   const mode = useSetting("entry.mode") ?? "";
   const cards = useSetting("card_duel_hub.cards") === true;
+  const starts = useSetting("card_duel_hub.new") === true;
   const title = useText(mode === "" ? "" : `modes.${mode}_name`);
   const words = useText("card_duel_hub.subtitle");
   const missing = useText("card_duel_hub.no_cards");
   const open = ENTRIES.filter((entry) => cards || !entry.cards);
-  const { row, focused, focus } = useRows(open[0]!.id);
-
+  const first = !cards ? QUIT : starts ? LESSON : DUEL;
+  const { row } = useRows(first.id);
+  useLayoutEffect(() => enterHub(open), []);
+  useLanding(hub);
   useStep((step) => {
-    if (step === "cancel") return quit();
-    const by = STEPS[step];
-    if (by === undefined) return;
-    const at = open.findIndex((entry) => entry.id === focused);
-    focus(open[(at + by + open.length) % open.length]!.id);
+    if (step === "cancel") quit();
   });
 
   return (
     <Scrim look="duel-hub">
       <div className="duel-hub-panel">
-        <div className="duel-hub-title">{title}</div>
+        <div className="duel-hub-title">
+          <div ref={hub.poses.ref("title")}>{title}</div>
+        </div>
         <div className="duel-hub-words">{words}</div>
         {!cards && <div className="duel-hub-missing">{missing}</div>}
-        <div className="duel-hub-row" data-focus-wrap="horizontal">
-          {ENTRIES.map((entry) => (
-            <HubButton
-              key={entry.id}
-              entry={entry}
-              on={open.includes(entry)}
-              focus={row(entry.id)}
-            />
+        <div className="duel-hub-rows" data-focus-wrap="both">
+          {ROWS.map((entries, at) => (
+            <HubRow key={at} entries={entries} open={open} row={row} />
           ))}
         </div>
         <div className="duel-hub-keys">
@@ -79,16 +119,28 @@ export function DuelHub() {
   );
 }
 
-interface HubButtonProps {
-  entry: HubEntry;
-  on: boolean;
-  focus: ReturnType<ReturnType<typeof useRows>["row"]>;
+interface HubRowProps {
+  entries: readonly HubEntry[];
+  open: readonly HubEntry[];
+  row: ReturnType<typeof useRows>["row"];
 }
 
-function HubButton({ entry, on, focus }: HubButtonProps) {
+function HubRow({ entries, open, row }: HubRowProps) {
+  const names = useTexts(entries.map((entry) => entry.text));
   return (
-    <button className="duel-hub-button" disabled={!on} {...focus} onClick={entry.choose}>
-      {useText(entry.text)}
-    </button>
+    <div className="duel-hub-row" style={{ transform: `scale(${squeezeOf(names)}, 1)` }}>
+      {entries.map((entry, at) => (
+        <div key={entry.id} className="duel-hub-place" ref={hub.poses.ref(entry.id)}>
+          <button
+            className="duel-hub-button"
+            disabled={!open.includes(entry)}
+            {...row(entry.id)}
+            onClick={entry.choose}
+          >
+            {names[at]}
+          </button>
+        </div>
+      ))}
+    </div>
   );
 }

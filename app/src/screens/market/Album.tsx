@@ -25,6 +25,7 @@ import {
   useShopText,
 } from "./MarketParts";
 import { type ShownCard, useShownCards } from "./shown-cards";
+import { ViewPanel } from "./ViewPanel";
 
 const GRID = { columns: 13, left: 360, top: 134.7, across: 68.3, down: 92, width: 63.3 };
 
@@ -83,7 +84,6 @@ function RarityCount({ rarity }: { rarity: Rarity }) {
 
 function Page({ set, cards }: { set: CardSet | undefined; cards: readonly ShownCard[] }) {
   const missing = useFlag("album.missing");
-  const cursor = useNumber("card.cursor");
   const title = useShopText(set ? `set.${set.id}` : "");
   const count = useShopText(missing ? "album.missing" : "album.cards", { count: cards.length });
   const none = useShopText("album.none_missing");
@@ -103,6 +103,14 @@ function Page({ set, cards }: { set: CardSet | undefined; cards: readonly ShownC
         </div>
         {cards.length === 0 && <div className="page-none market-body soft">{none}</div>}
       </MarketBox>
+    </>
+  );
+}
+
+function PageCards({ cards }: { cards: readonly ShownCard[] }) {
+  const cursor = useNumber("card.cursor");
+  return (
+    <>
       {cards.map((card) => (
         <MarketCard
           key={card.slot}
@@ -210,23 +218,26 @@ export function Album() {
   });
   return (
     <>
-      <MarketBox look="album-sets">
-        {sets.map((set, at) => (
-          <SetRow key={at} set={set} at={at} chosen={at === chosen} />
-        ))}
-      </MarketBox>
-      <Page set={sets[chosen]} cards={cards} />
-      <Goal />
-      <MarketHead title={title} text={text} />
-      <Hints
-        hints={[
-          { step: "nav_up", text: "set", other: "nav_down" },
-          { step: "nav_left", text: "card", other: "nav_right" },
-          { step: "confirm", text: "look" },
-          { step: "menu", text: missing ? "all_cards" : "missing" },
-          { step: "cancel", text: "leave" },
-        ]}
-      />
+      <ViewPanel>
+        <MarketBox look="album-sets">
+          {sets.map((set, at) => (
+            <SetRow key={at} set={set} at={at} chosen={at === chosen} />
+          ))}
+        </MarketBox>
+        <Page set={sets[chosen]} cards={cards} />
+        <Goal />
+        <MarketHead title={title} text={text} />
+        <Hints
+          hints={[
+            { step: "nav_up", text: "set", other: "nav_down" },
+            { step: "nav_left", text: "card", other: "nav_right" },
+            { step: "confirm", text: "look" },
+            { step: "menu", text: missing ? "all_cards" : "missing" },
+            { step: "cancel", text: "leave" },
+          ]}
+        />
+      </ViewPanel>
+      <PageCards cards={cards} />
     </>
   );
 }

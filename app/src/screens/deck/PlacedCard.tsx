@@ -1,7 +1,9 @@
 import { memo } from "react";
 import { DuelCard } from "../../parts/cards/DuelCard";
 import { FitText } from "../../parts/FitText";
+import { useDrawn } from "../../parts/motion/drawn";
 import type { DeckCard } from "./deck-cards";
+import { builder, drawn } from "./motion/builder";
 
 /** How tall a card is, in widths. */
 export const CARD_SHAPE = 1.36;
@@ -20,6 +22,8 @@ export interface PillText {
 
 interface PlacedCardProps {
   card: DeckCard;
+  /** What moves it. */
+  moves: string;
   left: number;
   top: number;
   width: number;
@@ -46,6 +50,7 @@ function Pill({ text, lit, room }: PillText) {
 export const PlacedCard = memo(function PlacedCard(props: PlacedCardProps) {
   const {
     card,
+    moves,
     left,
     top,
     width,
@@ -55,8 +60,10 @@ export const PlacedCard = memo(function PlacedCard(props: PlacedCardProps) {
     under = false,
     onChoose,
   } = props;
+  useDrawn(drawn, moves, { card, left, top, width });
   return (
     <div
+      ref={builder.poses.ref(moves)}
       className={`placed-card ${under ? "owned-card" : ""}`}
       style={{ left, top, width, height: width * CARD_SHAPE, fontSize: width / LETTERS }}
       onClick={onChoose}

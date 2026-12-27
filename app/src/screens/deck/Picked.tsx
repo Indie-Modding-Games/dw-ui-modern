@@ -6,6 +6,7 @@ import { textWidth } from "../../parts/text-width";
 import { Piece, SIGNS } from "../duel/TableParts";
 import { press, useDeckPlaces, useDeckText, useFlag, useNameOf, useNumber } from "./deck";
 import { type DeckCard, useDeckCards, usePickedCard } from "./deck-cards";
+import { CHOSEN, pairId } from "./motion/builder";
 import { PlacedCard } from "./PlacedCard";
 
 const CARD = { left: 14, top: 11, width: 100 };
@@ -126,6 +127,7 @@ function Pair({ card, left }: { card: DeckCard; left: number }) {
     <>
       <PlacedCard
         card={card}
+        moves={pairId(card.slot)}
         left={left}
         top={PAIRS.top}
         width={PAIRS.width}
@@ -164,7 +166,7 @@ export function Picked() {
   const pairs = Math.min(useNumber("pair.count"), PAIRS.most);
   return (
     <div className="market-box deck-picked">
-      {any && <PlacedCard card={card} {...CARD} />}
+      {any && <PlacedCard card={card} moves={CHOSEN} {...CARD} />}
       {any && <PickedFacts card={card} pairs={pairs} />}
       {any && pairs > 0 && <Pairs count={pairs} />}
     </div>

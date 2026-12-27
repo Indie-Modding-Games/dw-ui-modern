@@ -17,6 +17,7 @@ import {
 import { MarketHead } from "./MarketFrame";
 import { Hints, MarketBox, RarityIcon, usePackName, useShopText } from "./MarketParts";
 import { useGroupName } from "./PackInside";
+import { ViewPanel } from "./ViewPanel";
 
 const DASH = "–";
 const TENTHS = 10;
@@ -207,7 +208,7 @@ export function PackOdds() {
   const lucky = useNumber("luck.ss_at") > 0;
   const name = usePackName(useChosenPack().id);
   return (
-    <>
+    <ViewPanel>
       <MarketBox look="pack-odds">
         <div className="market-box-title market-title">
           <FitText text={useShopText("odds.each")} room={600} size={20} bold />
@@ -221,6 +222,6 @@ export function PackOdds() {
         text={useShopText("pack_title", { pack: name })}
       />
       <Hints hints={[{ step: "cancel", text: "back" }]} />
-    </>
+    </ViewPanel>
   );
 }

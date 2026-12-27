@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { useTexts } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
+import { Leaving } from "../../parts/motion/Leaving";
 import {
   countTo,
+  isOpen,
   press,
   useDeckName,
   useDeckPlaces,
@@ -11,6 +13,7 @@ import {
   useNumber,
   useWord,
 } from "./deck";
+import { builder, NOTE, VEIL, WINDOW } from "./motion/builder";
 import { useReadyNames } from "./ready-names";
 
 const BODY = 18;
@@ -29,7 +32,7 @@ export function DeckNote() {
   const text = useDeckText(note === "" ? "" : key, { card, count });
   if (note === "") return null;
   return (
-    <div className="deck-note market-body">
+    <div className="deck-note market-body" ref={builder.poses.ref(NOTE)}>
       <FitText text={text} room={NOTE_ROOM} size={BODY} held="center" />
     </div>
   );
@@ -37,10 +40,21 @@ export function DeckNote() {
 
 function Dialog({ title, lines, children }: { title: string; lines: number; children: ReactNode }) {
   const height = ROW.first + lines * ROW.down + ROW.foot;
+  const open = isOpen(useWord("dialog"));
   return (
     <>
-      <div className="deck-veil" onClick={() => press("cancel")} />
-      <div className="market-box deck-dialog" style={{ top: MIDDLE - height / 2, height }}>
+      <div
+        className="deck-veil"
+        ref={builder.poses.ref(VEIL)}
+        onClick={() => {
+          if (open) press("cancel");
+        }}
+      />
+      <div
+        className="market-box deck-dialog"
+        ref={builder.poses.ref(WINDOW)}
+        style={{ top: MIDDLE - height / 2, height }}
+      >
         <div className="dialog-title market-title">
           <FitText text={title} room={ROOM.title} size={20} bold />
         </div>
@@ -150,8 +164,11 @@ function DeleteWindow({ cursor }: { cursor: number }) {
 export function DeckWindow() {
   const dialog = useWord("dialog");
   const cursor = useNumber("dialog.cursor");
-  if (dialog === "menu") return <DeckMenu cursor={cursor} />;
-  if (dialog === "name") return <NameWindow cursor={cursor} />;
-  if (dialog === "delete") return <DeleteWindow cursor={cursor} />;
-  return null;
+  return (
+    <Leaving mover={builder} id={WINDOW} on={isOpen(dialog)}>
+      {dialog === "menu" && <DeckMenu cursor={cursor} />}
+      {dialog === "name" && <NameWindow cursor={cursor} />}
+      {dialog === "delete" && <DeleteWindow cursor={cursor} />}
+    </Leaving>
+  );
 }

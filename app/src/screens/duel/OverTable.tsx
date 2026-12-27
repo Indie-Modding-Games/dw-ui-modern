@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { useText } from "../../contract/text";
 import {
   useAttackName,
@@ -7,20 +8,25 @@ import {
 } from "../../parts/cards/card-texts";
 import { DuelCard } from "../../parts/cards/DuelCard";
 import { FittedName } from "../../parts/cards/FittedName";
+import { Leaving } from "../../parts/motion/Leaving";
 import { useSameControl } from "../../parts/Prompt";
-import { countTo, pressing, useNumber, useWord } from "./duel";
-import { type DuelCardFace, useCards } from "./duel-cards";
+import { countTo, SIDE, useDuelPlaces, useNumber, useWord } from "./duel";
+import { pressing } from "./press";
+import { type DuelCardFace, useCards, useDetail } from "./duel-cards";
+import { changeLook, DECK_GRID, deckId, DETAIL, layDeck, type Look } from "./motion/covers";
+import { table } from "./motion/table";
 import { Piece, SIGNS, TableKey, Word } from "./TableParts";
 
 const DECK_CARDS = 30;
-const DECK = { columns: 10, left: 60, top: 76, across: 117.5, down: 170, width: 104 };
 
 /** The player's deck, card by card. */
 export function DeckView() {
   const cardAt = useCards("deck.<n>");
   const cursor = useNumber("cursor");
+  const back = useDuelPlaces("side.<n>.back").text(`${SIDE.you}`);
   const cards = countTo(DECK_CARDS).map(cardAt);
   const count = useText("card_duel.deck.count", { value: cards.filter(Boolean).length });
+  useLayoutEffect(() => layDeck(DECK_CARDS), []);
   return (
     <div className="table-part">
       <div className="deck-heading">
@@ -33,9 +39,10 @@ export function DeckView() {
             <DuelCard
               key={at}
               card={card}
-              left={DECK.left + (at % DECK.columns) * DECK.across}
-              top={DECK.top + Math.floor(at / DECK.columns) * DECK.down}
-              width={DECK.width}
+              left={DECK_GRID.left + (at % DECK_GRID.columns) * DECK_GRID.across}
+              top={DECK_GRID.top + Math.floor(at / DECK_GRID.columns) * DECK_GRID.down}
+              width={DECK_GRID.width}
+              moved={{ mover: table, id: deckId(at), back }}
               glow={at === cursor ? "chosen" : "shadow"}
               onChoose={pressing(`card:${at}`)}
             />
@@ -111,7 +118,7 @@ function DetailKeys() {
   const at = useNumber("detail.index") + 1;
   const stick = useSameControl("nav_left", "nav_right");
   return (
-    <div className="detail-keys">
+    <div className="detail-keys" ref={table.poses.ref("detail-keys")}>
       {count > 1 && (
         <span className="detail-turn">
           <TableKey action="nav_left" />
@@ -120,23 +127,42 @@ function DetailKeys() {
         </span>
       )}
       <TableKey action="card_menu" />
-      <span className="detail-close" onClick={pressing("cancel")}>
-        {useText("card_duel.prompt.close")}
-      </span>
+      <span>{useText("card_duel.prompt.close")}</span>
     </div>
   );
 }
 
+/** Keeps the closer look while it flies back to where its card is. */
+export function CloserLook({ deck }: { deck: boolean }) {
+  const card = useDetail();
+  const at = useNumber("detail.index");
+  const count = useNumber("detail.count");
+  const look = card && { card: card.id, at, count, deck };
+  const last = useRef<Look | null>(look);
+  useLayoutEffect(() => {
+    changeLook(last.current, look);
+    last.current = look;
+  }, [look?.card, at]);
+  return (
+    <Leaving mover={table} id={DETAIL} on={card !== null}>
+      {card && <CardDetail card={card} />}
+    </Leaving>
+  );
+}
+
 /** A card up close, with all it does. */
-export function CardDetail({ card }: { card: DuelCardFace }) {
+function CardDetail({ card }: { card: DuelCardFace }) {
   const creature = card.kind === "creature";
   const own = useCardText("card_text", card.id);
   const effect = useText(`card_duel.effect.${card.effect}`);
   const text = own === "" && card.kind === "evolve" ? effect : own;
   return (
-    <div className="table-part">
-      <DuelCard card={card} {...SHOWN_CARD} />
-      <div className={`table-panel detail-panel ${creature ? "" : "no-attacks"}`}>
+    <div className="table-part detail" onClick={pressing("cancel")}>
+      <DuelCard card={card} {...SHOWN_CARD} moved={{ mover: table, id: "detail-card", back: "" }} />
+      <div
+        className={`table-panel detail-panel ${creature ? "" : "no-attacks"}`}
+        ref={table.poses.ref("detail-panel")}
+      >
         <FittedName name={useCardName(card.id, "")} room={TITLE_ROOM} look="detail-name" />
         <CardWhat card={card} />
         {creature && <CreatureFacts card={card} />}
@@ -192,7 +218,7 @@ export function Question({ name }: { name: string }) {
   const words = QUESTIONS[name];
   if (!words) return null;
   return (
-    <div className="table-panel table-question">
+    <div className="table-panel table-question" ref={table.poses.ref("ask")}>
       <Word text={words.text} look="question-text" />
       <Choice text={words.yes} look="answer-yes" focused={yes} action="yes" />
       <Choice text={words.no} look="answer-no" focused={!yes} action="no" />
@@ -200,16 +226,24 @@ export function Question({ name }: { name: string }) {
   );
 }
 
-const MENU = ["card_duel.leave.no", "card_duel.menu.cards", "card_duel.leave.yes"];
+/** The numbers are the game's: the guide came after leaving, which stays the last. */
+const MENU: readonly (readonly [entry: number, text: string])[] = [
+  [0, "card_duel.leave.no"],
+  [1, "card_duel.menu.cards"],
+  [3, "card_duel.guide.title"],
+  [2, "card_duel.leave.yes"],
+];
+const LEAVE = 2;
 
 export function DuelMenu({ cursor }: { cursor: number }) {
+  const teaching = useNumber("lesson.steps") > 0;
   return (
-    <div className="table-panel table-menu">
+    <div className="table-panel table-menu" ref={table.poses.ref("menu")}>
       <Word text="card_duel.title" look="menu-heading" />
-      {MENU.map((text, entry) => (
+      {MENU.map(([entry, text]) => (
         <Choice
-          key={text}
-          text={text}
+          key={entry}
+          text={teaching && entry === LEAVE ? "card_duel.lesson.skip" : text}
           look="menu-choice"
           focused={entry === cursor}
           action={`entry:${entry}`}
@@ -222,7 +256,11 @@ export function DuelMenu({ cursor }: { cursor: number }) {
 export function DuelEnd() {
   const result = useWord("result");
   return (
-    <div className="table-panel table-end" onClick={pressing("confirm")}>
+    <div
+      className="table-panel table-end"
+      ref={table.poses.ref("end")}
+      onClick={pressing("confirm")}
+    >
       <Word text={`card_duel.result.${result}`} look="end-result" />
       <Word text="card_duel.result.hint" look="end-hint" />
     </div>

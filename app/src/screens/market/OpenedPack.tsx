@@ -3,8 +3,10 @@ import { useBestCount, useScarceText } from "./luck";
 import { spaced, useChosenPack, useFlag, useMarketPlaces, useNumber } from "./market";
 import { CardLabel, type LabelLook, MarketCard } from "./MarketCard";
 import { MarketHead } from "./MarketFrame";
+import { shinyLabel } from "./motion/shop";
 import { Hints, usePackName, useShopText } from "./MarketParts";
 import { Progress } from "./Progress";
+import { ViewPanel } from "./ViewPanel";
 import { type ShownCard, useDeckHint, useShownCards } from "./shown-cards";
 
 const CARD_SHAPE = 1.36;
@@ -41,11 +43,17 @@ function OpenedCard({ card, count }: { card: ShownCard; count: number }) {
         rim={large ? card.rarity : undefined}
         focused={focused}
       />
-      <CardLabel left={left} top={top + width * CARD_SHAPE + 12} width={width} look={look}>
+      <CardLabel
+        left={left}
+        top={top + width * CARD_SHAPE + 12}
+        width={width}
+        look={look}
+        of={card.slot}
+      >
         {text}
       </CardLabel>
       {card.shiny && (
-        <CardLabel left={left} top={top - 34} width={width} look="have">
+        <CardLabel left={left} top={top - 34} width={width} look="have" of={shinyLabel(card.slot)}>
           {shiny}
         </CardLabel>
       )}
@@ -71,29 +79,31 @@ export function OpenedPack() {
       {cards.map((card) => (
         <OpenedCard key={card.slot} card={card} count={cards.length} />
       ))}
-      <Progress
-        left={useScarceText()}
-        middle={useBestCount()}
-        right={lucky ? sure : ""}
-        rooms={[360, 480]}
-        lucky={lucky}
-      />
-      <MarketHead
-        title={useShopText("pack_title", { pack: name })}
-        text={useShopText("result.cards", {
-          count: useNumber("result.cards"),
-          new: useNumber("result.new"),
-        })}
-      />
-      <Hints
-        hints={[
-          { step: "nav_left", text: "choose", other: "nav_right" },
-          another,
-          { step: "card_look", text: "look" },
-          deck,
-          { step: "cancel", text: "shop" },
-        ]}
-      />
+      <ViewPanel>
+        <Progress
+          left={useScarceText()}
+          middle={useBestCount()}
+          right={lucky ? sure : ""}
+          rooms={[360, 480]}
+          lucky={lucky}
+        />
+        <MarketHead
+          title={useShopText("pack_title", { pack: name })}
+          text={useShopText("result.cards", {
+            count: useNumber("result.cards"),
+            new: useNumber("result.new"),
+          })}
+        />
+        <Hints
+          hints={[
+            { step: "nav_left", text: "choose", other: "nav_right" },
+            another,
+            { step: "card_look", text: "look" },
+            deck,
+            { step: "cancel", text: "shop" },
+          ]}
+        />
+      </ViewPanel>
     </>
   );
 }

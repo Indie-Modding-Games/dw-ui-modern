@@ -15,6 +15,7 @@ import {
   useWord,
 } from "./deck";
 import { type DeckCard, useDeckCards } from "./deck-cards";
+import { stackId } from "./motion/builder";
 import { CARD_SHAPE, PlacedCard } from "./PlacedCard";
 
 const SMALL = 15;
@@ -92,6 +93,7 @@ function Piles({ cards, top, across, columns }: PileProps) {
       <PlacedCard
         key={card.slot}
         card={card}
+        moves={stackId(card.slot)}
         left={AREA.left + (place % columns) * across}
         top={top + Math.floor(place / columns) * (width * CARD_SHAPE + AREA.under)}
         width={width}

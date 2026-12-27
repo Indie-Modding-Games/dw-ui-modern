@@ -9,6 +9,7 @@ import {
   useNumber,
   useWord,
 } from "./market";
+import { GAVE } from "./motion/shop";
 import { MarketBar, MarketBox, RarityIcon, usePackName, useShopText } from "./MarketParts";
 
 /** The prize the purchase reached, or how many cards the next one takes. */
@@ -49,7 +50,7 @@ export function Progress({ left, middle, right, rooms, lucky = false }: Progress
     total,
   });
   return (
-    <MarketBox look="result-progress">
+    <MarketBox look="result-progress" moves={GAVE}>
       <div className="progress-title market-body">
         <FitText text={title} room={600} size={18} />
       </div>

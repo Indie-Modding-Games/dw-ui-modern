@@ -1,8 +1,10 @@
 import { useText } from "../../contract/text";
 import { badgeOf } from "../../parts/cards/card-sheet";
 import { useCardText } from "../../parts/cards/card-texts";
+import { Counted } from "../../parts/motion/Counted";
 import { usePicture } from "../../parts/Sprite";
 import { countTo, SIDE, useDuelPlaces, useNumber, type Who } from "./duel";
+import { table } from "./motion/table";
 import { Piece, PIECES, Word } from "./TableParts";
 
 const HALOS = { you: PIECES.haloYou, rival: PIECES.haloRival };
@@ -28,12 +30,16 @@ export function DuellistFace({ who }: { who: Who }) {
       <Portrait who={who} />
       <Piece rect={PIECES.ring} look="face-ring" />
       {countTo(useNumber("wins_needed")).map((gem) => (
-        <Piece key={gem} rect={gem < wins ? GEMS[who] : PIECES.gemNone} look={`gem gem-${gem}`} />
+        <div key={gem} className={`gem gem-${gem}`} ref={table.poses.ref(`${who}-gem-${gem}`)}>
+          <Piece rect={gem < wins ? GEMS[who] : PIECES.gemNone} look="gem-picture" />
+        </div>
       ))}
       <div className="face-points">
         <Piece rect={PIECES.points} look="points-box" />
         <Word text="card_duel.points_word" look="points-word" />
-        <span className="points-number">{points}</span>
+        <span className="points-number">
+          <Counted mover={table} name={`${who}-points`} value={points} />
+        </span>
       </div>
     </div>
   );

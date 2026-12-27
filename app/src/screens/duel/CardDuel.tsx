@@ -1,19 +1,30 @@
-import table from "../../assets/cards/table.png";
-import { useStep } from "../../contract/game";
+import tablePicture from "../../assets/cards/table.png";
+import { useEffect, useLayoutEffect } from "react";
+import { tell, useStep } from "../../contract/game";
 import { useWindow } from "../../contract/safe-area";
 import { useSourceOr } from "../../parts/Sprite";
 import { Stage, STAGE } from "../../parts/Stage";
+import { useLanding } from "../../parts/motion/mover";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/duel-table.css";
 import "../../styles/duel-sides.css";
 import "../../styles/duel-turn.css";
 import "../../styles/duel-panels.css";
-import { press, pressing, useNumber, useWord, type Who } from "./duel";
+import { tellDuel, useNumber, useWord, type Who } from "./duel";
+import { press, pressing } from "./press";
 import { useDetail } from "./duel-cards";
 import { DuellistFace, DuellistName } from "./Duellist";
 import { Attacks, Damage, Fighter, SupportCard } from "./Fighter";
 import { Hand, RivalHand } from "./Hands";
-import { CardDetail, DeckView, DuelEnd, DuelMenu, Question } from "./OverTable";
+import { CloserLook, DeckView, DuelEnd, DuelMenu, Question } from "./OverTable";
+import { Cover } from "./Cover";
+import { useGuide } from "./guide-pages";
+import { GuideView } from "./GuideView";
+import { Lesson } from "./Lesson";
+import { Curtain, LooseCards } from "./Loose";
+import { SHADE } from "./motion/covers";
+import { table } from "./motion/table";
+import { TableFollower } from "./TableFollower";
 import { DeckPile, DiscardPile, PointsPile } from "./Piles";
 import { Band, Hint, NextButton, Note, StageMarks, useNotes } from "./Turn";
 
@@ -46,7 +57,7 @@ interface Box {
 
 function Cloth({ box }: { box: Box }) {
   const path = useWord("table");
-  const source = useSourceOr(path === "" ? "" : `${path}?downscale=smooth`, table);
+  const source = useSourceOr(path === "" ? "" : `${path}?downscale=smooth`, tablePicture);
   return source === null ? null : <img className="table-cloth" src={source} style={box} />;
 }
 
@@ -89,45 +100,91 @@ function DuelTable() {
       <NextButton />
       <Damage who="you" />
       <Damage who="rival" />
+      <LooseCards />
       {told && <div className="table-veil" onClick={pressing("confirm")} />}
       <Band />
+      <Lesson />
+      <TableFollower />
     </>
   );
 }
 
-/** What covers the table while a duel is on. */
-function DuelPanel() {
+/** What covers the table while a duel is on; each keeps its last words while it leaves. */
+function DuelPanels({ asked, menu, ended }: { asked: boolean; menu: boolean; ended: boolean }) {
   const question = useWord("ask");
   const cursor = useNumber("menu");
-  if (question !== "") return <Question name={question} />;
-  return cursor >= 0 ? <DuelMenu cursor={cursor} /> : null;
+  return (
+    <>
+      <Cover id="ask" on={asked}>
+        <Question name={question} />
+      </Cover>
+      <Cover id="menu" on={menu}>
+        <DuelMenu cursor={cursor} />
+      </Cover>
+      <Cover id="end" on={ended}>
+        <DuelEnd />
+      </Cover>
+    </>
+  );
 }
 
-/** The duel of the card game, and the deck looked at card by card. */
+/** What is open over the table. */
+function useCovers(view: string) {
+  const duel = view === "duel";
+  const question = useWord("ask");
+  const cursor = useNumber("menu");
+  const result = useWord("result");
+  const pages = useNumber("notes");
+  const taught = useWord("lesson.line");
+  const guide = useNumber("guide");
+  const looking = useDetail() !== null;
+  const over = result !== "" && result !== "playing" && pages === 0 && taught === "";
+  return {
+    asked: duel && question !== "",
+    menu: duel && cursor >= 0,
+    ended: duel && over,
+    guide: guide === 1 || view === "guide",
+    looking,
+  };
+}
+
+/** The fingers of the game are not drawn over the table, whose cards rise by themselves. */
+function useOpening(view: string): void {
+  useLayoutEffect(() => {
+    tell("report.card_duel.fingers", { value: "own" });
+    table.open();
+  }, []);
+  useEffect(() => {
+    if (view === "duel") tellDuel("guide_ready");
+  }, [view === "duel"]);
+  useLanding(table);
+}
+
+/** The duel of the card game, the deck looked at card by card, and how to play. */
 export function CardDuel() {
   const view = useWord("view");
-  const detail = useDetail();
+  const covers = useCovers(view);
+  const guide = useGuide(covers.guide);
   const deck = view === "deck";
-  const asked = useWord("ask") !== "";
-  const menu = useNumber("menu") >= 0;
-  const result = useWord("result");
-  const ended = useNumber("notes") === 0 && result !== "" && result !== "playing";
-  const covered = deck || detail !== null || asked || menu || ended;
+  useOpening(view);
   useStep((step) => {
     const action = ACTIONS[step];
-    if (action) press(action);
+    if (action && !guide.takes(action)) press(action);
   });
   if (view === "" || view === "closed") return null;
   return (
     <Scrim look="table-scrim" back={<ClothBehind />}>
       <Stage>
         <Cloth box={TABLE} />
-        {!deck && <DuelTable />}
-        {covered && <div className="table-shade" />}
+        {view === "duel" && <DuelTable />}
+        <Cover id={SHADE} on={deck || Object.values(covers).includes(true)}>
+          <div className="table-shade" ref={table.poses.ref(SHADE)} />
+        </Cover>
         {deck && <DeckView />}
-        {detail && <CardDetail card={detail} />}
-        {!deck && <DuelPanel />}
-        {!deck && ended && <DuelEnd />}
+        <CloserLook deck={deck} />
+        {covers.guide && <GuideView {...guide} />}
+        <DuelPanels {...covers} />
+        <Curtain />
       </Stage>
     </Scrim>
   );
