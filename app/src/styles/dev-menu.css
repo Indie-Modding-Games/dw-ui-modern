@@ -1,12 +1,483 @@
-.dev-pages {
+.dev-scrim {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  padding: 0 12px;
+  justify-content: center;
+  background-color: #04070db0;
 }
-.dev-page {
-  margin-right: 24px;
-}
-.dev-done {
-  padding: 0 12px;
+.dev-window {
+  position: relative;
+  width: 1200px;
+  height: 684px;
+  flex-shrink: 0;
+  border: 1px solid #33445a;
+  background-color: #111823;
+  color: #e9eef5;
+  font-size: 18px;
   line-height: 24px;
+}
+.dev-window .map-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.dev-head {
+  position: absolute;
+  left: 24px;
+  top: 12px;
+  width: 1152px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #33445a;
+}
+.dev-title {
+  flex: 1;
+  font-size: 24px;
+  line-height: 30px;
+}
+.dev-now {
+  flex-shrink: 0;
+  margin-left: 30px;
+}
+
+.dev-nav {
+  position: absolute;
+  left: 24px;
+  top: 68px;
+  width: 256px;
+}
+.dev-nav-entry {
+  width: 256px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  border: 2px solid transparent;
+  background-color: transparent;
+}
+.dev-nav-entry.open {
+  background-color: #22324a;
+}
+.dev-nav-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  margin: 0 10px 0 12px;
+}
+.dev-nav-rule {
+  height: 2px;
+  margin: 8px 0 12px 0;
+  background-color: #33445a;
+}
+
+.dev-choices {
+  display: flex;
+  justify-content: space-between;
+}
+.dev-choice {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #3a4a5e;
+  background-color: #1a2331;
+}
+.dev-choice.on {
+  border-color: #f2a93b;
+  color: #f2a93b;
+}
+.dev-choice.off {
+  opacity: 0.6;
+}
+.dev-row {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  border: 2px solid #3a4a5e;
+  background-color: #1a2331;
+}
+.dev-step {
+  width: 34px;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 3px;
+}
+.dev-window .dev-step .map-icon {
+  width: 18px;
+  height: 18px;
+}
+.dev-stepped {
+  flex: 1;
+  text-align: center;
+}
+.dev-nav-entry:focus,
+.dev-choice:focus,
+.dev-row:focus,
+.dev-day:focus,
+.dev-cell:focus {
+  border-color: #ffffff;
+  background-color: #2a3c58;
+}
+
+.dev-caption {
+  flex-shrink: 0;
+  display: flex;
+}
+.dev-caption.center {
+  justify-content: center;
+}
+.dev-caption.right {
+  justify-content: flex-end;
+}
+.dev-caption.big {
+  font-size: 24px;
+  line-height: 30px;
+}
+.dev-face {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dev-page {
+  position: absolute;
+  left: 300px;
+  top: 68px;
+  width: 876px;
+  height: 514px;
+}
+.dev-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: space-between;
+}
+.dev-card {
+  width: 432px;
+  height: 164px;
+  padding: 10px 14px 0 14px;
+  border: 2px solid #33445a;
+}
+.dev-card-head {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.dev-card-head .dev-face {
+  margin-right: 10px;
+}
+.dev-card .dev-choices {
+  margin-bottom: 6px;
+}
+.dev-last {
+  height: 48px;
+}
+
+.dev-time {
+  display: flex;
+  justify-content: space-between;
+}
+.dev-calendar {
+  width: 520px;
+}
+.dev-line {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.dev-line .dev-row {
+  height: 40px;
+}
+.dev-days {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  margin-right: -6px;
+}
+.dev-day {
+  position: relative;
+  width: 82px;
+  height: 76px;
+  margin: 0 5.6px 5px 0;
+  padding-top: 6px;
+  border: 2px solid #3a4a5e;
+  background-color: #1a2331;
+  text-align: center;
+}
+.dev-day.today {
+  border-color: #f2a93b;
+}
+.dev-crown {
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+.dev-crown.closed {
+  opacity: 0.4;
+}
+.dev-day .dev-crown {
+  position: absolute;
+  left: 26px;
+  bottom: 5px;
+  margin-right: 0;
+}
+.dev-about {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+.dev-clock {
+  width: 332px;
+}
+.dev-clock .dev-choices {
+  margin-bottom: 8px;
+}
+.dev-clock .dev-choice {
+  height: 46px;
+}
+.dev-row.dev-ages {
+  width: 332px;
+  margin-top: 10px;
+  padding: 0 8px 0 14px;
+  justify-content: space-between;
+}
+.dev-row.on .dev-caption.center,
+.dev-row.on .dev-setting-value {
+  color: #f2a93b;
+}
+
+.dev-tools {
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+.dev-tools .dev-caption {
+  margin-right: 14px;
+}
+.dev-tools .dev-choice {
+  margin-left: 8px;
+}
+.dev-space {
+  flex: 1;
+}
+.dev-filters {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+.dev-filters .dev-choice {
+  height: 40px;
+  margin-right: 6px;
+}
+.dev-filters .dev-choice.dev-search {
+  justify-content: flex-start;
+  margin-right: 0;
+  overflow: hidden;
+}
+.dev-window .dev-search .map-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin: 0 6px 0 8px;
+}
+.dev-written {
+  white-space: nowrap;
+}
+.dev-cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: 846px;
+  height: 410px;
+  margin-top: 10px;
+}
+.dev-cell {
+  position: relative;
+  width: 162px;
+  height: 97px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 7px 6px 0;
+  padding-top: 5px;
+  border: 2px solid #3a4a5e;
+  background-color: #1a2331;
+}
+.dev-maps .dev-cell {
+  width: 204px;
+  height: 132px;
+  padding-top: 2px;
+}
+.dev-cell.now {
+  border-color: #f2a93b;
+}
+.dev-count {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+}
+.dev-cell-name {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+.dev-view {
+  position: relative;
+  width: 192px;
+  height: 90px;
+  overflow: hidden;
+}
+.dev-view img {
+  position: absolute;
+  left: 0;
+  top: -32px;
+  width: 192px;
+  height: 154px;
+}
+.dev-nothing {
+  width: 844px;
+  margin-top: 160px;
+  text-align: center;
+}
+.dev-rail {
+  position: absolute;
+  right: 0;
+  top: 104px;
+  width: 24px;
+  height: 404px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dev-turn {
+  width: 24px;
+  height: 24px;
+}
+.dev-track {
+  position: relative;
+  flex: 1;
+  width: 8px;
+  margin: 6px 0;
+  background-color: #243042;
+}
+.dev-thumb {
+  position: absolute;
+  left: 0;
+  width: 8px;
+  background-color: #f2a93b;
+}
+
+.dev-who {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.dev-who .dev-face {
+  margin-right: 10px;
+}
+.dev-who .big {
+  margin-right: 18px;
+}
+.dev-columns {
+  height: 350px;
+  display: flex;
+  justify-content: space-between;
+}
+.dev-column {
+  width: 432px;
+}
+.dev-row.dev-slider {
+  width: 432px;
+  height: 50px;
+  margin-bottom: 7px;
+  padding-left: 14px;
+}
+.dev-part {
+  flex: 1;
+  height: 24px;
+  border: 1px solid #111823;
+  background-color: #050c1a;
+}
+.dev-part.on {
+  background-color: #5fd36a;
+}
+.dev-amount {
+  width: 76px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.dev-partner .dev-choices {
+  margin-bottom: 10px;
+}
+
+.dev-page.dev-settings {
+  display: flex;
+}
+.dev-options {
+  width: 844px;
+  height: 510px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.dev-row.dev-setting {
+  width: 836px;
+  height: 46px;
+  margin-bottom: 5px;
+  padding-left: 14px;
+}
+.dev-setting-name {
+  flex: 1;
+  display: flex;
+}
+.dev-setting-value {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+.dev-setting.toggle .dev-setting-value {
+  margin-right: 60px;
+}
+
+.dev-said {
+  position: absolute;
+  left: 300px;
+  top: 588px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+}
+.dev-window .dev-said .map-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+.dev-keys {
+  position: absolute;
+  left: 24px;
+  top: 624px;
+  width: 1152px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding-top: 4px;
+  border-top: 2px solid #33445a;
+}
+.dev-keys .prompt {
+  margin-right: 28px;
+}
+.dev-settings .side-thumb {
+  background-color: #f2a93b;
 }

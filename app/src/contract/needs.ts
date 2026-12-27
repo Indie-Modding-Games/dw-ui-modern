@@ -18,7 +18,7 @@ const NEEDS: Partial<Record<ScreenName, Room>> = {
   destination_choice: BOX,
   fishing_notice: BOX,
   fishing_bait: { width: 700, height: 600 },
-  dev_menu: { width: 700, height: 640 },
+  dev_menu: { width: 1216, height: 700 },
   pause_menu: ANY,
   ds_settings: MENU,
   partner_menu: MENU,
