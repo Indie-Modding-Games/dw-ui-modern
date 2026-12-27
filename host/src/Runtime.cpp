@@ -64,6 +64,11 @@ void Runtime::refuse(std::uint64_t id, const std::string& why) {
   check(orion_reply(get(), id, nullptr, why.c_str()), "reply");
 }
 
+void Runtime::addFont(std::span<const std::uint8_t> file, const std::string& family,
+                      std::uint16_t weight) {
+  check(orion_add_font(get(), file.data(), file.size(), family.c_str(), weight), family);
+}
+
 bool Runtime::update(double milliseconds) {
   bool changed = false;
   check(orion_update(get(), milliseconds, &changed), "update");

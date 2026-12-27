@@ -58,4 +58,5 @@ carpeta de la computadora que la compiló, igual que los paquetes del juego.
 
 `tools/art/make_icons.py <carpeta de dw-ui-classic>` copia los iconos dibujados de la interfaz clásica y dibuja los
 nuestros en `app/src/assets`. `tools/measure_letters.py <fuente normal> <fuente negrita>` escribe
-`app/src/parts/letter-widths.ts`. Los dos se corren a mano cuando cambia lo que leen.
+`app/src/parts/letter-widths.ts`. `tools/cut_names.py <paquete del juego>` recorta las fuentes del juego de
+chino, japonés y coreano a los nombres de los idiomas, para el primer inicio. Se corren a mano cuando cambia lo que leen.

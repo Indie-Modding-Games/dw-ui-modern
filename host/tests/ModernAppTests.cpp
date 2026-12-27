@@ -28,12 +28,20 @@ private:
   std::string app_ = appFile("app.js");
   std::string font_ = appFile("fonts/noto_sans.ttf");
   std::string bold_ = appFile("fonts/noto_sans_bold.ttf");
+  std::string chinese_ = appFile("fonts/noto_sans_cjk_sc.otf");
+  std::string traditional_ = appFile("fonts/noto_sans_cjk_tc.otf");
+  std::string japanese_ = appFile("fonts/noto_sans_cjk_jp.otf");
+  std::string korean_ = appFile("fonts/noto_sans_cjk_kr.otf");
   dwe::test_support::StandInBasePacks packs_{
       DWE_GAME_PACK,
       {{"ui/addons/modern/app/orion.json", manifest_},
        {"ui/addons/modern/app/app.js", app_},
        {"ui/addons/modern/app/fonts/noto_sans.ttf", font_},
-       {"ui/addons/modern/app/fonts/noto_sans_bold.ttf", bold_}}};
+       {"ui/addons/modern/app/fonts/noto_sans_bold.ttf", bold_},
+       {"ui/addons/modern/app/fonts/noto_sans_cjk_sc.otf", chinese_},
+       {"ui/addons/modern/app/fonts/noto_sans_cjk_tc.otf", traditional_},
+       {"ui/addons/modern/app/fonts/noto_sans_cjk_jp.otf", japanese_},
+       {"ui/addons/modern/app/fonts/noto_sans_cjk_kr.otf", korean_}}};
 };
 
 struct AppUi {

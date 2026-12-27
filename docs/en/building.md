@@ -56,5 +56,6 @@ the game's packages do.
 ## Pictures
 
 `tools/art/make_icons.py <dw-ui-classic folder>` copies the drawn icons of the classic UI and draws the ones that are ours
-into `app/src/assets`. `tools/measure_letters.py <regular font> <bold font>` writes `app/src/parts/letter-widths.ts`. Both
-are run by hand when their source changes.
+into `app/src/assets`. `tools/measure_letters.py <regular font> <bold font>` writes `app/src/parts/letter-widths.ts`.
+`tools/cut_names.py <game pack>` cuts the game's Chinese, Japanese and Korean fonts down to the names of the languages,
+for the first start. All are run by hand when their source changes.

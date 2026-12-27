@@ -64,4 +64,6 @@ names what it refuses. Some habits help:
 - What hangs from a point of the field uses `useHang` (`screens/hud/over-field.ts`), which keeps it on whole pixels.
 - An icon of a sheet is a `Sprite`; one of the packs, with the rect the game gives, is a `PackIcon`.
 - Text is normal or bold. Another weight needs its font file in `vite.config.ts`.
+- Chinese, Japanese and Korean share characters, each with its own forms: text in a language of its own takes the class
+  `lettersOf(language)` gives (`parts/letters.ts`).
 - What Orion cannot do yet is in [what we would ask of it](orion-requests.md).

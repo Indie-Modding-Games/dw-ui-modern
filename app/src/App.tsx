@@ -6,6 +6,7 @@ import { tell } from "./contract/game";
 import type { ScreenName } from "./contract/names";
 import { needOf } from "./contract/needs";
 import { Fitted } from "./parts/Fitted";
+import { lettersOf } from "./parts/letters";
 import { SafeArea } from "./parts/SafeArea";
 import { useKeptFocus } from "./parts/use-kept-focus";
 import { EarlyPictures } from "./screens/EarlyPictures";
@@ -207,9 +208,10 @@ function Layer({
 }) {
   const covered = useCovered() && covers;
   const keptFocus = useKeptFocus();
+  const language = useHostState("host.look")?.language ?? "";
   return (
     <div
-      className={`layer ${active ? "" : "idle"} ${covered ? "covered" : ""}`}
+      className={`layer ${lettersOf(language)} ${active ? "" : "idle"} ${covered ? "covered" : ""}`}
       {...(active ? keptFocus : {})}
     >
       {children}

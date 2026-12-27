@@ -69,4 +69,6 @@ nombra lo que rechaza. Algunas costumbres ayudan:
 - Lo que cuelga de un punto del campo usa `useHang` (`screens/hud/over-field.ts`), que lo deja en píxeles enteros.
 - Un icono de una hoja es un `Sprite`; uno de los packs, con el rectángulo que da el juego, es un `PackIcon`.
 - El texto es normal o negrita. Otro grosor necesita su archivo de fuente en `vite.config.ts`.
+- El chino, el japonés y el coreano comparten caracteres, cada uno con sus formas: un texto en un idioma propio lleva la clase
+  que da `lettersOf(language)` (`parts/letters.ts`).
 - Lo que Orion aún no hace está en [lo que le pediríamos](orion-requests.md).

@@ -2,7 +2,8 @@
 """The licences of what this interface brings into a package. A text that several components share is written once.
 
 tools/licenses.py library <Orion's folder> <output.txt> <Rust target>: Orion and the crates of its C library.
-tools/licenses.py screens <Orion's folder> <output.txt>: the npm packages that go into the screens."""
+tools/licenses.py screens <Orion's folder> <output.txt>: the npm packages and the fonts that go into the
+screens."""
 
 import json
 import subprocess
@@ -73,7 +74,9 @@ def main() -> None:
         parts += [(f"{crate['name']} {crate['version']} ({crate['license']})", crate_texts(crate))
                   for crate in shipped(orion, sys.argv[4])]
     else:
+        fonts = (orion / "packages/fonts/OFL.txt").read_text(encoding="utf-8").strip()
         parts = [npm(orion, name) for name in NPM]
+        parts += [("Noto Sans (OFL-1.1)\nNoto Sans CJK (OFL-1.1), Copyright 2014-2021 Adobe, cut down", [fonts])]
     owners: dict[str, list[str]] = {}
     for name, found in parts:
         for text in found:

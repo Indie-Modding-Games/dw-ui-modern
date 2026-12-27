@@ -15,6 +15,7 @@ namespace {
 // Rounds of questions and answers within one frame, so a screen draws with what it asked for.
 constexpr int Rounds = 6;
 constexpr float WheelStep = 48.0F;
+constexpr std::string_view FontList = "game_fonts.json";
 constexpr const char* MinimapPicture = "host:minimap";
 constexpr std::uint32_t MinimapSize = 160;
 // What the game lends the UI: a figure it draws itself, shown as "host:<name>".
@@ -138,8 +139,9 @@ std::expected<std::unique_ptr<Backend>, std::string> Backend::create(const dwe_u
 
 Backend::Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime)
     : host_{&host}, contract_{*host.contract}, bundle_{std::move(bundle)},
-      runtime_{std::move(runtime)}, screens_{host, contract_, runtime_},
-      bridge_{host, contract_, runtime_, screens_}, painter_{host} {
+      runtime_{std::move(runtime)}, fonts_{bundle_.path() / FontList},
+      screens_{host, contract_, runtime_}, bridge_{host, contract_, runtime_, screens_},
+      painter_{host} {
   std::uint32_t picture = 0;
   runtime_.check(
       orion_set_image(runtime_.get(), MinimapPicture, MinimapSize, MinimapSize, nullptr, &picture),
@@ -161,6 +163,7 @@ void Backend::setLook(const dwe_ui_look& look) {
   const float height = static_cast<float>(look.height) / unit_;
   runtime_.check(orion_set_viewport(runtime_.get(), width, height, unit_), "viewport");
   runtime_.check(orion_set_reduced_motion(runtime_.get(), look.reduced_motion != 0), "motion");
+  fonts_.lend(*host_, runtime_, look.language);
   Json state = Json::object();
   state.set("width", Json{static_cast<double>(width)})
       .set("height", Json{static_cast<double>(height)})

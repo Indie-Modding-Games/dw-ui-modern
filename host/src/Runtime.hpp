@@ -5,6 +5,7 @@
 
 #include <expected>
 #include <memory>
+#include <span>
 #include <string>
 #include <string_view>
 
@@ -30,6 +31,7 @@ public:
   void emit(const std::string& name, const Json& payload);
   void reply(std::uint64_t id, const Json& result);
   void refuse(std::uint64_t id, const std::string& why);
+  void addFont(std::span<const std::uint8_t> file, const std::string& family, std::uint16_t weight);
   // Whether the picture changed.
   bool update(double milliseconds);
   void check(OrionStatus status, std::string_view what);

@@ -12,6 +12,7 @@
 #include "Bridge.hpp"
 #include "Bundle.hpp"
 #include "Contract.hpp"
+#include "GameFonts.hpp"
 #include "Painter.hpp"
 #include "Runtime.hpp"
 #include "Screens.hpp"
@@ -63,6 +64,7 @@ private:
   Contract contract_;
   Bundle bundle_;
   Runtime runtime_;
+  GameFonts fonts_;
   Screens screens_;
   Bridge bridge_;
   Painter painter_;

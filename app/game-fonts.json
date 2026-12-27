@@ -1,0 +1,6 @@
+[
+  { "id": "ui/fonts/cjk/noto_sans_cjk_sc", "family": "Noto Sans CJK SC", "weight": 400, "language": "zh" },
+  { "id": "ui/fonts/cjk/noto_sans_cjk_jp", "family": "Noto Sans CJK JP", "weight": 400, "language": "ja" },
+  { "id": "ui/fonts/cjk/noto_sans_cjk_kr", "family": "Noto Sans CJK KR", "weight": 400, "language": "ko" },
+  { "id": "ui/fonts/cjk/noto_sans_cjk_tc", "family": "Noto Sans CJK TC", "weight": 400, "language": "zh_hant" }
+]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Gathers what the preview reads of the game's packs into build/preview: the texts of the languages (texts/) and the
-pictures (pictures/), with every colouring that the recorded states name. Run it again after recording new states.
+"""Gathers what the preview reads of the game's packs into build/preview: the texts of the languages (texts/), the
+fonts that the game lends (ui/fonts/) and the pictures (pictures/), with every colouring that the recorded states name. Run it again after recording new states.
 
   content.py --ui <UI pack> <content pack>...      the packs from the lowest to the highest
   content.py --language de,ja <content pack>...    only the texts of these languages, over those in English
@@ -92,6 +92,15 @@ def pictures(packs, ui):
             print(f"no picture {reference}")
 
 
+def fonts(packs):
+    for font in json.loads((ROOT / "app/game-fonts.json").read_text()):
+        for file in (file for pack in packs for file in pack.glob(f"{font['id']}.*")):
+            target = BUILD / file.relative_to(next(pack for pack in packs if file.is_relative_to(pack)))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.unlink(missing_ok=True)
+            target.symlink_to(file.resolve())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ui", type=Path)
@@ -104,6 +113,7 @@ def main():
         found = english | texts(options.packs, language)
         (BUILD / f"texts/{language}.json").write_text(json.dumps(found, ensure_ascii=False))
         print(f"{language}: {len(found)} texts")
+    fonts(options.packs)
     if options.ui:
         pictures(options.packs, options.ui)
 

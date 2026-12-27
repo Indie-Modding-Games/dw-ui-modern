@@ -1,6 +1,9 @@
 import react from "@vitejs/plugin-react";
 import orion from "@adoriona/orion-vite";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
+import gameFonts from "./game-fonts.json" with { type: "json" };
 
 /** Orion's DOM mode knows no focus and stops at the first one; without it the screen shows, with nothing chosen. */
 const domWithoutFocus: Plugin = {
@@ -28,6 +31,29 @@ const keptPictures: Plugin = {
   },
 };
 
+/** The fonts that the game's packs keep: the host adds each one when its language is chosen. */
+const lentFonts: Plugin = {
+  name: "lent-fonts",
+  apply: "build",
+  enforce: "post",
+  generateBundle() {
+    const source = JSON.stringify(gameFonts);
+    this.emitFile({ type: "asset", fileName: "game_fonts.json", source });
+  },
+};
+
+/** The letters of the languages' own names, which the first start shows before a language is chosen. */
+const nameFonts = gameFonts.map(({ id, family, weight }) => ({
+  file: `fonts/${id.split("/").at(-1)}.otf`,
+  family,
+  weight,
+}));
+
+/** The whole fonts in the preview, as far as content.py found them. */
+const previewFonts = gameFonts
+  .map(({ id, family, weight }) => ({ file: `../build/preview/${id}.otf`, family, weight }))
+  .filter(({ file }) => existsSync(fileURLToPath(new URL(file, import.meta.url))));
+
 export default defineConfig(({ command }) => ({
   cacheDir: "../build/vite-cache",
   resolve: { preserveSymlinks: false },
@@ -40,9 +66,15 @@ export default defineConfig(({ command }) => ({
     react(),
     orion({
       entry: "src/main.tsx",
-      fonts: ["../build/fonts/noto_sans.ttf", "../build/fonts/noto_sans_bold.ttf"],
+      fonts: [
+        "../build/fonts/noto_sans.ttf",
+        "../build/fonts/noto_sans_bold.ttf",
+        ...nameFonts,
+        ...(command === "serve" ? previewFonts : []),
+      ],
       host: "host.schema.json",
     }),
     keptPictures,
+    lentFonts,
   ],
 }));

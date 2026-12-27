@@ -6,7 +6,7 @@ The host is a static library with one entry, `dwe_ui_backend_entry_orion`. It in
 | The engine asks | The host does |
 |---|---|
 | create | Reads the bundle from the UI pack into a private folder, starts Orion with the host schema, removes the folder at the end. The pictures are `.picture` files in the pack, since a release turns every PNG into a texture, and get their `.png` back here |
-| `set_look` | Sets the viewport in dp and the device scale; size, scale, language, font and skin become the state `host.look` |
+| `set_look` | Sets the viewport in dp and the device scale; size, scale, language, font and skin become the state `host.look`. The fonts that `game_fonts.json` lists are the game's: each one is handed to Orion the first time its language is in use |
 | `settings_changed` | Keeps the keys and, at the update, reads each once and sets `setting.<name>`; a name with an index is one list |
 | `fire_event` | Emits `event.<name>` |
 | screens | State `screen.<name>` and `host.top`; an unbuilt screen counts as open and is logged once |
