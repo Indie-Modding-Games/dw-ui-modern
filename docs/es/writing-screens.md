@@ -47,6 +47,17 @@ mantienen pequeño:
   demás se reparten entre los fotogramas (`PictureQueue`), así que un dibujo puede salir unos fotogramas después que su
   pantalla.
 
+## Ventanas pequeñas y teléfonos
+
+Una ventana de menos de 360 líneas, o una interfaz más grande en las opciones, deja menos dp que los del diseño.
+`contract/needs.ts` dice lo mínimo para lo que está pensada cada pantalla (960 x 720 un menú que no tenga línea ahí) y
+`Fitted` la dibuja tan pequeña como haga falta para que se vea entera. Una pantalla que va dentro pregunta a `useRoom`,
+`useWindow` y `useInsets`, nunca a `host.look`, y así mide el espacio que le han dado. Lo que va sobre el campo no pide
+nada: solo se queda en su esquina.
+
+`useTouch` dice que el jugador usa los botones de la pantalla. Las opciones, el mapa y el nombre tienen una disposición
+para eso, con filas que se pueden pulsar con el dedo y sin pistas de teclas.
+
 ## CSS
 
 Un píxel de CSS es un dp, 720 por el alto de una ventana 4:3 o más ancha. Orion admite una parte de CSS y la compilación

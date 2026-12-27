@@ -82,8 +82,6 @@ nothing yet and says so once in the log.
 
 ## Not moved yet inside a screen that is done
 
-- **Touch layouts.** The boxes for a phone (`naming_box`, the buttons of `battle`) are drawn as on a computer.
-- **Small windows.** The classic panels shrink to fit a window lower than they are; ours need the 720 lines of the design.
 - **Long words.** The classic UI makes a text smaller until it fits; ours ends in an ellipsis.
 
 A screen without a document of its own (`story`, `clock`, `partner`…) is a group of names, not something to draw.

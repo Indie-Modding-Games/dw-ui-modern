@@ -27,8 +27,10 @@ const DESIGN = { width: 960, height: 720, narrowest: 1280 };
 const UNIT = unitOf(WIDTH, HEIGHT) * Number(process.env.SCALE ?? 1);
 const LIMIT_MS = 900_000;
 const START_MS = 60_000;
-const SETTLE_MS = 30_000;
+const SETTLE_MS = 60_000;
 const SAME_MS = 500;
+/** A picture shorter than this has nothing on it yet. */
+const EMPTY = (WIDTH * HEIGHT) / 140;
 const STILL = Number(process.env.STILL ?? 1);
 const KEY_MS = 350;
 const ANSWER_MS = 40_000;
@@ -164,7 +166,7 @@ async function settled(call) {
   while (Date.now() < end && same < STILL) {
     await sleep(SAME_MS);
     const next = await picture(call);
-    same = next === shown && next.length > 9000 ? same + 1 : 0;
+    same = next === shown && next.length > EMPTY ? same + 1 : 0;
     shown = next;
   }
   return shown;
@@ -260,8 +262,9 @@ async function open(call, state) {
   for (let tries = 0; tries < TRIES; tries += 1) {
     unloaded = false;
     await call("Page.navigate", { url });
-    await (process.env.SIZES ? drawn(call) : settled(call));
-    if (!unloaded) return;
+    const shown = await (process.env.SIZES ? drawn(call) : settled(call));
+    const empty = shown !== undefined && shown.length <= EMPTY;
+    if (!unloaded && !empty) return;
   }
 }
 

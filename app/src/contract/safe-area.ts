@@ -15,9 +15,20 @@ export interface Room {
   height: number;
 }
 
+/** How many times under its size this screen is drawn, so a low or narrow window shows it whole. */
+export const Fit = createContext(1);
+
+/** The size of the window for this screen, in dp; undefined before the host says it. */
+export function useWindow(): Room | undefined {
+  const fit = useContext(Fit);
+  const look = useHostState("host.look");
+  return look && { width: look.width / fit, height: look.height / fit };
+}
+
 /** How far a cut-out or a system bar reaches in from each side, in dp. */
 export function useInsets(): Insets {
-  const unit = useHostState("host.look")?.unit ?? 1;
+  const fit = useContext(Fit);
+  const unit = (useHostState("host.look")?.unit ?? 1) * fit;
   return {
     left: (useSetting("safe_area.left") ?? 0) / unit,
     top: (useSetting("safe_area.top") ?? 0) / unit,
@@ -45,7 +56,7 @@ export const Area = createContext<Insets>({ left: 0, top: 0, right: 0, bottom: 0
 
 /** The size of `area`, the one this stands in when left out; `unknown` before the host says the window's. */
 export function useRoom(unknown: Room, area?: Insets): Room {
-  const { width, height } = useHostState("host.look") ?? unknown;
+  const { width, height } = useWindow() ?? unknown;
   const around = useContext(Area);
   const { left, top, right, bottom } = area ?? around;
   return { width: width - left - right, height: height - top - bottom };

@@ -44,6 +44,16 @@ The script runs without a JIT, so what a step of the cursor renders is most of i
 - Large pictures are read before the screen that shows them opens: name them in `EarlyPictures`. The
   others share the frames (`PictureQueue`), so a picture may show some frames after its screen.
 
+## Small windows and phones
+
+A window under 360 lines, or a larger interface in the options, leaves fewer dp than the design has. `contract/needs.ts`
+says the least each screen is laid out for (960 x 720 for a menu without a line there) and `Fitted` draws it as much
+smaller as it takes to be whole. A screen inside one asks `useRoom`, `useWindow` and `useInsets`, never `host.look`, so
+its measures are those of the space it was given. What stands over the field has no need: it only keeps to its corner.
+
+`useTouch` says that the player uses the buttons on the screen. The options, the map and the name have a layout for it,
+with rows a finger can press and without hints of keys.
+
 ## CSS
 
 One CSS pixel is one dp, 720 of them to the height of a 4:3 or wider window. Orion takes a subset of CSS and the build

@@ -1,11 +1,10 @@
-import { useHostState } from "@adoriona/orion-react";
 import type { Answer, GameEvent } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useText, useTexts } from "../../contract/text";
 import { ArrowMark } from "../../parts/ArrowMark";
 import { FloatingNumber } from "../../parts/FloatingNumber";
 import { type Box, boxOf, clearSpot, type Room } from "./clear-spot";
-import { useInsets } from "../../contract/safe-area";
+import { useInsets, useWindow } from "../../contract/safe-area";
 import { hudBoxes } from "./hud-boxes";
 import { LifeBar, lifeBarBox } from "./LifeBar";
 
@@ -26,7 +25,7 @@ const KINDS: Readonly<Record<string, "poison" | "gain">> = { poison: "poison", g
 const iconKey = (icon: string | null) => (icon === null ? "" : `battle.number_icon.${icon}`);
 
 function useRoom(): Room {
-  const look = useHostState("host.look");
+  const look = useWindow();
   const fighters = useQuery("battle.fighters") ?? [];
   const allies = useQuery("battle.allies")?.length ?? 0;
   const led = useQuery("battle.folder")?.active === true;

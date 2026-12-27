@@ -4,6 +4,8 @@ import { Active } from "./contract/active";
 import { useCovered } from "./contract/covered";
 import { tell } from "./contract/game";
 import type { ScreenName } from "./contract/names";
+import { needOf } from "./contract/needs";
+import { Fitted } from "./parts/Fitted";
 import { SafeArea } from "./parts/SafeArea";
 import { useKeptFocus } from "./parts/use-kept-focus";
 import { EarlyPictures } from "./screens/EarlyPictures";
@@ -218,10 +220,14 @@ function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
     <Active value={active}>
       <Layer covers={MENUS.has(name)} active={active}>
         {ON_THE_PICTURE.has(name) ? (
-          <Shown />
+          <Fitted need={needOf(name, true)} overWindow>
+            <Shown />
+          </Fitted>
         ) : (
           <SafeArea centred={!AT_A_SIDE.has(name)}>
-            <Shown />
+            <Fitted need={needOf(name, AT_A_SIDE.has(name))}>
+              <Shown />
+            </Fitted>
           </SafeArea>
         )}
       </Layer>

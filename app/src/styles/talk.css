@@ -151,6 +151,36 @@
 .name-letter.current {
   border-bottom-color: #d0d0d0;
 }
+.naming-touch {
+  position: absolute;
+  left: 50%;
+  top: 124px;
+  display: flex;
+  gap: 12px;
+  width: 560px;
+  margin-left: -280px;
+}
+.naming-touch .naming-button {
+  flex: 1 1 0;
+  height: 48px;
+  border-radius: 6px;
+  background-color: #2d3840f0;
+  color: #ffffff;
+  line-height: 48px;
+}
+.name-box.touch {
+  top: 178px;
+  width: 560px;
+  margin-left: -280px;
+  padding: 6px 24px;
+  background-color: #2d3840f0;
+}
+.name-box.touch .name-letter {
+  width: 36px;
+  height: 40px;
+  line-height: 37px;
+  font-size: 28px;
+}
 .typing {
   margin-top: 9px;
   font-size: 22px;

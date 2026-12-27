@@ -7,11 +7,19 @@ import { OptionsPage } from "./OptionsPage";
 import { PerksPage } from "./PerksPage";
 import { PlayerPage } from "./PlayerPage";
 import type { Page } from "./pages";
+import { MENU } from "../../contract/needs";
+import type { Room } from "../../contract/safe-area";
+import { useTouch } from "../../contract/touch";
+import { Fitted } from "../../parts/Fitted";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/pause.css";
 import "../../styles/player.css";
 
+/** With the options open the list has fewer rows in a low window. */
+const OPTIONS: Room = { width: 960, height: 500 };
+
 export function PauseMenu() {
+  const touch = useTouch();
   const atTitle = useSetting("pause_menu.at_title") === true;
   const start = useSetting("pause_menu.start_page");
   const first: Page = start === "options" || atTitle ? "options" : "main";
@@ -47,15 +55,17 @@ export function PauseMenu() {
 
   const props = { left, onOpen: open, onBack: back };
   return (
-    <Scrim look="scrim pause-pages">
-      {page === "main" && <MainPage {...props} />}
-      {page === "player" && <PlayerPage {...props} />}
-      {page === "city" && <CityPage />}
-      {page === "perks" && <PerksPage />}
-      {page === "minimap" && <MinimapPage onBack={back} />}
-      {page === "options" && (
-        <OptionsPage asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
-      )}
-    </Scrim>
+    <Fitted need={page === "options" && !touch ? OPTIONS : MENU}>
+      <Scrim look="scrim pause-pages">
+        {page === "main" && <MainPage {...props} />}
+        {page === "player" && <PlayerPage {...props} />}
+        {page === "city" && <CityPage />}
+        {page === "perks" && <PerksPage />}
+        {page === "minimap" && <MinimapPage onBack={back} />}
+        {page === "options" && (
+          <OptionsPage asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
+        )}
+      </Scrim>
+    </Fitted>
   );
 }

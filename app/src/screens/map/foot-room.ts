@@ -1,5 +1,5 @@
-import { useHostState } from "@adoriona/orion-react";
 import { type Control, useControls } from "../../contract/game";
+import { useTouch } from "../../contract/touch";
 import { useRoom } from "../../contract/safe-area";
 import { isShortened } from "../../parts/FlatKey";
 import { capOf, isFace } from "../../parts/key-art";
@@ -36,10 +36,10 @@ const total = (widths: readonly number[]) => widths.reduce((sum, width) => sum +
 
 /** The size of the letters that makes the three boxes fit in one row; undefined when they do already. */
 export function useFootLetters({ levels, hints, tools }: Foot): number | undefined {
-  const device = useHostState("host.device");
+  const touch = useTouch();
   const { width, height } = useRoom(STAGE);
   const controls = useControls([...hints.map(({ action }) => action), ...tools]);
-  if (device === "touch" || height > width) return undefined;
+  if (touch || height > width) return undefined;
   const keyOf = (at: number): number => (controls[at] ? keyWidth(controls[at]) : 0);
   const toolOf = (action: string, at: number): number =>
     TOOL.before + TOOL.sides + TOOL.icon + (action ? TOOL.key + keyOf(hints.length + at) : 0);

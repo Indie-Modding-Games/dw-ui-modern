@@ -400,3 +400,48 @@
 .pause-pages .quick-action:focus {
   color: #1a1f27;
 }
+
+.touch .options-head .title,
+.touch .tabs .key,
+.touch .option-foot .hints {
+  display: none;
+}
+.touch .options-head {
+  justify-content: flex-end;
+}
+.touch .quick {
+  gap: 12px;
+}
+.touch .entry.quick-action {
+  height: 48px;
+  padding: 0 18px;
+  font-size: 22px;
+}
+.touch .tab {
+  height: 56px;
+}
+.touch .option {
+  height: 52px;
+  margin-bottom: 2px;
+}
+.touch .rows-7 {
+  max-height: 378px;
+}
+.touch .option.toggle .option-value {
+  min-width: 84px;
+  height: 40px;
+  border-radius: 20px;
+  line-height: 40px;
+}
+.touch .entry.foot-action {
+  flex: 1;
+  height: 52px;
+  justify-content: center;
+}
+.touch .option .arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 52px;
+}

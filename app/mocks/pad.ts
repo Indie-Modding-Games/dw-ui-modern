@@ -1,4 +1,4 @@
-/** The buttons of the pad the preview plays with, `?pad=<letters|shapes|positions>`; no pad means the keyboard. */
+/** The buttons of the pad the preview plays with, `?pad=<letters|shapes|positions|touch>`; no pad means the keyboard. */
 const FACES: Readonly<Record<string, string>> = {
   confirm: "south",
   cancel: "east",
@@ -30,14 +30,24 @@ const OTHERS: Readonly<Record<string, readonly [label: string, symbol: string, k
   deck_filters: ["Left trigger", "LT", "stick"],
   deck_complete: ["Right stick press", "RS", "button"],
   deck_menu: ["Right trigger", "RT", "stick"],
+  battle_stance_aggressive: ["D-pad up", "@dpad_up", "button"],
+  battle_stance_hold: ["D-pad left", "@dpad_left", "button"],
+  battle_stance_distance: ["D-pad right", "@dpad_right", "button"],
+  battle_stance_defend: ["D-pad down", "@dpad_down", "button"],
+  battle_target: ["RB", "RB", "button"],
 };
+/** The actions that only a key gives. */
+const KEYBOARD_ONLY = /^battle_slot_/;
 const STICK = ["Left stick", "LS", "stick"] as const;
+const NO_BUTTON = ["", "", ""] as const;
 
-export function padControl(action: string, face: string) {
+export function padControl(action: string, given: string) {
+  const touch = given === "touch";
+  const face = touch ? "positions" : given;
   const position = FACES[action] ?? "";
   const mark = MARKS[face]?.[position] ?? "";
   const [label, symbol, kind] = position
     ? [mark.replace("@", ""), mark, "face"]
-    : (OTHERS[action] ?? STICK);
-  return { label, symbol, kind, face, touch: false, position };
+    : (OTHERS[action] ?? (KEYBOARD_ONLY.test(action) ? NO_BUTTON : STICK));
+  return { label, symbol, kind, face, touch, position };
 }

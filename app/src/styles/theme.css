@@ -152,7 +152,8 @@
   background-color: #b58cff;
 }
 
-.layer {
+.layer,
+.fitted {
   position: absolute;
   top: 0;
   right: 0;

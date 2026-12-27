@@ -1,6 +1,7 @@
 import { useHostState } from "@adoriona/orion-react";
 import { useEffect } from "react";
 import { tell, useSetting, useStep } from "../../contract/game";
+import { useTouch } from "../../contract/touch";
 import { usePlaces } from "../../contract/places";
 import { useTexts } from "../../contract/text";
 import { boldWidth } from "../../parts/text-width";
@@ -47,7 +48,7 @@ function useMeasuredNames(): void {
 /** Over the map the game draws: its names and marks, and what the player does with it. */
 export function WorldMap() {
   const { width = 1, height = 0 } = useHostState("host.look") ?? {};
-  const touch = useHostState("host.device") === "touch";
+  const touch = useTouch();
   useEffect(() => {
     tell("report.world_map.look", { value: LOOK });
     tell("report.world_map.panels", { value: PANELS });

@@ -82,9 +82,6 @@ Van 67 de 69.
 
 ## Lo que falta dentro de una pantalla hecha
 
-- **Pantallas táctiles.** Los cuadros para un teléfono (`naming_box`, los botones de `battle`) se dibujan como en un computador.
-- **Ventanas pequeñas.** Los paneles clásicos se encogen si la ventana es más baja que ellos; los nuestros piden las 720
-  líneas del diseño.
 - **Palabras largas.** La UI clásica achica el texto hasta que cabe; la nuestra termina en puntos suspensivos.
 
 Una pantalla sin documento propio (`story`, `clock`, `partner`…) es un grupo de nombres, no algo que dibujar.

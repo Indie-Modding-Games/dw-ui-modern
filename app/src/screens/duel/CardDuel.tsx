@@ -1,6 +1,6 @@
-import { useHostState } from "@adoriona/orion-react";
 import table from "../../assets/cards/table.png";
 import { useStep } from "../../contract/game";
+import { useWindow } from "../../contract/safe-area";
 import { useSourceOr } from "../../parts/Sprite";
 import { Stage, STAGE } from "../../parts/Stage";
 import { Scrim } from "../../parts/Scrim";
@@ -52,7 +52,7 @@ function Cloth({ box }: { box: Box }) {
 
 /** The table again, as large as the window, for what the one with the cards leaves free. */
 function ClothBehind() {
-  const { width = STAGE.width, height = STAGE.height } = useHostState("host.look") ?? {};
+  const { width, height } = useWindow() ?? STAGE;
   const scale = Math.max(width / STAGE.width, height / STAGE.height);
   const [across, down] = [STAGE.width * scale, STAGE.height * scale];
   const box = { left: (width - across) / 2, top: (height - down) / 2, width: across, height: down };

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useRoom } from "../../contract/safe-area";
+import { useTouch } from "../../contract/touch";
 import { SideScroll, useTopRow } from "../../parts/SideScroll";
 import { type Ring, useRing } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
@@ -37,6 +38,8 @@ const ROOM: readonly (readonly [number, number])[] = [
   [660, 9],
 ];
 const MOST_ROWS = 11;
+/** The rows are taller for a finger, so fewer fit. */
+const TOUCH_ROWS = 7;
 const UNKNOWN = { width: 0, height: 0 };
 /** The rows whose value takes a wide column, which the switches of the tab share. */
 const WIDE_VALUES: readonly string[] = ["list", "info"];
@@ -99,7 +102,8 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
   const hosted = useFlagged("options.host.<name>", true);
   const missing = useFlagged("options.available.<name>", false);
   const { width, height } = useRoom(UNKNOWN);
-  const wide = width >= WIDE.width && height >= WIDE.height;
+  const touch = useTouch();
+  const wide = !touch && width >= WIDE.width && height >= WIDE.height;
   const rowsShown = rowsOf(
     tab,
     options.filter((option) => !missing.has(option.name)),
@@ -125,7 +129,9 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
     ? pictured
       ? WIDE_ROWS_OVER_TEXT
       : WIDE_ROWS
-    : (ROOM.find(([most]) => height <= most)?.[1] ?? MOST_ROWS);
+    : touch
+      ? TOUCH_ROWS
+      : (ROOM.find(([most]) => height <= most)?.[1] ?? MOST_ROWS);
   const top = useTopRow(option ? rowsShown.indexOf(option) : -1, room, rowsShown.length);
   const listLook = [
     rowsShown.length > room && "scrolls",
@@ -143,10 +149,9 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
   ) : (
     <ActionInfo text={actionHelp} beside={wide} />
   );
+  const look = [wide && "wide", pictured && "pictured", touch && "touch"].filter(Boolean);
   return (
-    <div
-      className={`panel pause_menu options-panel ${wide ? "wide" : ""} ${pictured ? "pictured" : ""}`}
-    >
+    <div className={`panel pause_menu options-panel ${look.join(" ")}`}>
       <OptionsHead actions={quick} asking={asking} rows={rows} />
       <Tabs tab={tab} onPick={(picked) => !asking && setTab(picked)} />
       {asking && (

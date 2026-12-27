@@ -4,6 +4,7 @@ import type { Answer } from "../../contract/names";
 import { type Places, usePlaces } from "../../contract/places";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { useTouch } from "../../contract/touch";
 import { Key, Prompt, Prompts } from "../../parts/Prompt";
 import "../../styles/talk.css";
 
@@ -76,12 +77,13 @@ function Hints({ naming }: { naming: Naming }) {
 }
 
 /** The name so far, on the line that shows where the next letter goes. */
-function Name({ naming }: { naming: Naming }) {
+function Name({ naming, touch }: { naming: Naming; touch: boolean }) {
   const { letters, length } = naming;
+  const typing = useText("naming.typing");
   const written = letters.reduce((end, letter, at) => (letter === "" ? end : at + 1), 0);
   const current = Math.min(written, length - 1);
   return (
-    <div className="name-box">
+    <div className={`name-box ${touch ? "touch" : ""}`}>
       <div className="name-letters">
         {upTo(length).map((at) => (
           <div key={at} className={`name-letter ${at === current ? "current" : ""}`}>
@@ -89,21 +91,34 @@ function Name({ naming }: { naming: Naming }) {
           </div>
         ))}
       </div>
-      <span className="typing">{useText("naming.typing")}</span>
+      {!touch && <span className="typing">{typing}</span>}
     </div>
   );
 }
 
 /**
  * The letters a name is written with. The game looks for the mouse itself, in the boxes of the
- * classes `row-<n>`, `cell-<row>-<column>`, `button-<id>`, `page-previous` and `page-next`.
+ * classes `row-<n>`, `cell-<row>-<column>`, `button-<id>`, `page-previous` and `page-next`. On a
+ * phone its own keyboard writes: only the name and the two buttons are left, above it.
  */
 export function NamingBox() {
   const naming = useQuery("naming.state");
   const cells = usePlaces("naming_box.cell.<n>.<n>");
   const title = useText("naming.title");
   const whose = useText(naming?.title_key ?? "");
+  const touch = useTouch();
   if (!naming) return null;
+  if (touch) {
+    return (
+      <>
+        <div className="naming-touch">
+          <Button id="back" naming={naming} />
+          <Button id="ok" naming={naming} />
+        </div>
+        <Name naming={naming} touch />
+      </>
+    );
+  }
   return (
     <>
       <div className="panel naming">
@@ -118,7 +133,7 @@ export function NamingBox() {
         </div>
         <Hints naming={naming} />
       </div>
-      <Name naming={naming} />
+      <Name naming={naming} touch={false} />
     </>
   );
 }
