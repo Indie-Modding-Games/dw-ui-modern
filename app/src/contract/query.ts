@@ -46,13 +46,15 @@ async function ask(name: QueryName, args: string, key: string): Promise<void> {
   question.asking = false;
 }
 
-/** An answer is asked again on `<module>.changed`, on the event of its own name and on `on`. */
-function eventsOf(name: QueryName, on: readonly GameEvent[]): Set<string> {
-  return new Set([`${name.split(".")[0]}.changed`, name, ...on]);
-}
+const listen = (events: readonly string[], ask: () => void) =>
+  events.map((event) => onEvent(`event.${event}` as EventName, ask));
 
 const NO_EVENTS: readonly GameEvent[] = [];
 
+/**
+ * An answer is asked again on `<module>.changed`, on the event of its own name, on `on` and each
+ * time a component starts to read it: not all that the game answers has an event.
+ */
 function useAnswer<Name extends QueryName>(
   name: Name,
   args: readonly Argument[],
@@ -63,16 +65,17 @@ function useAnswer<Name extends QueryName>(
 ] {
   const text = JSON.stringify(args);
   const key = name + text;
+  const extra = on.join();
   const subscribe = useCallback(
     (notify: Notify) => {
+      const again = () => void ask(name, text, key);
       if (answers.listen(key, notify)) {
-        const again = () => void ask(name, text, key);
-        questionOf(key).leave = [...eventsOf(name, on)].map((event) =>
-          onEvent(`event.${event}` as EventName, again),
-        );
-        again();
+        questionOf(key).leave = listen([`${name.split(".")[0]}.changed`, name], again);
       }
+      const own = listen(extra === "" ? [] : extra.split(","), again);
+      again();
       return () => {
+        for (const leave of own) leave();
         if (!answers.leave(key, notify)) return;
         const question = questionOf(key);
         for (const leave of question.leave) leave();
@@ -81,7 +84,7 @@ function useAnswer<Name extends QueryName>(
         question.text = "";
       };
     },
-    [name, text, key, on],
+    [name, text, key, extra],
   );
   return [subscribe, () => answers.get(key) as Answer<Name> | typeof NOTHING | undefined];
 }
