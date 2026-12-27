@@ -70,6 +70,8 @@ const named = (key: string): string =>
   texts[`prompt.key.${KEY_NAMES[key] ?? key.toLowerCase()}`] ?? key;
 
 const NAMED = "control:";
+/** Each language has its own name in every language. */
+const NATIVE = "language.native.";
 const PADS = ["generic", "xbox"];
 
 /** A control named by itself: `control:key:space`, `control:gamepad:south`. */
@@ -174,7 +176,8 @@ export default {
     texts: ({ keys }: { keys: string[] }) => keys.map((key) => texts[key] ?? key),
     text: ({ key, values }: { key: string; values: { name: string; value: string }[] }) =>
       filled(texts[key] ?? key, new Map(values.map(({ name, value }) => [name, value]))),
-    languages: () => ["en", "es"],
+    languages: () =>
+      Object.keys(texts).flatMap((key) => (key.startsWith(NATIVE) ? key.slice(NATIVE.length) : [])),
     prompt: ({ action }: { action: string }) => {
       if (action.startsWith(NAMED)) return controlOf(action.slice(NAMED.length));
       return PAD ? padControl(action, PAD) : keyOf(action);

@@ -1,12 +1,10 @@
 import { useEffect } from "react";
+import logo from "../../assets/title/logo.png";
 import { useActive } from "../../contract/active";
 import { closeScreen, openScreen, send, useSetting } from "../../contract/game";
-import { useQuery } from "../../contract/query";
-import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
-import { Scrim } from "../../parts/Scrim";
 
 interface TitleEntry {
   id: string;
@@ -54,16 +52,6 @@ function firstOf(entries: readonly TitleEntry[], afterEnding: boolean): string {
     : "play";
 }
 
-/** A match that is still on takes the title's place. */
-function useOnlineRoom(): void {
-  const room = useQuery("online.room");
-  useEffect(() => {
-    if (!room) return;
-    closeScreen("main_menu");
-    openScreen("online_room");
-  }, [room]);
-}
-
 export function TitleMenu() {
   const active = useActive();
   const cleared = useSetting("save.cleared") === true;
@@ -74,12 +62,10 @@ export function TitleMenu() {
     if (boot && !active) remembered = "";
   }, [boot, active]);
   const rows = useRows(firstOf(entries, afterEnding));
-  const title = useText("main_menu.title");
-  useOnlineRoom();
   return (
-    <Scrim look="scrim dark">
-      <div className={`panel main_menu ${active ? "" : "gone"}`} data-focus-wrap="vertical">
-        <span className="title ruled">{title}</span>
+    <div className={`title-menu ${active ? "" : "gone"}`}>
+      <img className="title-logo" src={logo} />
+      <div className="panel main_menu" data-focus-wrap="vertical">
         {entries.map((entry) => (
           <Entry
             key={entry.id}
@@ -97,6 +83,6 @@ export function TitleMenu() {
           <Prompt action="confirm" text="common.accept" />
         </Prompts>
       </div>
-    </Scrim>
+    </div>
   );
 }

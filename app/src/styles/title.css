@@ -1,0 +1,81 @@
+.title-back {
+  overflow: hidden;
+  background-color: #05080c;
+}
+.title-scenery {
+  position: absolute;
+}
+
+.title-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.title-menu.gone {
+  display: none;
+}
+.title-logo {
+  width: 480px;
+  height: 238px;
+  margin-bottom: 14px;
+}
+
+.press-start {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 26px;
+}
+.press-start-line {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 26px;
+  font-weight: bold;
+  font-size: 26px;
+  color: #ffffff;
+  background-color: #0d1420b8;
+}
+.press-start-line.off {
+  opacity: 0;
+}
+.press-start-line .key {
+  margin: 0 8px;
+  font-size: 20px;
+}
+
+.language-box {
+  width: 940px;
+}
+.languages {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+.entry.language {
+  height: 44px;
+  margin-bottom: 0;
+}
+.flag {
+  width: 42px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+/* It only covers, so the mouse and the finger still reach what is under it. */
+.title-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #000000;
+  opacity: 0;
+  transition: opacity 667ms linear;
+}
+.title-fade.dark {
+  opacity: 1;
+}

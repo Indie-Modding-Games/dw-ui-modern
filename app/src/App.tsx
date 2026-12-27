@@ -82,7 +82,7 @@ import { SaveSlots } from "./screens/saves/SaveSlots";
 import { ShopMenu } from "./screens/shop/ShopMenu";
 import { SleepMenu } from "./screens/sleep/SleepMenu";
 import { StoryBox } from "./screens/talk/StoryBox";
-import { TitleMenu } from "./screens/title/TitleMenu";
+import { TitleScreen } from "./screens/title/TitleScreen";
 
 const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["hud", Hud],
@@ -119,7 +119,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["sleep_menu", SleepMenu],
   ["save_machine", SaveMachine],
   ["naming_box", NamingBox],
-  ["main_menu", TitleMenu],
+  ["main_menu", TitleScreen],
   ["online_hub", OnlineHub],
   ["online_profile", OnlineProfile],
   ["online_rooms", OnlineRooms],

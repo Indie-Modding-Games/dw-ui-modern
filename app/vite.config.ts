@@ -16,6 +16,24 @@ const domWithoutFocus: Plugin = {
       : undefined,
 };
 
+/** The preview's renderer takes no larger picture than this; the game does. */
+const smallerPictures: Plugin = {
+  name: "smaller-pictures",
+  apply: "serve",
+  enforce: "pre",
+  transform: (code, id) =>
+    id.endsWith("/orion-preview/src/images.ts")
+      ? code
+          .replace(
+            "new OffscreenCanvas(bitmap.width, bitmap.height)",
+            "new OffscreenCanvas(...[bitmap.width, bitmap.height].map((side) =>" +
+              " side * Math.min(1, 2046 / Math.max(bitmap.width, bitmap.height))))",
+          )
+          .replace("(bitmap, 0, 0)", "(bitmap, 0, 0, canvas.width, canvas.height)")
+          .replace("(0, 0, bitmap.width, bitmap.height)", "(0, 0, canvas.width, canvas.height)")
+      : undefined,
+};
+
 /** A pack made for release turns every PNG into a texture, which Orion cannot read; the host gives the name back. */
 const keptPictures: Plugin = {
   name: "kept-pictures",
@@ -63,6 +81,7 @@ export default defineConfig(({ command }) => ({
   build: { outDir: "../packs/ui_modern/ui/addons/modern/app", emptyOutDir: true },
   plugins: [
     domWithoutFocus,
+    smallerPictures,
     react(),
     orion({
       entry: "src/main.tsx",
