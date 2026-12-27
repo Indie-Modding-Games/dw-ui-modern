@@ -46,6 +46,7 @@ function MapTitle() {
   const text = useText(key);
   return text ? (
     <div className="map-title">
+      <span className="map-title-drop">{text}</span>
       <span>{text}</span>
     </div>
   ) : null;
@@ -72,7 +73,7 @@ export function Hud() {
         <SafeArea>
           {running && <Buttons />}
           {running !== undefined && <Minimap />}
-          {running && <FieldStatus />}
+          {running !== undefined && <FieldStatus shown={running} />}
         </SafeArea>
       </FadedPanels>
       <SafeArea centred>

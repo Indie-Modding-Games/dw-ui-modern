@@ -9,8 +9,7 @@ export function Minimap() {
   const minimap = useQuery("field.minimap");
   const name = useText(useHostState("host.map") ?? "");
   const north = useText("hud.minimap.north");
-  const today = useQueryPart("clock.now", (clock) => clock.day) ?? 0;
-  const day = useText("hud.minimap.day", { day: today });
+  const phase = useQueryPart("clock.now", (clock) => clock.phase);
   if (!minimap?.shown) return null;
   return (
     <div className={`minimap ${minimap.size}`} style={{ opacity: minimap.covered ? 0 : 1 }}>
@@ -26,10 +25,8 @@ export function Minimap() {
         </div>
       </div>
       <div className="minimap-clock">
-        <span>{day}</span>
-        <span className="minimap-time">
-          <ClockTime />
-        </span>
+        <div className={`day-part of-${phase}`} />
+        <ClockTime />
       </div>
     </div>
   );

@@ -12,6 +12,7 @@ from PIL import Image
 SOURCES = Path(__file__).resolve().parents[2] / "app/src"
 SKINS = SOURCES / "skins"
 MENU = SOURCES / "assets/menu"
+DAY = SOURCES / "assets/day"
 RETRO = SKINS / "pixel/art"
 ASTRA = SKINS / "astra/art"
 
@@ -41,8 +42,29 @@ RETRO_PARTS = {
 
 MENU_ICONS = ("partner", "items", "player", "praise", "scold", "settings", "sleep")
 MENU_ICON = 128
+DAY_PART = 102
 ROD = (384, 672, 96, 96)
 RETRO_CARER = (0, 192, 64, 64)
+RETRO_NEEDS = {"hunger": 64, "toilet": 96, "tired": 128, "danger": 160}
+FACES = {
+    "happy": (468, 84),
+    "sad": (501, 84),
+    "happy_liked": (534, 84),
+    "happy_disliked": (0, 120),
+    "sad_liked": (33, 120),
+    "sad_disliked": (66, 120),
+    "strict": (99, 120),
+    "lenient": (132, 120),
+}
+FACE = 33
+CARDS = {
+    "card": (0, 0, 252, 228),
+    "tube": (264, 0, 54, 186),
+    "hunger": (336, 0, 120, 120),
+    "toilet": (468, 0, 120, 120),
+    "happiness": (336, 132, 120, 120),
+    "discipline": (468, 132, 120, 120),
+}
 STATS = {"stat_hp": (330, 240, 66, 66), "stat_mp": (396, 240, 66, 66), "stat_off": (462, 240, 66, 66)}
 
 
@@ -65,6 +87,22 @@ def menu_icons(ui):
     icons["fish"] = cut(opened(ui / "icons/items.png"), *ROD)
     del icons["settings"]
     save(icons, MENU)
+
+
+def day_parts(ui):
+    """The part of the day beside the time, the same in both skins."""
+    names = ("morning", "day", "late", "night")
+    sources = ui / "skins/pixel/assets/icon_sources"
+    pictures = {name: opened(sources / f"icon_{name}.png") for name in names}
+    save({name: fitted(picture, DAY_PART) for name, picture in pictures.items()}, DAY)
+
+
+def fitted(picture, side):
+    """The whole picture in the middle of a square."""
+    picture.thumbnail((side, side), Image.Resampling.LANCZOS)
+    out = Image.new("RGBA", (side, side))
+    out.paste(picture, ((side - picture.width) // 2, (side - picture.height) // 2))
+    return out
 
 
 def cut(sheet, left, top, width, height):
@@ -98,24 +136,33 @@ def retro(ui):
     strips = opened(assets / "bar_fills.png")
     for row, name in enumerate(("strip_hp", "strip_mp", "strip_rd")):
         pictures[name] = cut(strips, 0, 20 * row, 400, 20)
-    pictures["carer"] = cut(opened(assets / "icons.png"), *RETRO_CARER)
+    icons, glyphs = opened(assets / "icons.png"), opened(assets / "glyphs.png")
+    pictures["carer"] = cut(icons, *RETRO_CARER)
+    for name, left in RETRO_NEEDS.items():
+        pictures[name] = cut(icons, left, 192, 32, 32)
+    for name, corner in FACES.items():
+        pictures[name] = cut(glyphs, *corner, FACE, FACE)
     save(pictures, RETRO)
 
 
 BLACK = (0, 0, 0, 255)
 CYAN = (0x90, 0xD9, 0xFA, 255)
 DEEP_CYAN = (0x4A, 0x9F, 0xC5, 255)
+TEAL = (0x00, 0xA5, 0xCE, 255)
+GLOW = (0x84, 0xEF, 0xFF, 255)
+CLEAR = (0, 0, 0, 0)
 
 
 GOLD = (0xFF, 0xD6, 0x00, 255)
 DEEP_GOLD = (0xBD, 0x84, 0x00, 255)
+BRIGHT_GOLD = (0xFF, 0xF3, 0x71, 255)
 
 
-def lined(fill, light=CYAN, deep=DEEP_CYAN, size=16):
-    """A frame with three lines above and below and four at the sides, one pixel each."""
+def lined(fill, light=CYAN, deep=DEEP_CYAN, bend=(TEAL, GLOW), size=16):
+    """A frame with three lines above and below and four at the sides, one pixel each, that shines where it bends."""
     out = Image.new("RGBA", (size, size), fill)
     last = size - 1
-    rings = [(0, BLACK, BLACK, BLACK), (1, light, deep, deep), (2, BLACK, light, light), (3, None, BLACK, BLACK)]
+    rings = [(0, BLACK, BLACK, BLACK), (1, light, deep, light), (2, BLACK, light, deep), (3, None, BLACK, BLACK)]
     for at, level, left, right in reversed(rings):
         for along in range(at, size - at):
             if level:
@@ -124,10 +171,14 @@ def lined(fill, light=CYAN, deep=DEEP_CYAN, size=16):
         for along in range(min(at, 2), size - min(at, 2)):
             out.putpixel((at, along), left)
             out.putpixel((last - at, along), right)
+    edge, inside = bend
+    shade = tuple(channel // 2 for channel in edge[:3]) + (255,)
     for x, y, inner_x, inner_y in [(0, 0, 1, 1), (last, 0, -1, 1), (0, last, 1, -1), (last, last, -1, -1)]:
-        out.putpixel((x, y), (0, 0, 0, 0))
-        out.putpixel((x + inner_x, y + inner_y), BLACK)
-        out.putpixel((x + 2 * inner_x, y + 2 * inner_y), light)
+        out.putpixel((x, y), CLEAR)
+        for across, down, colour in [(1, 1, shade), (2, 1, edge), (3, 1, edge), (1, 2, edge), (1, 3, edge)]:
+            out.putpixel((x + across * inner_x, y + down * inner_y), colour)
+        for across, down in [(2, 2), (3, 2), (2, 3)]:
+            out.putpixel((x + across * inner_x, y + down * inner_y), inside)
     return out
 
 
@@ -146,12 +197,19 @@ def astra(ui):
     glyphs = opened(ui / "skins/devvago/assets/glyphs.png")
     pictures = {name: cut(glyphs, *rect) for name, rect in STATS.items()}
     pictures["window"] = lined((0x0B, 0x1C, 0x2D, 0xF2))
-    pictures["corners"] = lined((0, 0, 0, 0), GOLD, DEEP_GOLD)
+    pictures["hint"] = lined((0x05, 0x0C, 0x14, 0xE0))
+    pictures["name"] = lined((0, 0, 0, 0xA8))
+    pictures["corners"] = lined(CLEAR, GOLD, DEEP_GOLD, (GOLD, BRIGHT_GOLD))
+    cards = opened(ui / "skins/devvago/assets/needs_cards.png")
+    for name, rect in CARDS.items():
+        pictures[name] = cut(cards, *rect)
+    pictures["danger"] = opened(ui / "skins/devvago/assets/danger.png")
     pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 0xF5), (0x0A, 0x19, 0x29, 0xF5))
     save(pictures, ASTRA)
 
 
 UI = Path(sys.argv[1])
 menu_icons(UI)
+day_parts(UI)
 retro(UI)
 astra(UI)

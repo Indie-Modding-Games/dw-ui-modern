@@ -1,0 +1,4 @@
+.danger {
+  border-image: url("./art/danger.png") 0 fill / 0;
+  image-rendering: pixelated;
+}

@@ -1,80 +1,57 @@
 import { useSetting } from "../../contract/game";
 import type { Answer, Row } from "../../contract/names";
-import { useQuery, useQueryPart } from "../../contract/query";
-import { useText } from "../../contract/text";
-import { Bar, percentOf } from "../../parts/Bar";
-import { ClockTime } from "./ClockTime";
+import { useQuery } from "../../contract/query";
+import { percentOf } from "../../parts/Bar";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 
 type Status = Answer<"partner.status">;
 
-function Clock() {
-  const day = useQueryPart("clock.now", (clock) => clock.day) ?? 0;
-  const year = useQueryPart("clock.now", (clock) => clock.year) ?? 0;
-  const date = useText("hud.clock.date", { day, year });
-  const digital = useSetting("digital_time") !== false;
-  return (
-    <div className="field-clock">
-      {digital && (
-        <span className="field-time">
-          <ClockTime />
-        </span>
-      )}
-      <span className="field-date">{date}</span>
-    </div>
-  );
+/** Astra's bars stand up. */
+const FILLED: PerSkin<"width" | "height"> = { pixel: "width", astra: "height" };
+const CROWDED = 60;
+
+interface GaugeProps {
+  look: string;
+  /** In percent. */
+  fill: number;
 }
 
-/** A two-tone bar fills to the middle of its range, then again over it in its second colour. */
-function Meter({ meter }: { meter: Status["meters"][number] }) {
-  const { value, min, max } = meter;
-  const middle = meter.two_tone ? (min + max) / 2 : max;
+function Gauge({ look, fill }: GaugeProps) {
+  const side = useSkin(FILLED);
+  const share = Math.round(fill);
   return (
-    <div className="field-row">
-      <span className="field-label">{useText(meter.label_key)}</span>
-      <Bar
-        look="meter"
-        fill={percentOf(value, min, middle)}
-        high={meter.two_tone ? percentOf(value, middle, max) : 0}
-      />
-      <span className="field-value">{value}</span>
-    </div>
-  );
-}
-
-function Pool({ pool }: { pool: Status["pools"][number] }) {
-  return (
-    <div className="field-row">
-      <span className="field-label">{useText(pool.label_key)}</span>
-      <Bar look={pool.id} fill={percentOf(pool.value, 0, pool.max)} />
-      <span className="field-value wide">{`${pool.value} / ${pool.max}`}</span>
-    </div>
-  );
-}
-
-function Need({ need }: { need: Row<"partner.needs"> }) {
-  return (
-    <div className={`need ${need.active ? "active" : ""}`}>
-      <span>{useText(need.label_key)}</span>
-    </div>
-  );
-}
-
-export function FieldStatus() {
-  const status = useQuery("partner.status");
-  const needs = useQuery("partner.needs") ?? [];
-  return (
-    <div className="field-status">
-      <Clock />
-      {status?.meters.map((meter) => (
-        <Meter key={meter.id} meter={meter} />
-      ))}
-      <div className="needs">
-        {needs.map((need) => (
-          <Need key={need.id} need={need} />
-        ))}
+    <div className={`gauge ${look} ${fill > CROWDED ? "over" : ""}`}>
+      <div className="gauge-tube">
+        {share > 0 && <div className="gauge-fill" style={{ [side]: `${share}%` }} />}
       </div>
-      {status?.pools.map((pool) => (
-        <Pool key={pool.id} pool={pool} />
+      <div className="gauge-icon" />
+      <div className="gauge-icon mood" />
+      <span className="gauge-share">{`${share}%`}</span>
+    </div>
+  );
+}
+
+const needLook = ({ id, active }: Row<"partner.gauges">) => `of-${id} ${active ? "active" : ""}`;
+
+function meterLook({ id, mood }: Status["meters"][number], area: string | null): string {
+  const felt = id === "happiness" && area ? `in-${area}` : "";
+  return `of-${id} ${mood} ${felt}`;
+}
+
+/** How the partner is, at the corner of the field; it slides out while the field stops. */
+export function FieldStatus({ shown }: { shown: boolean }) {
+  const status = useQuery("partner.status");
+  const gauges = useQuery("partner.gauges") ?? [];
+  const needs = useSetting("need_meters") !== false;
+  return (
+    <div className={`field-status ${shown ? "shown" : ""}`}>
+      {needs && gauges.map((of) => <Gauge key={of.id} look={needLook(of)} fill={of.fill} />)}
+      {status?.meters.map((of) => (
+        <Gauge
+          key={of.id}
+          look={`meter ${meterLook(of, status.area)}`}
+          fill={percentOf(of.value, of.min, of.max)}
+        />
       ))}
     </div>
   );

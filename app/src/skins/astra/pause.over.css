@@ -12,7 +12,6 @@
   top: 13px;
   left: 23px;
   right: 47px;
-  font-family: $small-font;
   font-size: 26px;
   line-height: 26px;
   color: #9cbad0;
@@ -33,12 +32,13 @@
 .season-plate {
   top: -54px;
   left: 50%;
-  min-width: 160px;
+  min-width: 180px;
   height: 42px;
   padding: 0 9px;
   transform: translate(-50%, 0);
   border: 1px solid $blue;
-  font-size: 27px;
+  font-family: $small-font;
+  font-size: 28px;
   line-height: 40px;
   color: #ffffff;
   background-color: #0b1c2df5;
@@ -50,18 +50,18 @@
   grid-auto-rows: 120px;
 }
 .command-corners {
-  top: 0;
-  left: 8px;
-  width: 87px;
-  height: 78px;
+  top: 4px;
+  left: 9px;
+  width: 84px;
+  height: 70px;
   border-image: url("./art/corners.png") 5 fill / 15px;
   image-rendering: pixelated;
 }
 .command-icon {
-  top: 9px;
-  left: 21px;
-  width: 60px;
-  height: 60px;
+  top: 3px;
+  left: 15px;
+  width: 72px;
+  height: 72px;
 }
 .command-name {
   top: 84px;

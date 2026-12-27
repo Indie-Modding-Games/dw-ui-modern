@@ -1,4 +1,3 @@
-import devil from "../../assets/danger.png";
 import type { GameEvent, Row } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useHang } from "./over-field";
@@ -9,7 +8,7 @@ const MARK = { width: 32, height: 32 };
 function Danger({ mark }: { mark: Row<"field.dangers"> }) {
   return (
     <div className="over-field" style={useHang(mark.x, mark.y, MARK)}>
-      <img className="danger" src={devil} />
+      <div className="danger" />
     </div>
   );
 }
