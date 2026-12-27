@@ -135,10 +135,10 @@ export function Battle() {
   const opening = phase === "intro";
   return (
     <div className="battle">
-      <OverFighters />
       <OwnerMarks />
       <Shout />
       {(phase === "fight" || opening) && <Fight opening={opening} />}
+      <OverFighters />
       {opening && <Opening />}
       {phase === "end" && (
         <SafeArea centred>

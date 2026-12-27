@@ -20,6 +20,8 @@ import { PlacedCard } from "./PlacedCard";
 
 const SMALL = 15;
 const RANGE_ROOM = 236;
+/** What the tabs leave the title, and its letters. */
+const TITLE = { room: 224, size: 30 };
 
 /** The tabs: as many as decks fit, the last one for a new deck. */
 const TABS = 3;
@@ -173,7 +175,9 @@ export function Owned() {
   const none = useDeckText("none");
   return (
     <>
-      <div className="deck-title">{title}</div>
+      <div className="deck-title">
+        <FitText text={title} bold {...TITLE} />
+      </div>
       <div className="deck-range soft">
         <FitText text={total > 0 ? range : ""} room={RANGE_ROOM} size={SMALL} />
       </div>

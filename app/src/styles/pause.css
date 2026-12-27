@@ -139,6 +139,11 @@
 .rows-5 {
   max-height: 170px;
 }
+.rows-9 .option,
+.rows-7 .option,
+.rows-5 .option {
+  margin-bottom: 0;
+}
 .option .entry-text {
   flex: 1;
 }

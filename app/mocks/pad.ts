@@ -36,8 +36,8 @@ const OTHERS: Readonly<Record<string, readonly [label: string, symbol: string, k
   battle_stance_defend: ["D-pad down", "@dpad_down", "button"],
   battle_target: ["RB", "RB", "button"],
 };
-/** The actions that only a key gives. */
-const KEYBOARD_ONLY = /^battle_slot_/;
+/** No action, or one that only a key gives. */
+const BUTTONLESS = /^$|^battle_slot_/;
 const STICK = ["Left stick", "LS", "stick"] as const;
 const NO_BUTTON = ["", "", ""] as const;
 
@@ -48,6 +48,6 @@ export function padControl(action: string, given: string) {
   const mark = MARKS[face]?.[position] ?? "";
   const [label, symbol, kind] = position
     ? [mark.replace("@", ""), mark, "face"]
-    : (OTHERS[action] ?? (KEYBOARD_ONLY.test(action) ? NO_BUTTON : STICK));
+    : (OTHERS[action] ?? (BUTTONLESS.test(action) ? NO_BUTTON : STICK));
   return { label, symbol, kind, face, touch, position };
 }
