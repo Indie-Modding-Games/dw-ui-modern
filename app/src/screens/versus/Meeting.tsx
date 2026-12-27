@@ -45,10 +45,11 @@ export function WaitingLineup() {
 export function Stopped() {
   const stopped = useQuery("versus.error");
   const logged = useText("common.details_logged");
+  const detail = stopped && stopped.detail !== "" ? logged : "";
   return (
     <>
       <p className="versus-warning">{useText(stopped?.key ?? "")}</p>
-      <p className="versus-about">{stopped && stopped.detail !== "" ? logged : ""}</p>
+      <p className="versus-about">{stopped?.species || detail}</p>
     </>
   );
 }

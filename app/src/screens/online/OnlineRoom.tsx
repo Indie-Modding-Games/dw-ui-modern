@@ -40,7 +40,7 @@ const canSwitchRoam = (room: Room) =>
   room.phase !== "playing";
 
 function startTextOf(room: Room): string {
-  if (room.host) return "online.start";
+  if (room.host) return room.start_key;
   return room.ready ? "online.unready" : "online.ready";
 }
 

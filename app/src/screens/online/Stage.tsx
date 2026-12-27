@@ -25,13 +25,15 @@ interface StageNoticeProps {
   text: string;
   warning: boolean;
   of: "rooms" | "room";
+  names?: string;
 }
 
-export function StageNotice({ text, warning, of: screen }: StageNoticeProps) {
+export function StageNotice({ text, warning, of: screen, names = "" }: StageNoticeProps) {
+  const told = useText(text);
   return (
     <div className={`online-toast stage-notice of-${screen} ${warning ? "warning" : ""}`}>
       <div className="notice-ring">{screen === "room" && <span>{MARK}</span>}</div>
-      <p>{useText(text)}</p>
+      <p>{names === "" ? told : `${names} - ${told}`}</p>
     </div>
   );
 }

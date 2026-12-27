@@ -14,9 +14,27 @@ function guestNotice({ in_progress: started, ready }: Room): string {
   return ready ? "online.info.guest_ready" : "online.info.guest";
 }
 
+export interface RoomNotice {
+  text: string;
+  warning: boolean;
+  /** Names told before the text. */
+  names?: string;
+}
+
+const MOST_NAMES = 2;
+
+/** The notice has two lines, so it tells two names at most. */
+function fewNames(names: string): string {
+  const all = names.split(", ");
+  return all.length > MOST_NAMES ? `${all.slice(0, MOST_NAMES).join(", ")}...` : names;
+}
+
 /** What the player can do now in the room, or what went wrong. */
-export function noticeOf(room: Room, state: State | undefined): { text: string; warning: boolean } {
+export function noticeOf(room: Room, state: State | undefined): RoomNotice {
   const problem = state?.notice_key ?? "";
   if (problem !== "") return { text: problem, warning: true };
+  if (room.start_anyway) {
+    return { text: "online.notice.species_gap", warning: true, names: fewNames(room.species) };
+  }
   return { text: room.host ? hostNotice(room) : guestNotice(room), warning: false };
 }
