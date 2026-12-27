@@ -37,8 +37,19 @@ const around = (box: Box, [left, top]: Spot, width: number, height: number): Spo
   [box.right + GAP + 1, top],
 ];
 
-/** The nearest place to `wanted` where a box covers nothing, or the one where it covers least. */
-export function clearSpot(room: Room, wanted: Spot, width: number, height: number): Spot {
+const within = (value: number, most: number): number => Math.max(0, Math.min(value, most));
+
+/**
+ * The nearest place to `wanted` where a box covers nothing, or the one where it covers least; no
+ * further than `reach`, across plus down, for a box that is read next to its place.
+ */
+export function clearSpot(
+  room: Room,
+  wanted: Spot,
+  width: number,
+  height: number,
+  reach = Infinity,
+): Spot {
   const far = ([left, top]: Spot) => Math.abs(left - wanted[0]) + Math.abs(top - wanted[1]);
   const covers = (spot: Spot) =>
     room.taken.filter((box) => meet(boxOf(spot, width, height), box)).length;
@@ -46,7 +57,11 @@ export function clearSpot(room: Room, wanted: Spot, width: number, height: numbe
     left >= 0 && top >= 0 && left + width <= room.width && top + height <= room.height;
 
   let best: { spot: Spot; covered: number } = { spot: wanted, covered: Infinity };
-  let spots: Spot[] = [wanted];
+  const inRoom: Spot = [
+    within(wanted[0], room.width - width),
+    within(wanted[1], room.height - height),
+  ];
+  let spots: Spot[] = [reach < Infinity && far(inRoom) <= reach ? inRoom : wanted];
   for (let round = 0; round < ROUNDS; round += 1) {
     const next: Spot[] = [];
     for (const spot of spots) {
@@ -57,7 +72,10 @@ export function clearSpot(room: Room, wanted: Spot, width: number, height: numbe
       const hit = room.taken.find((box) => meet(boxOf(spot, width, height), box));
       if (hit) next.push(...around(hit, spot, width, height));
     }
-    spots = next.sort((a, b) => far(a) - far(b)).slice(0, MOST_SPOTS);
+    spots = next
+      .sort((a, b) => far(a) - far(b))
+      .slice(0, MOST_SPOTS)
+      .filter((spot) => far(spot) <= reach);
   }
   return best.spot;
 }

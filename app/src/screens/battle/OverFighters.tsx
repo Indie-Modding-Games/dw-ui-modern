@@ -17,6 +17,8 @@ const OVERLAYS: readonly GameEvent[] = ["battle.overlays"];
 const PIXEL = 3;
 const DIGIT = 24;
 const ARROW = 22;
+/** A number belongs to its fighter: it goes two digits aside at most. */
+const NUMBER_REACH = 48;
 const WORD_LETTER = 10;
 const SHOUT = { letter: 36, height: 48, edge: 140, glyph: 12 };
 
@@ -55,8 +57,9 @@ class Places {
   across = (percent: number) => (percent / 100) * this.#room.width;
   down = (percent: number) => (percent / 100) * this.#room.height;
 
-  take(left: number, top: number, width: number, height: number) {
-    const spot = clearSpot({ ...this.#room, taken: this.#taken }, [left, top], width, height);
+  take(left: number, top: number, width: number, height: number, reach?: number) {
+    const room = { ...this.#room, taken: this.#taken };
+    const spot = clearSpot(room, [left, top], width, height, reach);
     this.#taken.push(boxOf(spot, width, height));
     return spot;
   }
@@ -77,7 +80,7 @@ function damage(number: Number, at: number, word: string, places: Places) {
   const width = icon + (`${number.value}`.length + arrows) * DIGIT;
   const [across, down] = [number.dx * PIXEL, number.dy * PIXEL];
   const wanted = [places.across(number.x) + across - icon, places.down(number.y) + down] as const;
-  const [left, top] = places.take(...wanted, width, DIGIT);
+  const [left, top] = places.take(...wanted, width, DIGIT, NUMBER_REACH);
   return (
     <FloatingNumber
       key={at}
