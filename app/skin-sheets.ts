@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { basename, dirname, relative, resolve } from "node:path";
+import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RewriteCss } from "@adoriona/orion-vite";
 import type { Plugin } from "vite";
@@ -34,6 +34,76 @@ function filesOf(sheet: string, skin: SkinId): string[] {
   return [existsSync(own) ? own : sheet, over].filter((file) => existsSync(file));
 }
 
+const PICTURE_IMPORT = /^import (picture\d+) from (".*");$/gm;
+const PICTURE_USE = /"url":(picture\d+)/g;
+const PICTURED = /"url":picture\d/;
+const TABLE = /^export default (.*);$/m;
+
+interface StyleTable {
+  version: number;
+  rules: readonly object[];
+  keyframes?: readonly object[];
+}
+
+/** What Orion made of a sheet, with the files of its pictures in place of their imports. */
+function readTable(code: string): StyleTable {
+  const files = new Map([...code.matchAll(PICTURE_IMPORT)].map(([, name, file]) => [name, file]));
+  const table = TABLE.exec(code)![1]!;
+  return JSON.parse(table.replace(PICTURE_USE, (_, name: string) => `"url":${files.get(name)}`));
+}
+
+/**
+ * The skins share most rules of a sheet, so the module has each one a single time. A text for JSON.parse starts
+ * faster than the same rules as code.
+ */
+class SharedRules {
+  readonly #plain: string[] = [];
+  readonly #pictured: string[] = [];
+  readonly #at = new Map<string, string>();
+  readonly #pictures = new Map<string, string>();
+
+  tableOf(tables: readonly StyleTable[]): string {
+    const rules = this.#listOf(tables.flatMap((table) => table.rules));
+    const keyframes = this.#listOf(tables.flatMap((table) => table.keyframes ?? []));
+    return `{ version: ${tables[0]?.version ?? 0}, rules: ${rules}, keyframes: ${keyframes} }`;
+  }
+
+  toString(): string {
+    const imports = [...this.#pictures].map(
+      ([file, name]) => `import ${name} from ${JSON.stringify(file)};`,
+    );
+    return [
+      ...imports,
+      `const plain = JSON.parse(${JSON.stringify(`[${this.#plain.join(",")}]`)});`,
+      `const pictured = [${this.#pictured.join(",\n")}];`,
+    ].join("\n");
+  }
+
+  #listOf(parts: readonly object[]): string {
+    return `[${parts.map((part) => this.#placeOf(this.#codeOf(part))).join(", ")}]`;
+  }
+
+  #placeOf(code: string): string {
+    const known = this.#at.get(code);
+    if (known !== undefined) return known;
+    const plain = !PICTURED.test(code);
+    const parts = plain ? this.#plain : this.#pictured;
+    const place = `${plain ? "plain" : "pictured"}[${parts.push(code) - 1}]`;
+    this.#at.set(code, place);
+    return place;
+  }
+
+  #codeOf(part: object): string {
+    return JSON.stringify(part).replace(/"url":("(?:[^"\\]|\\.)*")/g, (whole, text: string) => {
+      const file: string = JSON.parse(text);
+      if (!isAbsolute(file)) return whole;
+      const name = this.#pictures.get(file) ?? `picture${this.#pictures.size}`;
+      this.#pictures.set(file, name);
+      return `"url":${name}`;
+    });
+  }
+}
+
 /** An imported sheet becomes a table for each skin, and `skins/wear.ts` puts one of them on. */
 export const skinSheets: Plugin = {
   name: "skin-sheets",
@@ -42,23 +112,40 @@ export const skinSheets: Plugin = {
     if (!source.endsWith(".css") || !importer?.startsWith(SOURCES)) return undefined;
     return PREFIX + resolve(dirname(importer), source) + SUFFIX;
   },
-  load(id) {
+  async load(id) {
     if (!id.startsWith(PREFIX)) return undefined;
     const sheet = id.slice(PREFIX.length, -SUFFIX.length);
-    const imports: string[] = [];
-    const tableOf = (file: string, skin: SkinId): string => {
-      const name = `table${imports.length}`;
-      imports.push(`import ${name} from ${JSON.stringify(`${file}?table&skin=${skin}`)};`);
-      return name;
-    };
-    const dressed = SKIN_IDS.map((skin) => {
-      const tables = filesOf(sheet, skin).map((file) => tableOf(file, skin));
-      return `${skin}: [${tables.join(", ")}]`;
-    });
-    return [
+    const wear = [
       `import { dress } from ${JSON.stringify(`${SKINS}/wear.ts`)};`,
-      ...imports,
-      `dress(${JSON.stringify(relative(SOURCES, sheet))}, { ${dressed.join(", ")} });`,
-    ].join("\n");
+      `dress(${JSON.stringify(relative(SOURCES, sheet))}, {`,
+    ];
+    const askFor = (skin: SkinId) =>
+      filesOf(sheet, skin).map((file) => `${file}?table&skin=${skin}`);
+
+    // The preview's server hands over no code of another module.
+    if (this.environment.mode !== "build") {
+      const imports: string[] = [];
+      const dressed = SKIN_IDS.map((skin) => {
+        const names = askFor(skin).map((table) => {
+          const name = `table${imports.length}`;
+          imports.push(`import ${name} from ${JSON.stringify(table)};`);
+          return name;
+        });
+        return `${skin}: [${names.join(", ")}],`;
+      });
+      return [...imports, ...wear, ...dressed, "});"].join("\n");
+    }
+
+    const shared = new SharedRules();
+    const dressed: string[] = [];
+    for (const skin of SKIN_IDS) {
+      const tables: StyleTable[] = [];
+      for (const table of askFor(skin)) {
+        const found = await this.resolve(table, id);
+        tables.push(readTable((await this.load(found!)).code!));
+      }
+      dressed.push(`${skin}: [${shared.tableOf(tables)}],`);
+    }
+    return [String(shared), ...wear, ...dressed, "});"].join("\n");
   },
 };

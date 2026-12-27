@@ -1,5 +1,5 @@
 import { setStyleSheet } from "@adoriona/orion-dom";
-import { SKIN_IDS, type SkinId } from "./ids";
+import type { SkinId } from "./ids";
 
 interface StyleTable {
   version: number;
@@ -11,7 +11,8 @@ interface StyleTable {
 type Dress = Readonly<Record<SkinId, readonly StyleTable[]>>;
 
 const wardrobe = new Map<string, Dress>();
-let worn: SkinId = SKIN_IDS[0];
+/** None until the game says which: putting two on in a row would be the slowest part of the start. */
+let worn: SkinId | undefined;
 
 const joined = (tables: readonly StyleTable[]): StyleTable => ({
   version: tables[0]?.version ?? 0,
@@ -22,7 +23,7 @@ const joined = (tables: readonly StyleTable[]): StyleTable => ({
 /** Every imported sheet comes through here (skin-sheets.ts), so the order is the same in every skin. */
 export function dress(sheet: string, tables: Dress): void {
   wardrobe.set(sheet, tables);
-  setStyleSheet(sheet, joined(tables[worn]));
+  if (worn) setStyleSheet(sheet, joined(tables[worn]));
 }
 
 export function wear(skin: SkinId): void {
