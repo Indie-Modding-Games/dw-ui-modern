@@ -52,10 +52,11 @@ export function RoomInfo({ room, code }: { room: Room; code: string }) {
     joining: useText(room.open_to_join ? "online.join_open" : "online.join_closed"),
   });
   const campaign = room.mode === "campaign";
+  const roam = campaign ? room.coop_roam_key : null;
   return (
     <div className="online-box info-box">
-      <div className="mode-scene">
-        <ModeIcon mode={room.mode} size={60} />
+      <div className={`mode-scene ${roam ? "low" : ""}`}>
+        <ModeIcon mode={room.mode} size={roam ? 40 : 60} />
       </div>
       <InfoRow name="room" value={room.name} cut={[...room.name].length > SQUEEZED_LETTERS} />
       <InfoRow name="code" value={code} />
@@ -67,7 +68,7 @@ export function RoomInfo({ room, code }: { room: Room; code: string }) {
       {campaign && room.coop_difficulty_key !== null && (
         <DifficultyRow room={room} textKey={room.coop_difficulty_key} />
       )}
-      {campaign && room.coop_roam_key !== null && <RoamRow textKey={room.coop_roam_key} />}
+      {roam && <RoamRow textKey={roam} />}
     </div>
   );
 }
