@@ -73,7 +73,7 @@ nothing yet and says so once in the log.
 | `coop_battle` | A fight with other players | done |
 | `coop_trade` | A trade between players | done |
 | `coop_duel` | A challenge between players | done |
-| `skin_picker` | Choosing the look of the screens | not needed: this UI has one look, and the game asks only when there are several |
+| `skin_picker` | Choosing the look of the screens | done |
 | `software_notice` | A computer without a graphics card | done |
 | `stream_notice` | A new game with a stream | done |
 | `screenshot_notice` | A picture taken | done |

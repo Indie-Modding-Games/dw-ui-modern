@@ -73,7 +73,7 @@ Van 73 de 74, y esta UI no necesita la que falta.
 | `coop_battle` | Un combate con otros jugadores | hecha |
 | `coop_trade` | Un trueque entre jugadores | hecha |
 | `coop_duel` | Un reto entre jugadores | hecha |
-| `skin_picker` | Elegir el aspecto de las pantallas | no hace falta: esta UI tiene un solo aspecto y el juego solo pregunta si hay varios |
+| `skin_picker` | Elegir el aspecto de las pantallas | hecha |
 | `software_notice` | Un equipo sin tarjeta gráfica | hecha |
 | `stream_notice` | Aviso de emisión | hecha |
 | `screenshot_notice` | Una captura hecha | hecha |

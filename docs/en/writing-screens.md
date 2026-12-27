@@ -54,6 +54,21 @@ its measures are those of the space it was given. What stands over the field has
 `useTouch` says that the player uses the buttons on the screen. The options, the map and the name have a layout for it,
 with rows a finger can press and without hints of keys.
 
+## Skins
+
+The interface has two skins, Retro (`pixel`) and Astra (`astra`), listed in `app/src/skins/skins.ts` with the name the
+player reads and the value the game saves for each. A screen imports its sheet from `styles/` as always and the build
+makes one table of it for each skin:
+
+- `$name` in a sheet is the value the skin gives it in `skins/<skin>/tokens.json`: colours and fonts.
+- `skins/<skin>/x.over.css` goes over `styles/x.css`, and `skins/<skin>/x.css` takes its place.
+- What a sheet cannot say, such as the room of a text or how many rows show at once, is a `PerSkin` value read with
+  `useSkin`. A component never asks which skin is on.
+
+`tools/art/make_skin_frames.py` makes the frames and icons in `skins/<skin>/art`. Windows are nine-slice pictures in
+`border-image`; `0 fill / 0` draws a picture over the whole box, so an icon can be another one in each skin. Letters of the
+two fonts are all as wide, so `FitText` knows whether a text fits and draws it narrower when it does not.
+
 ## CSS
 
 One CSS pixel is one dp, 720 of them to the height of a 4:3 or wider window. Orion takes a subset of CSS and the build

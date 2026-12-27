@@ -58,6 +58,22 @@ nada: solo se queda en su esquina.
 `useTouch` dice que el jugador usa los botones de la pantalla. Las opciones, el mapa y el nombre tienen una disposición
 para eso, con filas que se pueden pulsar con el dedo y sin pistas de teclas.
 
+## Skins
+
+La interfaz tiene dos skins, Retro (`pixel`) y Astra (`astra`), apuntados en `app/src/skins/skins.ts` con el nombre que
+lee el jugador y el valor que guarda el juego para cada uno. Una pantalla importa su hoja de `styles/` como siempre y la
+compilación hace de ella una tabla por skin:
+
+- `$nombre` en una hoja es el valor que le da el skin en `skins/<skin>/tokens.json`: colores y fuentes.
+- `skins/<skin>/x.over.css` va encima de `styles/x.css`, y `skins/<skin>/x.css` ocupa su lugar.
+- Lo que una hoja no puede decir, como el espacio de un texto o cuántas filas se ven a la vez, es un valor `PerSkin` que
+  se lee con `useSkin`. Un componente nunca pregunta qué skin está puesto.
+
+`tools/art/make_skin_frames.py` hace los marcos y los iconos de `skins/<skin>/art`. Las ventanas son imágenes de nueve
+partes en `border-image`; `0 fill / 0` dibuja una imagen sobre toda la caja, así un icono puede ser otro en cada skin. Las
+letras de las dos fuentes son todas igual de anchas, así que `FitText` sabe si un texto cabe y lo dibuja más estrecho
+cuando no.
+
 ## CSS
 
 Un píxel de CSS es un dp, 720 por el alto de una ventana 4:3 o más ancha. Orion admite una parte de CSS y la compilación
