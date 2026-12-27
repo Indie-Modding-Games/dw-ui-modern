@@ -11,6 +11,7 @@
 // PAD=<letters|shapes|positions> writes the buttons of a pad in the hints in place of the keys. TEXTS=<language> takes the
 // texts of another language, which content.py gathers. STILL=<times> waits for the picture to be the same that many times,
 // for a loaded computer that is slow to read the pictures. SCALE=<times> is the interface's size in the options.
+// FIT=monitor takes the menus' size on a large screen of a computer; without it the design fills the window.
 // SKIN=<skin> is the one that the game has saved.
 // SIZES=1 only says how large each open screen is, in dp, and which texts are not whole in the window, without a picture;
 // it needs MODE=dom.
@@ -49,10 +50,18 @@ const TRIES = 3;
 const children = [];
 let unloaded = false;
 
+/** The host's rule (Fit.cpp): half steps, so that a large screen leaves room around the menus. */
+function monitorUnit(height) {
+  return Math.max(Math.floor(height / 480) / 2, 1);
+}
+
 function unitOf(width, height) {
   const widest = DESIGN.width / DESIGN.height;
   const shape = width / height;
-  if (shape >= widest) return height / DESIGN.height;
+  if (shape >= widest) {
+    const whole = height / DESIGN.height;
+    return process.env.FIT === "monitor" ? Math.min(whole, monitorUnit(height)) : whole;
+  }
   const narrow = Math.min(1, (widest - shape) / (widest - 1));
   return width / (DESIGN.width + (DESIGN.narrowest - DESIGN.width) * narrow);
 }
