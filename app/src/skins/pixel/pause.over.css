@@ -35,9 +35,10 @@
 .season-plate {
   top: -38px;
   left: 50%;
-  width: 138px;
+  min-width: 138px;
   height: 30px;
-  margin-left: -69px;
+  padding: 0 8px;
+  transform: translate(-50%, 0);
   border: 2px solid $blue;
   font-size: 22px;
   line-height: 26px;
