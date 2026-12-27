@@ -4,7 +4,7 @@ import { spaced, useChosenPack, useFlag, useMarketPlaces, useNumber } from "./ma
 import { CardLabel, type LabelLook, MarketCard } from "./MarketCard";
 import { MarketHead } from "./MarketFrame";
 import { shinyLabel } from "./motion/shop";
-import { Hints, usePackName, useShopText } from "./MarketParts";
+import { Hints, useFamilyName, usePackName, useShopText } from "./MarketParts";
 import { Progress } from "./Progress";
 import { ViewPanel } from "./ViewPanel";
 import { type ShownCard, useDeckHint, useShownCards } from "./shown-cards";
@@ -65,7 +65,13 @@ function OpenedCard({ card, count }: { card: ShownCard; count: number }) {
 export function OpenedPack() {
   const cards = useShownCards();
   const deck = useDeckHint(cards);
-  const name = usePackName(useChosenPack().id);
+  const pack = useChosenPack().id;
+  const family = useFamilyName(pack);
+  const name = usePackName(pack);
+  const came = useShopText("result.cards", {
+    count: useNumber("result.cards"),
+    new: useNumber("result.new"),
+  });
   const lucky = useNumber("luck.ss_at") > 0;
   const price = useMarketPlaces("amount.<n>.price").number("0");
   const sure = useShopText(useFlag("luck.featured_sure") ? "luck.sure" : "luck.open");
@@ -87,13 +93,7 @@ export function OpenedPack() {
           rooms={[360, 480]}
           lucky={lucky}
         />
-        <MarketHead
-          title={useShopText("pack_title", { pack: name })}
-          text={useShopText("result.cards", {
-            count: useNumber("result.cards"),
-            new: useNumber("result.new"),
-          })}
-        />
+        <MarketHead title={family} text={`${name} · ${came}`} />
         <Hints
           hints={[
             { step: "nav_left", text: "choose", other: "nav_right" },

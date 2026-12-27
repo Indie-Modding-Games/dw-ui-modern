@@ -47,6 +47,9 @@ export function useShopText(key: string, values?: TextValues): string {
 /** The name of a pack or a set, which share it. */
 export const usePackName = (id: string): string => useShopText(id === "" ? "" : `pack.${id}`);
 
+/** The family a pack belongs to, the name it goes by. */
+export const useFamilyName = (id: string): string => useShopText(id === "" ? "" : `set.${id}`);
+
 interface Filled {
   name: FadeName;
   /** In percent. */

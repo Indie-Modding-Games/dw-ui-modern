@@ -21,6 +21,7 @@ import {
   RarityIcon,
   SetSign,
   Trophy,
+  useFamilyName,
   usePackName,
   useShopText,
 } from "./MarketParts";
@@ -84,7 +85,7 @@ function RarityCount({ rarity }: { rarity: Rarity }) {
 
 function Page({ set, cards }: { set: CardSet | undefined; cards: readonly ShownCard[] }) {
   const missing = useFlag("album.missing");
-  const title = useShopText(set ? `set.${set.id}` : "");
+  const title = useFamilyName(set?.id ?? "");
   const count = useShopText(missing ? "album.missing" : "album.cards", { count: cards.length });
   const none = useShopText("album.none_missing");
   return (

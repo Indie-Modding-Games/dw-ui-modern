@@ -16,6 +16,7 @@ import {
   MarketIcon,
   RarityIcon,
   SetSign,
+  useFamilyName,
   usePackName,
   useShopText,
 } from "./MarketParts";
@@ -75,7 +76,7 @@ function ShinyFact({ shiny }: { shiny: boolean }) {
 function Owned({ card }: { card: ShownCard }) {
   const set = useWord("look.set");
   const setName = usePackName(set);
-  const setTitle = useShopText(set === "" ? "" : `set.${set}`);
+  const setTitle = useFamilyName(set);
   const place = useShopText("owned", {
     owned: useNumber("look.place"),
     total: useNumber("look.total"),

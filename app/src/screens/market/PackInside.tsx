@@ -27,6 +27,7 @@ import {
   OddsLine,
   PackPicture,
   RarityIcon,
+  useFamilyName,
   usePackName,
   useShopText,
 } from "./MarketParts";
@@ -250,11 +251,11 @@ export function PackInside() {
           </div>
           {lucky ? <Luck card={featured} /> : <PlainLuck />}
         </MarketBox>
-        <Amounts look="pack-order" nameRooms={[170, 170, 170]} waitRoom={255} />
+        <Amounts look="pack-order" nameRooms={[156, 156, 156]} waitRoom={255} />
         <Notes />
         <MarketHead
-          title={useShopText("pack_title", { pack: name })}
-          text={useShopText(pack.id === "" ? "" : `set.${pack.id}`)}
+          title={useFamilyName(pack.id)}
+          text={useShopText("pack_title", { pack: name })}
         />
         <Hints
           hints={[

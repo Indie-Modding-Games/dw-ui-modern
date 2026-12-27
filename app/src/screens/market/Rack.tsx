@@ -30,6 +30,7 @@ import {
   PackPicture,
   RarityIcon,
   SetSign,
+  useFamilyName,
   useShopText,
 } from "./MarketParts";
 import { type ShownCard, useShownCards } from "./shown-cards";
@@ -129,14 +130,14 @@ function PacksOnRack() {
 
 function SetInfo({ pack }: { pack: Pack }) {
   const missing = pack.total - pack.owned;
-  const name = useShopText(pack.id === "" ? "" : `set.${pack.id}`);
+  const name = useFamilyName(pack.id);
   const inside = useShopText("inside", { count: useNumber("size") });
   const left = useShopText(missing > 0 ? "missing" : "complete_set", { count: missing });
   return (
     <div className="info-set">
       <SetSign set={pack.id} look="info-sign" />
       <div className="info-name market-title">
-        <FitText text={name} room={198} size={20} bold />
+        <FitText text={name} room={220} size={20} bold />
       </div>
       <div className="info-inside market-small soft">
         <FitText text={inside} room={116} size={15} />
