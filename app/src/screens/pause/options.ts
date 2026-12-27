@@ -2,6 +2,7 @@ import { getState, type StateKey } from "@adoriona/orion-host";
 import { act, send } from "../../contract/game";
 import type { Row, SendName, SettingName } from "../../contract/names";
 import type { TextValues } from "../../contract/text";
+import { SKINS, skinOf } from "../../skins/skins";
 
 /** The row that puts several options on one side at once; the game keeps no setting for it. */
 export const STYLE_ROW = "style";
@@ -38,6 +39,8 @@ export interface Option {
   ofGame: boolean;
   /** Whether it is one of those the style puts on one side at once. */
   styled: boolean;
+  /** The offered value that stands for another one the game may have saved. */
+  offeredFor?: (value: string) => string;
   /** Instead of the next value. */
   turn?: (now: string, step: number) => void;
   /** Opens a page of its own instead of taking a value. */
@@ -157,6 +160,17 @@ export function displayOptions(
     },
     {
       ...shown,
+      name: "ui_skin",
+      kind: "list",
+      label: "pause_menu.ui_skin",
+      help: "pause_menu.help.ui_skin",
+      tab: "interface",
+      values: SKINS.map(({ saved }) => saved),
+      offeredFor: (value) => skinOf(value).saved,
+      textOf: (value) => ({ key: "", values: { name: skinOf(value).name } }),
+    },
+    {
+      ...shown,
       name: CONTROLS_ROW,
       kind: "info",
       label: "controls.title",
@@ -212,7 +226,9 @@ function addonText(value: string): ValueText {
 const settingOf = (option: Option): unknown => getState(`setting.${option.name}` as StateKey);
 
 export const valueOf = (option: Option, published: unknown): string =>
-  String(published ?? option.fallback);
+  option.offeredFor
+    ? option.offeredFor(String(published ?? ""))
+    : String(published ?? option.fallback);
 
 /** A value as the setting types it. */
 function typed(option: Option, value: string): Value {

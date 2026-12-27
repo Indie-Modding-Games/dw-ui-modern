@@ -71,3 +71,24 @@
   height: 28px;
   margin-right: 18px;
 }
+
+.skin-shade {
+  display: block;
+}
+.skin-picker {
+  width: 780px;
+  margin-left: -390px;
+}
+.entry.skin-choice {
+  margin: 0 0 5px 0;
+  padding: 6px 15px 8px 15px;
+}
+.skin-hint {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $soft;
+}
+.entry.skin-choice:focus .skin-hint {
+  color: $text;
+}

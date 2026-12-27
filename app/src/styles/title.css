@@ -67,6 +67,25 @@
   margin-right: 12px;
 }
 
+.skin-shade {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-color: #00000080;
+}
+.skin-picker {
+  position: absolute;
+  left: 50%;
+  top: 130px;
+  width: 820px;
+  margin-left: -410px;
+}
+.entry.skin-choice {
+  flex-direction: column;
+  align-items: flex-start;
+  height: auto;
+}
+
 /* It only covers, so the mouse and the finger still reach what is under it. */
 .title-fade {
   position: absolute;

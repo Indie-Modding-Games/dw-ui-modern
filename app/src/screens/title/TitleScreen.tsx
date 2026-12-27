@@ -8,7 +8,8 @@ import { PressStart } from "./PressStart";
 import { Scenery } from "./Scenery";
 import { TitleMenu } from "./TitleMenu";
 
-type View = "language" | "press" | "menu";
+/** "skin" is a screen of its own, which the game opens in place of this one. */
+type View = "language" | "skin" | "press" | "menu";
 
 /** How long the window takes to get dark or light; title.css says the same. */
 const FADE = 667;
@@ -23,12 +24,15 @@ function useOnlineRoom(): void {
   }, [room]);
 }
 
+const useAfterLanguage = (): View => (useSetting("title.skin_first") === true ? "skin" : "press");
+
 function useFirstView(): View {
   const boot = useSetting("title.boot") === true;
   const asks = useSetting("title.language_first") === true;
   const asked = useSetting("title.after_skin_picker") === true;
+  const next = useAfterLanguage();
   if (!boot) return "menu";
-  return asks && !asked ? "language" : "press";
+  return asks && !asked ? "language" : next;
 }
 
 /** What the title shows, which goes through black to the next one. */
@@ -65,12 +69,16 @@ export function TitleScreen() {
   const { view, dark, leaving, go } = useViews();
   useOnlineRoom();
   useLanding(view === "press" && !leaving);
+  const afterLanguage = useAfterLanguage();
+  useEffect(() => {
+    if (view === "skin") send("title_skin_picker");
+  }, [view]);
   return (
     <Scrim look="scrim title-back" back={<Scenery soft={view !== "press"} />}>
-      {view === "language" && <LanguageBox onDone={() => go("press")} />}
+      {view === "language" && <LanguageBox onDone={() => go(afterLanguage)} />}
       {view === "press" && <PressStart answered={leaving} onStart={() => go("menu")} />}
       {view === "menu" && <TitleMenu />}
-      <div className={`title-fade ${dark ? "dark" : ""}`} />
+      <div className={`title-fade ${dark || view === "skin" ? "dark" : ""}`} />
     </Scrim>
   );
 }
