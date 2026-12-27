@@ -1,0 +1,65 @@
+.story-box {
+  padding: 15px 33px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  font-size: 30px;
+  line-height: 36px;
+  color: $text;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.story-box.sized {
+  padding: 18px 27px;
+  line-height: 39px;
+}
+.story-row {
+  height: 36px;
+}
+.sized .story-row {
+  height: 39px;
+}
+.story-row.chosen {
+  margin-left: -4px;
+  padding-left: 16px;
+}
+.story-row.found {
+  color: #6f9bff;
+}
+.story-row .key {
+  font-size: 26px;
+  line-height: 26px;
+}
+.choice-bar {
+  display: block;
+  left: 0;
+  top: 0;
+  height: 36px;
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+.choice-mark {
+  position: absolute;
+  left: -14px;
+  top: 7px;
+  width: 18px;
+  height: 22px;
+  margin: 0;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/cursor.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.story-prompt {
+  right: 21px;
+  bottom: 17px;
+  animation: none;
+}
+.story-prompt .key {
+  min-width: 28px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 0;
+  line-height: 26px;
+  background-color: transparent;
+}

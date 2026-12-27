@@ -42,6 +42,19 @@
 .story-row.found {
   color: #7588c9;
 }
+.story-row {
+  position: relative;
+}
+.story-words {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transform-origin: left center;
+}
+.choice-bar {
+  display: none;
+  position: absolute;
+}
 .choice-mark {
   width: 6px;
   height: 27px;
