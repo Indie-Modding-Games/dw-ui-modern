@@ -10,6 +10,7 @@ import { SafeArea } from "./parts/SafeArea";
 import { useKeptFocus } from "./parts/use-kept-focus";
 import { EarlyPictures } from "./screens/EarlyPictures";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
+import { Calendar } from "./screens/calendar/Calendar";
 import { CareAchievements } from "./screens/care/CareAchievements";
 import { CareHud } from "./screens/care/CareHud";
 import { CareMenu } from "./screens/care/CareMenu";
@@ -147,6 +148,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["ui_notice", UiNotice],
   ["coop_duel", CoopDuel],
   ["care_menu", CareMenu],
+  ["calendar", Calendar],
   ["care_achievements", CareAchievements],
   ["stream_notice", StreamNotice],
   ["evolution_notice", EvolutionNotice],
@@ -168,6 +170,7 @@ const ON_THE_PICTURE: ReadonlySet<ScreenName> = new Set([
   "care_hud",
   "coop_hud",
   "world_map",
+  "calendar",
   "ds_settings",
   "curling_hud",
   "versus",

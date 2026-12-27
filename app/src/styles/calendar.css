@@ -1,0 +1,558 @@
+/* The calendar: a page of 1832 by 997 units, one px each, which Calendar.tsx puts over the window; its picture goes on past
+   the page's sides and foot. The plates are laid out in em, so a finger's bigger ones grow from their corner. */
+.calendar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #000000;
+}
+.calendar-page {
+  position: absolute;
+  width: 1832px;
+  height: 997px;
+  transform-origin: left top;
+  font-size: 20px;
+  color: #f3f6fa;
+}
+.calendar-ground {
+  position: absolute;
+  left: -254px;
+  top: 0;
+  width: 2340px;
+  height: 1150px;
+}
+
+/* The slabs, a day each. */
+.calendar-day {
+  position: absolute;
+  width: 150px;
+  height: 118px;
+}
+.calendar-slab {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 166px;
+  height: 134px;
+}
+.calendar-today-slab {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 178px;
+  height: 146px;
+}
+.calendar-light {
+  position: absolute;
+  left: -40px;
+  top: -40px;
+  width: 230px;
+  height: 198px;
+}
+.calendar-emblem {
+  position: absolute;
+  left: 36px;
+  top: -12px;
+  width: 128px;
+  height: 108px;
+}
+.calendar-picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.calendar-lock {
+  position: absolute;
+  left: 37px;
+  top: 1px;
+  width: 128px;
+  height: 108px;
+}
+.calendar-emblem.pair {
+  top: 26px;
+  width: 74px;
+  height: 63px;
+}
+.calendar-emblem.first {
+  left: 20px;
+}
+.calendar-emblem.second {
+  left: 82px;
+}
+.calendar-emblem.pair .calendar-lock {
+  left: 10px;
+  top: -22px;
+  width: 107px;
+  height: 90px;
+}
+.calendar-emblem.second .calendar-lock {
+  left: 1px;
+}
+.calendar-riddle {
+  position: absolute;
+  left: 24px;
+  top: 46px;
+  width: 60px;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: bold;
+  text-align: center;
+  color: #ffffff;
+}
+.calendar-emblem.pair .calendar-riddle {
+  left: 1px;
+  top: 18px;
+}
+.calendar-number {
+  position: absolute;
+  left: 11px;
+  top: 5px;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.calendar-letter-place {
+  position: absolute;
+  top: 83px;
+  width: 32px;
+}
+.calendar-letter-place.at-0 {
+  left: 6px;
+}
+.calendar-letter-place.at-1 {
+  left: 32px;
+}
+.calendar-letter-place.at-2 {
+  left: 59px;
+}
+.calendar-letter-place.at-3 {
+  left: 86px;
+}
+.calendar-letter-place.at-4 {
+  left: 112px;
+}
+.calendar-letter {
+  font-size: 26px;
+  line-height: 31px;
+  font-weight: bold;
+  text-align: center;
+  color: #c3c9d6;
+}
+.calendar .outlined-edge {
+  left: 0;
+  color: #10161d;
+}
+.calendar-day.past .calendar-emblem {
+  opacity: 0.86;
+}
+.calendar-day.past .calendar-number {
+  color: #e2dfd2;
+}
+.calendar-corner {
+  position: absolute;
+  background-color: #ffb44d;
+}
+.calendar-corner.across {
+  width: 28px;
+  height: 6px;
+}
+.calendar-corner.down {
+  width: 6px;
+  height: 28px;
+}
+.calendar-corner.left {
+  left: -11px;
+}
+.calendar-corner.right {
+  right: -11px;
+}
+.calendar-corner.top {
+  top: -11px;
+}
+.calendar-corner.bottom {
+  bottom: -11px;
+}
+
+/* The plates. */
+.calendar-plate {
+  position: absolute;
+  border: 1.4px solid #ffffff2e;
+  border-radius: 11px;
+  background-color: #121922ee;
+}
+.calendar-line {
+  position: absolute;
+  font-size: 1.3em;
+  line-height: 1.5em;
+  white-space: nowrap;
+}
+.calendar-heading {
+  position: absolute;
+  font-size: 1.5em;
+  line-height: 1.2em;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #ffffff;
+}
+.calendar .quiet {
+  color: #9fb0c2;
+}
+.calendar .good {
+  color: #7be28a;
+}
+.calendar .bad {
+  color: #ff8a7a;
+}
+.calendar .told {
+  color: #7cc4ff;
+}
+.calendar-grade {
+  width: 1.385em;
+  font-size: 1.3em;
+  line-height: 1.5em;
+  text-align: center;
+  color: #8f9ab0;
+}
+.calendar .grade-D {
+  color: #5cf0cc;
+}
+.calendar .grade-C {
+  color: #a4f55c;
+}
+.calendar .grade-B {
+  color: #8cc6ff;
+}
+.calendar .grade-A {
+  color: #ff9a80;
+}
+.calendar .grade-S {
+  color: #ffdf5a;
+}
+.calendar-sign {
+  width: 1.8em;
+  height: 1.8em;
+}
+
+/* At the side: the date, and the chosen day with its cups. */
+.calendar-side {
+  position: absolute;
+  left: 1250px;
+  top: 24px;
+  width: 27.6em;
+}
+.touch .calendar-side {
+  font-size: 23.4px;
+}
+.calendar-head {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4.6em;
+}
+.calendar-title {
+  left: 0.8em;
+  top: 0.3em;
+}
+.calendar-date {
+  left: 0.923em;
+  top: 1.808em;
+}
+.calendar-close {
+  position: absolute;
+  right: 1em;
+  top: 0.7em;
+  width: 3.2em;
+  height: 3.2em;
+  border: 1.4px solid #ffffff40;
+  border-radius: 8px;
+  background-color: #1f2935;
+}
+.calendar-stroke {
+  position: absolute;
+  left: 20%;
+  top: 46%;
+  width: 60%;
+  height: 8%;
+  background-color: #ffffff;
+}
+.calendar-stroke.rise {
+  transform: rotate(-45deg);
+}
+.calendar-stroke.fall {
+  transform: rotate(45deg);
+}
+.calendar-card {
+  left: 0;
+  top: 5.3em;
+  width: 100%;
+  height: 34.8em;
+}
+.calendar-card-day {
+  left: 0.8em;
+  top: 0.5em;
+}
+.calendar-card-when {
+  right: 0.923em;
+  top: 0.615em;
+}
+.calendar-cup {
+  position: absolute;
+  left: 0.7em;
+  width: 26.2em;
+  height: 1.9em;
+  border-radius: 8px;
+}
+.calendar-cup:hover {
+  background-color: #263240;
+}
+.calendar-cup.on {
+  background-color: #ffb44d;
+}
+.calendar-cup.on .calendar-line,
+.calendar-cup.on .calendar-grade {
+  color: #1c1406;
+}
+.calendar-cup .calendar-sign {
+  position: absolute;
+  left: 0.3em;
+  top: 0.05em;
+}
+.calendar-cup .calendar-grade {
+  position: absolute;
+  left: 0.231em;
+  top: 0;
+}
+.calendar-cup-name {
+  left: 2em;
+  top: 0;
+}
+.calendar-cup-state {
+  right: 0.385em;
+  top: 0;
+}
+.calendar-cup.slot-0 {
+  top: 2.8em;
+}
+.calendar-cup.slot-1 {
+  top: 4.75em;
+}
+.calendar-cup.slot-2 {
+  top: 6.7em;
+}
+.calendar-cup.slot-3 {
+  top: 8.65em;
+}
+.calendar-cup.slot-4 {
+  top: 10.6em;
+}
+.calendar-cup.slot-5 {
+  top: 12.55em;
+}
+.calendar-more {
+  right: 0.923em;
+  top: 10.538em;
+}
+.calendar-about {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.calendar-rule {
+  position: absolute;
+  left: 1.2em;
+  top: 15em;
+  width: 25.2em;
+  height: 0.1em;
+  background-color: #3a4756;
+}
+.calendar-about-name {
+  left: 0.8em;
+  top: 10.367em;
+}
+.calendar-large {
+  position: absolute;
+  left: 1.35em;
+  top: 17.5em;
+  width: 9.7em;
+  height: 8.5em;
+}
+.calendar-large.lock {
+  left: 5.15em;
+  top: 17.6em;
+}
+.calendar-banner {
+  position: absolute;
+  left: 1.55em;
+  top: 17.7em;
+  width: 9.3em;
+  height: 8.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.calendar-held-label {
+  left: 9.846em;
+  top: 13.846em;
+}
+.calendar-held {
+  left: 9.846em;
+  top: 15em;
+}
+.calendar-next-label {
+  left: 9.846em;
+  top: 16.692em;
+}
+.calendar-next {
+  left: 9.846em;
+  top: 17.846em;
+}
+/* A class's many days take up to three smaller lines. */
+.many-days .calendar-held {
+  left: 12.8em;
+  top: 18.95em;
+  width: 13.6em;
+  font-size: 1em;
+  line-height: 1.1em;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.26em;
+}
+.many-days .calendar-held-label {
+  top: 13.308em;
+}
+.many-days .calendar-next-label {
+  top: 17.154em;
+}
+.many-days .calendar-next {
+  top: 18.231em;
+}
+.calendar-fact {
+  position: absolute;
+  left: 1.2em;
+  width: 25.2em;
+  height: 1.9em;
+}
+.calendar-fact.slot-0 {
+  top: 26.5em;
+}
+.calendar-fact.slot-1 {
+  top: 28.4em;
+}
+.calendar-fact.slot-2 {
+  top: 30.3em;
+}
+.calendar-fact.slot-3 {
+  top: 32.2em;
+}
+.calendar-fact-label {
+  left: 0;
+  top: 0;
+}
+.calendar-fact-value {
+  right: 0;
+  top: 0;
+}
+.calendar-none-picture {
+  position: absolute;
+  left: 8.1em;
+  top: 9.7em;
+  width: 11.45em;
+  height: 10em;
+}
+.calendar-none-title {
+  left: 0;
+  top: 13.933em;
+  width: 100%;
+  text-align: center;
+}
+.calendar-none-note {
+  position: absolute;
+  left: 0.923em;
+  right: 0.923em;
+  top: 17.692em;
+  font-size: 1.3em;
+  line-height: 1.4em;
+  text-align: center;
+  color: #9fb0c2;
+}
+
+/* Along the foot: today, tomorrow, the entry and the keys. */
+.calendar-strip {
+  bottom: 23px;
+  height: 2.7em;
+}
+.touch .calendar-strip {
+  font-size: 22.4px;
+}
+.calendar-strip.today {
+  left: 30px;
+  width: 382px;
+}
+.calendar-strip.tomorrow {
+  left: 428px;
+  width: 334px;
+}
+.calendar-strip.signed {
+  left: 778px;
+  width: 456px;
+}
+.calendar-strip.keys {
+  left: 1250px;
+  width: 552px;
+}
+.calendar-strip-name {
+  left: 0.6em;
+  top: 0.3em;
+}
+.calendar-signed-cup {
+  right: 0.692em;
+  top: 0.308em;
+}
+.calendar-marks {
+  position: absolute;
+  right: 0.9em;
+  top: 0.45em;
+  height: 1.8em;
+  display: flex;
+}
+.calendar-mark {
+  width: 1.8em;
+  height: 1.8em;
+}
+.calendar-hints {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.calendar-hint {
+  display: flex;
+  align-items: center;
+  margin-right: 0.6em;
+}
+.calendar-hint.last {
+  margin-right: 0;
+}
+.calendar-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25em;
+  height: 1.3em;
+  margin-right: 0.12em;
+  padding: 0 0.25em;
+  border: 1.4px solid #ffffff40;
+  border-radius: 6px;
+  color: #ffffff;
+  background-color: #1f2935;
+}
+.calendar-says {
+  margin-left: 0.3em;
+}

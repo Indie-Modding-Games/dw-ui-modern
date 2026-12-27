@@ -18,6 +18,7 @@ BUILD = ROOT / "build/preview"
 APP = ROOT / "app/src"
 RECOLOURED = re.compile(r"(\w[\w/.-]*)\?palette=(\d+)")
 SCREEN_PICTURES = ("ui", "texture")
+PICTURES = ("*.png", "*.webp")
 CHANNEL = 31
 
 
@@ -74,7 +75,7 @@ def pictures(packs, ui):
     shutil.rmtree(out, ignore_errors=True)
     for pack in (*packs, ui):
         for folder in SCREEN_PICTURES:
-            for file in (pack / folder).rglob("*.png"):
+            for file in (file for kind in PICTURES for file in (pack / folder).rglob(kind)):
                 target = out / file.relative_to(pack)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.unlink(missing_ok=True)

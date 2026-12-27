@@ -3,6 +3,8 @@ import { padControl } from "./pad";
 import { load, parameter } from "./recorded/state";
 
 const PICTURES = "/pictures";
+/** The longest side of a picture, in pixels. */
+const MOST = 2048;
 const RECOLOURED = /\?palette=(\d+)/;
 const GREYED = /[?&]tone=grey$/;
 const PAD = parameter("pad", "");
@@ -91,11 +93,23 @@ const setOpen = (host: MockHost, screen: string, open: boolean, modal = true) =>
   host.set(`screen.${screen}` as never, { open, modal, args: {} } as never);
 
 async function pictureAt(file: string) {
-  const src = `${PICTURES}${file}.png`;
+  const src = `${PICTURES}${file}${file.endsWith(".webp") ? "" : ".png"}`;
   const found = await fetch(src);
   if (!found.ok) return null;
-  const { width, height } = await createImageBitmap(await found.blob());
-  return { src, width, height };
+  const picture = await createImageBitmap(await found.blob());
+  const { width, height } = picture;
+  return { src: Math.max(width, height) > MOST ? await smaller(picture) : src, width, height };
+}
+
+/** The preview's renderer takes no larger picture; the game does. */
+async function smaller(picture: ImageBitmap): Promise<string> {
+  const scale = MOST / Math.max(picture.width, picture.height);
+  const [width, height] = [picture.width * scale, picture.height * scale];
+  const canvas = new OffscreenCanvas(width, height);
+  const drawing = canvas.getContext("2d")!;
+  drawing.imageSmoothingQuality = "high";
+  drawing.drawImage(picture, 0, 0, width, height);
+  return URL.createObjectURL(await canvas.convertToBlob());
 }
 
 /** Grey pictures are made for the recoloured ones only; the others show in their colours. */
