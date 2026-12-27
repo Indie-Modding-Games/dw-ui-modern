@@ -9,7 +9,7 @@ const MOST = 4;
 const NARROWEST = 0.8;
 const LETTERS = 14;
 /** What a key takes besides its name, and the least it takes. */
-const KEY = { around: 18, least: 36, face: 28, gap: 6 };
+const KEY = { around: 18, least: 36, face: 30, gap: 6 };
 const COUNT = 26;
 
 function widthOf(control: Control): number {
