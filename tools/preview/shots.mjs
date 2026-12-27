@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Pictures of the screens in the preview beside the game's own of the same moment.
 //
-//   shots.mjs <state[:Key,Key,...]>...     (640@205 instead of a key clicks there, in points of the page)
+//   shots.mjs <state[:Key,Key,...]>...     (640@205 instead of a key clicks there, in points of the page, and
+//   ~640@205 taps with a finger)
 //
 // Opens on each recorded state the screens the game had open (or those of OPEN=<screen,...>, the last with the input),
 // presses the keys, leaves out what CUT=<left,top,right,bottom> covers, and writes
@@ -156,6 +157,19 @@ async function click(call, at) {
   await sleep(KEY_MS);
 }
 
+async function tap(call, at) {
+  const [x, y] = at.slice(1).split("@").map(Number);
+  await call("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+  await call("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await sleep(KEY_MS);
+}
+
+/** The way a step of a state's name is played. */
+function player(step) {
+  if (step.startsWith("~")) return tap;
+  return step.includes("@") ? click : press;
+}
+
 /** Empty while the page is being replaced. */
 const picture = async (call) =>
   (await call("Page.captureScreenshot", { format: "png" }))?.data ?? "";
@@ -294,7 +308,7 @@ async function main() {
       continue;
     }
     for (const key of keys.split(",").filter(Boolean)) {
-      await (key.includes("@") ? click : press)(call, key);
+      await player(key)(call, key);
     }
     writeFileSync(`${OUT}orion/${state}.png`, Buffer.from(await settled(call), "base64"));
     pair(state);
