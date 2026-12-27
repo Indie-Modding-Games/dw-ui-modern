@@ -5,7 +5,7 @@ import { CardLabel, type LabelLook, MarketCard } from "./MarketCard";
 import { MarketHead } from "./MarketFrame";
 import { Hints, usePackName, useShopText } from "./MarketParts";
 import { Progress } from "./Progress";
-import { type ShownCard, useShownCards } from "./shown-cards";
+import { type ShownCard, useDeckHint, useShownCards } from "./shown-cards";
 
 const CARD_SHAPE = 1.36;
 const CENTRE = 640;
@@ -56,6 +56,7 @@ function OpenedCard({ card, count }: { card: ShownCard; count: number }) {
 /** The cards one pack gave. */
 export function OpenedPack() {
   const cards = useShownCards();
+  const deck = useDeckHint(cards);
   const name = usePackName(useChosenPack().id);
   const lucky = useNumber("luck.ss_at") > 0;
   const price = useMarketPlaces("amount.<n>.price").number("0");
@@ -89,6 +90,7 @@ export function OpenedPack() {
           { step: "nav_left", text: "choose", other: "nav_right" },
           another,
           { step: "card_look", text: "look" },
+          deck,
           { step: "cancel", text: "shop" },
         ]}
       />

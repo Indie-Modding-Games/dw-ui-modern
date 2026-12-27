@@ -15,8 +15,9 @@ import { Album } from "./Album";
 import { CardFacts } from "./CardFacts";
 import { Complete } from "./Complete";
 import { Haul } from "./Haul";
-import { press, useWord } from "./market";
-import { isTab, MarketMoney, MarketNote, MarketTabs } from "./MarketFrame";
+import { isTab, useWord } from "./market";
+import { pressStep } from "./market-steps";
+import { MarketMoney, MarketNote, MarketTabs } from "./MarketFrame";
 import { OpenedPack } from "./OpenedPack";
 import { Opening } from "./Opening";
 import { PackInside } from "./PackInside";
@@ -39,34 +40,10 @@ const VIEWS: Readonly<Record<string, ComponentType>> = {
 /** The views without the player's money. */
 const BARE = ["opening", "complete"];
 
-/** What the shop calls the steps it takes. */
-const ACTIONS: Readonly<Record<string, string>> = {
-  up: "up",
-  down: "down",
-  left: "left",
-  right: "right",
-  confirm: "confirm",
-  cancel: "cancel",
-  menu: "menu",
-  card_look: "view",
-  card_redraw: "all",
-  tab_previous: "tab_previous",
-  tab_next: "tab_next",
-};
-
-function actionOf(step: string, view: string): string | undefined {
-  if (step === "menu" && view !== "opening") return "all";
-  if (step === "card_redraw" && isTab(view)) return undefined;
-  return ACTIONS[step];
-}
-
 /** The shop of card packs: its rack, its packs opened, the spare copies and the album. */
 export function CardMarket() {
   const view = useWord("view");
-  useStep((step) => {
-    const action = actionOf(step, view);
-    if (action) press(action);
-  });
+  useStep((step) => pressStep(step, view));
   const View = VIEWS[view];
   return (
     <Scrim look="market-scrim">

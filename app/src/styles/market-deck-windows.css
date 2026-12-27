@@ -1,0 +1,53 @@
+/* What opens over the deck builder. */
+.deck-veil {
+  position: absolute;
+  z-index: 4;
+  left: -2000px;
+  top: -2000px;
+  width: 5280px;
+  height: 4720px;
+  background-color: #050914a0;
+  pointer-events: auto;
+}
+.deck-dialog {
+  z-index: 5;
+  left: 440px;
+  width: 400px;
+}
+.dialog-title {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+}
+.deck-row {
+  position: absolute;
+  width: 364px;
+  height: 36px;
+  padding: 5px 10px 0 10px;
+}
+.deck-row.half {
+  width: 178px;
+}
+.deck-row.typed {
+  display: flex;
+  color: #ffffff;
+  background-color: #0b1018;
+}
+.deck-row.typed.bare {
+  color: #7f8da0;
+}
+.deck-note {
+  position: absolute;
+  z-index: 6;
+  left: 390px;
+  top: 330px;
+  width: 500px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f2a93b;
+  border-radius: 8px;
+  color: #ffd38a;
+  background-color: #10161dfa;
+}

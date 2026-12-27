@@ -63,6 +63,7 @@ import { PartnerMenu } from "./screens/partner/PartnerMenu";
 import { WorldMap } from "./screens/map/WorldMap";
 import { CardDuel } from "./screens/duel/CardDuel";
 import { DuelHub } from "./screens/duel/DuelHub";
+import { CardDeck } from "./screens/deck/CardDeck";
 import { CardMarket } from "./screens/market/CardMarket";
 import { PauseMenu } from "./screens/pause/PauseMenu";
 import { Dialog } from "./screens/questions/Dialog";
@@ -128,6 +129,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["world_map", WorldMap],
   ["card_market", CardMarket],
   ["card_duel_hub", DuelHub],
+  ["card_deck", CardDeck],
   ["card_duel", CardDuel],
   ["collections", Collections],
   ["dialog", Dialog],

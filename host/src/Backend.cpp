@@ -21,7 +21,9 @@ constexpr std::array LentPictures{"runtime/partner-portrait", "runtime/player-po
                                   "runtime/medal-figure", "runtime/save-figure"};
 constexpr std::uint32_t LentSize = 1;
 
-constexpr std::array<std::string_view, DWE_UI_NAV_BATTLE_SLOT4 + 1> StepNames{
+// The deck builder's steps come after the last one the engine's header names.
+constexpr std::size_t DeckSteps = 8;
+constexpr std::array<std::string_view, DWE_UI_NAV_BATTLE_SLOT4 + 1 + DeckSteps> StepNames{
     "up",
     "down",
     "left",
@@ -52,7 +54,15 @@ constexpr std::array<std::string_view, DWE_UI_NAV_BATTLE_SLOT4 + 1> StepNames{
     "map_legend",
     "map_friend",
     "map_back",
-    "battle_slot_4"};
+    "battle_slot_4",
+    "deck_remove",
+    "deck_side",
+    "deck_filters",
+    "deck_complete",
+    "deck_rename",
+    "deck_menu",
+    "deck_page_previous",
+    "deck_page_next"};
 
 std::optional<std::uint32_t> actionOf(std::uint8_t step) {
   switch (step) {

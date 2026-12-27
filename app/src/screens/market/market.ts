@@ -120,3 +120,9 @@ export function useBestChance(): (without: number) => number {
     return Math.min(100, base + rises * step);
   };
 }
+
+/** The views the tabs at the top turn to. */
+export const TABS = ["buy", "sell", "album"] as const;
+export type MarketTab = (typeof TABS)[number];
+export const isTab = (view: string): view is MarketTab =>
+  (TABS as readonly string[]).includes(view);

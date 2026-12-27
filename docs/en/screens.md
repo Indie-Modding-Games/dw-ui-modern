@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-66 of 68 are done.
+67 of 69 are done.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -35,6 +35,7 @@ nothing yet and says so once in the log.
 | `new_game_randomizer` | A new game: what is shuffled | done |
 | `world_map` | The map of the world | done |
 | `card_market` | The shop of card packs | done |
+| `card_deck` | The deck builder; the wheel does not turn its pages | done |
 | `card_duel_hub` | The first screen of the card mode | done |
 | `card_duel` | The table of the card game | done |
 | `collections` | The chart, medals and cards | done |

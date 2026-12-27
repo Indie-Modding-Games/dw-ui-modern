@@ -1,0 +1,464 @@
+/* The deck builder: the cards owned over the chosen one, and the deck on the right. */
+.deck-scrim {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #070c16;
+  color: #e9eef5;
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.deck-choice {
+  border: 1px solid #3a4a5e;
+  border-radius: 7px;
+  background-color: #1a2331;
+  pointer-events: auto;
+}
+.deck-choice.off {
+  color: #7f8da0;
+}
+.deck-choice.chosen {
+  border-color: #ffd38a;
+  background-color: #f2a93b;
+  color: #1a1f27;
+}
+.deck-choice.chosen.off {
+  background-color: #2c3850;
+  color: #9aa8ba;
+}
+
+.type-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  margin-right: 4px;
+  border-radius: 6px;
+}
+.type-dot.dot-0 {
+  background-color: #ff7a4a;
+}
+.type-dot.dot-1 {
+  background-color: #6cb2ff;
+}
+.type-dot.dot-2 {
+  background-color: #7fe06a;
+}
+.type-dot.dot-3 {
+  background-color: #b99bea;
+}
+.type-dot.dot-4 {
+  background-color: #ffd85a;
+}
+.type-dot.dot-5 {
+  background-color: #dfe6ee;
+}
+
+.deck-title {
+  position: absolute;
+  left: 18px;
+  top: 8px;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.deck-range {
+  position: absolute;
+  left: 18px;
+  top: 42px;
+}
+
+.deck-tabs {
+  position: absolute;
+  left: 254px;
+  top: 18px;
+  width: 446px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.deck-tabs .market-key {
+  height: 27px;
+  margin: 0 4px;
+}
+.deck-tab {
+  min-width: 90px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  margin: 0 3px;
+  padding: 5px 6px 0 6px;
+}
+.deck-tab.used {
+  border-bottom: 4px solid #7fe06a;
+}
+.tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-filters {
+  position: absolute;
+  left: 18px;
+  top: 68px;
+  width: 682px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+}
+.deck-filter {
+  height: 30px;
+  flex-grow: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+  padding: 0 4px;
+}
+.deck-filter.at-cursor {
+  padding: 0 3px;
+  border: 2px solid #ffffff;
+}
+
+.deck-none {
+  position: absolute;
+  left: 20px;
+  top: 268px;
+  width: 642px;
+  text-align: center;
+}
+
+.deck-pages {
+  position: absolute;
+  left: 676px;
+  top: 108px;
+  width: 24px;
+  height: 360px;
+}
+.page-arrow {
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: auto;
+}
+.page-arrow.up {
+  top: 0;
+}
+.page-arrow.down {
+  bottom: 0;
+}
+.page-arrow.off {
+  opacity: 0.35;
+}
+.page-track {
+  position: absolute;
+  left: 9px;
+  top: 28px;
+  width: 6px;
+  height: 304px;
+  border-radius: 3px;
+  background-color: #243042;
+}
+.page-thumb {
+  position: absolute;
+  left: 0;
+  width: 6px;
+  border-radius: 3px;
+  background-color: #f2a93b;
+}
+
+/* A card at its place; its letters are a tenth of it. */
+.placed-card {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+}
+.card-behind {
+  position: absolute;
+  left: 0.25em;
+  top: -0.35em;
+  width: 10em;
+  height: 13.6em;
+  border: 1px solid #8b97a8;
+  border-radius: 5px;
+  background-color: #1a2331;
+}
+.card-behind.far {
+  left: 0.5em;
+  top: -0.7em;
+}
+.lost-card {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #6a7688;
+  border-radius: 6px;
+  font-size: 2em;
+  line-height: 6.6em;
+  text-align: center;
+  color: #8b97a8;
+  background-color: #0b0c11;
+}
+.lost-card.chosen {
+  border: 2px solid #f2a93b;
+}
+.pill-place {
+  position: absolute;
+  z-index: 2;
+  left: -1em;
+  right: -1em;
+  bottom: -10px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+}
+.owned-card .pill-place {
+  bottom: -24px;
+}
+.card-pill {
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid #3a4a5e;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 18px;
+  background-color: #0b1018;
+}
+.card-pill.lit {
+  border-color: #f2a93b;
+  background-color: #5a3f12;
+  color: #ffe0a8;
+}
+
+/* The chosen card. */
+.deck-picked {
+  left: 16px;
+  top: 500px;
+  width: 684px;
+  height: 164px;
+}
+.picked-name {
+  position: absolute;
+  left: 130px;
+  top: 6px;
+}
+.picked-kind {
+  position: absolute;
+  left: 130px;
+  top: 28px;
+}
+.type-0 {
+  color: #ff9d7a;
+}
+.type-1 {
+  color: #8cc4ff;
+}
+.type-2 {
+  color: #9be58a;
+}
+.type-3 {
+  color: #c9b0f2;
+}
+.type-4 {
+  color: #ffe07a;
+}
+.picked-facts {
+  position: absolute;
+  left: 130px;
+  top: 46px;
+  display: flex;
+}
+.picked-fact {
+  flex-shrink: 0;
+  display: flex;
+  margin-right: 12px;
+}
+.picked-value {
+  margin-left: 5px;
+}
+.picked-attacks {
+  position: absolute;
+  left: 130px;
+  top: 66px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+.picked-attack {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+}
+.picked-sign {
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+}
+.picked-cross {
+  position: absolute;
+  left: 130px;
+  top: 89px;
+}
+.picked-text {
+  position: absolute;
+  left: 130px;
+  line-height: 1.15em;
+  white-space: normal;
+}
+.pairs-title {
+  position: absolute;
+  top: 6px;
+}
+.pair-reason {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+}
+
+/* The deck. */
+.deck-panel {
+  left: 708px;
+  top: 14px;
+  width: 556px;
+  height: 650px;
+}
+.deck-name {
+  position: absolute;
+  left: 18px;
+  top: 10px;
+  max-width: 290px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deck-in-use {
+  position: absolute;
+  right: 134px;
+  top: 12px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid #7fe06a;
+  border-radius: 6px;
+  color: #a8ec8a;
+}
+.deck-total {
+  position: absolute;
+  right: 18px;
+  top: 10px;
+}
+.deck-bar {
+  position: absolute;
+  left: 18px;
+  top: 40px;
+  width: 520px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: #243042;
+}
+.deck-fill {
+  height: 100%;
+}
+.kind-title {
+  position: absolute;
+  left: 18px;
+  width: 520px;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+.deck-rule {
+  position: absolute;
+  left: 18px;
+  top: 520px;
+  width: 520px;
+  height: 1px;
+  background-color: #243042;
+}
+.level-sums {
+  position: absolute;
+  left: 18px;
+  top: 523px;
+  width: 520px;
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+}
+.type-sums {
+  position: absolute;
+  left: 18px;
+  top: 569px;
+  width: 520px;
+  height: 24px;
+  display: flex;
+  gap: 6px;
+}
+.sum-tile {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #1b2432;
+}
+.sum-tile.of-level {
+  width: 124px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1px;
+}
+.sum-tile.of-type {
+  height: 24px;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+.sum-tile.off {
+  color: #6f7e90;
+}
+.sum-tile.off .type-dot {
+  opacity: 0.5;
+}
+.deck-fault {
+  position: absolute;
+  left: 18px;
+  top: 592px;
+  color: #ffd685;
+}
+.deck-fault.ready {
+  color: #a8ec8a;
+}
+.deck-old {
+  position: absolute;
+  left: 18px;
+  top: 613px;
+}
+
+.deck-hints {
+  z-index: 5;
+  left: 16px;
+  top: 670px;
+  width: 1248px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+.deck-hint {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+.deck-hint .market-key {
+  height: 27px;
+}

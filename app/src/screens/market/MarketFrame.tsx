@@ -1,10 +1,18 @@
 import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
-import { press, spaced, useFlag, useNumber, useWord } from "./market";
+import { type MarketTab, press, spaced, TABS, useFlag, useNumber, useWord } from "./market";
 import { MarketBox, MarketIcon, MarketKey, useShopText } from "./MarketParts";
 
 const HEAD_ROOM = 310;
-const NOTES = ["no_money", "empty_spares", "won_only", "no_stock", "no_points", "exchanged"];
+const NOTES = [
+  "no_money",
+  "empty_spares",
+  "won_only",
+  "no_stock",
+  "no_points",
+  "exchanged",
+  "in_deck",
+];
 
 export const usePlaceName = (): string => useText(useWord("place"));
 
@@ -36,11 +44,6 @@ export function MarketMoney() {
     </MarketBox>
   );
 }
-
-const TABS = ["buy", "sell", "album"] as const;
-export type MarketTab = (typeof TABS)[number];
-export const isTab = (view: string): view is MarketTab =>
-  (TABS as readonly string[]).includes(view);
 
 export function MarketTabs({ view }: { view: MarketTab }) {
   const names = {

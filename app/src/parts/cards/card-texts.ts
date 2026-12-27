@@ -15,29 +15,46 @@ type CardTable =
   | "deck_name"
   | "deck_owner";
 
-/** The words the marks of a card's text stand for: "{attack:1}", "{specialty:3}". */
-function useMarks(): Record<string, readonly string[]> {
+type Marks = Readonly<Record<string, Readonly<Record<string, string>>>>;
+
+const numbered = (words: readonly string[]): Record<string, string> =>
+  Object.fromEntries(words.entries());
+
+/** The words the marks of a name stand for: "{attack:1}", "{specialty:3}". */
+function useMarks(): Marks {
   return {
-    attack: useTexts(ATTACKS.map((slot) => `card_duel.attack.${slot}`)),
-    specialty: useTexts(SPECIALTIES.map((value) => `card_duel.specialty.${value}`)),
+    attack: numbered(useTexts(ATTACKS.map((slot) => `card_duel.attack.${slot}`))),
+    specialty: numbered(useTexts(SPECIALTIES.map((value) => `card_duel.specialty.${value}`))),
   };
 }
 
-function plain(text: string, marks: Record<string, readonly string[]>): string {
+/** What a card does is one sentence in the language of its pack, English, and so are its marks. */
+const ENGLISH: Marks = {
+  attack: { 0: "Circle", 1: "Triangle", 2: "Cross" },
+  specialty: { 0: "Red", 1: "Blue", 2: "Green", 3: "Black", 4: "Yellow" },
+  level: { 3: "Level 1", a: "Armor", 4: "Level 2", 5: "Level 3" },
+};
+
+function plain(text: string, marks: Marks): string {
   return text
-    .replace(/[({](attack|specialty):(\d)[)}]/g, (_, mark, at) => marks[mark]?.[Number(at)] ?? "")
+    .replace(/[({](\w+):(\w)[)}]/g, (all, mark, at) => marks[mark]?.[at] ?? all)
     .replace(/[({]br[)}]/g, " ")
     .replace(/\(\w+:[^)]*\)|\{\w+:[^}]*\}/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
 
+/** "Level is Level 3" and "a Level Level 3" name the level twice. */
+const oneLevel = (text: string): string =>
+  text.replace(/(Levels? [a-z]{2,3} ?)Level (\d)/g, "$1$2").replace(/(Level )Level (\d)/g, "$1$2");
+
 /** A text of the card game, "" when it has none. */
 export function useCardText(table: CardTable, id: number): string {
   const key = id < 0 ? "" : `duel_cards.${table}.${String(id).padStart(ID_DIGITS, "0")}`;
   const text = useText(key);
   const marks = useMarks();
-  return text === key || text === NONE ? "" : plain(text, marks);
+  if (text === key || text === NONE) return "";
+  return table === "card_text" ? oneLevel(plain(text, ENGLISH)) : plain(text, marks);
 }
 
 /** The name of a card; `original` is the key of the ones of the first game. */

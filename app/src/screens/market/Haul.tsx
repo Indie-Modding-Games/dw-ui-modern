@@ -11,7 +11,7 @@ import { CardLabel, MarketCard } from "./MarketCard";
 import { MarketHead } from "./MarketFrame";
 import { Hints, MarketBox, RarityIcon, usePackName, useShopText } from "./MarketParts";
 import { Progress } from "./Progress";
-import { type ShownCard, useShownCards } from "./shown-cards";
+import { type ShownCard, useDeckHint, useShownCards } from "./shown-cards";
 
 const CARD_SHAPE = 1.36;
 /** Between two cards side by side, at most. */
@@ -107,6 +107,7 @@ function HaulGroup({ rarity, cards, beside }: HaulGroupProps) {
 /** The cards of several packs, the ones of a rarity together. */
 export function Haul() {
   const cards = useShownCards();
+  const deck = useDeckHint(cards);
   const groups = RARITIES.map((rarity) => cards.filter((card) => card.rarity === rarity));
   const pack = usePackName(useChosenPack().id);
   const count = useNumber("result.packs");
@@ -147,6 +148,7 @@ export function Haul() {
         hints={[
           { step: "nav_left", text: "choose", other: "nav_right" },
           { step: "card_look", text: "look" },
+          deck,
           { step: "confirm", text: "next" },
           { step: "cancel", text: "shop" },
         ]}

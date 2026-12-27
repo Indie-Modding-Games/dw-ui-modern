@@ -22,7 +22,7 @@ de esto.
    una caja alrededor para el lugar.
 9. **`:nth-child`.** *Mientras tanto:* la fila dice en su clase cuál es.
 10. **El foco en el modo DOM del preview.** Se detiene en el primero con `unknown op "f"`. *Mientras tanto:* el preview
-    corre solo con el núcleo.
+    quita el foco en ese modo, así que nada se ve elegido.
 11. **Un borde o una sombra para el texto.** Hay números y letreros sobre el campo. *Mientras tanto:* el mismo texto se
     dibuja hasta ocho veces debajo de sí mismo.
 12. **Degradados.** *Mientras tanto:* una caja que se desvanece de arriba abajo es una tira de una imagen, estirada.
@@ -48,3 +48,5 @@ de esto.
     se alinean por sus cajas. *Mientras tanto:* el más pequeño se mueve a mano, como la cuenta junto a "Deck" en el duelo.
 20. **Un radio para cada esquina.** La compilación rechaza `border-radius: 6px 6px 0 0`. *Mientras tanto:* las pestañas del
     menú del compañero llevan detrás una pieza redondeada más larga que la pestaña, que le corta el pie.
+21. **La rueda del ratón para una pantalla.** El runtime mueve una lista con ella y a la app no le dice nada. *Mientras
+    tanto:* la rueda no pasa las páginas del armador de mazos; sí lo hacen sus flechas y las teclas de página.

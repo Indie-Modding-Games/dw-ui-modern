@@ -229,6 +229,9 @@
   line-height: 21px;
   white-space: nowrap;
 }
+.market-hint.pressed {
+  pointer-events: auto;
+}
 
 .market-note {
   position: absolute;

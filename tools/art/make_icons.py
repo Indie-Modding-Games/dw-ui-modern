@@ -43,6 +43,9 @@ FADES = [
     ("#fff0a0", "#ffcf3a"), ("#54657d", "#1a2433"), ("#ffe27a", "#ffe27a"),
 ]
 FADE_WIDTH, FADE_HEIGHT = 4, 32
+# From left to right: a deck that lacks cards and one that is ready, in the order of screens/deck/DeckPanel.tsx.
+BARS = [("#f2a93b", "#ffe08a"), ("#4fb85a", "#a8ec8a")]
+BAR_WIDTH, BAR_HEIGHT = 64, 4
 WEATHER = ["clear", "cloudy", "light_rain", "heavy_rain", "light_snow", "heavy_snow", "fog", "storm", "wind"]
 
 
@@ -64,6 +67,15 @@ def fades():
         ends = [Image.new("RGB", (FADE_WIDTH, 1), colour) for colour in (top, bottom)]
         for line in range(FADE_HEIGHT):
             made.paste(Image.blend(*ends, line / (FADE_HEIGHT - 1)), (place * FADE_WIDTH, line))
+    return made
+
+
+def bars():
+    made = Image.new("RGB", (BAR_WIDTH, BAR_HEIGHT * len(BARS)))
+    for place, (left, right) in enumerate(BARS):
+        ends = [Image.new("RGB", (1, BAR_HEIGHT), colour) for colour in (left, right)]
+        for column in range(BAR_WIDTH):
+            made.paste(Image.blend(*ends, column / (BAR_WIDTH - 1)), (column, place * BAR_HEIGHT))
     return made
 
 
@@ -94,6 +106,7 @@ def card_art():
         sheet.crop((left, top, left + GLOW_SIDE, top + GLOW_SIDE)).save(ASSETS / f"cards/glow_{name}.png")
     tiled(Image.open(UI / BOARD_TILE).convert("RGBA"), BOARD_SIZE).save(ASSETS / "market/board.png")
     fades().save(ASSETS / "fades.png")
+    bars().save(ASSETS / "deck_bars.png")
 
 
 def main():

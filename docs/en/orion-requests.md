@@ -17,8 +17,8 @@ Every request is generic: none needs to know about a game engine. No screen wait
 8. **`color` and margins in an inline style**, as sizes and places are. *Meanwhile:* a class per colour, and a box around
    for the place.
 9. **`:nth-child`.** *Meanwhile:* the row says in its class what it is.
-10. **The focus in the preview's DOM mode.** It stops at the first one with `unknown op "f"`. *Meanwhile:* the preview runs
-    with the core only.
+10. **The focus in the preview's DOM mode.** It stops at the first one with `unknown op "f"`. *Meanwhile:* the preview takes
+    the focus out in that mode, so nothing is shown as chosen.
 11. **An outline or a shadow for text.** Numbers and signs stand over the field. *Meanwhile:* the same text is drawn up to
     eight times under itself.
 12. **Gradients.** *Meanwhile:* a box that fades from top to bottom is a strip of a picture, stretched.
@@ -41,3 +41,5 @@ Every request is generic: none needs to know about a game engine. No screen wait
     by their boxes. *Meanwhile:* the smaller one is moved by hand, as the count beside "Deck" in the duel.
 20. **A radius for each corner.** The build refuses `border-radius: 6px 6px 0 0`. *Meanwhile:* the tabs of the partner's
     menu have a rounded piece behind them that is longer than the tab, which cuts its foot off.
+21. **The mouse wheel for a screen.** The runtime scrolls a list with it and tells the app nothing. *Meanwhile:* the wheel
+    does not turn the pages of the deck builder; its arrows and the page keys do.

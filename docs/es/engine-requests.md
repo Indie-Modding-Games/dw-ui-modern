@@ -13,3 +13,6 @@ Lo que su contrato de interfaz podría hacer mejor, visto al mover las pantallas
    se queda con el del arranque, en una esquina. *Mientras tanto:* desde aquí no hay forma de evitarlo. El arreglo está
    escrito con sus pruebas, junto con una línea en `dwe_ui_host.h` sobre el primer elemento de una lista y su cuenta, y
    espera entrar en el motor.
+4. **Los pasos del armador de mazos en `dwe_ui_host.h`.** El juego manda los pasos 31 a 38 (`deck_remove` a
+   `deck_page_next`), y los nombres de la cabecera acaban en `BATTLE_SLOT4`. *Mientras tanto:* `Backend.cpp` los cuenta a
+   mano.

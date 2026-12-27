@@ -46,6 +46,8 @@ interface DuelCardProps {
   look?: string;
   /** The back it shows, when it is face down. */
   down?: string;
+  /** Whether it has its words even where a small window cannot show them. */
+  worded?: boolean;
   onChoose?: () => void;
   /** Over the card. */
   children?: ReactNode;
@@ -160,6 +162,7 @@ export function DuelCard(props: DuelCardProps) {
     glow = "shadow",
     look = "",
     down,
+    worded = false,
   } = props;
   return (
     <div
@@ -175,7 +178,7 @@ export function DuelCard(props: DuelCardProps) {
     >
       {props.light ?? <div className={`duel-glow ${glow}`} />}
       {down === undefined ? (
-        <CardFront card={card} readable={width >= READABLE} />
+        <CardFront card={card} readable={worded || width >= READABLE} />
       ) : (
         <CardBack name={down} />
       )}

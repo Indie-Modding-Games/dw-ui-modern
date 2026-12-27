@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 66 de 68.
+Van 67 de 69.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -35,6 +35,7 @@ Van 66 de 68.
 | `new_game_randomizer` | Partida nueva: lo que se baraja | hecha |
 | `world_map` | El mapa del mundo | hecha |
 | `card_market` | La tienda de sobres de cartas | hecha |
+| `card_deck` | El armador de mazos; la rueda no pasa sus páginas | hecha |
 | `card_duel_hub` | La primera pantalla del modo de cartas | hecha |
 | `card_duel` | La mesa del juego de cartas | hecha |
 | `collections` | La tabla, las medallas y las cartas | hecha |
