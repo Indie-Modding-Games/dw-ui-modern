@@ -74,6 +74,9 @@
 .entry.short {
   height: 34px;
 }
+.entry.shorter {
+  height: 28px;
+}
 .entry:focus,
 .entry.at {
   border-left-color: #f2a93b;

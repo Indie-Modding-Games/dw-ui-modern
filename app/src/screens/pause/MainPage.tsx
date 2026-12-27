@@ -8,6 +8,8 @@ import type { PageProps } from "./pages";
 import { Vitals } from "./Vitals";
 
 const FISHING_READY = 2;
+/** More entries than these get lower rows, so the page stays inside a window 720 lines high. */
+const ENTRIES = 13;
 
 interface PageEntry {
   id: string;
@@ -53,17 +55,18 @@ function useEntries(onOpen: PageProps["onOpen"]): PageEntry[][] {
       { id: "scold", text: "pause_menu.scold", choose: () => send("scold"), disabled: !canPraise },
       { id: "sleep", text: "pause_menu.sleep", choose: () => send("sleep"), disabled: !canSleep },
       {
+        id: "open-carer",
+        text: "pause_menu.carer",
+        choose: () => openScreen("care_achievements"),
+        hidden: !carer,
+      },
+      { id: "open-calendar", text: "calendar.title", choose: () => openScreen("calendar") },
+      {
         id: "fish",
         text: "pause_menu.fish",
         choose: () => send("fish"),
         disabled: fishing !== FISHING_READY,
         hidden: fishing === 0,
-      },
-      {
-        id: "open-carer",
-        text: "pause_menu.carer",
-        choose: () => openScreen("care_achievements"),
-        hidden: !carer,
       },
     ],
     [
@@ -103,6 +106,7 @@ function DateLine() {
 export function MainPage({ left, onOpen }: PageProps) {
   const groups = useEntries(onOpen);
   const rows = useRows(left ? `open-${left}` : "continue");
+  const many = groups.flat().length > ENTRIES;
   return (
     <div className="panel pause_menu" data-focus-wrap="vertical">
       <span className="title tight">{useText("pause_menu.title.main")}</span>
@@ -114,7 +118,7 @@ export function MainPage({ left, onOpen }: PageProps) {
               key={entry.id}
               id={entry.id}
               text={entry.text}
-              look="short"
+              look={many ? "shorter" : "short"}
               disabled={entry.disabled}
               focus={rows.row(entry.id)}
               onChoose={entry.choose}
