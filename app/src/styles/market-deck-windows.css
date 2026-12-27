@@ -33,6 +33,9 @@
   color: #ffffff;
   background-color: #0b1018;
 }
+.deck-row.typed.being-named {
+  border-color: #ffd38a;
+}
 .deck-row.typed.bare {
   color: #7f8da0;
 }

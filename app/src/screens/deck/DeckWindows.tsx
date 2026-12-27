@@ -112,7 +112,7 @@ function NameWindow({ cursor }: { cursor: number }) {
   return (
     <Dialog title={title} lines={Math.ceil(ready.length / 2) + 1}>
       <div
-        className={`deck-choice deck-row typed market-body ${typed === "" ? "bare" : ""}`}
+        className={`deck-choice deck-row typed market-body ${typed === "" ? "bare" : ""} ${typing ? "being-named" : ""}`}
         style={{ left: ROW.left, top: ROW.first }}
         onClick={chooseRow(0)}
       >
