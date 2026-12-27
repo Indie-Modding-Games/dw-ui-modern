@@ -34,6 +34,7 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
 
   const turn = (by: number, clamp: boolean) =>
     option.turn ? option.turn(value, by) : change(option, by, clamp);
+  const choose = option.open ?? (() => turn(1, false));
   const press = (by: number) => () => turn(by, true);
   const group = option.name === STYLE_ROW ? "style-head" : option.styled ? "styled" : "";
 
@@ -54,7 +55,7 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
     <button
       className={`entry short option option-${option.name} ${kind} ${group} ${locked ? "locked" : ""}`}
       {...focus}
-      onClick={() => !locked && turn(1, false)}
+      onClick={() => !locked && choose()}
     >
       <span className="entry-text">{useText(option.label)}</span>
       <div className="control">

@@ -69,6 +69,31 @@ const STEPS: Readonly<Record<string, string>> = {
 const named = (key: string): string =>
   texts[`prompt.key.${KEY_NAMES[key] ?? key.toLowerCase()}`] ?? key;
 
+const NAMED = "control:";
+const PADS = ["generic", "xbox"];
+
+/** A control named by itself: `control:key:space`, `control:gamepad:south`. */
+function controlOf(control: string) {
+  const [device, way] = control.split(":");
+  const name = way.replace(/(stick)_(up|down|left|right)$/, "$1");
+  const pad = device === "gamepad";
+  const family = PADS.map((pads) => texts[`prompt.family.${pads}.${name}`]).find(Boolean);
+  const face = pad && /^(south|east|west|north)$/.test(name);
+  const number = name.replace("keypad_", "");
+  const keypad = texts["prompt.key.keypad"]?.replace("{key}", number);
+  return {
+    label:
+      (pad && family) ||
+      texts[`prompt.${device}.${name}`] ||
+      (number === name ? name.toUpperCase() : keypad),
+    symbol: "",
+    kind: face ? "face" : "button",
+    face: "letters",
+    touch: false,
+    position: face ? name : "",
+  };
+}
+
 const keyOf = (action: string) => ({
   label: named(KEYS[action] ?? action),
   symbol: action.startsWith("nav_") ? action.replace("nav_", "@") : "",
@@ -150,7 +175,10 @@ export default {
     text: ({ key, values }: { key: string; values: { name: string; value: string }[] }) =>
       filled(texts[key] ?? key, new Map(values.map(({ name, value }) => [name, value]))),
     languages: () => ["en", "es"],
-    prompt: ({ action }: { action: string }) => (PAD ? padControl(action, PAD) : keyOf(action)),
+    prompt: ({ action }: { action: string }) => {
+      if (action.startsWith(NAMED)) return controlOf(action.slice(NAMED.length));
+      return PAD ? padControl(action, PAD) : keyOf(action);
+    },
     image,
   },
   start: (host) => {

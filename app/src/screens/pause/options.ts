@@ -7,7 +7,10 @@ import type { TextValues } from "../../contract/text";
 export const STYLE_ROW = "style";
 /** How the game draws, which the player only reads. */
 export const DEVICE_ROW = "graphics.mode";
-export type OptionName = (SettingName & SendName) | typeof STYLE_ROW | typeof DEVICE_ROW;
+/** The page where the player changes the keys, over this one. */
+export const CONTROLS_ROW = "controls";
+export type OptionName =
+  (SettingName & SendName) | typeof STYLE_ROW | typeof DEVICE_ROW | typeof CONTROLS_ROW;
 export type Value = boolean | number | string;
 
 export interface ValueText {
@@ -37,6 +40,8 @@ export interface Option {
   styled: boolean;
   /** Instead of the next value. */
   turn?: (now: string, step: number) => void;
+  /** Opens a page of its own instead of taking a value. */
+  open?: () => void;
   textOf: (value: string) => ValueText;
 }
 
@@ -149,6 +154,16 @@ export function displayOptions(
       tab: "graphics",
       fallback: YES,
       textOf: yesNo,
+    },
+    {
+      ...shown,
+      name: CONTROLS_ROW,
+      kind: "info",
+      label: "controls.title",
+      help: "controls.help",
+      tab: "interface",
+      open: () => send("controls_open"),
+      textOf: () => ({ key: "controls.open" }),
     },
     {
       ...shown,

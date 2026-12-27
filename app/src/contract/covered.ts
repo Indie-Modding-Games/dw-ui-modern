@@ -5,5 +5,6 @@ export function useCovered(): boolean {
   const calendar = useHostState("screen.calendar")?.open ?? false;
   const carer = useHostState("screen.care_achievements")?.open ?? false;
   const collections = useHostState("screen.collections")?.open ?? false;
-  return calendar || carer || collections;
+  const controls = useHostState("screen.controls")?.open ?? false;
+  return calendar || carer || collections || controls;
 }

@@ -32,6 +32,7 @@ import { TournamentBracket } from "./screens/arena/TournamentBracket";
 import { TournamentMatch } from "./screens/arena/TournamentMatch";
 import { TournamentSchedule } from "./screens/arena/TournamentSchedule";
 import { Collections } from "./screens/collections/Collections";
+import { Controls } from "./screens/controls/Controls";
 import { CoopBattle } from "./screens/coop/CoopBattle";
 import { CoopDuel } from "./screens/coop/CoopDuel";
 import { CoopHud } from "./screens/coop/CoopHud";
@@ -149,6 +150,7 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["coop_duel", CoopDuel],
   ["care_menu", CareMenu],
   ["calendar", Calendar],
+  ["controls", Controls],
   ["care_achievements", CareAchievements],
   ["stream_notice", StreamNotice],
   ["evolution_notice", EvolutionNotice],

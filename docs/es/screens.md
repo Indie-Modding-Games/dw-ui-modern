@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 68 de 70.
+Van 73 de 74, y esta UI no necesita la que falta.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -41,6 +41,7 @@ Van 68 de 70.
 | `collections` | La tabla, las medallas y las cartas | hecha |
 | `care_achievements` | Los logros del cuidador | hecha |
 | `calendar` | Las copas de cada día del año, en el suelo de la arena; sus imágenes son las de la UI clásica | hecha |
+| `controls` | Cambiar las teclas y los botones del mando, desde las opciones | hecha |
 | `item_keeper` | El banco de objetos | hecha |
 | `fishing_hud` | La línea al pescar | hecha |
 | `fishing_bait` | Elegir la carnada | hecha |
