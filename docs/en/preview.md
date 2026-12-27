@@ -28,7 +28,11 @@ opens others, the last of them with the input. `build/preview/pairs` gets today'
 the drawing.
 
 `SIZE=1600x720 CUT=90,0,0,0` is a phone whose cut-out takes 90 px from the left: left, top, right, bottom.
-Text and buttons must stay clear of it; backgrounds go under it.
+Text and buttons must stay clear of it; backgrounds go under it. `SCALE=1.5` is the interface's size in the options.
+
+`PAD=letters` (or `shapes`, `positions`) shows the buttons of a pad. `TEXTS=de` takes the texts of a language that
+`content.py --language en,es,de` wrote. A screen of many large pictures, as the deck builder, needs `MODE=dom`, for the
+browser's Orion cannot hold them all at once; `STILL=5` waits for slow ones.
 
 To try a screen by hand, run Vite in `app` and open `/?state=care-pause_main`: the arrows, Enter and Esc
 do as in the game, `q` and `e` turn the tabs and `m` is the menu key.

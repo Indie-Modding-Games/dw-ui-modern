@@ -1,6 +1,17 @@
 import react from "@vitejs/plugin-react";
 import orion from "@adoriona/orion-vite";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+
+/** Orion's DOM mode knows no focus and stops at the first one; without it the screen shows, with nothing chosen. */
+const domWithoutFocus: Plugin = {
+  name: "dom-without-focus",
+  apply: "serve",
+  enforce: "pre",
+  transform: (code, id) =>
+    id.endsWith("/dom/op-handlers.ts")
+      ? code.replace("new Map<string, Handler>([", '$&["f", () => undefined],')
+      : undefined,
+};
 
 export default defineConfig(({ command }) => ({
   cacheDir: "../build/vite-cache",
@@ -10,6 +21,7 @@ export default defineConfig(({ command }) => ({
   server: { fs: { allow: ["..", process.env.ORION_DIR ?? ".."] } },
   build: { outDir: "../packs/ui_modern/ui/addons/modern/app", emptyOutDir: true },
   plugins: [
+    domWithoutFocus,
     react(),
     orion({
       entry: "src/main.tsx",

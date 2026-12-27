@@ -6,10 +6,15 @@ const PICTURES = "/pictures";
 const RECOLOURED = /\?palette=(\d+)/;
 const GREYED = /[?&]tone=grey$/;
 const PAD = parameter("pad", "");
+const LANGUAGE = parameter("language", "en");
 
-const texts = await load<Record<string, string>>("texts.json", {});
+const texts = await load<Record<string, string>>(`texts/${LANGUAGE}.json`, {});
 const KEYS: Readonly<Record<string, string>> = {
   confirm: "Space",
+  nav_up: "Up",
+  nav_down: "Down",
+  nav_left: "Left",
+  nav_right: "Right",
   trade: "T",
   "key:enter": "Enter",
   "key:backspace": "Backspace",
@@ -35,7 +40,16 @@ const KEYS: Readonly<Record<string, string>> = {
   move_down: "S",
   move_left: "A",
   move_right: "D",
+  card_redraw: "C",
+  card_look: "V",
+  deck_remove: "Del",
+  deck_side: "Tab",
+  deck_filters: "V",
+  deck_complete: "A",
+  deck_rename: "R",
+  deck_menu: "M",
 };
+const KEY_NAMES: Readonly<Record<string, string>> = { Esc: "escape", Del: "delete" };
 /** The keys the preview gives no action of Orion, and those that are a menu step as well. */
 const STEPS: Readonly<Record<string, string>> = {
   ArrowUp: "up",
@@ -49,9 +63,13 @@ const STEPS: Readonly<Record<string, string>> = {
   m: "menu",
 };
 
+/** The name of a key in the language of the texts. */
+const named = (key: string): string =>
+  texts[`prompt.key.${KEY_NAMES[key] ?? key.toLowerCase()}`] ?? key;
+
 const keyOf = (action: string) => ({
-  label: KEYS[action] ?? action,
-  symbol: "",
+  label: named(KEYS[action] ?? action),
+  symbol: action.startsWith("nav_") ? action.replace("nav_", "@") : "",
   kind: "key",
   face: "letters",
   touch: false,
@@ -63,7 +81,7 @@ function look() {
     width: innerWidth,
     height: innerHeight,
     unit: devicePixelRatio,
-    language: "en",
+    language: LANGUAGE,
     skin: "modern",
     textFont: 0,
   };

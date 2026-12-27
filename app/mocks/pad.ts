@@ -6,6 +6,9 @@ const FACES: Readonly<Record<string, string>> = {
   care: "north",
   map_goal: "north",
   map_filters: "west",
+  card_look: "west",
+  deck_remove: "west",
+  deck_side: "north",
 };
 const MARKS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   letters: { south: "A", east: "B", west: "X", north: "Y" },
@@ -23,6 +26,10 @@ const OTHERS: Readonly<Record<string, readonly [label: string, symbol: string, k
   map_home: ["Left stick press", "LS", "button"],
   map_search: ["Right stick press", "RS", "button"],
   map_legend: ["Back", "@view", "button"],
+  card_redraw: ["RB", "RB", "button"],
+  deck_filters: ["Left trigger", "LT", "stick"],
+  deck_complete: ["Right stick press", "RS", "button"],
+  deck_menu: ["Right trigger", "RT", "stick"],
 };
 const STICK = ["Left stick", "LS", "stick"] as const;
 

@@ -7,7 +7,11 @@
 // presses the keys, leaves out what CUT=<left,top,right,bottom> covers, and writes
 // build/preview/orion/<state>.png, and build/preview/pairs/<state>.png with today's on the left, the preview's in the
 // middle and what differs on the right. Needs Chrome and ffmpeg. MODE=dom lets the browser draw it instead of Orion.
-// PAD=<letters|shapes|positions> writes the buttons of a pad in the hints in place of the keys.
+// PAD=<letters|shapes|positions> writes the buttons of a pad in the hints in place of the keys. TEXTS=<language> takes the
+// texts of another language, which content.py gathers. STILL=<times> waits for the picture to be the same that many times,
+// for a loaded computer that is slow to read the pictures. SCALE=<times> is the interface's size in the options.
+// SIZES=1 only says how large each open screen is, in dp, and which texts are not whole in the window, without a picture;
+// it needs MODE=dom.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -20,19 +24,25 @@ const MODE = process.env.MODE ?? "wasm";
 const [WIDTH, HEIGHT] = (process.env.SIZE ?? "1280x720").split("x").map(Number);
 /** The window the game draws its UI for: below 4:3 it widens until the window is a square. */
 const DESIGN = { width: 960, height: 720, narrowest: 1280 };
-const UNIT = unitOf(WIDTH, HEIGHT);
-const LIMIT_MS = 300_000;
+const UNIT = unitOf(WIDTH, HEIGHT) * Number(process.env.SCALE ?? 1);
+const LIMIT_MS = 900_000;
 const START_MS = 60_000;
-const SETTLE_MS = 9000;
+const SETTLE_MS = 30_000;
 const SAME_MS = 500;
+const STILL = Number(process.env.STILL ?? 1);
 const KEY_MS = 350;
-const ANSWER_MS = 10_000;
+const ANSWER_MS = 40_000;
 
 const states = process.argv.slice(2);
 const OPEN = process.env.OPEN ? `&open=${process.env.OPEN}` : "";
 const CUT = process.env.CUT ? `&cut=${process.env.CUT}` : "";
 const PAD = process.env.PAD ? `&pad=${process.env.PAD}` : "";
+const TEXTS = process.env.TEXTS ? `&language=${process.env.TEXTS}` : "";
+/** What the page says when a loaded computer was too slow to hand it the app. */
+const UNLOADED = "Failed to fetch dynamically imported module";
+const TRIES = 3;
 const children = [];
+let unloaded = false;
 
 function unitOf(width, height) {
   const widest = DESIGN.width / DESIGN.height;
@@ -86,11 +96,10 @@ async function browser() {
   socket.addEventListener("message", ({ data }) => {
     const { id, result, method, params } = JSON.parse(data);
     waiting.get(id)?.(result);
+    const said = params?.args?.map((arg) => String(arg.value ?? arg.description).slice(0, 300));
+    unloaded ||= said?.some((text) => text.includes(UNLOADED)) ?? false;
     if (method === "Runtime.consoleAPICalled" && params.type !== "debug") {
-      console.log(
-        `  ${params.type}:`,
-        ...params.args.map((arg) => String(arg.value ?? arg.description).slice(0, 300)),
-      );
+      console.log(`  ${params.type}:`, ...said);
     }
     if (method === "Runtime.exceptionThrown") {
       console.log("  exception:", params.exceptionDetails.exception?.description?.slice(0, 600));
@@ -151,13 +160,66 @@ const picture = async (call) =>
 async function settled(call) {
   const end = Date.now() + SETTLE_MS;
   let shown = await picture(call);
-  while (Date.now() < end) {
+  let same = 0;
+  while (Date.now() < end && same < STILL) {
     await sleep(SAME_MS);
     const next = await picture(call);
-    if (next === shown && next.length > 9000) break;
+    same = next === shown && next.length > 9000 ? same + 1 : 0;
     shown = next;
   }
   return shown;
+}
+
+/** Runs in the page. The texts of each layer: the box around all of them, and those that are not whole in the window. */
+function sizesInPage() {
+  const inks = (layer) =>
+    [...layer.querySelectorAll("*")].filter(
+      (element) =>
+        [...element.childNodes].some((node) => node.nodeType === 3 && node.data.trim()) &&
+        element.checkVisibility({ opacityProperty: true }),
+    );
+  const boxed = (element) => {
+    for (let up = element; up && !up.matches(".layer"); up = up.parentElement) {
+      if (up.matches(".panel, .online-panel, [class*=panel]")) return up;
+    }
+    return element;
+  };
+  return [...document.querySelectorAll(".layer")].flatMap((layer) => {
+    const texts = inks(layer);
+    if (texts.length === 0) return [];
+    const boxes = [...new Set(texts.map(boxed))].map((element) => element.getBoundingClientRect());
+    const side = (pick, of) => Math.round(pick(...boxes.map(of)));
+    const [left, top] = [side(Math.min, (box) => box.left), side(Math.min, (box) => box.top)];
+    const [right, bottom] = [
+      side(Math.max, (box) => box.right),
+      side(Math.max, (box) => box.bottom),
+    ];
+    const cut = texts.filter((element) => {
+      const box = element.getBoundingClientRect();
+      return (
+        box.left < -1 || box.top < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1
+      );
+    });
+    const names = cut.slice(0, 4).map((element) => element.textContent.trim().slice(0, 24));
+    const size = `${right - left}x${bottom - top} at ${left},${top} of ${innerWidth}x${innerHeight}`;
+    return [cut.length ? `${size}, ${cut.length} cut: ${names.join(" | ")}` : size];
+  });
+}
+
+/** The sizes once they are the same three times. */
+async function saySizes(call) {
+  const end = Date.now() + SETTLE_MS;
+  let shown = "";
+  let same = 0;
+  while (Date.now() < end && same < 3) {
+    await sleep(SAME_MS);
+    const expression = `(${sizesInPage})().join("\\n")`;
+    const answer = await call("Runtime.evaluate", { expression, returnByValue: true });
+    const next = answer?.result?.value ?? "";
+    same = next !== "" && next === shown ? same + 1 : 0;
+    shown = next;
+  }
+  for (const line of (shown || "nothing to read").split("\n")) console.log("  size:", line);
 }
 
 function pair(state) {
@@ -181,6 +243,28 @@ function pair(state) {
   ]);
 }
 
+/** Once the page has a screen, or said that it could not get the app. */
+async function drawn(call) {
+  const end = Date.now() + START_MS;
+  const expression = "document.querySelector('.layer') !== null";
+  while (Date.now() < end && !unloaded) {
+    await sleep(SAME_MS);
+    const answer = await call("Runtime.evaluate", { expression, returnByValue: true });
+    if (answer?.result?.value) return;
+  }
+}
+
+/** Shows a state and waits for its picture to stand still. */
+async function open(call, state) {
+  const url = `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}${PAD}${TEXTS}`;
+  for (let tries = 0; tries < TRIES; tries += 1) {
+    unloaded = false;
+    await call("Page.navigate", { url });
+    await (process.env.SIZES ? drawn(call) : settled(call));
+    if (!unloaded) return;
+  }
+}
+
 async function main() {
   for (const folder of ["orion", "pairs"]) mkdirSync(OUT + folder, { recursive: true });
   const vite = [
@@ -199,10 +283,11 @@ async function main() {
   for (const entry of states) {
     const [state, keys = ""] = entry.split(":");
     console.log(state);
-    await call("Page.navigate", {
-      url: `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}${PAD}`,
-    });
-    await settled(call);
+    await open(call, state);
+    if (process.env.SIZES) {
+      await saySizes(call);
+      continue;
+    }
     for (const key of keys.split(",").filter(Boolean)) {
       await (key.includes("@") ? click : press)(call, key);
     }

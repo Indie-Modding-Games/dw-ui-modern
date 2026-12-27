@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Gathers what the preview reads of the game's packs into build/preview: the texts of one language (texts.json) and the
+"""Gathers what the preview reads of the game's packs into build/preview: the texts of the languages (texts/) and the
 pictures (pictures/), with every colouring that the recorded states name. Run it again after recording new states.
 
   content.py --ui <UI pack> <content pack>...      the packs from the lowest to the highest
+  content.py --language de,ja <content pack>...    only the texts of these languages, over those in English
 
 Needs Pillow and PyYAML. The packs are the player's own: nothing of build/ goes into the repository.
 """
@@ -92,15 +93,18 @@ def pictures(packs, ui):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--ui", type=Path, required=True)
+    parser.add_argument("--ui", type=Path)
     parser.add_argument("--language", default="en")
     parser.add_argument("packs", type=Path, nargs="+")
     options = parser.parse_args()
-    BUILD.mkdir(parents=True, exist_ok=True)
-    found = texts(options.packs, options.language)
-    (BUILD / "texts.json").write_text(json.dumps(found, ensure_ascii=False))
-    print(f"{len(found)} texts")
-    pictures(options.packs, options.ui)
+    (BUILD / "texts").mkdir(parents=True, exist_ok=True)
+    english = texts(options.packs, "en")
+    for language in options.language.split(","):
+        found = english | texts(options.packs, language)
+        (BUILD / f"texts/{language}.json").write_text(json.dumps(found, ensure_ascii=False))
+        print(f"{language}: {len(found)} texts")
+    if options.ui:
+        pictures(options.packs, options.ui)
 
 
 if __name__ == "__main__":
