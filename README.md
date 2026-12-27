@@ -4,7 +4,7 @@ A second interface for [dw-engine](https://github.com/Indie-Modding-Games/dw-eng
 TypeScript, drawn by [Orion](https://github.com/adoriona/orion), without a browser. It talks to the engine only through
 its C interface for UI backends, so the engine links it like any other.
 
-It is on its way. The screens follow the look of the classic interface's base look, and
+It is on its way. The screens follow the base look of the classic interface, and
 [a list](docs/en/screens.md) says which are done; every other screen shows nothing and says so once in the log.
 
 - `host/`: the backend, in C++. It starts Orion, carries the settings, events, commands and queries, and turns Orion's
