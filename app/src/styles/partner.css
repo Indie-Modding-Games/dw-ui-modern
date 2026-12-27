@@ -351,10 +351,17 @@
 
 .slots {
   display: flex;
-  flex-wrap: wrap;
   margin: 0 -4px;
 }
+.slot-list {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  overflow-y: auto;
+}
 .slot {
+  position: relative;
+  flex-shrink: 0;
   width: 384px;
   height: 44px;
   display: flex;
@@ -566,6 +573,9 @@
   position: absolute;
   top: 120px;
   width: 670px;
+}
+.battle-bag .prompts {
+  display: none;
 }
 .battle-bag .page {
   min-height: 0;

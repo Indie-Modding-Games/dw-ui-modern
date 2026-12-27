@@ -1,13 +1,34 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
+import { FitText } from "../../parts/FitText";
 import { Key } from "../../parts/Prompt";
 import type { RowFocus, Rows } from "../../parts/use-rows";
 import { PackIcon } from "../../parts/PackIcon";
 import { ItemBox } from "./ItemBox";
 import { slotEntry } from "./pages";
+import { SideScroll, useTopRow } from "../../parts/SideScroll";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import type { Bag, Slot } from "./use-bag";
 
-const ICON_SIZE = 32;
+const COLUMNS = 2;
+const LETTERS = 30;
+/** The rows of a bag that has not grown. */
+const SHORT = 5;
+
+interface BagLook {
+  icon: number;
+  /** The room of a name. */
+  name: number;
+  /** The height of a row of slots, the most rows seen at once, and how many of them in a fight. */
+  row: number;
+  rows: number;
+  fightRows: number;
+}
+
+const LOOKS: PerSkin<BagLook> = {
+  pixel: { icon: 48, name: 290, row: 54, rows: 9, fightRows: 5 },
+  astra: { icon: 40, name: 292, row: 48, rows: 8, fightRows: 3 },
+};
 
 interface SlotButtonProps {
   slot: Slot;
@@ -17,17 +38,20 @@ interface SlotButtonProps {
 }
 
 function SlotButton({ slot, look, focus, onPick }: SlotButtonProps) {
-  const { empty, name, count, icon, iconRect, favourite, dimmed } = slot;
+  const { empty, name, count, icon, iconRect, kind, favourite, dimmed } = slot;
+  const of = useSkin(LOOKS);
   const loved = useSetting("favorite_food") !== false && favourite;
-  const nameText = useText(empty ? "partner_menu.bag.empty" : name);
-  const state = empty ? "empty" : `${dimmed ? "dimmed" : ""} ${loved ? "favourite" : ""}`;
+  const nameText = useText(empty ? "" : name);
+  const state = empty ? "empty" : `${kind} ${loved ? "favourite" : ""} ${dimmed ? "dimmed" : ""}`;
   return (
     <button className={`slot ${state} ${look}`} {...focus} onClick={onPick}>
       <div className="slot-icon">
-        {icon !== "" && <PackIcon icon={icon} rect={iconRect} size={ICON_SIZE} />}
+        {icon !== "" && <PackIcon icon={icon} rect={iconRect} size={of.icon} />}
       </div>
       {loved && !empty && <div className="favourite-mark" />}
-      <span className="slot-name">{nameText}</span>
+      <div className="slot-name">
+        <FitText text={nameText} room={of.name} size={LETTERS} />
+      </div>
       {!empty && <span className="slot-count">{count}</span>}
     </button>
   );
@@ -84,25 +108,44 @@ interface ItemsPageProps {
 
 export function ItemsPage({ bag, rows, inBattle }: ItemsPageProps) {
   const { slots, box, picked, moving } = bag;
+  const { row, rows: most, fightRows } = useSkin(LOOKS);
+  const shown = inBattle ? fightRows : most;
+  const rowOf = (index: number) => Math.floor(index / COLUMNS);
+  const total = Math.ceil(slots.length / COLUMNS);
+  const under = slots.findIndex(({ index }) => slotEntry(index) === rows.focused);
+  const top = useTopRow(rowOf(under), shown, total);
+  const place = picked ? slots.indexOf(picked) : 0;
   const lookOf = (slot: Slot) =>
     slot === moving ? "moving" : box !== null && slot === picked ? "picked" : "";
   return (
     <>
-      <div className="slots">
-        {slots.map((slot) => (
-          <SlotButton
-            key={slot.index}
-            slot={slot}
-            look={lookOf(slot)}
-            focus={rows.row(slotEntry(slot.index))}
-            onPick={() => bag.pick(slot)}
-          />
-        ))}
+      <div className={`slots ${total > SHORT ? "long" : ""}`}>
+        <div className="slot-list" style={{ maxHeight: shown * row }}>
+          {slots.map((slot) => (
+            <SlotButton
+              key={slot.index}
+              slot={slot}
+              look={lookOf(slot)}
+              focus={rows.row(slotEntry(slot.index))}
+              onPick={() => bag.pick(slot)}
+            />
+          ))}
+        </div>
+        <SideScroll top={top} shown={shown} total={total} />
       </div>
       <Description bag={bag} focused={rows.focused} />
       <BagFoot />
       {inBattle && <ThrowHint />}
-      {box !== null && picked && <ItemBox key={box} bag={bag} box={box} picked={picked} />}
+      {box !== null && picked && (
+        <ItemBox
+          key={box}
+          bag={bag}
+          box={box}
+          picked={picked}
+          row={rowOf(place) - top}
+          column={place % COLUMNS}
+        />
+      )}
     </>
   );
 }

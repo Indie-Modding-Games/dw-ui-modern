@@ -1,0 +1,230 @@
+/* The bag is two windows over the field, with nothing around them. */
+.scrim.at-items {
+  background-color: transparent;
+}
+.at-items .partner-menu {
+  position: absolute;
+  left: 50%;
+  top: 48px;
+  width: 912px;
+  margin-left: -456px;
+  padding: 0;
+  border-image: none;
+}
+.at-items .page {
+  height: 627px;
+}
+.at-items .prompts,
+.scrim.partner .bag-foot {
+  display: none;
+}
+
+.slots {
+  position: relative;
+  height: 330px;
+  margin: 0;
+  padding: 21px 0 0 18px;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.slots.long {
+  height: 546px;
+}
+.slot-list {
+  align-content: flex-start;
+}
+.slot {
+  width: 414px;
+  height: 54px;
+  margin-right: 18px;
+  padding: 0 12px 0 66px;
+  border: 3px solid transparent;
+  border-bottom-color: #4a5a6e;
+  border-radius: 0;
+}
+.slot:hover {
+  background-color: $sheen;
+}
+.slot:focus {
+  border-left-color: transparent;
+  color: $text;
+  background-color: transparent;
+  border-image: url("./art/corners.png") 52 fill / 26px;
+  image-rendering: pixelated;
+}
+.slot.picked {
+  border-color: $focus;
+  background-color: #efc63c1a;
+  border-image: none;
+}
+.slot.moving {
+  border-color: #f14a5d;
+  background-color: transparent;
+  border-image: none;
+}
+.slot-icon {
+  position: absolute;
+  left: 3px;
+  top: -2px;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+}
+.favourite-mark {
+  position: absolute;
+  left: 30px;
+  top: 21px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/heart.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.slot-name {
+  font-size: 30px;
+}
+.of-field .slot-name {
+  color: #30d0d0;
+}
+.of-battle .slot-name {
+  color: #ff6aa0;
+}
+.of-both .slot-name {
+  color: #5fe86a;
+}
+.slot.favourite .slot-name {
+  color: #ffd040;
+}
+.slot.dimmed .slot-name {
+  color: #828282;
+}
+.slot-count,
+.slot:focus .slot-count,
+.slot.favourite .slot-count,
+.slot.dimmed .slot-count {
+  font-size: 30px;
+  font-weight: normal;
+  color: $text;
+}
+.at-items .side-scroll {
+  position: absolute;
+  left: 873px;
+  top: 39px;
+  width: 21px;
+  height: 477px;
+  margin: 0;
+  border: 2px solid $line;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.at-items .side-thumb {
+  width: 17px;
+  border-radius: 0;
+  background-color: #69c2ff;
+}
+
+.bag-description {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 543px;
+  min-height: 84px;
+  margin: 0;
+  padding: 24px 75px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.bag-foot {
+  margin: 8px 18px 0 18px;
+  font-family: $small-font;
+  font-size: 26px;
+}
+.money {
+  font-weight: normal;
+}
+.throw-hint {
+  margin: 6px 18px 0 18px;
+  font-family: $small-font;
+  font-size: 26px;
+}
+
+.box {
+  left: 30px;
+  width: auto;
+  min-width: 174px;
+  padding: 15px 24px 9px 24px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/over.png") 32 fill / 16px;
+  image-rendering: pixelated;
+}
+.box.right {
+  left: 462px;
+}
+.box .entry {
+  white-space: nowrap;
+  height: 48px;
+  margin: 0 0 6px 0;
+  padding: 0 9px;
+}
+.box .entry:focus {
+  color: $focus;
+}
+.box .entry.unavailable {
+  color: #717171;
+}
+.box .entry-cursor,
+.box .entry:focus .entry-cursor {
+  display: none;
+}
+.box.of-confirm {
+  left: 264px;
+  top: 246px;
+  width: 384px;
+  height: 159px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  padding: 21px 24px;
+}
+.of-confirm .box-question {
+  width: 100%;
+  height: 36px;
+  margin-bottom: 24px;
+  padding: 0;
+  line-height: 36px;
+}
+.of-confirm .entry {
+  width: 150px;
+  margin: 0 12px 0 0;
+}
+
+.battle-bag .page {
+  height: auto;
+}
+.battle-bag .partner-menu {
+  top: 120px;
+  width: 912px;
+}
+.battle-bag .slots {
+  height: auto;
+  padding-bottom: 27px;
+}
+.battle-bag .slot {
+  width: 414px;
+}
+.battle-bag .side-scroll {
+  top: 24px;
+  height: 270px;
+}
+.battle-bag .bag-description {
+  position: relative;
+  top: 0;
+  margin-top: 6px;
+}

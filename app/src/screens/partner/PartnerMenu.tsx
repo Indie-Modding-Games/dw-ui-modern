@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useActive } from "../../contract/active";
 import { closeScreen, openScreen, useSetting, useStep } from "../../contract/game";
 import { useQuery } from "../../contract/query";
-import { boxLeft, useInsets } from "../../contract/safe-area";
 import { AcceptPrompts } from "../../parts/Prompt";
 import { useStepFrom } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
@@ -20,16 +19,16 @@ import { usePortrait } from "./use-portrait";
 import { useTechniques } from "./use-techniques";
 import { SafeArea } from "../../parts/SafeArea";
 import { Scrim } from "../../parts/Scrim";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/partner.css";
 
-/** How far the bag of a battle stands from the left, in dp. */
-const BAG_LEFT = 24;
+/** The bag is a screen of its own; whether it carries its name and the way back over it. */
+const BAG_TABS: PerSkin<readonly PageName[]> = { pixel: [], astra: ["items"] };
 
 const close = () => closeScreen("partner_menu");
 
 export function PartnerMenu() {
   const active = useActive();
-  const insets = useInsets();
   const inBattle = useSetting("partner_menu.context") === "battle";
   const startsAtItems = useSetting("partner_menu.start_page") === "items";
   const traits = useSetting("partner.traits.on") === true;
@@ -44,7 +43,8 @@ export function PartnerMenu() {
   const { focused, focus } = rows;
   const shown = useRef(page);
   const arrival = useRef<string | null>(null);
-  const pages = pagesOf(traits);
+  const bagTabs = useSkin(BAG_TABS);
+  const pages = page === "items" ? bagTabs : pagesOf(traits);
   const covered = useCovered();
   usePortrait(page === "status" && !covered);
 
@@ -60,7 +60,7 @@ export function PartnerMenu() {
     if (techniques.editing) techniques.finish();
     else if (bag.box) bag.back();
     else if (bag.moving !== null) bag.stopMoving();
-    else if (inBattle || focused === tabEntry(page)) close();
+    else if (page === "items" || focused === tabEntry(page)) close();
     else focus(tabEntry(page));
   };
 
@@ -86,13 +86,10 @@ export function PartnerMenu() {
   };
 
   return (
-    <SafeArea centred={!inBattle}>
-      <Scrim look={`scrim ${inBattle ? "battle-bag" : "partner"}`}>
-        <div
-          className={`panel partner-menu ${extras ? "with-extras" : ""}`}
-          style={inBattle ? { left: boxLeft(insets, BAG_LEFT) } : undefined}
-        >
-          {!inBattle && (
+    <SafeArea centred>
+      <Scrim look={`scrim at-${page} ${inBattle ? "battle-bag" : "partner"}`}>
+        <div className={`panel partner-menu ${extras ? "with-extras" : ""}`}>
+          {!inBattle && pages.length > 0 && (
             <PageTabs
               pages={pages}
               page={page}

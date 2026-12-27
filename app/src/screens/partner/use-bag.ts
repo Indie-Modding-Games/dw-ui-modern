@@ -9,6 +9,8 @@ export interface Slot {
   discardable: boolean;
   dimmed: boolean;
   favourite: boolean;
+  /** Where it is of use: the class of its name. */
+  kind: string;
   name: string;
   description: string;
   species: string;
@@ -20,6 +22,8 @@ export interface Slot {
 export type BoxName = "options" | "sort" | "confirm";
 export type OptionName = "use" | "move" | "sort" | "drop";
 
+const KINDS = ["of-field", "of-battle", "of-both"];
+
 const slotOf = (fields: Places, index: number): Slot => ({
   index,
   empty: fields.text(`${index}.empty`) !== "false",
@@ -27,6 +31,7 @@ const slotOf = (fields: Places, index: number): Slot => ({
   discardable: fields.on(`${index}.discardable`),
   dimmed: fields.on(`${index}.dimmed`),
   favourite: fields.on(`${index}.favorite`),
+  kind: KINDS[fields.number(`${index}.item_color`)] ?? "",
   name: fields.text(`${index}.name`),
   description: fields.text(`${index}.description`),
   species: fields.text(`${index}.description_species`),

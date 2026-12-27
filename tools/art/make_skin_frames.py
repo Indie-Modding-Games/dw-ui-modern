@@ -45,6 +45,7 @@ MENU_ICON = 128
 DAY_PART = 102
 ROD = (384, 672, 96, 96)
 RETRO_CARER = (0, 192, 64, 64)
+RETRO_HEART = (168, 256, 24, 24)
 RETRO_NEEDS = {"hunger": 64, "toilet": 96, "tired": 128, "danger": 160}
 FACES = {
     "happy": (468, 84),
@@ -138,6 +139,8 @@ def retro(ui):
         pictures[name] = cut(strips, 0, 20 * row, 400, 20)
     icons, glyphs = opened(assets / "icons.png"), opened(assets / "glyphs.png")
     pictures["carer"] = cut(icons, *RETRO_CARER)
+    pictures["heart"] = cut(icons, *RETRO_HEART)
+    save({"heart": pictures["heart"]}, ASTRA)
     for name, left in RETRO_NEEDS.items():
         pictures[name] = cut(icons, left, 192, 32, 32)
     for name, corner in FACES.items():
@@ -204,7 +207,7 @@ def astra(ui):
     for name, rect in CARDS.items():
         pictures[name] = cut(cards, *rect)
     pictures["danger"] = opened(ui / "skins/devvago/assets/danger.png")
-    pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 0xF5), (0x0A, 0x19, 0x29, 0xF5))
+    pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 255), (0x0A, 0x19, 0x29, 255))
     save(pictures, ASTRA)
 
 
