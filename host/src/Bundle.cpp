@@ -12,6 +12,10 @@ namespace {
 constexpr std::string_view AppFolder = "/app/";
 constexpr int NameTries = 16;
 
+// The type a pack keeps the app's PNG files under, or a release would make textures of them.
+constexpr std::string_view KeptPicture = ".picture";
+constexpr std::string_view Picture = ".png";
+
 std::vector<std::string> filesUnder(const dwe_ui_host& host, const std::string& prefix) {
   std::vector<std::string> ids;
   host.files->list(
@@ -47,10 +51,13 @@ std::optional<std::string> copy(const dwe_ui_host& host, const std::string& id,
   if (host.files->find(host.user, id.data(), length, &source) == 0) {
     return std::format("{} is missing", id);
   }
-  const std::filesystem::path target =
+  std::filesystem::path target =
       (folder / name).parent_path() / std::string_view{source.file_name, source.file_name_length};
   if (host.files->read(host.user, id.data(), length, &data, &bytes) == 0) {
     return std::format("{} cannot be read", id);
+  }
+  if (target.extension() == KeptPicture) {
+    target.replace_extension(Picture);
   }
   std::error_code error;
   std::filesystem::create_directories(target.parent_path(), error);

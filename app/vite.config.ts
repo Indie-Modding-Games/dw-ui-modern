@@ -13,6 +13,21 @@ const domWithoutFocus: Plugin = {
       : undefined,
 };
 
+/** A pack made for release turns every PNG into a texture, which Orion cannot read; the host gives the name back. */
+const keptPictures: Plugin = {
+  name: "kept-pictures",
+  apply: "build",
+  enforce: "post",
+  generateBundle(_, bundle) {
+    for (const file of Object.values(bundle)) {
+      if (file.type !== "asset" || !file.fileName.endsWith(".png")) continue;
+      const { fileName, source } = file;
+      delete bundle[fileName];
+      this.emitFile({ type: "asset", fileName: fileName.replace(/png$/, "picture"), source });
+    }
+  },
+};
+
 export default defineConfig(({ command }) => ({
   cacheDir: "../build/vite-cache",
   resolve: { preserveSymlinks: false },
@@ -28,5 +43,6 @@ export default defineConfig(({ command }) => ({
       fonts: ["../build/fonts/noto_sans.ttf", "../build/fonts/noto_sans_bold.ttf"],
       host: "host.schema.json",
     }),
+    keptPictures,
   ],
 }));
