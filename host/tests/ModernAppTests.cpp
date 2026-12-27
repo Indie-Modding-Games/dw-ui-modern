@@ -212,10 +212,12 @@ TEST_CASE("a menu stays in the middle beside a cut-out while its background goes
     const char* background;
     const char* piece;
   };
-  constexpr std::array Menus{
-      Menu{"pause_menu", "scrim", "panel"},    Menu{"main_menu", "scrim", "panel"},
-      Menu{"dev_menu", "scrim", "panel"},      Menu{"card_duel_hub", "duel-hub", "duel-hub-panel"},
-      Menu{"new_game_mode", "scrim", "panel"}, Menu{"sleep_menu", "scrim", "panel"}};
+  constexpr std::array Menus{Menu{"pause_menu", "scrim", "panel"},
+                             Menu{"main_menu", "scrim", "panel"},
+                             Menu{"dev_menu", "dev-scrim", "dev-window"},
+                             Menu{"card_duel_hub", "duel-hub", "duel-hub-panel"},
+                             Menu{"new_game_mode", "scrim", "panel"},
+                             Menu{"sleep_menu", "scrim", "panel"}};
   constexpr double CutOut = 90.0;
   constexpr float Width = 1600.0F;
   const auto middle = [](const auto& piece) { return (piece.left + piece.right) / 2.0F; };
