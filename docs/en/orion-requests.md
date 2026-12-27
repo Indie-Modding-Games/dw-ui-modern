@@ -43,3 +43,6 @@ Every request is generic: none needs to know about a game engine. No screen wait
     menu have a rounded piece behind them that is longer than the tab, which cuts its foot off.
 21. **The mouse wheel for a screen.** The runtime scrolls a list with it and tells the app nothing. *Meanwhile:* the wheel
     does not turn the pages of the deck builder; its arrows and the page keys do.
+22. **Its JavaScript engine for Android.** `rquickjs` ships no bindings for `aarch64-linux-android`, so the library does not
+    build there. Its `bindgen` feature makes them with libclang, and only for that system it would be enough. *Meanwhile:*
+    no Android build with this interface.

@@ -28,3 +28,4 @@ cd app
 # The build writes src/host.d.ts, which the check of the types reads.
 node node_modules/vite/bin/vite.js build --configLoader native
 node "$ORION_DIR/node_modules/typescript/bin/tsc" -p .
+python3 ../tools/licenses.py screens "$ORION_DIR" ../build/screens-licenses.txt

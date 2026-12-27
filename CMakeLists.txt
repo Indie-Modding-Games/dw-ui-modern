@@ -3,14 +3,9 @@
 cmake_minimum_required(VERSION 3.28)
 project(dw_ui_modern LANGUAGES C CXX)
 
-set(orion_dir ${CMAKE_CURRENT_SOURCE_DIR}/build/orion)
-if(NOT EXISTS ${orion_dir}/lib/liborion_capi.a)
-    message(FATAL_ERROR "${orion_dir} has no Orion: run tools/stage-orion.sh")
-endif()
-add_library(orion_capi STATIC IMPORTED)
-set_target_properties(orion_capi PROPERTIES IMPORTED_LOCATION ${orion_dir}/lib/liborion_capi.a)
-target_include_directories(orion_capi INTERFACE ${orion_dir}/include)
-target_link_libraries(orion_capi INTERFACE pthread dl m)
+set(ORION_TARGET "" CACHE STRING "Rust's name of the system built for; empty takes it from CMake")
+include(cmake/OrionLibrary.cmake)
+add_orion_library(${CMAKE_CURRENT_SOURCE_DIR}/build/orion)
 
 add_library(ui_backend_orion STATIC
     host/src/Answers.cpp
@@ -32,6 +27,17 @@ add_library(ui_backend_orion STATIC
 target_include_directories(ui_backend_orion PRIVATE host/src)
 target_link_libraries(ui_backend_orion PUBLIC dwe::ui_backend_abi PRIVATE orion_capi)
 dwe_apply_options(ui_backend_orion)
+
+# What a package of the game with this backend carries: the screens, the licences, and UI_ADDONS at its root, which tells
+# the launcher that this game can open them.
+set(screens ${CMAKE_CURRENT_SOURCE_DIR}/packs/ui_modern/ui/addons/modern/app/app.js)
+install(CODE "if(NOT EXISTS \"${screens}\")
+    message(FATAL_ERROR \"The screens are not built: run tools/build-app.sh\")
+endif()")
+install(DIRECTORY packs/ DESTINATION packs)
+install(FILES UI_ADDONS DESTINATION .)
+install(FILES ${ORION_LICENSES} DESTINATION licenses/orion RENAME library.txt)
+install(FILES build/screens-licenses.txt DESTINATION licenses/orion RENAME screens.txt)
 
 # The same as a library a pack can name (DWE_UI_PLUGINS).
 add_library(dw_ui_modern_plugin MODULE EXCLUDE_FROM_ALL host/src/Plugin.cpp)
