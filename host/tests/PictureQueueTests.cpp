@@ -16,9 +16,7 @@ constexpr std::size_t Frame = PictureQueue::TexelsPerFrame;
 
 class Loaded {
 public:
-  void want(const std::string& reference) {
-    queue_.want({.command = 1, .reference = reference});
-  }
+  void want(const std::string& reference) { queue_.want({.command = 1, .reference = reference}); }
   Names frame() {
     queue_.startFrame();
     return take();
@@ -29,10 +27,9 @@ private:
   std::map<std::string, std::size_t> sizes_{
       {"icon", 1024}, {"card", Frame * 3 / 4}, {"table", Frame * 4}};
   Names names_;
-  PictureQueue queue_{[this](const std::string& reference) { return sizes_.at(reference); },
-                      [this](const PictureQueue::Wanted& picture) {
-                        names_.push_back(picture.reference);
-                      }};
+  PictureQueue queue_{
+      [this](const std::string& reference) { return sizes_.at(reference); },
+      [this](const PictureQueue::Wanted& picture) { names_.push_back(picture.reference); }};
 };
 
 TEST_CASE("the pictures that fit in a frame load at once") {

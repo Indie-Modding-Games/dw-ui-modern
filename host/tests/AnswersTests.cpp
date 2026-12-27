@@ -1,4 +1,5 @@
 #include <DweUiBackend.hpp>
+
 #include <doctest/doctest.h>
 #include <dwe_ui_contract.h>
 
@@ -66,16 +67,11 @@ TEST_CASE("the lists inside a list keep their first text, and an empty one stays
   const std::uint16_t lines = placeOf(contract, query, "lines");
   const std::uint16_t parts = placeOf(contract, query, "lines.parts");
   const std::vector<dwe_ui_field> rows{
-      row(0, {0, 0}, tableOf(1)),
-      row(lines, {0, 0}, tableOf(3)),
-      row(lines, {0, 0}, tableOf(1)),
-      row(parts, {0, 0}, tableOf(2)),
-      row(parts, {0, 0}, textValue("a")),
-      row(parts, {0, 1}, textValue("b")),
-      row(lines, {1, 0}, tableOf(1)),
-      row(parts, {1, 0}, tableOf(0)),
-      row(lines, {2, 0}, tableOf(1)),
-      row(parts, {2, 0}, tableOf(1)),
+      row(0, {0, 0}, tableOf(1)),         row(lines, {0, 0}, tableOf(3)),
+      row(lines, {0, 0}, tableOf(1)),     row(parts, {0, 0}, tableOf(2)),
+      row(parts, {0, 0}, textValue("a")), row(parts, {0, 1}, textValue("b")),
+      row(lines, {1, 0}, tableOf(1)),     row(parts, {1, 0}, tableOf(0)),
+      row(lines, {2, 0}, tableOf(1)),     row(parts, {2, 0}, tableOf(1)),
       row(parts, {2, 0}, textValue("c"))};
 
   const Json answer = answerOf(contract, query, rows);

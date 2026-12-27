@@ -42,9 +42,8 @@ void Pictures::take(std::span<const OrionImageUpload> images,
     drop(image.id);
     unsettled_.erase(image.id);
   }
-  std::erase_if(unsettled_, [&](const auto& kept) {
-    return settle(kept.first, kept.second.data(), items);
-  });
+  std::erase_if(unsettled_,
+                [&](const auto& kept) { return settle(kept.first, kept.second.data(), items); });
   for (const OrionImageUpload& image : images) {
     made_[image.id] = {.width = static_cast<float>(image.width),
                        .height = static_cast<float>(image.height)};
