@@ -5,12 +5,12 @@
   width: 669px;
   height: 249px;
   margin-left: -450px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   font-size: 33px;
   line-height: 33px;
   white-space: pre;
-  background-color: #1a2330f0;
+  background-color: $well-over;
 }
 .trade-window.single {
   height: 138px;

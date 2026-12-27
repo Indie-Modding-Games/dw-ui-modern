@@ -19,7 +19,7 @@
   height: 39px;
   flex-shrink: 0;
   margin-bottom: 14px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
 }
 .page-tab {
   position: relative;
@@ -29,7 +29,7 @@
   border-radius: 0;
   line-height: 30px;
   overflow: hidden;
-  color: #9aa8ba;
+  color: $soft;
   background-color: transparent;
 }
 /* Rounded above only: its foot is cut off with the tab. */
@@ -50,19 +50,19 @@
   background-color: transparent;
 }
 .page-tab:hover .page-tab-back {
-  background-color: #ffffff0d;
+  background-color: $sheen;
 }
 .page-tab.selected {
   font-weight: bold;
-  border-bottom-color: #f2a93b;
-  color: #e9eef5;
+  border-bottom-color: $focus;
+  color: $text;
 }
 .page-tab:focus,
 .page-tab.selected:focus {
   color: #ffffff;
 }
 .page-tab:focus .page-tab-back {
-  background-color: #f2a93b29;
+  background-color: $tint;
 }
 .page-tab.leave {
   margin-left: auto;
@@ -72,7 +72,7 @@
   font-size: 14px;
   font-weight: bold;
   line-height: 19px;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .portrait {
@@ -83,7 +83,7 @@
   height: 180px;
   overflow: hidden;
   border-radius: 10px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .portrait-picture {
   position: absolute;
@@ -122,7 +122,7 @@
   font-size: 30px;
   font-weight: bold;
   line-height: 40px;
-  color: #e9eef5;
+  color: $text;
 }
 .favourite-weather {
   position: absolute;
@@ -148,8 +148,8 @@
   font-size: 14px;
   font-weight: bold;
   line-height: 24px;
-  color: #f2a93b;
-  background-color: #f2a93b29;
+  color: $focus;
+  background-color: $tint;
 }
 
 .status-line {
@@ -163,11 +163,11 @@
   line-height: 24px;
 }
 .line-label {
-  color: #9aa8ba;
+  color: $soft;
 }
 .line-value {
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .life-short .line-value {
   color: #ff6a6a;
@@ -188,7 +188,7 @@
   color: #e07ad0;
 }
 .conditions.none {
-  color: #e8edf3;
+  color: $text;
 }
 .profile.close .conditions {
   margin-top: -2px;
@@ -206,7 +206,7 @@
   flex-direction: column;
   padding: 10px 14px 0 14px;
   border-radius: 10px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .with-extras .status-card {
   height: 248px;
@@ -227,7 +227,7 @@
 }
 .bar-label {
   width: 64px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .condition .bar-label {
   width: 96px;
@@ -235,7 +235,7 @@
 .bar-row .bar {
   height: 6px;
   margin: 0 10px;
-  background-color: #263243;
+  background-color: $edge;
 }
 .bar-row .fill {
   height: 6px;
@@ -244,7 +244,7 @@
   width: 112px;
   text-align: right;
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .condition .bar-value {
   width: 58px;
@@ -253,10 +253,10 @@
   background-color: #6fd18f;
 }
 .pool-mp .fill {
-  background-color: #6fc3ff;
+  background-color: $blue;
 }
 .stat .fill {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .tiredness .fill {
   background-color: #b49cff;
@@ -265,11 +265,11 @@
 .tech-row {
   display: flex;
   height: 32px;
-  color: #e8edf3;
+  color: $text;
 }
 .tech-row.columns {
   font-size: 14px;
-  color: #9aa7b6;
+  color: $soft;
 }
 .tech-row.final-row {
   margin-bottom: 17px;
@@ -333,20 +333,20 @@
   border-radius: 8px;
   font-size: 14px;
   white-space: nowrap;
-  color: #c9d3de;
+  color: $body;
   background-color: transparent;
 }
 .tech-choice.unavailable {
   color: #717171;
 }
 .tech-choice:focus {
-  color: #1a1f27;
-  background-color: #f0a73a;
+  color: $on-focus;
+  background-color: $focus;
 }
 .tech-message {
   margin-top: 8px;
   font-size: 14px;
-  color: #f0a73a;
+  color: $focus;
 }
 
 .slots {
@@ -362,47 +362,47 @@
   padding: 0 12px 0 9px;
   border-left: 3px solid transparent;
   border-radius: 6px;
-  color: #e9eef5;
+  color: $text;
   background-color: transparent;
   transition:
     background-color 100ms ease-out,
     color 100ms ease-out;
 }
 .slot:hover {
-  background-color: #ffffff0d;
+  background-color: $sheen;
 }
 .slot.dimmed,
 .slot.empty {
-  color: #5d6a7c;
+  color: $faint;
 }
 .slot:focus .slot-count {
   color: #ffffff;
 }
 .slot.dimmed .slot-count {
-  color: #5d6a7c;
+  color: $faint;
 }
 .slot.favourite,
 .slot.favourite .slot-count {
-  color: #ffd34a;
+  color: $bright;
 }
 .slot.picked {
-  border-left-color: #f2a93b;
+  border-left-color: $focus;
   background-color: #f2a93b1a;
 }
 .slot:focus {
-  border-left-color: #f2a93b;
+  border-left-color: $focus;
   color: #ffffff;
-  background-color: #f2a93b29;
+  background-color: $tint;
 }
 .slot.favourite:focus {
-  color: #ffd34a;
+  color: $bright;
 }
 .slot.empty:focus,
 .slot.dimmed:focus {
-  color: #5d6a7c;
+  color: $faint;
 }
 .slot.moving {
-  border-left-color: #6fc3ff;
+  border-left-color: $blue;
   background-color: #6fc3ff29;
 }
 .slot-icon {
@@ -419,7 +419,7 @@
   margin: 0 8px 0 -4px;
   border: 2px solid #8a5a00;
   border-radius: 7px;
-  background-color: #ffd34a;
+  background-color: $bright;
 }
 .slot-name {
   flex: 1;
@@ -428,25 +428,25 @@
 .slot-count {
   font-size: 18px;
   font-weight: bold;
-  color: #9aa8ba;
+  color: $soft;
 }
 .bag-description {
   min-height: 72px;
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 10px;
-  color: #e9eef5;
-  background-color: #1a2330;
+  color: $text;
+  background-color: $well;
 }
 .bag-foot {
   display: flex;
   justify-content: space-between;
   margin-top: 8px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .money {
   font-weight: bold;
-  color: #f2a93b;
+  color: $focus;
 }
 .throw-hint {
   display: flex;
@@ -462,7 +462,7 @@
   display: flex;
   flex-direction: column;
   padding: 9px 8px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 10px;
   background-color: #18202bfa;
 }
@@ -471,7 +471,7 @@
   line-height: 40px;
 }
 .entry.unavailable {
-  color: #5d6a7c;
+  color: $faint;
 }
 
 .page-care .entry {
@@ -481,11 +481,11 @@
   margin-top: 8px;
   font-size: 14px;
   line-height: 19px;
-  color: #9aa7b6;
+  color: $soft;
 }
 .care-result {
   margin-top: 10px;
-  color: #e8edf3;
+  color: $text;
 }
 
 .page-traits .card-title {
@@ -493,7 +493,7 @@
 }
 .no-traits {
   margin: 12px 0 0 2px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .trait {
   display: flex;
@@ -501,7 +501,7 @@
   margin-bottom: 8px;
   padding: 10px 14px;
   border-radius: 10px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .trait-head {
   display: flex;
@@ -509,17 +509,17 @@
 }
 .trait-name {
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .trait-from {
   font-size: 14px;
   line-height: 24px;
-  color: #f2a93b;
+  color: $focus;
 }
 .trait-text {
   margin-top: 4px;
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .carer-bar {
@@ -539,7 +539,7 @@
 }
 .carer-bar .score {
   margin-left: 10px;
-  color: #c9d3de;
+  color: $body;
 }
 .carer-bar .bar {
   height: 6px;
@@ -551,7 +551,7 @@
   background-color: #7fd18b;
 }
 .carer-bar .hint {
-  color: #c9d3de;
+  color: $body;
 }
 
 .scrim.partner {

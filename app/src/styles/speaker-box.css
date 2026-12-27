@@ -6,11 +6,11 @@
   height: 177px;
   margin-left: -393px;
   padding: 6px 15px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   font-size: 22px;
   line-height: 39px;
-  background-color: #1a2330f0;
+  background-color: $well-over;
 }
 .speaker-box.counter {
   margin-left: -390px;
@@ -27,10 +27,10 @@
 }
 .speaker-name {
   font-weight: bold;
-  color: #f0a73a;
+  color: $focus;
 }
 .speaker-name.player {
-  color: #e8edf3;
+  color: $text;
 }
 .answer-bar {
   display: block;

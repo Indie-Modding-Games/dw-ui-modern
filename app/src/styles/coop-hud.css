@@ -12,13 +12,13 @@
   padding: 3px 12px;
   border-radius: 12px;
   white-space: nowrap;
-  color: #e9eef5;
+  color: $text;
   background-color: #121922d8;
 }
 .tag-training {
   text-align: center;
   font-size: 14px;
-  color: #8fd8ff;
+  color: $blue;
 }
 .tag-trade {
   display: flex;
@@ -26,7 +26,7 @@
   justify-content: center;
   white-space: pre;
   font-size: 14px;
-  color: #f2a93b;
+  color: $focus;
 }
 .players-away {
   position: absolute;
@@ -42,12 +42,12 @@
   padding: 3px 12px;
   border-radius: 12px;
   white-space: nowrap;
-  color: #e9eef5;
+  color: $text;
   background-color: #121922d8;
 }
 .away-zone {
   margin-left: 6px;
-  color: #8fd8ff;
+  color: $blue;
 }
 .coop-notice {
   position: absolute;
@@ -55,10 +55,10 @@
   right: 15%;
   top: 24px;
   padding: 14px 22px;
-  border: 2px solid #f2a93b;
+  border: 2px solid $focus;
   border-radius: 12px;
   text-align: center;
   font-size: 22px;
-  color: #e9eef5;
-  background-color: #121922f2;
+  color: $text;
+  background-color: $panel;
 }

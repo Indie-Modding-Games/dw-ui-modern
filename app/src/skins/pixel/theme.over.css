@@ -1,0 +1,95 @@
+:root {
+  font-size: 30px;
+  line-height: 30px;
+}
+
+.panel {
+  padding: 14px 22px 14px 36px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+
+.title {
+  font-weight: normal;
+  padding: 0 0 4px 0;
+  line-height: 36px;
+  color: $focus;
+}
+.ruled {
+  margin-bottom: 10px;
+  border-bottom: 3px solid $blue;
+}
+
+.entry {
+  height: 38px;
+  margin: 0 0 1px 0;
+  padding: 0 12px;
+  border-left: 0 solid transparent;
+  border-radius: 0;
+  color: $text;
+  transition: background-color 0ms;
+}
+.entry.short {
+  height: 34px;
+}
+.entry:focus,
+.entry.at {
+  border-left-color: transparent;
+  color: $text;
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+.entry:active {
+  background-color: $tint;
+}
+.entry.back {
+  color: $text;
+}
+.entry.back:focus {
+  color: $text;
+}
+.entry:disabled {
+  color: $faint;
+}
+.entry-cursor {
+  top: 50%;
+  left: -22px;
+  width: 18px;
+  height: 22px;
+  margin-top: -11px;
+  border-image: url("./art/cursor.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.entry:focus .entry-cursor {
+  display: block;
+}
+
+.key {
+  font-family: $small-font;
+  font-weight: normal;
+  min-width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  padding: 0 6px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  image-rendering: pixelated;
+  font-size: 26px;
+  line-height: 26px;
+  color: $text;
+}
+
+.prompts {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 3px solid $blue;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $body;
+}

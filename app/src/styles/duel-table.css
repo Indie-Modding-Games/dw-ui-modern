@@ -81,7 +81,7 @@
   top: 30px;
   width: 100%;
   padding: 0 4px;
-  background-color: #080b12d9;
+  background-color: $shade;
   color: #7ff0ff;
   font-size: 11px;
   font-weight: bold;

@@ -6,12 +6,12 @@
   height: 126px;
   margin-left: -168px;
   padding: 9px 21px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   font-size: 22px;
   line-height: 42px;
   white-space: pre;
-  background-color: #1a2330f0;
+  background-color: $well-over;
 }
 .yes-no-answers {
   display: flex;

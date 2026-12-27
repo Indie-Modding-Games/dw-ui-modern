@@ -15,34 +15,34 @@
   display: flex;
   align-items: center;
   padding: 6px 8px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
-  background-color: #10161ee0;
+  background-color: $deep;
 }
 .fight-command {
   margin: 0 3px;
   padding: 6px 10px;
   border-radius: 8px;
   font-size: 22px;
-  color: #e8edf3;
+  color: $text;
   background-color: transparent;
   transition:
     background-color 120ms ease-out,
     color 120ms ease-out;
 }
 .fight-command.current {
-  border: 2px solid #6fc3ff;
+  border: 2px solid $blue;
 }
 .fight-command.bag {
   margin-left: 15px;
-  color: #c9d3de;
+  color: $body;
 }
 .fight-command.unavailable {
-  color: #6b7480;
+  color: $faint;
 }
 .fight-command:focus {
-  color: #1a1f27;
-  background-color: #f0a73a;
+  color: $on-focus;
+  background-color: $focus;
 }
 .fight-command:active {
   background-color: #ffc36b;
@@ -72,15 +72,15 @@
 .fighter-card {
   margin-bottom: 8px;
   padding: 8px 12px 10px 12px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
-  background-color: #10161ee0;
+  background-color: $deep;
 }
 .fighter-card.fainted {
-  color: #6b7480;
+  color: $faint;
 }
 .fighter-card.targeted {
-  border: 2px solid #6fc3ff;
+  border: 2px solid $blue;
 }
 .fighter-card.queued {
   border-left: 6px solid #ffb347;
@@ -101,8 +101,8 @@
   padding: 0 5px;
   line-height: 21px;
   border-radius: 3px;
-  color: #10161e;
-  background-color: #ffd34a;
+  color: $deepest;
+  background-color: $bright;
 }
 .fighter-notes {
   display: flex;
@@ -157,7 +157,7 @@
 }
 .ally-revive {
   margin-right: 8px;
-  color: #ffd34a;
+  color: $bright;
 }
 .ally-order {
   margin-right: 8px;
@@ -170,9 +170,9 @@
   flex-wrap: wrap;
   align-items: center;
   padding: 6px 12px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
-  background-color: #10161ee0;
+  background-color: $deep;
   white-space: nowrap;
 }
 .finisher-label {
@@ -194,16 +194,16 @@
 .finisher-percent {
   margin-left: 6px;
   line-height: 21px;
-  color: #9aa7b6;
+  color: $soft;
 }
 .finisher .key {
   margin-left: 8px;
 }
 .finisher.ready .finisher-segment {
-  background-color: #ffd34f;
+  background-color: $bright;
 }
 .finisher.ready .finisher-percent {
-  color: #ffd34f;
+  color: $bright;
 }
 
 .charge {
@@ -216,7 +216,7 @@
   flex-direction: column;
   align-items: center;
   padding: 12px 16px;
-  border: 2px solid #ffd34f;
+  border: 2px solid $bright;
   border-radius: 8px;
   background-color: #10161ef0;
 }
@@ -229,14 +229,14 @@
   flex: none;
 }
 .charge-bar .fill {
-  background-color: #ffd34f;
+  background-color: $bright;
 }
 .charge-hint {
   display: flex;
   align-items: center;
   margin-top: 8px;
   font-size: 15px;
-  color: #9aa7b6;
+  color: $soft;
 }
 
 .fight-clock {
@@ -277,8 +277,8 @@
   padding: 4px 10px;
   border-radius: 8px;
   font-size: 15px;
-  color: #9aa7b6;
-  background-color: #10161ee0;
+  color: $soft;
+  background-color: $deep;
 }
 
 /* The line keeps this much under the drawn key. */
@@ -411,7 +411,7 @@
   top: 0;
   width: 165px;
   height: 21px;
-  border: 3px solid #10161ee0;
+  border: 3px solid $deep;
   border-radius: 4px;
 }
 .life-fill {
@@ -457,11 +457,11 @@
   border-radius: 4px;
   line-height: 24px;
   text-align: center;
-  color: #10161e;
-  background-color: #ffd34a;
+  color: $deepest;
+  background-color: $bright;
 }
 .rival-life.targeted .life-tag {
-  background-color: #6fc3ff;
+  background-color: $blue;
 }
 .rival-life.queued .life-tag {
   border: 2px solid #ffb347;

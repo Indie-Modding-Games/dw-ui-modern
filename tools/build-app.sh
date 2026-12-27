@@ -16,6 +16,7 @@ for name in react vite @types/react @vitejs/plugin-react \
   @adoriona/orion-{host,preview,react,vite}; do
   ln -sfn "$(realpath "$packages/$name")" "build/node/$name"
 done
+ln -sfn "$(realpath "$ORION_DIR/packages/orion-dom")" build/node/@adoriona/orion-dom
 ln -sfn ../build/node app/node_modules
 # The game's asset ids are lower-case.
 cp "$ORION_DIR/packages/fonts/NotoSans-Regular.ttf" build/fonts/noto_sans.ttf

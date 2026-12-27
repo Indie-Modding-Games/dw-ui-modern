@@ -5,7 +5,7 @@
   font-size: 14px;
   line-height: 30px;
   text-align: center;
-  color: #9aa8ba;
+  color: $soft;
 }
 .page-turn-button {
   width: 160px;

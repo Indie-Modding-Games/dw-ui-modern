@@ -10,6 +10,7 @@
 // PAD=<letters|shapes|positions> writes the buttons of a pad in the hints in place of the keys. TEXTS=<language> takes the
 // texts of another language, which content.py gathers. STILL=<times> waits for the picture to be the same that many times,
 // for a loaded computer that is slow to read the pictures. SCALE=<times> is the interface's size in the options.
+// SKIN=<skin> is the one that the game has saved.
 // SIZES=1 only says how large each open screen is, in dp, and which texts are not whole in the window, without a picture;
 // it needs MODE=dom.
 import { execFileSync, spawn } from "node:child_process";
@@ -39,6 +40,7 @@ const states = process.argv.slice(2);
 const OPEN = process.env.OPEN ? `&open=${process.env.OPEN}` : "";
 const CUT = process.env.CUT ? `&cut=${process.env.CUT}` : "";
 const PAD = process.env.PAD ? `&pad=${process.env.PAD}` : "";
+const SKIN = process.env.SKIN ? `&skin=${process.env.SKIN}` : "";
 const TEXTS = process.env.TEXTS ? `&language=${process.env.TEXTS}` : "";
 /** What the page says when a loaded computer was too slow to hand it the app. */
 const UNLOADED = "Failed to fetch dynamically imported module";
@@ -258,7 +260,7 @@ async function drawn(call) {
 
 /** Shows a state and waits for its picture to stand still. */
 async function open(call, state) {
-  const url = `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}${PAD}${TEXTS}`;
+  const url = `http://localhost:${PORT}/?mode=${MODE}&state=${state}${OPEN}${CUT}${PAD}${SKIN}${TEXTS}`;
   for (let tries = 0; tries < TRIES; tries += 1) {
     unloaded = false;
     await call("Page.navigate", { url });

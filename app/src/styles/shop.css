@@ -11,8 +11,8 @@
 }
 .entry.favorite {
   border-left-width: 6px;
-  border-left-color: #ffd34a;
-  color: #ffd34a;
+  border-left-color: $bright;
+  color: $bright;
 }
 .shop-description {
   white-space: pre-wrap;

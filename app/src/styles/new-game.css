@@ -1,7 +1,7 @@
 .rule-about {
   line-height: 21.6px;
   margin: 0 0 12px 18px;
-  color: #e9eef5;
+  color: $text;
 }
 .rule-about.mode {
   margin-top: 6px;
@@ -18,7 +18,7 @@
 }
 .randomizer .entry.back {
   margin-top: 0;
-  color: #c9d3de;
+  color: $body;
 }
 .presets {
   display: flex;
@@ -33,7 +33,7 @@
 }
 .run-code {
   margin: 4px 0 0 18px;
-  color: #e9eef5;
+  color: $text;
 }
 .randomizer .rule-about {
   min-height: 54px;

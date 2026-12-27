@@ -1,7 +1,7 @@
 :root {
   font-size: 18px;
   line-height: 1.2;
-  color: #e8edf3;
+  color: $text;
 }
 
 .gone {
@@ -14,13 +14,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #06090dc0;
+  background-color: $scrim;
 }
 .scrim.bare {
   background-color: transparent;
 }
 .scrim.dark {
-  background-color: #05080cf0;
+  background-color: $scrim-dark;
 }
 
 .panel {
@@ -29,9 +29,9 @@
   display: flex;
   flex-direction: column;
   padding: 20px 20px 14px 20px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .panel.gone {
   display: none;
@@ -42,7 +42,7 @@
   padding: 0 12px 10px 12px;
   font-size: 30px;
   line-height: 38px;
-  color: #e9eef5;
+  color: $text;
 }
 .title.ruled {
   line-height: 36px;
@@ -52,7 +52,7 @@
 }
 .ruled {
   margin-bottom: 12px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
 }
 
 .entry {
@@ -65,7 +65,7 @@
   padding: 0 12px 0 9px;
   border-left: 3px solid transparent;
   border-radius: 6px;
-  color: #c9d3de;
+  color: $body;
   background-color: transparent;
   transition:
     background-color 100ms ease-out,
@@ -76,19 +76,24 @@
 }
 .entry:focus,
 .entry.at {
-  border-left-color: #f2a93b;
+  border-left-color: $focus;
   color: #ffffff;
-  background-color: #f2a93b29;
+  background-color: $tint;
 }
 .entry:active {
-  background-color: #f2a93b47;
+  background-color: $pressed;
+}
+.entry-cursor {
+  display: none;
+  position: absolute;
+  pointer-events: none;
 }
 .entry:disabled {
-  color: #5d6a7c;
+  color: $faint;
 }
 .entry.back {
   margin-top: 10px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .entry.back:focus {
   color: #ffffff;
@@ -99,11 +104,11 @@
   min-width: 36px;
   margin-right: 6px;
   padding: 1px 8px;
-  border: 1px solid #5d6a7c;
+  border: 1px solid $faint;
   border-radius: 4px;
   font-size: 14px;
   text-align: center;
-  color: #e8edf3;
+  color: $text;
 }
 
 .prompts {
@@ -112,9 +117,9 @@
   gap: 18px;
   margin-top: 14px;
   padding-top: 10px;
-  border-top: 1px solid #243042;
+  border-top: 1px solid $rule;
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .prompt {
   display: flex;
@@ -131,19 +136,19 @@
 .fill {
   height: 8px;
   border-radius: 3px;
-  background-color: #9aa8ba;
+  background-color: $soft;
 }
 .fill.high {
   position: absolute;
   left: 0;
   top: 0;
-  background-color: #ffd34f;
+  background-color: $bright;
 }
 .meter .fill {
-  background-color: #6fc3ff;
+  background-color: $blue;
 }
 .meter .fill.high {
-  background-color: #ffd34f;
+  background-color: $bright;
 }
 .hp .fill {
   background-color: #6fd38a;

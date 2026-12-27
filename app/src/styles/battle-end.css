@@ -9,14 +9,14 @@
 .end-panel {
   width: 610px;
   padding: 18px 24px 14px 24px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 14px;
   background-color: #151b24f0;
 }
 .end-title {
   margin-bottom: 10px;
   font-size: 33px;
-  color: #f0a73a;
+  color: $focus;
 }
 .end-skip {
   display: flex;
@@ -25,10 +25,10 @@
 }
 .end-box {
   padding: 8px 12px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   font-size: 22px;
-  background-color: #10161ee0;
+  background-color: $deep;
 }
 .end-gain {
   position: relative;
@@ -81,7 +81,7 @@
   white-space: pre;
 }
 .end-name {
-  color: #f0a73a;
+  color: $focus;
 }
 .end-more {
   position: absolute;

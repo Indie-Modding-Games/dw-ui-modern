@@ -20,7 +20,7 @@
 }
 .card-note,
 .card-aside {
-  color: #9fb0c2;
+  color: $soft;
 }
 .card-aside {
   margin-top: 0.7em;
@@ -81,7 +81,7 @@
   border: 1px solid #ffffff30;
   text-align: center;
   white-space: nowrap;
-  background-color: #1f2935;
+  background-color: $raised;
 }
 
 .map-legend {
@@ -127,7 +127,7 @@
   width: 0.94em;
   height: 0.94em;
   border-radius: 0.47em;
-  background-color: #10161d;
+  background-color: $deepest;
 }
 .legend-point .map-icon {
   width: 0.8em;

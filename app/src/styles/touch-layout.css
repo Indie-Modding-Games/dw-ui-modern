@@ -7,21 +7,21 @@
   flex-direction: column;
   align-items: center;
   padding: 10px 16px;
-  border: 1px solid #263243;
-  border-left: 3px solid #f2a93b;
+  border: 1px solid $edge;
+  border-left: 3px solid $focus;
   border-radius: 12px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .layout-title {
   font-weight: bold;
   line-height: 24px;
-  color: #e9eef5;
+  color: $text;
 }
 .layout-help {
   margin-top: 4px;
   font-size: 14px;
   line-height: 19px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .layout-tools {
   display: flex;
@@ -36,8 +36,8 @@
   border-radius: 8px;
   line-height: 36px;
   text-align: center;
-  color: #c9d3de;
+  color: $body;
 }
 .layout-tool.done {
-  color: #f2a93b;
+  color: $focus;
 }

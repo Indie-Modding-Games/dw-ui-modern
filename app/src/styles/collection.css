@@ -15,11 +15,11 @@
   border-radius: 6px;
   font-size: 30px;
   line-height: 42px;
-  color: #c9d3de;
+  color: $body;
   opacity: 0.55;
 }
 .collection-tab.selected {
-  border-bottom-color: #f2a93b;
+  border-bottom-color: $focus;
   opacity: 1;
 }
 .collection-count {
@@ -27,7 +27,7 @@
   flex-shrink: 0;
   margin-left: auto;
   font-size: 20px;
-  color: #e9eef5;
+  color: $text;
   opacity: 0.8;
 }
 .collection-head.small .collection-tab {
@@ -68,7 +68,7 @@
   margin-bottom: 8px;
   font-size: 20px;
   line-height: 24px;
-  color: #f2a93b;
+  color: $focus;
 }
 .card-tag.dimmed {
   color: #8a94a3;
@@ -99,5 +99,5 @@
 }
 
 .collection-page .fill {
-  background-color: #f2a93b;
+  background-color: $focus;
 }

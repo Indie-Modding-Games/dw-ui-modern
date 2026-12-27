@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import gameFonts from "./game-fonts.json" with { type: "json" };
+import { skinSheets, withTokens } from "./skin-sheets.ts";
 
 /** Orion's DOM mode knows no focus and stops at the first one; without it the screen shows, with nothing chosen. */
 const domWithoutFocus: Plugin = {
@@ -72,6 +73,12 @@ const previewFonts = gameFonts
   .map(({ id, family, weight }) => ({ file: `../build/preview/${id}.otf`, family, weight }))
   .filter(({ file }) => existsSync(fileURLToPath(new URL(file, import.meta.url))));
 
+/** They have one weight, which they give for bold as well. */
+const PIXEL_FONTS = [
+  { file: "fonts/pixel_body.ttf", family: "Pixel Body", weight: 400 },
+  { file: "fonts/pixel_small.ttf", family: "Pixel Small", weight: 400 },
+];
+
 export default defineConfig(({ command }) => ({
   cacheDir: "../build/vite-cache",
   resolve: { preserveSymlinks: false },
@@ -83,15 +90,18 @@ export default defineConfig(({ command }) => ({
     domWithoutFocus,
     smallerPictures,
     react(),
+    skinSheets,
     orion({
       entry: "src/main.tsx",
       fonts: [
         "../build/fonts/noto_sans.ttf",
         "../build/fonts/noto_sans_bold.ttf",
+        ...PIXEL_FONTS,
         ...nameFonts,
         ...(command === "serve" ? previewFonts : []),
       ],
       host: "host.schema.json",
+      rewriteCss: withTokens,
     }),
     keptPictures,
     lentFonts,

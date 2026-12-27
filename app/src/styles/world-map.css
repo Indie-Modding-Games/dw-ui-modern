@@ -25,7 +25,7 @@
   z-index: 3;
   border: 1px solid #ffffff2e;
   border-radius: 8px;
-  background-color: #121922ee;
+  background-color: $panel;
   line-height: 1.3;
   white-space: nowrap;
   pointer-events: auto;
@@ -40,7 +40,7 @@
 }
 .map-choice.chosen,
 .map-choice:hover {
-  color: #1c1406;
+  color: $on-focus;
   background-color: #ffb44d;
 }
 .map-choice.focused {
@@ -48,10 +48,10 @@
 }
 .map-choice.chosen .map-icon,
 .map-choice:hover .map-icon {
-  -orion-tint: #1c1406;
+  -orion-tint: $on-focus;
 }
 .map-aside {
-  color: #9fb0c2;
+  color: $soft;
 }
 .map-aside.small {
   padding-left: 1em;
@@ -60,7 +60,7 @@
 }
 .map-choice.chosen .map-aside,
 .map-choice:hover .map-aside {
-  color: #1c1406;
+  color: $on-focus;
 }
 
 .world-map .key {
@@ -75,7 +75,7 @@
   border-radius: 4px;
   font-size: 1em;
   color: #ffffff;
-  background-color: #1f2935;
+  background-color: $raised;
 }
 .world-map .key.arrows {
   padding: 0;
@@ -98,7 +98,7 @@
 }
 .crumb,
 .crumb-turn {
-  color: #9fb0c2;
+  color: $soft;
 }
 .crumb-turn {
   padding: 0 0.5em;
@@ -157,7 +157,7 @@
   border-radius: 0.9em;
   line-height: 1;
   color: #ffffff;
-  background-color: #1f2935;
+  background-color: $raised;
 }
 
 .map-route-line,
@@ -222,7 +222,7 @@
   line-height: 1.7;
   margin-right: 0.15em;
   padding: 0 0.6em;
-  color: #9fb0c2;
+  color: $soft;
 }
 .map-hints {
   padding: 0 0.35em;
@@ -285,13 +285,13 @@
   padding: 0.35em 0.5em;
   border: 1px solid #ffffff30;
   border-radius: 6px;
-  background-color: #1f2935;
+  background-color: $raised;
 }
 .search-text {
   padding-left: 0.5em;
 }
 .search-text.ask {
-  color: #9fb0c2;
+  color: $soft;
 }
 .search-caret.off {
   opacity: 0;

@@ -1,0 +1,57 @@
+/* Under the logo, in the same place over the blurred island whatever the rows are. */
+.title-menu .panel {
+  width: 604px;
+  padding: 14px 33px 14px 43px;
+}
+.title-menu .prompts {
+  display: none;
+}
+.title-logo {
+  width: 520px;
+  height: 248px;
+  margin-bottom: 26px;
+}
+
+.press-start {
+  padding-bottom: 14px;
+}
+.press-start-line {
+  height: 40px;
+  padding: 0;
+  border-radius: 0;
+  font-weight: normal;
+  font-size: 30px;
+  color: #fff27a;
+  background-color: transparent;
+}
+.press-start-line .key {
+  margin: 0 8px;
+  font-size: 26px;
+}
+
+.language-box {
+  width: 948px;
+  padding: 18px 24px 18px 40px;
+}
+.language-box .title {
+  font-family: $small-font;
+  border-bottom: 0 solid transparent;
+  font-size: 26px;
+  line-height: 30px;
+  color: $soft;
+}
+.languages {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 18px;
+  row-gap: 0;
+}
+.entry.language {
+  height: 38px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.flag {
+  width: 48px;
+  height: 32px;
+  margin-right: 8px;
+}

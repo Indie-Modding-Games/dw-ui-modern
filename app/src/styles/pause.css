@@ -3,7 +3,7 @@
   gap: 14px;
   padding: 2px 12px 10px 12px;
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .date-line.ruled {
   margin-bottom: 10px;
@@ -14,7 +14,7 @@
 }
 .date-number {
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .group {
   display: flex;
@@ -44,7 +44,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
 }
 .main-page.touch .title {
   padding-bottom: 8px;
@@ -84,7 +84,7 @@
   display: flex;
   flex-direction: column;
   padding: 8px 12px;
-  border: 1px solid #243042;
+  border: 1px solid $rule;
   border-radius: 6px;
   background-color: #0f1722e8;
 }
@@ -96,11 +96,11 @@
 }
 .vital-label {
   width: 44px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .vital .bar {
   margin: 0 10px;
-  background-color: #243042;
+  background-color: $rule;
 }
 .vital .bar,
 .vital .fill {
@@ -109,7 +109,7 @@
 .vital-value {
   width: 110px;
   text-align: right;
-  color: #e9eef5;
+  color: $text;
 }
 
 .options-panel {
@@ -133,20 +133,20 @@
   height: 35px;
   margin: 0;
   padding: 0 14px;
-  border: 1px solid #2f3c4d;
+  border: 1px solid $line-soft;
   font-size: 14px;
 }
 .entry.quick-action:focus {
-  border-color: #f0a73a;
-  background-color: #f0a73a;
-  color: #1a1f27;
+  border-color: $focus;
+  background-color: $focus;
+  color: $on-focus;
 }
 
 .tabs {
   display: flex;
   align-items: center;
   margin-bottom: 8px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
 }
 .tabs .key {
   margin: 0 4px;
@@ -162,15 +162,15 @@
   margin: 0 2px -1px 2px;
   border-bottom: 3px solid transparent;
   border-radius: 0;
-  color: #9aa8ba;
+  color: $soft;
 }
 .tab:hover {
-  color: #e9eef5;
-  background-color: #ffffff0d;
+  color: $text;
+  background-color: $sheen;
 }
 .tab.selected {
-  border-bottom-color: #f2a93b;
-  color: #f2a93b;
+  border-bottom-color: $focus;
+  color: $focus;
 }
 
 .option-room {
@@ -206,7 +206,7 @@
   flex: 1;
 }
 .option.locked {
-  color: #5d6a7c;
+  color: $faint;
 }
 .control {
   display: flex;
@@ -218,18 +218,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #c9d3de;
+  color: $body;
 }
 .entry:focus .option-value {
-  color: #f2a93b;
+  color: $focus;
 }
 .minimap-value {
   margin-left: auto;
   font-weight: bold;
-  color: #9aa8ba;
+  color: $soft;
 }
 .entry:focus .minimap-value {
-  color: #f2a93b;
+  color: $focus;
 }
 .option.range .option-value {
   min-width: 28px;
@@ -256,28 +256,28 @@
   border-radius: 12px;
   line-height: 24px;
   font-size: 14px;
-  background-color: #263243;
-  color: #9aa8ba;
+  background-color: $edge;
+  color: $soft;
 }
 .option.toggle .option-value.on {
-  background-color: #f2a93b;
-  color: #1a1f27;
+  background-color: $focus;
+  color: $on-focus;
 }
 .entry:focus.toggle .option-value {
-  color: #e9eef5;
+  color: $text;
 }
 .entry:focus.toggle .option-value.on {
-  color: #1a1f27;
+  color: $on-focus;
 }
 .range-bar {
   flex: none;
   width: 140px;
   margin: 0 8px;
   border-radius: 4px;
-  background-color: #263243;
+  background-color: $edge;
 }
 .entry:focus .range-bar .fill {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 
 .option-info {
@@ -287,8 +287,8 @@
   margin: 10px 0 12px 0;
   padding: 8px 12px;
   border-radius: 8px;
-  background-color: #1a2330;
-  color: #c9d3de;
+  background-color: $well;
+  color: $body;
   line-height: 26px;
 }
 .option-help {
@@ -301,12 +301,12 @@
   border-radius: 4px;
   font-size: 14px;
   line-height: 22px;
-  background-color: #263243;
-  color: #9aa8ba;
+  background-color: $edge;
+  color: $soft;
 }
 .option-tag.improvement {
-  background-color: #f2a93b29;
-  color: #f2a93b;
+  background-color: $tint;
+  color: $focus;
 }
 .option-tag.locked {
   background-color: #e0705a29;
@@ -360,7 +360,7 @@
   position: relative;
   width: 510px;
   height: 182px;
-  border: 1px solid #2f3c4d;
+  border: 1px solid $line-soft;
   border-radius: 6px;
   overflow: hidden;
 }
@@ -368,7 +368,7 @@
   margin-top: 19px;
 }
 .style-picture.in-use {
-  border-color: #f2a93b;
+  border-color: $focus;
 }
 .style-items {
   display: flex;
@@ -386,21 +386,21 @@
   background-color: #121922e0;
   font-size: 14px;
   line-height: 28px;
-  color: #e9eef5;
+  color: $text;
 }
 .in-use .style-name {
-  color: #f2a93b;
+  color: $focus;
 }
 
 .style-head .entry-text {
-  color: #f2a93b;
+  color: $focus;
 }
 .styled .entry-text {
   height: 34px;
   line-height: 34px;
   margin-left: 8px;
   padding-left: 14px;
-  border-left: 2px solid #2f3c4d;
+  border-left: 2px solid $line-soft;
 }
 .entry:focus.styled .entry-text {
   border-left-color: transparent;
@@ -408,7 +408,7 @@
 
 .option-foot {
   padding-top: 10px;
-  border-top: 1px solid #243042;
+  border-top: 1px solid $rule;
   display: flex;
   align-items: center;
 }
@@ -429,13 +429,13 @@
   justify-content: flex-end;
   gap: 12px;
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .question {
   font-size: 22px;
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .reset-question {
   display: flex;
@@ -447,7 +447,7 @@
 }
 .note {
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .answers {
   display: flex;
@@ -455,13 +455,13 @@
 }
 
 .pause-pages .entry:hover {
-  color: #e8edf3;
+  color: $text;
 }
 .pause-pages .entry:focus {
   color: #ffffff;
 }
 .pause-pages .quick-action:focus {
-  color: #1a1f27;
+  color: $on-focus;
 }
 
 .touch .options-head .title,

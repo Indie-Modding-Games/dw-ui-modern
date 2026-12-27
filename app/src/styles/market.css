@@ -3,7 +3,7 @@
   inset: 0;
   overflow: hidden;
   background-color: #05091448;
-  color: #e9eef5;
+  color: $text;
 }
 .view-panel {
   position: absolute;
@@ -17,9 +17,9 @@
 }
 .market-box {
   position: absolute;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 10px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .market-box-title {
   position: absolute;
@@ -29,7 +29,7 @@
 }
 .ruled-title {
   height: 29px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
 }
 
 .market-title {
@@ -57,10 +57,10 @@
   white-space: nowrap;
 }
 .gold {
-  color: #f2a93b;
+  color: $focus;
 }
 .mut {
-  color: #9aa8ba;
+  color: $soft;
 }
 .soft {
   color: #cdd6e2;
@@ -90,7 +90,7 @@
   display: flex;
   overflow: hidden;
   border-radius: 6px;
-  background-color: #243042;
+  background-color: $rule;
 }
 .market-fill {
   height: 100%;
@@ -104,19 +104,19 @@
 /* A thing to choose. */
 .market-choice {
   position: absolute;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 7px;
-  background-color: #1a2331;
+  background-color: $well;
   pointer-events: auto;
 }
 .market-choice.chosen {
-  border-color: #ffd38a;
-  background-color: #f2a93b;
-  color: #1a1f27;
+  border-color: $bright;
+  background-color: $focus;
+  color: $on-focus;
 }
 .market-choice.off {
-  background-color: #1a2331;
-  color: #9aa8ba;
+  background-color: $well;
+  color: $soft;
 }
 .market-choice.off .market-icon {
   opacity: 0.4;
@@ -160,11 +160,11 @@
   justify-content: center;
   margin-right: 6px;
   padding: 0 8px;
-  border: 1px solid #5d6a7c;
+  border: 1px solid $faint;
   border-radius: 4px;
   font-size: 14px;
   font-weight: bold;
-  color: #e8edf3;
+  color: $text;
   background-color: #1c2635;
 }
 .market-key.face {
@@ -201,14 +201,14 @@
   font-size: 18px;
   line-height: 24px;
   font-weight: bold;
-  color: #9aa8ba;
+  color: $soft;
   background-color: #121922e0;
   white-space: nowrap;
   pointer-events: auto;
 }
 .market-tab.chosen {
   height: 41.3px;
-  border-bottom: 3px solid #f2a93b;
+  border-bottom: 3px solid $focus;
   color: #ffffff;
 }
 
@@ -250,11 +250,11 @@
   top: 266.7px;
   width: 400px;
   height: 40px;
-  border: 1px solid #f2a93b;
+  border: 1px solid $focus;
   border-radius: 8px;
   line-height: 38px;
   text-align: center;
-  color: #ffd38a;
+  color: $bright;
   background-color: #10161dfa;
 }
 .market-note.high {

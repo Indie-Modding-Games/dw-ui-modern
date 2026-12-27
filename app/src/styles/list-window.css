@@ -3,9 +3,9 @@
   left: 50%;
   top: 66px;
   height: 387px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
-  background-color: #1a2330f0;
+  background-color: $well-over;
 }
 .list-label {
   position: absolute;
@@ -163,13 +163,13 @@
   width: 498px;
   margin-left: -108px;
   font-size: 14px;
-  color: #c9d3de;
+  color: $body;
 }
 .list-prompts .prompt {
   padding: 0 10px 0 6px;
   border-radius: 8px;
-  background-color: #10161ee0;
+  background-color: $deep;
 }
 .list-prompts .key {
-  background-color: #1a2330;
+  background-color: $well;
 }

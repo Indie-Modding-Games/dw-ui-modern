@@ -10,25 +10,25 @@
 }
 .care-summary .bar {
   border-radius: 4px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .care-summary .fill {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .care-level {
   font-weight: bold;
   margin-right: 12px;
-  color: #e9eef5;
+  color: $text;
 }
 .care-score {
   margin-right: 16px;
-  color: #9aa8ba;
+  color: $soft;
   opacity: 0.8;
 }
 .care-next {
   margin-left: 16px;
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .care-page {
@@ -49,7 +49,7 @@
   padding: 0 8px;
   border-radius: 6px;
   font-size: 22px;
-  color: #e9eef5;
+  color: $text;
 }
 .care-row.at {
   background-color: #f2a93b33;
@@ -65,28 +65,28 @@
   overflow: hidden;
 }
 .care-row.locked .care-name {
-  color: #5d6a7c;
+  color: $faint;
 }
 .care-brief {
   margin-left: 10px;
   font-size: 14px;
   white-space: nowrap;
-  color: #9aa8ba;
+  color: $soft;
 }
 .care-row.held .care-brief {
-  color: #f2a93b;
+  color: $focus;
 }
 .bar.row-progress {
   width: 72px;
   height: 6px;
   flex: none;
   margin-left: 10px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .bar.card-progress {
   flex: none;
   margin-bottom: 4px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .care-art .ribbon {
   left: 140px;

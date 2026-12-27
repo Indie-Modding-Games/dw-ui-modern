@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 NAMES = ("license", "licence", "copying", "notice", "copyright", "unlicense")
+PIXEL_FONTS = """Pixel Body and Pixel Small are drawn from the fonts 9x15 and 7x13 of the X11 misc-fixed collection:
+"Public domain font. Share and enjoy.\""""
 NPM = ("react", "react-reconciler", "scheduler")
 MIT = """Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
 documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
@@ -76,7 +78,8 @@ def main() -> None:
     else:
         fonts = (orion / "packages/fonts/OFL.txt").read_text(encoding="utf-8").strip()
         parts = [npm(orion, name) for name in NPM]
-        parts += [("Noto Sans (OFL-1.1)\nNoto Sans CJK (OFL-1.1), Copyright 2014-2021 Adobe, cut down", [fonts])]
+        parts += [("Noto Sans (OFL-1.1)\nNoto Sans CJK (OFL-1.1), Copyright 2014-2021 Adobe, cut down", [fonts]),
+                  ("Pixel Body, Pixel Small (public domain)", [PIXEL_FONTS])]
     owners: dict[str, list[str]] = {}
     for name, found in parts:
         for text in found:

@@ -11,16 +11,16 @@
   width: 860px;
   height: 380px;
   padding: 20px 28px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
-  background-color: #121922f2;
-  color: #e9eef5;
+  background-color: $panel;
+  color: $text;
 }
 .duel-hub-title {
   height: 51px;
   margin-bottom: 14px;
   padding: 0 4px 10px 4px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
   font-size: 30px;
   font-weight: bold;
   line-height: 40px;
@@ -33,7 +33,7 @@
 .duel-hub-missing {
   margin-top: 8px;
   padding: 0 4px;
-  color: #9aa8ba;
+  color: $soft;
   font-size: 18px;
   line-height: 24px;
 }
@@ -57,9 +57,9 @@
   min-width: 202px;
   height: 46px;
   padding: 0 14px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
-  color: #c9d3de;
+  color: $body;
   font-size: 22px;
   line-height: 44px;
   text-align: center;
@@ -67,14 +67,14 @@
 }
 .duel-hub-button:focus,
 .duel-hub-button:hover {
-  border-color: #f2a93b;
-  background-color: #f2a93b;
-  color: #1a1f27;
+  border-color: $focus;
+  background-color: $focus;
+  color: $on-focus;
 }
 .duel-hub-button:disabled {
-  border-color: #3a4a5e;
+  border-color: $line;
   background-color: transparent;
-  color: #c9d3de;
+  color: $body;
   opacity: 0.45;
 }
 .duel-hub-keys {
@@ -83,7 +83,7 @@
   right: 28px;
   bottom: 14px;
   padding-top: 10px;
-  border-top: 1px solid #243042;
+  border-top: 1px solid $rule;
 }
 .duel-hub-keys .prompts {
   margin-top: 0;

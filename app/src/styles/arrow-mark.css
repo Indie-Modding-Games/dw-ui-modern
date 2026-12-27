@@ -11,8 +11,8 @@
   -orion-tint: #ef6b6b;
 }
 .arrow-mark.to-pile {
-  -orion-tint: #f2a93b;
+  -orion-tint: $focus;
 }
 .arrow-mark.to-bin {
-  -orion-tint: #e9eef5;
+  -orion-tint: $text;
 }

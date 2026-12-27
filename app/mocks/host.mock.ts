@@ -9,6 +9,7 @@ const RECOLOURED = /\?palette=(\d+)/;
 const GREYED = /[?&]tone=grey$/;
 const PAD = parameter("pad", "");
 const LANGUAGE = parameter("language", "en");
+const SKIN = parameter("skin", "pixel");
 
 const texts = await load<Record<string, string>>(`texts/${LANGUAGE}.json`, {});
 const KEYS: Readonly<Record<string, string>> = {
@@ -111,7 +112,7 @@ function look() {
     height: innerHeight,
     unit: devicePixelRatio,
     language: LANGUAGE,
-    skin: "modern",
+    skin: SKIN,
     textFont: 0,
   };
 }

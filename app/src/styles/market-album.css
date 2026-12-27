@@ -140,13 +140,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #9aa8ba;
+  color: $soft;
 }
 .goal-step.last {
   align-items: flex-end;
 }
 .goal-step.done {
-  color: #f2a93b;
+  color: $focus;
 }
 .goal-step .market-icon {
   width: 36px;

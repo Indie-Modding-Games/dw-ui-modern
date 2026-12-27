@@ -23,12 +23,12 @@
   border: 1px solid #34445a;
   border-radius: 7px;
   text-align: center;
-  background-color: #1a2331;
+  background-color: $well;
 }
 .spare-label.chosen {
-  border-color: #ffd38a;
-  color: #1a1f27;
-  background-color: #f2a93b;
+  border-color: $bright;
+  color: $on-focus;
+  background-color: $focus;
 }
 .spare-worth {
   display: flex;
@@ -86,7 +86,7 @@
   right: 18.7px;
   top: 186.7px;
   padding-top: 8px;
-  border-top: 1px solid #243042;
+  border-top: 1px solid $rule;
 }
 .marked-sum {
   height: 36px;

@@ -21,9 +21,9 @@
   height: 288px;
   margin-left: -282px;
   padding-top: 26px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .gym-line {
   position: absolute;
@@ -31,7 +31,7 @@
   top: 17px;
   width: 1px;
   height: 252px;
-  background-color: #3a4a5e;
+  background-color: $line;
 }
 .gym-stat {
   position: relative;
@@ -43,7 +43,7 @@
   position: absolute;
   left: 29px;
   white-space: nowrap;
-  color: #9aa8ba;
+  color: $soft;
 }
 .gym-value {
   position: absolute;
@@ -51,7 +51,7 @@
   width: 90px;
   font-weight: bold;
   text-align: right;
-  color: #e9eef5;
+  color: $text;
 }
 .gym-bar {
   position: absolute;
@@ -64,24 +64,24 @@
 }
 .gym-fill {
   height: 6px;
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .gym-fill.raised {
-  background-color: #6fc3ff;
+  background-color: $blue;
 }
 .gym-plus {
   position: absolute;
   left: 389px;
   width: 36px;
   text-align: center;
-  color: #6fc3ff;
+  color: $blue;
 }
 .gym-gain {
   position: absolute;
   left: 425px;
   width: 72px;
   text-align: right;
-  color: #6fc3ff;
+  color: $blue;
 }
 .gym-skip {
   position: absolute;
@@ -124,9 +124,9 @@
   height: 270px;
   margin-left: -246px;
   padding: 36px 0 0 72px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .slot-reel {
   position: relative;

@@ -3,11 +3,11 @@
   display: flex;
   flex-direction: column;
   padding: 10px 16px;
-  border: 1px solid #263243;
-  border-left: 3px solid #f2a93b;
+  border: 1px solid $edge;
+  border-left: 3px solid $focus;
   border-radius: 12px;
-  background-color: #121922f2;
-  color: #e9eef5;
+  background-color: $panel;
+  color: $text;
   pointer-events: none;
 }
 .computer-notice-title {
@@ -26,7 +26,7 @@
   font-size: 22px;
 }
 .notice-fix {
-  color: #9aa8ba;
+  color: $soft;
 }
 .screenshot {
   right: 16px;
@@ -36,7 +36,7 @@
 }
 .computer-notice-file {
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .stream {
   left: 16px;
@@ -52,10 +52,10 @@
 }
 .votes {
   margin-left: 12px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .vote-fired {
   margin-top: 5px;
   font-size: 14px;
-  color: #f2a93b;
+  color: $focus;
 }

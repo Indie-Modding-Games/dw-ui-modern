@@ -5,9 +5,9 @@
   width: 660px;
   height: 411px;
   margin-left: -210px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
-  background-color: #1a2330f0;
+  background-color: $well-over;
 }
 .place-label {
   position: absolute;

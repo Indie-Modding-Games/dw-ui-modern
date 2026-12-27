@@ -53,12 +53,12 @@
   height: 54px;
   margin-left: -390px;
   padding: 3px 12px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 8px;
   font-size: 14px;
   line-height: 23px;
-  color: #e9eef5;
-  background-color: #0d121ab8;
+  color: $text;
+  background-color: $shade;
 }
 .recruit-line {
   display: flex;
@@ -66,7 +66,7 @@
   height: 23px;
 }
 .recruit-good {
-  color: #f2a93b;
+  color: $focus;
 }
 
 .stones-cup {
@@ -78,12 +78,12 @@
   width: 214px;
   margin-left: -574px;
   padding: 8px 12px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 8px;
   font-size: 18px;
   line-height: 26px;
-  color: #c9d3de;
-  background-color: #0d121ab8;
+  color: $body;
+  background-color: $shade;
 }
 .stones-cup.standings {
   top: 210px;
@@ -109,7 +109,7 @@
   justify-content: space-between;
 }
 .stones-team.you {
-  color: #6fdc6f;
+  color: $good;
 }
 .stones-result {
   margin-top: 8px;

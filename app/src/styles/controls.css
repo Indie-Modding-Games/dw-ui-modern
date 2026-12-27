@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #06090dc0;
+  background-color: $scrim;
 }
 .controls-panel {
   height: 704px;
@@ -15,7 +15,7 @@
   display: flex;
   flex-direction: column;
   padding: 16px 22px 10px 22px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
   background-color: #121922f7;
 }
@@ -23,11 +23,11 @@
   flex-shrink: 0;
   margin-bottom: 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
   font-size: 30px;
   line-height: 38px;
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .controls-page {
   flex: 1;
@@ -56,14 +56,14 @@
   padding: 0 14px;
   border-radius: 6px;
   font-size: 18px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .control-group:hover {
-  color: #e9eef5;
+  color: $text;
 }
 .control-group.shown {
-  background-color: #1a2330;
-  color: #f2a93b;
+  background-color: $well;
+  color: $focus;
 }
 
 .control-table {
@@ -73,24 +73,24 @@
 .control-row {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #1a2330;
+  border-bottom: 1px solid $well;
 }
 .control-row.head {
   height: 28px;
-  border-bottom-color: #243042;
+  border-bottom-color: $rule;
 }
 .control-name {
   width: 210px;
   flex-shrink: 0;
   margin-right: 6px;
   font-size: 18px;
-  color: #e9eef5;
+  color: $text;
 }
 .narrow .control-name {
   width: 170px;
 }
 .control-row.changed .control-name {
-  color: #f2a93b;
+  color: $focus;
 }
 .control-cell {
   width: 244px;
@@ -109,7 +109,7 @@
 }
 .head .control-cell {
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .control-reset {
   flex: 1;
@@ -121,20 +121,20 @@
   overflow: hidden;
   border-radius: 6px;
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
   background-color: transparent;
 }
 .control-cell:focus,
 .control-reset:focus {
-  background-color: #f2a93b29;
-  color: #f2a93b;
+  background-color: $tint;
+  color: $focus;
 }
 .control-cell.waiting {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .control-cell.waiting .key {
-  border-color: #1a1f27;
-  color: #1a1f27;
+  border-color: $on-focus;
+  color: $on-focus;
 }
 .control-keys {
   display: flex;
@@ -175,14 +175,14 @@
   margin-top: 6px;
   padding: 0 14px;
   border-radius: 6px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .controls-message {
   line-height: 1.33;
-  color: #9aa8ba;
+  color: $soft;
 }
 .telling .controls-message {
-  color: #e9eef5;
+  color: $text;
 }
 .controls-answers {
   flex: 1;
@@ -195,15 +195,15 @@
   padding: 0 16px;
   border-left: 0;
   font-size: 18px;
-  color: #e9eef5;
-  background-color: #263243;
+  color: $text;
+  background-color: $edge;
 }
 .controls-answers .entry.controls-button {
   margin: 0 0 0 8px;
 }
 .entry.controls-button:focus {
-  background-color: #f2a93b;
-  color: #1a1f27;
+  background-color: $focus;
+  color: $on-focus;
 }
 .controls-foot {
   height: 44px;

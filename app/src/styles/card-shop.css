@@ -57,12 +57,12 @@
   width: 390px;
   height: 249px;
   margin-left: -195px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   font-size: 22px;
   line-height: 33px;
   white-space: pre;
-  background-color: #1a2330f0;
+  background-color: $well-over;
 }
 .card-amount .game-rule {
   top: 63px;

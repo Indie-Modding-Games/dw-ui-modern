@@ -5,12 +5,12 @@
 .cup-packs {
   position: absolute;
   left: 50%;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
   font-size: 22px;
   line-height: 39px;
-  color: #e9eef5;
-  background-color: #121922f2;
+  color: $text;
+  background-color: $panel;
 }
 .cup-title {
   top: 66px;
@@ -50,10 +50,10 @@
   height: 48px;
 }
 .cup-grade.closed {
-  color: #e0645a;
+  color: $bad;
 }
 .cup-grade.overlevel {
-  color: #f2a93b;
+  color: $focus;
 }
 .cup-day-line {
   position: absolute;
@@ -61,7 +61,7 @@
   top: 3px;
   width: 3px;
   height: 360px;
-  background-color: #243042;
+  background-color: $rule;
 }
 .cup-head-line {
   position: absolute;
@@ -69,15 +69,15 @@
   top: 57px;
   width: 762px;
   height: 3px;
-  background-color: #243042;
+  background-color: $rule;
 }
 .cup-cursor {
   position: absolute;
   width: 126px;
   height: 39px;
-  border: 0 solid #f2a93b;
+  border: 0 solid $focus;
   border-left-width: 3px;
-  background-color: #f2a93b29;
+  background-color: $tint;
 }
 .cup-info {
   top: 213px;
@@ -102,7 +102,7 @@
   white-space: pre;
 }
 .cup-line .chosen {
-  background-color: #f2a93b29;
+  background-color: $tint;
 }
 .cup-packs {
   top: 564px;

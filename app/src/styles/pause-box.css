@@ -5,14 +5,14 @@
   width: 170px;
   height: 74px;
   margin-left: -78px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
   font-size: 30px;
   font-weight: bold;
   line-height: 68px;
   text-align: center;
-  color: #e9eef5;
-  background-color: #121922f2;
+  color: $text;
+  background-color: $panel;
 }
 .pause-hint {
   position: absolute;
@@ -29,7 +29,7 @@
   padding: 4px 10px;
   border-radius: 8px;
   white-space: pre;
-  color: #c9d3de;
+  color: $body;
   background-color: #121922d9;
 }
 .pause-hint .key {

@@ -25,7 +25,7 @@
   transform: scale(-0.6, 0.6);
 }
 .arrow-key .arrow-line {
-  background-color: #e8edf3;
+  background-color: $text;
 }
 .arrow:hover {
   background-color: #ffffff14;
@@ -37,14 +37,14 @@
   position: absolute;
   height: 3.3px;
   border-radius: 1.6px;
-  background-color: #9aa8ba;
+  background-color: $soft;
 }
 .arrow:hover .arrow-line {
-  background-color: #e9eef5;
+  background-color: $text;
 }
 .entry:focus .arrow-line,
 .entry.at .arrow-line {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .arrow-line.shaft {
   left: 6.4px;

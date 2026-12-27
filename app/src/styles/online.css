@@ -1,6 +1,6 @@
 .scrim.online {
   background-color: #06090de8;
-  color: #e9eef5;
+  color: $text;
 }
 
 .online-panel {
@@ -9,15 +9,15 @@
   display: flex;
   flex-direction: column;
   padding: 20px 24px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .online-title {
   flex-shrink: 0;
   margin-bottom: 14px;
   padding: 0 4px 10px 4px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
   font-weight: bold;
   font-size: 30px;
   line-height: 40px;
@@ -31,7 +31,7 @@
 .online .prompt {
   font-size: 18px;
   line-height: 28px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .online .prompt .key {
   font-size: 18px;
@@ -48,7 +48,7 @@
   overflow: hidden;
   font-size: 22px;
   line-height: 36px;
-  color: #f2a93b;
+  color: $focus;
 }
 
 .choice {
@@ -59,17 +59,17 @@
     border-color 100ms ease-out;
 }
 .choice:hover {
-  background-color: #ffffff0d;
+  background-color: $sheen;
 }
 .choice.at {
-  border-left-color: #f2a93b;
-  background-color: #f2a93b29;
+  border-left-color: $focus;
+  background-color: $tint;
   color: #ffffff;
 }
 
 .online-button {
   height: 42px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   font-weight: bold;
   text-align: center;
@@ -77,25 +77,25 @@
   overflow: hidden;
   font-size: 22px;
   line-height: 40px;
-  color: #c9d3de;
+  color: $body;
 }
 .online-button:hover {
-  background-color: #ffffff0d;
+  background-color: $sheen;
 }
 .online-button.off {
-  color: #5d6a7c;
+  color: $faint;
 }
 .online-button.at {
-  border-color: #f2a93b;
-  background-color: #f2a93b;
-  color: #1a1f27;
+  border-color: $focus;
+  background-color: $focus;
+  color: $on-focus;
 }
 
 .online-toast {
   position: absolute;
-  border-left: 3px solid #f2a93b;
+  border-left: 3px solid $focus;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 
 .hub {
@@ -111,7 +111,7 @@
   margin-bottom: 14px;
   padding: 0 18px 0 14px;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .hub-player-name {
   flex: 1;
@@ -124,7 +124,7 @@
   margin-bottom: 2px;
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .online-name {
   max-width: 340px;
@@ -156,19 +156,19 @@
 .way-hint {
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .way:hover,
 .entry.hub-back:hover {
-  background-color: #ffffff0d;
+  background-color: $sheen;
 }
 .way:focus,
 .entry.hub-back:focus {
-  background-color: #f2a93b29;
+  background-color: $tint;
 }
 .way:active,
 .entry.hub-back:active {
-  background-color: #f2a93b47;
+  background-color: $pressed;
 }
 .way:focus .way-hint {
   color: #d5dce5;
@@ -204,14 +204,14 @@
   font-weight: bold;
   font-size: 18px;
   line-height: 28px;
-  color: #f2a93b;
-  background-color: #f2a93b29;
+  color: $focus;
+  background-color: $tint;
 }
 .online-box {
   position: absolute;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .stage-prompts {
   position: absolute;
@@ -225,19 +225,19 @@
   margin-right: 18px;
 }
 .stage-notice {
-  border-left-color: #3a4a5e;
+  border-left-color: $line;
 }
 .stage-notice.warning {
-  border-left-color: #f2a93b;
+  border-left-color: $focus;
 }
 .notice-ring {
   position: absolute;
   left: 14px;
   width: 26px;
   height: 26px;
-  border: 2px solid #9aa8ba;
+  border: 2px solid $soft;
   border-radius: 13px;
 }
 .stage-notice.warning .notice-ring {
-  border-color: #f2a93b;
+  border-color: $focus;
 }

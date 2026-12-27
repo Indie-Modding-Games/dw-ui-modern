@@ -161,7 +161,7 @@
   position: absolute;
   left: 24px;
   top: 272px;
-  color: #ffd685;
+  color: $bright;
   font-size: 13px;
   font-weight: bold;
   line-height: 18px;
@@ -184,7 +184,7 @@
   align-items: center;
   padding: 5px 11px;
   border-radius: 6px;
-  background-color: #080b12d9;
+  background-color: $shade;
   font-size: 14px;
   line-height: 24px;
   white-space: nowrap;
@@ -207,7 +207,7 @@
 }
 .table-choice.focused,
 .table-choice:hover {
-  border-color: #f2a93b;
+  border-color: $focus;
   background-color: #4a3410;
 }
 .table-question {

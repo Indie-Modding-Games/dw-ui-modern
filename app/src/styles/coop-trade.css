@@ -27,7 +27,7 @@
   margin: 0 0 4px 0;
   padding-bottom: 4px;
   border-bottom: 1px solid #2a3644;
-  color: #9fb0c2;
+  color: $soft;
 }
 .swap-more {
   flex-shrink: 0;
@@ -56,10 +56,10 @@
   margin: 3px 0;
 }
 .swap-row.pickable:hover {
-  border-color: #f2a93b;
+  border-color: $focus;
 }
 .swap-row.at {
-  border-color: #f2a93b;
+  border-color: $focus;
   background-color: #1d2733;
 }
 .swap-row.spent {
@@ -77,7 +77,7 @@
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #e9eef5;
+  color: $text;
 }
 .swap-name.of-battle {
   color: #ff9b8a;
@@ -87,10 +87,10 @@
 }
 .swap-count {
   margin-left: 6px;
-  color: #9aa7b6;
+  color: $soft;
 }
 .swap-row.offered .swap-count {
-  color: #f2a93b;
+  color: $focus;
 }
 .swap-none {
   margin: 4px 0;
@@ -110,7 +110,7 @@
   background-color: #2f5a35;
 }
 .swap-actions .coop-button.ready.at {
-  background-color: #f0a73a;
+  background-color: $focus;
 }
 .swap-help {
   margin-top: 8px;

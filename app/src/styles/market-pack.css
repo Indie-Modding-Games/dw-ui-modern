@@ -199,7 +199,7 @@
 .luck-kind {
   height: 30px;
   margin-top: 2.7px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
 }
 .luck-sure {
   height: 45.3px;

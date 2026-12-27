@@ -12,7 +12,7 @@
   margin-bottom: 12px;
   padding: 0 18px 0 14px;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .profile-name {
   width: 380px;
@@ -42,17 +42,17 @@
   width: 236px;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #9aa8ba;
+  color: $soft;
 }
 .profile-row.at .profile-label {
-  color: #e9eef5;
+  color: $text;
 }
 .profile-hint {
   flex-shrink: 0;
   margin: 4px 0 4px 248px;
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .profile-hint.of-name {
@@ -66,22 +66,22 @@
   height: 42px;
   margin-top: 3px;
   padding: 0 12px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 6px;
   font-weight: bold;
   line-height: 40px;
   overflow: hidden;
-  background-color: #0c1118;
+  background-color: $deepest;
 }
 .typed-name.editing {
-  border-color: #f2a93b;
+  border-color: $focus;
 }
 .typed-name.by-default {
   font-weight: normal;
-  color: #9aa8ba;
+  color: $soft;
 }
 .caret {
-  color: #f2a93b;
+  color: $focus;
 }
 
 .icon-choice {
@@ -89,21 +89,21 @@
   height: 54px;
   margin-right: 8px;
   padding: 5px;
-  border: 2px solid #263243;
+  border: 2px solid $edge;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
   transition:
     background-color 100ms ease-out,
     border-color 100ms ease-out;
 }
 .icon-choice:hover {
-  background-color: #263243;
+  background-color: $edge;
 }
 .icon-choice.selected {
-  border-color: #f2a93b;
+  border-color: $focus;
 }
 .icon-choice.at {
-  background-color: #f2a93b47;
+  background-color: $pressed;
 }
 .icon-name {
   position: absolute;
@@ -111,7 +111,7 @@
   top: 58px;
   font-size: 18px;
   line-height: 24px;
-  color: #f2a93b;
+  color: $focus;
 }
 .profile-row.icons {
   margin-bottom: 30px;
@@ -122,32 +122,32 @@
   height: 42px;
   margin-top: 3px;
   padding: 0 14px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 21px;
   font-weight: bold;
   text-align: center;
   line-height: 40px;
-  color: #9aa8ba;
-  background-color: #0c1118;
+  color: $soft;
+  background-color: $deepest;
 }
 .relay-value.on {
-  border-color: #f2a93b;
-  color: #f2a93b;
+  border-color: $focus;
+  color: $focus;
 }
 .tally-name {
   margin-right: 10px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .tally {
   width: 70px;
   font-weight: bold;
-  color: #f2a93b;
+  color: $focus;
 }
 .saved-note {
   margin: 10px 0 0 12px;
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .profile-back {
   position: absolute;

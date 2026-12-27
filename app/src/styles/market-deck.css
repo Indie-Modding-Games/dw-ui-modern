@@ -4,29 +4,29 @@
   inset: 0;
   overflow: hidden;
   background-color: #070c16;
-  color: #e9eef5;
+  color: $text;
   font-size: 15px;
   line-height: 20px;
   white-space: nowrap;
 }
 
 .deck-choice {
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 7px;
-  background-color: #1a2331;
+  background-color: $well;
   pointer-events: auto;
 }
 .deck-choice.off {
   color: #7f8da0;
 }
 .deck-choice.chosen {
-  border-color: #ffd38a;
-  background-color: #f2a93b;
-  color: #1a1f27;
+  border-color: $bright;
+  background-color: $focus;
+  color: $on-focus;
 }
 .deck-choice.chosen.off {
   background-color: #2c3850;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .type-dot {
@@ -43,7 +43,7 @@
   background-color: #6cb2ff;
 }
 .type-dot.dot-2 {
-  background-color: #7fe06a;
+  background-color: $good;
 }
 .type-dot.dot-3 {
   background-color: #b99bea;
@@ -94,7 +94,7 @@
   padding: 5px 6px 0 6px;
 }
 .deck-tab.used {
-  border-bottom: 4px solid #7fe06a;
+  border-bottom: 4px solid $good;
 }
 .tab-name {
   overflow: hidden;
@@ -164,14 +164,14 @@
   width: 6px;
   height: 304px;
   border-radius: 3px;
-  background-color: #243042;
+  background-color: $rule;
 }
 .page-thumb {
   position: absolute;
   left: 0;
   width: 6px;
   border-radius: 3px;
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 
 /* A card at its place; its letters are a tenth of it. */
@@ -194,7 +194,7 @@
   height: 13.6em;
   border: 1px solid #8b97a8;
   border-radius: 5px;
-  background-color: #1a2331;
+  background-color: $well;
 }
 .card-behind.far {
   left: 0.5em;
@@ -212,7 +212,7 @@
   background-color: #0b0c11;
 }
 .lost-card.chosen {
-  border: 2px solid #f2a93b;
+  border: 2px solid $focus;
 }
 .pill-place {
   position: absolute;
@@ -230,14 +230,14 @@
 .card-pill {
   height: 20px;
   padding: 0 8px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 10px;
   font-size: 15px;
   line-height: 18px;
   background-color: #0b1018;
 }
 .card-pill.lit {
-  border-color: #f2a93b;
+  border-color: $focus;
   background-color: #5a3f12;
   color: #ffe0a8;
 }
@@ -349,7 +349,7 @@
   top: 12px;
   height: 22px;
   padding: 0 6px;
-  border: 1px solid #7fe06a;
+  border: 1px solid $good;
   border-radius: 6px;
   color: #a8ec8a;
 }
@@ -366,7 +366,7 @@
   height: 10px;
   overflow: hidden;
   border-radius: 5px;
-  background-color: #243042;
+  background-color: $rule;
 }
 .deck-fill {
   height: 100%;
@@ -385,7 +385,7 @@
   top: 520px;
   width: 520px;
   height: 1px;
-  background-color: #243042;
+  background-color: $rule;
 }
 .level-sums {
   position: absolute;
@@ -437,7 +437,7 @@
   position: absolute;
   left: 18px;
   top: 592px;
-  color: #ffd685;
+  color: $bright;
 }
 .deck-fault.ready {
   color: #a8ec8a;

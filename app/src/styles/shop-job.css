@@ -5,12 +5,12 @@
   width: 482px;
   margin-left: -241px;
   padding: 8px 10px 6px 10px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 12px;
-  background-color: #0d121ae0;
+  background-color: $shade;
   font-size: 14px;
   line-height: 20px;
-  color: #c9d3de;
+  color: $body;
 }
 .job-head {
   display: flex;
@@ -19,10 +19,10 @@
 .job-title {
   flex: 1;
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .job-customers {
-  color: #9aa8ba;
+  color: $soft;
 }
 .shop-job-rules {
   pointer-events: auto;
@@ -33,15 +33,15 @@
   border: 1px solid transparent;
   border-radius: 6px;
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .shop-job-rules .key {
   margin-right: 4px;
   line-height: 16px;
 }
 .shop-job-rules:hover {
-  border-color: #f2a93b;
-  background-color: #f2a93b29;
+  border-color: $focus;
+  background-color: $tint;
   color: #ffffff;
 }
 
@@ -50,18 +50,18 @@
   height: 10px;
   margin-top: 26px;
   border-radius: 5px;
-  background-color: #2e3a4a;
+  background-color: $line-soft;
 }
 .job-fill {
   height: 10px;
   border-radius: 5px;
-  background-color: #f0a73a;
+  background-color: $focus;
 }
 .job-fill.better {
   background-color: #5cc8ff;
 }
 .job-fill.joins {
-  background-color: #6fdc6f;
+  background-color: $good;
 }
 .job-fill.bonus {
   background-color: #c58cff;
@@ -79,7 +79,7 @@
   bottom: -5px;
   width: 4px;
   margin-left: -2px;
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .job-mark.extra {
   background-color: #c58cff;
@@ -91,12 +91,12 @@
   width: 240px;
   line-height: 18px;
   text-align: center;
-  color: #9aa8ba;
+  color: $soft;
 }
 .join .job-mark-label {
   top: -20px;
   font-weight: bold;
-  color: #f2a93b;
+  color: $focus;
 }
 .join.last .job-mark-label {
   left: -236px;
@@ -121,12 +121,12 @@
 }
 .job-tally {
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .job-next {
   color: #8d9aab;
 }
 .job-next.joins,
 .job-next.bonus {
-  color: #6fdc6f;
+  color: $good;
 }

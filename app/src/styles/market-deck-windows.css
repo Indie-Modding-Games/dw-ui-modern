@@ -34,7 +34,7 @@
   background-color: #0b1018;
 }
 .deck-row.typed.being-named {
-  border-color: #ffd38a;
+  border-color: $bright;
 }
 .deck-row.typed.bare {
   color: #7f8da0;
@@ -49,8 +49,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #f2a93b;
+  border: 1px solid $focus;
   border-radius: 8px;
-  color: #ffd38a;
+  color: $bright;
   background-color: #10161dfa;
 }

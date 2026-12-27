@@ -4,12 +4,12 @@
   top: 270px;
   width: 645px;
   height: 204px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   font-size: 22px;
   line-height: 33px;
   white-space: pre;
-  background-color: #1a2330f0;
+  background-color: $well-over;
 }
 .amount-box.right {
   margin-left: -264px;

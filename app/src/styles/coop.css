@@ -1,15 +1,15 @@
 .coop-box {
   position: absolute;
   padding: 14px 18px;
-  border: 2px solid #f2a93b;
+  border: 2px solid $focus;
   border-radius: 12px;
-  background-color: #121922f2;
-  color: #e9eef5;
+  background-color: $panel;
+  color: $text;
 }
 .coop-title {
   margin: 0;
   font-size: 22px;
-  color: #f2a93b;
+  color: $focus;
 }
 .coop-buttons {
   display: flex;
@@ -22,16 +22,16 @@
   border: 2px solid #3a4a5c;
   border-radius: 14px;
   white-space: nowrap;
-  color: #c9d3de;
+  color: $body;
   background-color: #1d2733;
 }
 .coop-button:hover {
-  border-color: #f2a93b;
+  border-color: $focus;
 }
 .coop-button.at {
-  border-color: #f2a93b;
-  background-color: #f0a73a;
-  color: #1a1f27;
+  border-color: $focus;
+  background-color: $focus;
+  color: $on-focus;
 }
 .coop-button.off {
   opacity: 0.45;
@@ -47,7 +47,7 @@
   justify-content: center;
   white-space: pre;
   font-size: 14px;
-  color: #9fb0c2;
+  color: $soft;
 }
 
 .coop-help .key {
@@ -76,7 +76,7 @@
   margin: 0 0 10px 0;
 }
 .duel-seconds {
-  color: #f2a93b;
+  color: $focus;
 }
 .duel-ask .coop-buttons {
   margin-bottom: 8px;
@@ -90,7 +90,7 @@
 .duel-banner-text {
   margin: 0;
   font-size: 15px;
-  color: #9fb0c2;
+  color: $soft;
 }
 
 .battle-box {
@@ -108,5 +108,5 @@
 }
 .battle-box-phase {
   margin: 0 0 8px 0;
-  color: #9aa7b6;
+  color: $soft;
 }

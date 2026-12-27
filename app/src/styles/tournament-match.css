@@ -5,7 +5,7 @@
   width: 960px;
   height: 720px;
   margin-left: -480px;
-  color: #e9eef5;
+  color: $text;
 }
 .match-wipe {
   position: absolute;
@@ -32,7 +32,7 @@
   position: absolute;
   height: 24px;
   border-radius: 3px;
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .match-value {
   position: absolute;
@@ -55,7 +55,7 @@
   font-weight: bold;
   line-height: 72px;
   text-align: center;
-  color: #f2a93b;
+  color: $focus;
 }
 .match-damage {
   position: absolute;
@@ -63,9 +63,9 @@
   top: 279px;
   width: 792px;
   height: 162px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
-  background-color: #121922f2;
+  background-color: $panel;
 }
 .match-fighter {
   position: absolute;

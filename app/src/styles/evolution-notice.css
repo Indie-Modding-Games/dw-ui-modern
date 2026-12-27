@@ -19,16 +19,16 @@
   width: 564px;
   margin-left: -282px;
   padding: 12px 20px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 12px;
   text-align: center;
-  color: #e9eef5;
-  background-color: #121922f2;
+  color: $text;
+  background-color: $panel;
 }
 .evolution-life {
   top: 96px;
-  border-left: 3px solid #f2a93b;
-  color: #f2a93b;
+  border-left: 3px solid $focus;
+  color: $focus;
 }
 .evolution-cancel {
   bottom: 48px;
@@ -42,9 +42,9 @@
   flex: none;
   height: 6px;
   margin-top: 8px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .evolution-cancel .fill {
   height: 6px;
-  background-color: #f2a93b;
+  background-color: $focus;
 }

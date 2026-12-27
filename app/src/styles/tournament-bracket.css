@@ -4,7 +4,7 @@
   inset: 0;
 }
 .bracket-shade {
-  background-color: #06090dc0;
+  background-color: $scrim;
 }
 .bracket-black {
   background-color: #000000;
@@ -47,7 +47,7 @@
   font-weight: bold;
   line-height: 22px;
   text-align: center;
-  color: #e9eef5;
+  color: $text;
 }
 .bracket-label {
   position: absolute;
@@ -58,5 +58,5 @@
   font-weight: bold;
   line-height: 42px;
   text-align: center;
-  color: #e9eef5;
+  color: $text;
 }

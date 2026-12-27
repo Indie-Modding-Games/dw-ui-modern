@@ -18,6 +18,7 @@ export function Entry({ id, text, focus, onChoose, disabled, look = "", children
   const label = useText(text ?? "");
   return (
     <button className={`entry ${id} ${look}`} disabled={disabled} {...focus} onClick={onChoose}>
+      <span className="entry-cursor" />
       {text !== undefined && <span className="entry-text">{label}</span>}
       {children}
     </button>

@@ -11,15 +11,15 @@
   flex-direction: column;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
   gap: 4px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .rules-title {
   font-size: 30px;
   line-height: 38px;
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .rules-columns {
   display: flex;
@@ -49,17 +49,17 @@
   align-items: center;
   margin-bottom: 4px;
   padding: 5px 10px 5px 14px;
-  border-left: 4px solid #f2a93b;
+  border-left: 4px solid $focus;
   border-radius: 0;
-  background-color: #1a2330;
-  color: #c9d3de;
+  background-color: $well;
+  color: $body;
 }
 .rules-tier.better {
   border-left-color: #5cc8ff;
 }
 .rules-tier.joins {
   font-weight: bold;
-  border-left-color: #6fdc6f;
+  border-left-color: $good;
   background-color: #6fdc6f1f;
   color: #ffffff;
 }
@@ -75,13 +75,13 @@
 .rules-characters {
   margin-bottom: 4px;
   font-weight: bold;
-  color: #e8edf3;
+  color: $text;
 }
 .rules-line {
   margin-bottom: 6px;
   padding: 4px 10px 4px 14px;
-  border-left: 2px solid #263243;
-  color: #c9d3de;
+  border-left: 2px solid $edge;
+  color: $body;
 }
 .rules-group .rules-line {
   margin-bottom: 2px;
@@ -99,7 +99,7 @@
   margin: 2px 0 10px 0;
   padding: 6px 0;
   border-radius: 10px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .rules-face {
   display: flex;
@@ -107,41 +107,41 @@
   align-items: center;
   font-size: 14px;
   font-weight: bold;
-  color: #6fdc6f;
+  color: $good;
   gap: 9px;
 }
 .rules-face.doubtful {
   color: #f2d23b;
 }
 .rules-face.annoyed {
-  color: #f2a93b;
+  color: $focus;
 }
 .rules-face.furious {
-  color: #e05d5d;
+  color: $bad;
 }
 .rules-foot {
   display: flex;
   justify-content: flex-end;
   margin-top: 4px;
   padding-top: 10px;
-  border-top: 1px solid #243042;
+  border-top: 1px solid $rule;
 }
 .rules-close {
   display: flex;
   align-items: center;
   height: 38px;
   padding: 0 22px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 8px;
-  background-color: #1a2330;
-  color: #c9d3de;
+  background-color: $well;
+  color: $body;
 }
 .rules-close:hover {
-  background-color: #243042;
-  color: #e9eef5;
+  background-color: $rule;
+  color: $text;
 }
 .rules-close:focus {
-  border-color: #f2a93b;
-  background-color: #f2a93b29;
+  border-color: $focus;
+  background-color: $tint;
   color: #ffffff;
 }

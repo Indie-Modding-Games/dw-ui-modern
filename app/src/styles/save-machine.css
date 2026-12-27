@@ -1,13 +1,13 @@
 .gold-row {
   border-radius: 8px;
-  color: #c9d3de;
+  color: $body;
   transition:
     background-color 0.12s,
     color 0.12s;
 }
 .gold-row:focus {
-  background-color: #f0a73a;
-  color: #1a1f27;
+  background-color: $focus;
+  color: $on-focus;
 }
 .gold-row:active {
   background-color: #ffc36b;
@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   padding: 12px 27px 0 27px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 10px;
   background-color: #151b24f0;
   line-height: 36px;
@@ -40,7 +40,7 @@
   top: 84px;
   width: 738px;
   height: 66px;
-  color: #f0a73a;
+  color: $focus;
 }
 .machine-stats {
   left: -360px;
@@ -79,7 +79,7 @@
   top: 0;
 }
 .machine-slot.empty .machine-slot-name {
-  color: #9aa7b6;
+  color: $soft;
 }
 .machine-slot-species {
   position: absolute;
@@ -109,7 +109,7 @@
   top: 360px;
   min-width: 636px;
   height: 138px;
-  color: #f0a73a;
+  color: $focus;
 }
 .no-slot {
   left: -408px;

@@ -35,8 +35,8 @@
 .entry .hint {
   font-size: 14px;
   line-height: 20px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .entry:focus .hint {
-  color: #e9eef5;
+  color: $text;
 }

@@ -11,7 +11,7 @@
 }
 .lesson-ring {
   position: absolute;
-  border: 3px solid #ffd685;
+  border: 3px solid $bright;
   border-radius: 12px;
   pointer-events: none;
 }
@@ -52,7 +52,7 @@
   white-space: nowrap;
 }
 .lesson-ask {
-  color: #ffd685;
+  color: $bright;
   font-weight: bold;
 }
 .lesson-menu {

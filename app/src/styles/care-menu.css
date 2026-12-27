@@ -1,6 +1,6 @@
 .care-empty {
   margin: 6px 12px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .entry.care-need {
   flex-direction: column;
@@ -9,13 +9,13 @@
   padding: 7px 12px 7px 9px;
 }
 .entry.care-need.urgent .entry-text {
-  color: #f2a93b;
+  color: $focus;
 }
 .entry.care-need:hover {
-  background-color: #ffffff0d;
+  background-color: $sheen;
 }
 .entry.care-need:focus {
-  background-color: #f2a93b29;
+  background-color: $tint;
 }
 .care-need .entry-text {
   line-height: 21.7px;
@@ -23,24 +23,24 @@
 .need-help {
   font-size: 14px;
   line-height: 17px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .idle .need-help {
   color: #8391a3;
 }
 .entry.care-need:focus .need-help {
-  color: #c9d3de;
+  color: $body;
 }
 .need-mark {
   position: absolute;
   top: 7px;
   right: 12px;
   font-size: 14px;
-  color: #f2a93b;
+  color: $focus;
 }
 .care-answer {
   margin: 8px 12px 0;
   font-size: 14px;
   line-height: 19px;
-  color: #f2a93b;
+  color: $focus;
 }

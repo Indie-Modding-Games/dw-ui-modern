@@ -50,7 +50,7 @@
   height: 47.3px;
   border: 1px solid #34445a;
   border-radius: 7px;
-  background-color: #1a2331;
+  background-color: $well;
   pointer-events: auto;
 }
 .price-line {
@@ -69,19 +69,19 @@
   font-size: 15px;
   line-height: 20px;
   text-align: center;
-  color: #9aa8ba;
+  color: $soft;
 }
 .price-tag.won .price-line {
   color: #efc63c;
 }
 .price-tag.chosen {
-  border-color: #ffd38a;
-  color: #1a1f27;
-  background-color: #f2a93b;
+  border-color: $bright;
+  color: $on-focus;
+  background-color: $focus;
 }
 .price-tag.chosen .price-line,
 .price-tag.chosen .price-owned {
-  color: #1a1f27;
+  color: $on-focus;
 }
 
 .market-info {
@@ -135,7 +135,7 @@
   top: 10.7px;
   width: 310.7px;
   height: 97.3px;
-  border-left: 1px solid #243042;
+  border-left: 1px solid $rule;
 }
 .info-last {
   position: absolute;
@@ -248,11 +248,11 @@
   background-color: #1c2635;
 }
 .stock-pip.here {
-  border-color: #ffd38a;
-  background-color: #f2a93b;
+  border-color: $bright;
+  background-color: $focus;
 }
 .stock-pip.coming {
-  border-color: #f2a93b;
+  border-color: $focus;
 }
 
 .amount {

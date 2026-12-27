@@ -4,7 +4,7 @@
   margin-bottom: 8px;
   padding: 4px 0;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .profile-line {
   display: flex;
@@ -12,14 +12,14 @@
   justify-content: space-between;
   height: 33.6px;
   padding: 0 12px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .profile-line.tools {
   height: 46px;
 }
 .profile-value {
   font-weight: bold;
-  color: #e9eef5;
+  color: $text;
 }
 .tool-cells {
   display: flex;
@@ -33,9 +33,9 @@
   width: 30px;
   height: 30px;
   margin-left: 6px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 6px;
-  background-color: #0c1118;
+  background-color: $deepest;
 }
 .tool-cell.missing {
   opacity: 0.45;
@@ -61,7 +61,7 @@
   height: 30px;
   font-size: 18px;
   font-weight: bold;
-  color: #c9d3de;
+  color: $body;
 }
 .tool-turn.less {
   margin-right: 6px;
@@ -70,15 +70,15 @@
   margin-left: 6px;
 }
 .tool-turn:hover {
-  color: #f0a73a;
+  color: $focus;
 }
 .tool-turn:disabled {
-  color: #5d6a7c;
+  color: $faint;
 }
 .tool-page {
   margin-left: 14px;
   font-size: 14px;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .city-page {
@@ -88,7 +88,7 @@
   height: 8px;
   margin-bottom: 8px;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .city-head {
   position: relative;
@@ -97,7 +97,7 @@
   line-height: 26px;
 }
 .city-label {
-  color: #9aa7b6;
+  color: $soft;
 }
 .city-label.residents {
   position: absolute;
@@ -110,8 +110,8 @@
   height: 26px;
   padding-right: 8px;
   border-radius: 4px;
-  background-color: #0c1118;
-  color: #f0a73a;
+  background-color: $deepest;
+  color: $focus;
   font-weight: bold;
   line-height: 26px;
   text-align: right;
@@ -128,7 +128,7 @@
   display: flex;
   flex-wrap: wrap;
   padding-top: 6px;
-  border-top: 1px solid #2e3a4a;
+  border-top: 1px solid $line-soft;
 }
 .city-cell {
   display: flex;
@@ -151,7 +151,7 @@
   background-color: #7a4a26;
 }
 .city-cell:focus {
-  border-color: #f0a73a;
+  border-color: $focus;
 }
 .city-foot {
   display: flex;
@@ -161,14 +161,14 @@
 }
 .city-points {
   font-weight: bold;
-  color: #7ad37a;
+  color: $good;
 }
 
 .perk-list {
   display: flex;
   flex-direction: column;
   padding-top: 6px;
-  border-top: 1px solid #2e3a4a;
+  border-top: 1px solid $line-soft;
 }
 .perk-row {
   position: relative;
@@ -188,7 +188,7 @@
   color: #e6edf5;
 }
 .perk-row.current {
-  border-left-color: #f0a73a;
+  border-left-color: $focus;
 }
 .perk-level {
   position: absolute;
@@ -196,7 +196,7 @@
   font-weight: bold;
 }
 .perk-row.reached .perk-level {
-  color: #f0a73a;
+  color: $focus;
 }
 .perk {
   display: flex;

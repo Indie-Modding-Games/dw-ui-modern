@@ -12,7 +12,7 @@
   height: 84px;
   margin-bottom: 12px;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .mode-scene.low {
   height: 44px;
@@ -21,7 +21,7 @@
 .info-row {
   display: flex;
   height: 43px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
   white-space: nowrap;
   line-height: 41px;
 }
@@ -30,7 +30,7 @@
   margin-right: 4px;
   overflow: hidden;
   font-size: 18px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .info-value {
   width: 172px;
@@ -40,7 +40,7 @@
   font-size: 22px;
 }
 .info-value.accent {
-  color: #f2a93b;
+  color: $focus;
 }
 
 .modes-box,
@@ -56,7 +56,7 @@
   left: 18px;
   top: 12px;
   padding: 0 2px;
-  border-bottom: 2px solid #f2a93b;
+  border-bottom: 2px solid $focus;
   font-weight: bold;
   white-space: nowrap;
   font-size: 18px;
@@ -71,7 +71,7 @@
   border: 1px solid transparent;
   border-left: 3px solid transparent;
   border-radius: 8px;
-  background-color: #1a2330;
+  background-color: $well;
   transition:
     background-color 100ms ease-out,
     border-color 100ms ease-out;
@@ -83,11 +83,11 @@
   border-color: #f2a93b80;
 }
 .mode-row.off {
-  color: #5d6a7c;
+  color: $faint;
 }
 .mode-row.at {
-  border-left-color: #f2a93b;
-  background-color: #f2a93b29;
+  border-left-color: $focus;
+  background-color: $tint;
   color: #ffffff;
 }
 .mode-row.off .online-icon {
@@ -104,18 +104,18 @@
   line-height: 30px;
 }
 .mode-row.selected .mode-name {
-  color: #f2a93b;
+  color: $focus;
 }
 .mode-about {
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .mode-row.at .mode-about {
   color: #d5dce5;
 }
 .mode-row.off .mode-about {
-  color: #5d6a7c;
+  color: $faint;
 }
 
 .mode-card {
@@ -131,13 +131,13 @@
   font-weight: bold;
   font-size: 30px;
   line-height: 40px;
-  color: #f2a93b;
+  color: $focus;
 }
 .mode-card-about {
   margin: 0 20px;
   font-size: 18px;
   line-height: 26px;
-  color: #c9d3de;
+  color: $body;
 }
 
 .members-box {
@@ -157,14 +157,14 @@
   border: 1px solid transparent;
   border-radius: 8px;
   white-space: nowrap;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .seat.own {
-  border-color: #3a4a5e;
+  border-color: $line;
   background-color: #223044;
 }
 .seat.empty {
-  color: #5d6a7c;
+  color: $faint;
   background-color: #161e29;
 }
 .seat.arriving {
@@ -177,13 +177,13 @@
   width: 44px;
   height: 44px;
   border-radius: 22px;
-  background-color: #3a4a5e;
+  background-color: $line;
 }
 .seat.own .seat-face {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .seat.empty .seat-face {
-  background-color: #263243;
+  background-color: $edge;
 }
 .seat.arriving .seat-face {
   opacity: 0.6;
@@ -209,7 +209,7 @@
 .seat-mark {
   font-size: 18px;
   line-height: 22px;
-  color: #f2a93b;
+  color: $focus;
 }
 .seat.arriving .seat-mark {
   color: #6fb8ff;
@@ -228,7 +228,7 @@
   font-weight: bold;
   font-size: 18px;
   line-height: 20px;
-  color: #7ad37a;
+  color: $good;
 }
 
 .online-button.start,
@@ -241,7 +241,7 @@
 }
 .online-button.start,
 .online-button.leave {
-  background-color: #1a2330;
+  background-color: $well;
 }
 .online-button.start:hover,
 .online-button.leave:hover {
@@ -249,7 +249,7 @@
 }
 .online-button.start.at,
 .online-button.leave.at {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .online-button.start {
   left: 360px;
@@ -264,18 +264,18 @@
   width: 218px;
   display: flex;
   padding: 0 14px;
-  border: 1px solid #263243;
+  border: 1px solid $edge;
   border-radius: 8px;
   white-space: nowrap;
-  color: #9aa8ba;
-  background-color: #1a2330;
+  color: $soft;
+  background-color: $well;
 }
 .chip-code {
   display: flex;
   margin-left: 8px;
   font-weight: bold;
   font-size: 22px;
-  color: #f2a93b;
+  color: $focus;
 }
 .chip-letter {
   margin-right: 2px;
@@ -296,10 +296,10 @@
   font-weight: bold;
   line-height: 18px;
   text-align: center;
-  color: #e8edf3;
+  color: $text;
 }
 .stage-notice.of-room.warning .notice-ring {
-  color: #f2a93b;
+  color: $focus;
 }
 .stage-prompts.of-room {
   top: 568px;

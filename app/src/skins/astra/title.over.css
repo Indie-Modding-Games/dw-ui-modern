@@ -1,0 +1,73 @@
+.title-menu .panel,
+.panel.language-box {
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.title-menu .panel {
+  width: 520px;
+  padding: 14px 18px;
+}
+.title-menu .prompts {
+  display: none;
+}
+.title-logo {
+  width: 520px;
+  height: 248px;
+  margin-bottom: 14px;
+}
+.title-menu .entry.play {
+  color: $bright;
+}
+.title-menu .entry.play:focus {
+  border-color: #fff39b;
+  color: #071321;
+  background-color: #ffdf22;
+}
+
+.press-start {
+  padding-bottom: 12px;
+}
+.press-start-line {
+  height: 54px;
+  padding: 0 28px;
+  border: 2px solid $blue;
+  border-radius: 0;
+  font-family: $small-font;
+  font-weight: normal;
+  font-size: 26px;
+  color: $bright;
+  background-color: $panel;
+}
+.press-start-line .key {
+  margin: 0 8px;
+  font-size: 26px;
+}
+
+.language-box {
+  width: 920px;
+  padding: 22px 24px 20px 24px;
+}
+.language-box .title {
+  font-family: $small-font;
+  margin-bottom: 12px;
+  padding: 0 0 8px 10px;
+  border-bottom: 2px solid $blue;
+  border-left: 4px solid $focus;
+  font-size: 26px;
+  line-height: 28px;
+  color: #8fdcff;
+}
+.languages {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 9px;
+  row-gap: 0;
+}
+.entry.language {
+  height: 36px;
+  margin: 0 0 2px 0;
+  white-space: nowrap;
+}
+.flag {
+  width: 42px;
+  height: 28px;
+  margin-right: 18px;
+}

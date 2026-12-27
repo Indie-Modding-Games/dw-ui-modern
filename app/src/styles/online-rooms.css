@@ -9,11 +9,11 @@
   position: relative;
   height: 41px;
   margin-bottom: 8px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
   font-weight: bold;
   font-size: 18px;
   line-height: 40px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .room-column {
   position: absolute;
@@ -49,7 +49,7 @@
   border-radius: 8px;
   font-size: 22px;
   line-height: 72px;
-  background-color: #1a2330;
+  background-color: $well;
   transition:
     background-color 100ms ease-out,
     border-color 100ms ease-out;
@@ -58,11 +58,11 @@
   background-color: #1f2a39;
 }
 .room-entry.full {
-  color: #5d6a7c;
+  color: $faint;
 }
 .room-entry.at {
-  border-left-color: #f2a93b;
-  background-color: #f2a93b29;
+  border-left-color: $focus;
+  background-color: $tint;
   color: #ffffff;
 }
 .room-entry .online-icon {
@@ -77,13 +77,13 @@
   opacity: 1;
 }
 .room-entry .col-mode {
-  color: #9aa8ba;
+  color: $soft;
 }
 .room-entry.full .col-mode {
-  color: #5d6a7c;
+  color: $faint;
 }
 .room-entry.at .col-mode {
-  color: #f2a93b;
+  color: $focus;
 }
 .room-entry.full .col-players {
   color: #ef7a6a;
@@ -101,7 +101,7 @@
   bottom: 23px;
   width: 7px;
   border-radius: 2px;
-  background-color: #2f3c4d;
+  background-color: $line-soft;
 }
 .ping-bar.step-1 {
   left: 14px;
@@ -120,10 +120,10 @@
   height: 24px;
 }
 .ping-bar.on {
-  background-color: #7ad37a;
+  background-color: $good;
 }
 .level-2 .ping-bar.on {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .level-1 .ping-bar.on {
   background-color: #ef7a6a;
@@ -145,7 +145,7 @@
   margin: 0;
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 
 .list-scroll {
@@ -159,10 +159,10 @@
   position: relative;
   height: 30px;
   border-radius: 6px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .scroll-arrow:hover {
-  background-color: #263243;
+  background-color: $edge;
 }
 .scroll-arrow.up {
   top: 3px;
@@ -187,14 +187,14 @@
   height: 326px;
   margin: 8px 13px;
   border-radius: 2px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .scroll-thumb {
   position: absolute;
   left: 0;
   width: 4px;
   border-radius: 2px;
-  background-color: #3a4a5e;
+  background-color: $line;
 }
 
 .search-box,
@@ -226,47 +226,47 @@
   white-space: nowrap;
   font-size: 18px;
   line-height: 26px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .online-field {
   display: flex;
   align-items: center;
   height: 52px;
   padding: 0 14px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 8px;
   white-space: nowrap;
   overflow: hidden;
   font-size: 22px;
   line-height: 50px;
-  background-color: #0c1118;
+  background-color: $deepest;
   transition:
     background-color 100ms ease-out,
     border-color 100ms ease-out;
 }
 .online-field:hover {
-  border-color: #5d6a7c;
+  border-color: $faint;
 }
 .online-field.at {
-  border-color: #f2a93b;
+  border-color: $focus;
   background-color: #f2a93b14;
 }
 .online-field.editing {
-  border-color: #f2a93b;
-  background-color: #0c1118;
+  border-color: $focus;
+  background-color: $deepest;
 }
 .lens {
   width: 22px;
   height: 22px;
   margin-right: 12px;
-  border: 2px solid #9aa8ba;
+  border: 2px solid $soft;
   border-radius: 11px;
 }
 .online-field.at .lens {
-  border-color: #f2a93b;
+  border-color: $focus;
 }
 .placeholder {
-  color: #5d6a7c;
+  color: $faint;
 }
 .online-field.code {
   justify-content: center;
@@ -275,15 +275,15 @@
   width: 40px;
   height: 43px;
   margin: 0 7px;
-  border-bottom: 3px solid #3a4a5e;
+  border-bottom: 3px solid $line;
   font-weight: bold;
   text-align: center;
   font-size: 30px;
   line-height: 40px;
 }
 .code-cell.current {
-  border-bottom-color: #f2a93b;
-  color: #f2a93b;
+  border-bottom-color: $focus;
+  color: $focus;
 }
 .side-hint {
   height: 24px;
@@ -292,7 +292,7 @@
   overflow: hidden;
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .online-button.enter {
   width: 200px;
@@ -323,14 +323,14 @@
   top: 170px;
   width: 600px;
   padding: 20px 24px;
-  border: 1px solid #3a4a5e;
+  border: 1px solid $line;
   border-radius: 12px;
   background-color: #121922;
 }
 .room-dialog-title {
   margin: 0 0 12px 0;
   padding-bottom: 10px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid $rule;
   font-weight: bold;
   font-size: 22px;
   line-height: 30px;
@@ -339,14 +339,14 @@
   margin: 0 0 14px 0;
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }
 .dialog-option {
   display: flex;
   flex-direction: column;
   margin: 2px 0;
   padding: 8px 12px 8px 9px;
-  color: #c9d3de;
+  color: $body;
 }
 .option-name {
   font-weight: bold;
@@ -356,5 +356,5 @@
 .option-hint {
   font-size: 18px;
   line-height: 24px;
-  color: #9aa8ba;
+  color: $soft;
 }

@@ -6,12 +6,12 @@
   flex-direction: column;
   width: 266px;
   padding: 8px 12px;
-  border: 1px solid #2e3a4a;
+  border: 1px solid $line-soft;
   border-radius: 8px;
-  background-color: #0d121ab8;
+  background-color: $shade;
   font-size: 14px;
   line-height: 16.8px;
-  color: #e9eef5;
+  color: $text;
 }
 .bar.tension {
   flex: none;
@@ -19,13 +19,13 @@
   height: 6px;
   margin: 6px 0 0 0;
   border-radius: 3px;
-  background-color: #1a2330;
+  background-color: $well;
 }
 .bar.tension .fill {
-  background-color: #f2a93b;
+  background-color: $focus;
 }
 .bar.tension.taut .fill {
-  background-color: #e0645a;
+  background-color: $bad;
 }
 .caught {
   margin: 0 0 12px 18px;
