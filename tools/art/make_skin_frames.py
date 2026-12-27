@@ -161,28 +161,35 @@ DEEP_GOLD = (0xBD, 0x84, 0x00, 255)
 BRIGHT_GOLD = (0xFF, 0xF3, 0x71, 255)
 
 
-def lined(fill, light=CYAN, deep=DEEP_CYAN, bend=(TEAL, GLOW), size=16):
-    """A frame with three lines above and below and four at the sides, one pixel each, that shines where it bends."""
-    out = Image.new("RGBA", (size, size), fill)
-    last = size - 1
-    rings = [(0, BLACK, BLACK, BLACK), (1, light, deep, light), (2, BLACK, light, deep), (3, None, BLACK, BLACK)]
-    for at, level, left, right in reversed(rings):
-        for along in range(at, size - at):
-            if level:
-                out.putpixel((along, at), level)
-                out.putpixel((along, last - at), level)
-        for along in range(min(at, 2), size - min(at, 2)):
-            out.putpixel((at, along), left)
-            out.putpixel((last - at, along), right)
+LINE = 3
+CORNER = 4 * LINE
+SHARPNESS = 2
+SAMPLES = 4
+
+
+def lined(fill, light=CYAN, deep=DEEP_CYAN, bend=(TEAL, GLOW), size=48):
+    """A frame with three lines above and below and four at the sides, 3 dp each, whose round corners shine."""
     edge, inside = bend
-    shade = tuple(channel // 2 for channel in edge[:3]) + (255,)
-    for x, y, inner_x, inner_y in [(0, 0, 1, 1), (last, 0, -1, 1), (0, last, 1, -1), (last, last, -1, -1)]:
-        out.putpixel((x, y), CLEAR)
-        for across, down, colour in [(1, 1, shade), (2, 1, edge), (3, 1, edge), (1, 2, edge), (1, 3, edge)]:
-            out.putpixel((x + across * inner_x, y + down * inner_y), colour)
-        for across, down in [(2, 2), (3, 2), (2, 3)]:
-            out.putpixel((x + across * inner_x, y + down * inner_y), inside)
-    return out
+
+    def colour(x, y):
+        x, y = min(x, size - x), min(y, size - y)
+        if x < CORNER and y < CORNER:
+            away = ((CORNER - x) ** 2 + (CORNER - y) ** 2) ** 0.5
+            if away > CORNER:
+                return CLEAR
+            if away > CORNER - LINE:
+                return BLACK
+            if away > CORNER - 2 * LINE:
+                return edge
+            return BLACK if min(x, y) >= 3 * LINE else inside
+        if y < 3 * LINE:
+            return (BLACK, light, BLACK)[int(y // LINE)]
+        return (BLACK, deep, light, BLACK)[int(x // LINE)] if x < CORNER else fill
+
+    fine = SHARPNESS * SAMPLES
+    many = Image.new("RGBA", (size * fine, size * fine))
+    many.putdata([colour((x + 0.5) / fine, (y + 0.5) / fine) for y in range(size * fine) for x in range(size * fine)])
+    return many.resize((size * SHARPNESS, size * SHARPNESS), Image.Resampling.BOX)
 
 
 def shaded(line, top, bottom, width=2, height=128):

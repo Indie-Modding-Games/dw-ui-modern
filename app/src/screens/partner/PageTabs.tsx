@@ -2,6 +2,12 @@ import { useText } from "../../contract/text";
 import type { RowFocus, Rows } from "../../parts/use-rows";
 import { LEAVE, type PageName, tabEntry } from "./pages";
 
+/** The pages the icon menu opens by themselves go by its words. */
+const NAMES: Readonly<Partial<Record<PageName, string>>> = {
+  status: "partner_menu.nav.partner",
+  items: "partner_menu.nav.bag",
+};
+
 interface PageTabsProps {
   pages: readonly PageName[];
   page: PageName;
@@ -16,7 +22,7 @@ export function PageTabs({ pages, page, rows, onPick, onBack }: PageTabsProps) {
       {pages.map((name) => (
         <PageTab
           key={name}
-          text={`partner_menu.tab.${name}`}
+          text={NAMES[name] ?? `partner_menu.tab.${name}`}
           look={name === page ? "selected" : ""}
           focus={rows.row(tabEntry(name))}
           onChoose={() => onPick(name)}

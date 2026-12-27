@@ -8,8 +8,7 @@
   border: 0 solid transparent;
   border-radius: 0;
   background-color: transparent;
-  border-image: url("./art/window.png") 5 fill / 15px;
-  image-rendering: pixelated;
+  border-image: url("./art/window.png") 30 fill / 15px;
 }
 
 .title {
