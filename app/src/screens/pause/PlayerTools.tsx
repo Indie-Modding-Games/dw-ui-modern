@@ -21,25 +21,41 @@ function ToolCell({ tool }: { tool: Tool }) {
   );
 }
 
-/** What the player carries to fish, dig and so on; left and right turn its pages. */
+interface TurnProps {
+  sign: string;
+  ends: boolean;
+  onTurn: () => void;
+}
+
+function Turn({ sign, ends, onTurn }: TurnProps) {
+  return (
+    <button className="tool-turn" tabIndex={-1} disabled={ends} onClick={onTurn}>
+      {sign}
+    </button>
+  );
+}
+
+/** The player's key items, four a page; left and right turn the pages and stop at the ends. */
 export function PlayerTools() {
   const tools = useQuery("player.tools") ?? [];
   const label = useText("pause_menu.player_items");
   const pages = usePages(tools.length, TOOLS_A_PAGE);
   const many = pages.pages > 1;
+  const last = pages.pages - 1;
+  const turn = (step: number) => pages.show(Math.max(0, Math.min(pages.page + step, last)));
   useStep((step) => {
-    if (many && pageStep(step) !== 0) pages.turn(pageStep(step));
+    if (pageStep(step) !== 0) turn(pageStep(step));
   });
   return (
     <div className="profile-line tools">
       <span>{label}</span>
       <div className="tool-cells">
-        {many && <span className="tool-turn">{"<"}</span>}
+        {many && <Turn sign="<" ends={pages.page === 0} onTurn={() => turn(-1)} />}
         {pages.items.map((at) => (
           <ToolCell key={tools[at]!.id} tool={tools[at]!} />
         ))}
-        {many && <span className="tool-turn">{">"}</span>}
-        {many && <span className="tool-turn">{`${pages.page + 1}/${pages.pages}`}</span>}
+        {many && <Turn sign=">" ends={pages.page === last} onTurn={() => turn(1)} />}
+        {many && <span className="tool-page">{`${pages.page + 1}/${pages.pages}`}</span>}
       </div>
     </div>
   );
