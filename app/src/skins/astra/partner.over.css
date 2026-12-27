@@ -193,6 +193,7 @@
   font-family: $small-font;
   font-size: 26px;
   line-height: 28px;
+  color: $note;
   background-color: #07182a;
 }
 .throw-hint {
