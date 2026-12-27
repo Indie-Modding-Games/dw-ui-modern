@@ -10,7 +10,7 @@ The host is a static library with one entry, `dwe_ui_backend_entry_orion`. It in
 | `settings_changed` | Keeps the keys and, at the update, reads each once and sets `setting.<name>`; a name with an index is one list |
 | `fire_event` | Emits `event.<name>` |
 | screens | State `screen.<name>` and `host.top`; an unbuilt screen counts as open and is logged once |
-| `tick` | Menu steps become Orion's actions, and the event `host.step` for the screens |
+| `tick` | Menu steps become Orion's actions, and the event `host.step` for the screens. The device in use is the state `host.device`; the pad's family and the player's own controls are `host.controls`, and each change asks for the prompts again |
 | `event` | Pointer and wheel |
 | `update` | Runs Orion and answers its commands, up to six rounds in a frame, then paints |
 | `draw_list` | The last painted list |

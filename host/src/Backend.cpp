@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <format>
 #include <utility>
 
@@ -93,6 +94,17 @@ std::string_view deviceName(std::uint32_t device) {
   default:
     return "keyboard";
   }
+}
+
+// The gamepad's family and how often the player changed the controls: another one, other prompts.
+std::string controlsInUse(const dwe_ui_host& host) {
+  const dwe_ui_host_input& input = *host.input;
+  std::uint32_t length = 0;
+  const char* family = input.gamepad_family(host.user, &length);
+  const bool counts = input.size > offsetof(dwe_ui_host_input, controls_revision) &&
+                      input.controls_revision != nullptr;
+  return std::format("{}/{}", std::string_view{family, length},
+                     counts ? input.controls_revision(host.user) : 0);
 }
 
 } // namespace
@@ -228,6 +240,10 @@ void Backend::tick(std::span<const std::uint8_t> steps, std::uint32_t device) {
   if (device_ != device) {
     device_ = device;
     runtime_.setState("host.device", Json{deviceName(device)});
+  }
+  if (std::string controls = controlsInUse(*host_); controls_ != controls) {
+    runtime_.setState("host.controls", Json{std::string_view{controls}});
+    controls_ = std::move(controls);
   }
   for (const std::uint8_t each : steps) {
     if (!directionsFree_ || each > DWE_UI_NAV_RIGHT) {

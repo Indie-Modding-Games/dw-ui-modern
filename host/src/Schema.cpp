@@ -168,6 +168,7 @@ Json host() {
                                               {"skin", text},
                                               {"textFont", number}})},
                            {"device", text},
+                           {"controls", text},
                            {"top", text},
                            {"map", text}})},
        {"events", objectOf({{"step", objectOf({{"step", text}})}})},

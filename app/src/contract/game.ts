@@ -87,6 +87,7 @@ const NO_CONTROLS: readonly Control[] = [];
 /** The keys or buttons of some actions, on the device in use. */
 export function useControls(actions: readonly string[]): readonly Control[] {
   const device = useHostState("host.device");
+  const revision = useHostState("host.controls");
   const [controls, setControls] = useState(NO_CONTROLS);
   useEffect(() => {
     let left = false;
@@ -96,7 +97,7 @@ export function useControls(actions: readonly string[]): readonly Control[] {
     return () => {
       left = true;
     };
-  }, [actions.join(), device]);
+  }, [actions.join(), device, revision]);
   return controls;
 }
 

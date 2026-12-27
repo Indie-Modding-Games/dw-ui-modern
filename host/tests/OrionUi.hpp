@@ -71,6 +71,11 @@ public:
     }
   }
 
+  void changeControls() {
+    input_.controls().setPlayer(input::defaultActionMap());
+    frame();
+  }
+
   void point(float x, float y) {
     ui_->handleEvent(platform::MouseMoved{.x = x, .y = y});
     frame();

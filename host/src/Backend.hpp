@@ -72,6 +72,7 @@ private:
   bool pointerKnown_ = false;
   std::optional<std::uint32_t> menu_;
   std::optional<std::uint32_t> device_;
+  std::optional<std::string> controls_;
   bool menuShut_ = false;
   bool directionsFree_ = false;
   bool captured_ = false;

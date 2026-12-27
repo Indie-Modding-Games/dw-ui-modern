@@ -11,7 +11,8 @@ inline constexpr std::string_view ProbeManifest =
     R"({"version": 0, "entry": "app.js", "contract": 2, "fonts": []})";
 
 // A UI without a screen: a setting comes in and goes back out as a command, and an answer to a
-// query as another. A speaker named `prompt:<action>` or `image:<reference>` asks for that.
+// query as another. A speaker named `prompt:<action>` or `image:<reference>` asks for that, and
+// controls the player changed go back out too.
 inline constexpr std::string_view ProbeApp = R"js(
 let last = 0;
 const call = (name, args) => globalThis.__orionHostCommand(++last, name, JSON.stringify(args));
@@ -29,6 +30,8 @@ globalThis.__orionHostDeliver = (json) => {
   else if (speaker) call("command.bird_action", { value: speaker });
   const page = batch.s["setting.pause_menu.start_page"];
   if (page) call("command.bird_action", { value: page });
+  const controls = batch.s["host.controls"];
+  if (controls && !controls.endsWith("/0")) call("command.bird_action", { value: controls });
   for (const [event, fields] of batch.e) {
     if (event === "host.step") call("command.bird_action", { value: fields.step });
   }

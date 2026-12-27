@@ -111,6 +111,21 @@ TEST_CASE("a prompt says how the player's pad marks its button, and its drawing 
   CHECK(said.front().contains(R"("width":64)"));
 }
 
+TEST_CASE("the UI knows when the player changes the controls") {
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  Played played{*made};
+  played.frame();
+  static_cast<void>(made->takeCommands());
+
+  played.changeControls();
+  const std::vector<std::string> said = saidBy(made->takeCommands());
+  REQUIRE(said.size() == 1);
+  CHECK(said.front().ends_with("/1"));
+  played.frame();
+  CHECK(made->takeCommands().empty());
+}
+
 TEST_CASE("the page a menu opens on reaches the UI though the game empties it right after") {
   const ProbePacks probe;
   const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
