@@ -1,7 +1,7 @@
 .story-box {
   position: absolute;
   left: 50%;
-  top: 486px;
+  bottom: 57px;
   width: 786px;
   height: 177px;
   margin-left: -390px;
@@ -15,6 +15,7 @@
 }
 .story-box.top {
   top: 126px;
+  bottom: auto;
 }
 .story-box.item {
   margin-left: -300px;
@@ -25,6 +26,7 @@
   top: 50%;
 }
 .story-box.sized {
+  bottom: auto;
   margin-left: 0;
 }
 .story-row {

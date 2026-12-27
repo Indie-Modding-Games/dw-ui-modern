@@ -41,7 +41,8 @@ const within = (value: number, most: number): number => Math.max(0, Math.min(val
 
 /**
  * The nearest place to `wanted` where a box covers nothing, or the one where it covers least; no
- * further than `reach`, across plus down, for a box that is read next to its place.
+ * further than `reach`, across plus down, for a box that is read next to its place, or next to the
+ * edge of the window that is nearest to it.
  */
 export function clearSpot(
   room: Room,
@@ -50,18 +51,18 @@ export function clearSpot(
   height: number,
   reach = Infinity,
 ): Spot {
-  const far = ([left, top]: Spot) => Math.abs(left - wanted[0]) + Math.abs(top - wanted[1]);
+  const home: Spot =
+    reach < Infinity
+      ? [within(wanted[0], room.width - width), within(wanted[1], room.height - height)]
+      : wanted;
+  const far = ([left, top]: Spot) => Math.abs(left - home[0]) + Math.abs(top - home[1]);
   const covers = (spot: Spot) =>
     room.taken.filter((box) => meet(boxOf(spot, width, height), box)).length;
   const inside = ([left, top]: Spot) =>
     left >= 0 && top >= 0 && left + width <= room.width && top + height <= room.height;
 
-  let best: { spot: Spot; covered: number } = { spot: wanted, covered: Infinity };
-  const inRoom: Spot = [
-    within(wanted[0], room.width - width),
-    within(wanted[1], room.height - height),
-  ];
-  let spots: Spot[] = [reach < Infinity && far(inRoom) <= reach ? inRoom : wanted];
+  let best: { spot: Spot; covered: number } = { spot: home, covered: Infinity };
+  let spots: Spot[] = [home];
   for (let round = 0; round < ROUNDS; round += 1) {
     const next: Spot[] = [];
     for (const spot of spots) {

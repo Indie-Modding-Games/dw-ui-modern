@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { openScreen, send, useSetting } from "../../contract/game";
 import { useQuery, useQueryPart } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { useTouch } from "../../contract/touch";
 import { Key } from "../../parts/Prompt";
 import { Dangers } from "./Dangers";
 import { FarmBubble } from "./FarmBubble";
@@ -13,17 +14,15 @@ import { SafeArea } from "../../parts/SafeArea";
 import "../../styles/hud.css";
 import "../../styles/over-field.css";
 
+/** The care hint over the menu hint: on one plate, or each a button where the finger presses them. */
 function Buttons() {
   const menu = useText("hud.menu");
   const care = useText("hud.care.badge");
   const urgent = useQuery("partner.care")?.urgent === true;
   const offered = useSetting("care_menu") !== false;
+  const look = useTouch() ? "apart" : "plate";
   return (
-    <>
-      <button className="hud-button menu-button" tabIndex={-1} onClick={() => send("open_menu")}>
-        <Key action="menu" />
-        <span>{menu}</span>
-      </button>
+    <div className={`field-hints ${look}`}>
       {offered && urgent && (
         <button
           className="hud-button care-badge"
@@ -34,7 +33,11 @@ function Buttons() {
           <span>{care}</span>
         </button>
       )}
-    </>
+      <button className="hud-button menu-button" tabIndex={-1} onClick={() => send("open_menu")}>
+        <Key action="menu" />
+        <span>{menu}</span>
+      </button>
+    </div>
   );
 }
 

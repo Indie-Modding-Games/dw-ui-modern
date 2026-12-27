@@ -10,24 +10,53 @@
 
 .hud-button {
   pointer-events: auto;
-  position: absolute;
-  left: 20px;
   display: flex;
   align-items: center;
+  font-size: 14px;
+  color: #e6eef6;
+}
+.field-hints.plate {
+  position: absolute;
+  left: 30px;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #4f7da8;
+  border-radius: 10px;
+  background-color: #0d121aeb;
+}
+.plate .hud-button {
+  line-height: 26px;
+}
+.plate .care-badge {
+  color: #ffc05a;
+}
+.plate .hud-button:hover {
+  color: #ffe27a;
+}
+.plate .hud-button .key {
+  min-width: 66px;
+  margin-right: 12px;
+}
+.apart .hud-button {
+  position: absolute;
+  left: 20px;
   padding: 6px 14px 6px 8px;
   border: 1px solid #2e3a4a;
   border-radius: 8px;
-  background-color: #0d121ab8;
-  font-size: 14px;
   color: #c9d3de;
+  background-color: #0d121ab8;
 }
-.hud-button:hover {
+.apart .hud-button:hover {
   background-color: #1c2633;
 }
-.menu-button {
+.apart .menu-button {
   top: 20px;
 }
-.care-badge {
+.apart .care-badge {
   top: 62px;
   border-left: 3px solid #f2a93b;
   color: #f2a93b;

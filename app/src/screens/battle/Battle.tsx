@@ -85,9 +85,11 @@ function Fight({ opening }: { opening: boolean }) {
   );
   const led = folder.active;
   const bagOpen = state.bag.open;
+  // A partner that fights alone takes no orders and no items, so neither they nor their keys show.
+  const alone = commands.length === 0 && !state.bag.available && !state.helper;
   return (
     <SafeArea opacity={veiled ? 0 : 1}>
-      <Commands led={led} opening={opening} />
+      {!alone && <Commands led={led} opening={opening} />}
       {state.revive_seconds !== null && (
         <Across>
           <Revive seconds={state.revive_seconds} />
@@ -123,7 +125,7 @@ function Fight({ opening }: { opening: boolean }) {
         </>
       )}
       {state.fast && <SpeedPlate />}
-      <Hints helper={state.helper} canTarget={canTarget} />
+      {!alone && <Hints helper={state.helper} canTarget={canTarget} />}
     </SafeArea>
   );
 }

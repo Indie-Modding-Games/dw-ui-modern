@@ -1,5 +1,5 @@
-import { act, closeScreen, send, useStep } from "../../contract/game";
-import type { Answer } from "../../contract/names";
+import { closeScreen, send, useSetting, useStep } from "../../contract/game";
+import type { Answer, GameEvent } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
@@ -12,23 +12,31 @@ type Need = Answer<"partner.care">["rows"][number];
 
 const LONGEST = 9;
 const SCOLD = "scold";
+const BAG: readonly GameEvent[] = ["bag.changed"];
 const close = () => closeScreen("care_menu");
 
-/** Opens the bag on what helps, or scolds; the other needs only explain themselves. */
-function tend({ need, filter }: Need): void {
+/** Opens the bag on what helps, spends the item at hand or scolds; the other needs only explain themselves. */
+function tend({ need, filter, slot }: Need): void {
   if (filter !== "") {
     close();
     send("open_partner_menu", `shortcut:items:${filter}`);
+  } else if (slot !== null) {
+    send("bag_use", slot);
   } else if (need === SCOLD) {
     close();
-    act("partner.scold");
+    send("scold");
   }
 }
 
 function NeedRow({ need, focus }: { need: Need; focus: RowFocus }) {
-  const help = useText(`care_menu.help.${need.need}`);
+  const { slot, item, item_count: count } = need;
+  const name = useText(slot === null ? "" : item);
+  const help = useText(`care_menu.help.${slot === null ? need.need : "toilet_item"}`, {
+    item: name,
+    count,
+  });
   const urgent = useText("care_menu.urgent");
-  const idle = need.filter === "" && need.need !== SCOLD;
+  const idle = need.filter === "" && slot === null && need.need !== SCOLD;
   return (
     <Entry
       id="care-need"
@@ -54,9 +62,17 @@ function Needs({ needs }: { needs: readonly Need[] }) {
   );
 }
 
+/** What came of an item that was spent here without a scene. */
+function Result() {
+  const key = useSetting("bag.result") ?? "";
+  const name = useText(useSetting("bag.result_item") ?? "");
+  const text = useText(key, { name });
+  return key === "" ? null : <span className="care-answer">{text}</span>;
+}
+
 /** What the partner needs now, and the way to give it. */
 export function CareMenu() {
-  const care = useQuery("partner.care");
+  const care = useQuery("partner.care", BAG);
   const title = useText("care_menu.title");
   const empty = useText("care_menu.empty");
   useStep((step) => {
@@ -69,6 +85,7 @@ export function CareMenu() {
         <span className="title ruled">{title}</span>
         {care.rows.length === 0 && <span className="care-empty">{empty}</span>}
         <Needs needs={care.rows.slice(0, LONGEST)} />
+        <Result />
         <Prompts>
           <Prompt action="confirm" text="care_menu.act" />
           <Prompt action="cancel" text="care_menu.back" />
