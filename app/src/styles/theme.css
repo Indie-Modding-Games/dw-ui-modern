@@ -160,6 +160,10 @@
   bottom: 0;
   left: 0;
 }
+/* A screen's own order stays inside it. */
+.layer {
+  z-index: 0;
+}
 .layer.idle {
   pointer-events: none;
 }
