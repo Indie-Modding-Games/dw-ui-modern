@@ -415,12 +415,12 @@
 .many-days .calendar-held {
   left: 12.8em;
   top: 18.95em;
-  width: 13.6em;
+  width: 14.2em;
   font-size: 1em;
   line-height: 1.1em;
   display: flex;
   flex-wrap: wrap;
-  column-gap: 0.26em;
+  column-gap: 0.22em;
 }
 .many-days .calendar-held-label {
   top: 13.308em;
@@ -550,6 +550,7 @@
   padding: 0 0.25em;
   border: 1.4px solid #ffffff40;
   border-radius: 6px;
+  font-weight: bold;
   color: #ffffff;
   background-color: #1f2935;
 }

@@ -54,21 +54,29 @@
   font-weight: bold;
 }
 .tool-turn {
-  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
   height: 30px;
-  margin-left: 6px;
   font-size: 18px;
-  text-align: center;
-  color: #9aa8ba;
+  font-weight: bold;
+  color: #c9d3de;
+}
+.tool-turn.less {
+  margin-right: 6px;
+}
+.tool-turn.more {
+  margin-left: 6px;
 }
 .tool-turn:hover {
   color: #f0a73a;
 }
 .tool-turn:disabled {
-  color: #3a4656;
+  color: #5d6a7c;
 }
 .tool-page {
-  margin-left: 8px;
+  margin-left: 14px;
   font-size: 14px;
   color: #9aa8ba;
 }

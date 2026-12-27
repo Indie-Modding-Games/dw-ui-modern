@@ -23,13 +23,14 @@ function ToolCell({ tool }: { tool: Tool }) {
 
 interface TurnProps {
   sign: string;
+  look: "less" | "more";
   ends: boolean;
   onTurn: () => void;
 }
 
-function Turn({ sign, ends, onTurn }: TurnProps) {
+function Turn({ sign, look, ends, onTurn }: TurnProps) {
   return (
-    <button className="tool-turn" tabIndex={-1} disabled={ends} onClick={onTurn}>
+    <button className={`tool-turn ${look}`} tabIndex={-1} disabled={ends} onClick={onTurn}>
       {sign}
     </button>
   );
@@ -50,11 +51,11 @@ export function PlayerTools() {
     <div className="profile-line tools">
       <span>{label}</span>
       <div className="tool-cells">
-        {many && <Turn sign="<" ends={pages.page === 0} onTurn={() => turn(-1)} />}
+        {many && <Turn sign="<" look="less" ends={pages.page === 0} onTurn={() => turn(-1)} />}
         {pages.items.map((at) => (
           <ToolCell key={tools[at]!.id} tool={tools[at]!} />
         ))}
-        {many && <Turn sign=">" ends={pages.page === last} onTurn={() => turn(1)} />}
+        {many && <Turn sign=">" look="more" ends={pages.page === last} onTurn={() => turn(1)} />}
         {many && <span className="tool-page">{`${pages.page + 1}/${pages.pages}`}</span>}
       </div>
     </div>

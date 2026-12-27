@@ -80,7 +80,7 @@ function EntryStrip({ year }: { year: Year }) {
   );
 }
 
-const DAY_KEYS = ["nav_up", "nav_left", "nav_down", "nav_right"];
+const DAY_KEYS = ["move_up", "move_left", "move_down", "move_right"];
 const CUP_KEYS = ["tab_previous", "tab_next"];
 const HINTS = [
   { keys: DAY_KEYS, text: "calendar.key_day" },
