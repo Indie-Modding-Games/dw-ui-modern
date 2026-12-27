@@ -18,17 +18,17 @@ const BOX_WIDTH = 786;
 const PIXEL = 3;
 const BAR = { column: 12, ends: 2, longest: 240 };
 
-const LETTER = 30;
-/** What a box keeps at its two sides, and whether its bar is as wide as the answer or as the box. */
-const LOOKS: PerSkin<{ sides: number; hugs: boolean }> = {
-  pixel: { sides: 60, hugs: false },
-  astra: { sides: 34, hugs: true },
+/** The size of the letters, what a box keeps at its two sides, whether its bar is as wide as the answer or as the box, and how far it stands out. */
+const LOOKS: PerSkin<{ letter: number; sides: number; hugs: boolean; spare: number }> = {
+  pixel: { letter: 30, sides: 60, hugs: false, spare: 12 },
+  astra: { letter: 33, sides: 34, hugs: true, spare: 0 },
 };
 
 type Words = Textbox["rows"][number];
 
+/** In letters. */
 const widthOf = ({ runs }: Words): number =>
-  LETTER * runs.reduce((width, { text }) => width + textWidth(text), 0);
+  runs.reduce((width, { text }) => width + textWidth(text), 0);
 
 interface Place {
   width?: number;
@@ -45,8 +45,10 @@ function sizeOf({ kind, size }: Textbox): Place {
 }
 
 /** The original's bar is as wide as the page's longest line, when it says how long that is. */
-function barWidth(columns: number, words: number, hugs: boolean): number | string {
-  if (columns >= 0) return Math.min(columns * BAR.column + BAR.ends, BAR.longest) * PIXEL;
+function barWidth(columns: number, words: number, hugs: boolean, spare: number) {
+  if (columns >= 0) {
+    return Math.min(columns * BAR.column + BAR.ends, BAR.longest) * PIXEL + spare;
+  }
   return hugs ? words : "100%";
 }
 
@@ -60,12 +62,14 @@ interface RowProps {
 }
 
 function Row({ at, row, chosen, columns, width }: RowProps) {
-  const { sides, hugs } = useSkin(LOOKS);
-  const words = widthOf(row);
+  const { letter, sides, hugs, spare } = useSkin(LOOKS);
+  const words = letter * widthOf(row);
   const squeeze = Math.min(1, (width - sides) / Math.max(1, words));
   return (
     <div className={`story-row row-${at} ${chosen ? "chosen" : ""}`}>
-      {chosen && <div className="choice-bar" style={{ width: barWidth(columns, words, hugs) }} />}
+      {chosen && (
+        <div className="choice-bar" style={{ width: barWidth(columns, words, hugs, spare) }} />
+      )}
       {chosen && <div className="choice-mark" />}
       <div className="story-words" style={{ transform: `scale(${squeeze}, 1)` }}>
         {row.runs.map(({ text, color }, run) => (

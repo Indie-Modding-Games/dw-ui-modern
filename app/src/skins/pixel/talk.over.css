@@ -32,7 +32,7 @@
 }
 .choice-bar {
   display: block;
-  left: 0;
+  left: -6px;
   top: 0;
   height: 36px;
   border-image: url("./art/row.png") 12 fill / 6px;
@@ -57,7 +57,7 @@
 }
 .story-prompt .key {
   min-width: 28px;
-  height: 30px;
+  height: 34px;
   padding: 0 6px;
   border-radius: 0;
   line-height: 26px;

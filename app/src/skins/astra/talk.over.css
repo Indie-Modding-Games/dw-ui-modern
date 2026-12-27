@@ -2,7 +2,7 @@
   padding: 8px 17px;
   border: 0 solid transparent;
   border-radius: 0;
-  font-size: 30px;
+  font-size: 33px;
   color: $text;
   background-color: transparent;
   border-image: url("./art/plate.png") 2 fill / 2px;
@@ -21,7 +21,7 @@
   display: block;
   left: -3px;
   top: -3px;
-  height: 39px;
+  height: 42px;
   border-top: 3px solid $focus;
   background-color: #153653e8;
 }
@@ -38,7 +38,7 @@
   height: 34px;
   padding: 0 9px;
   border-color: #90d9fa;
-  border-radius: 0;
+  border-radius: 4px;
   line-height: 30px;
   background-color: #102a40cc;
 }
