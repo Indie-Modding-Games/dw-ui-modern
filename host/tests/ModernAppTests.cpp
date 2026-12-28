@@ -206,12 +206,11 @@ TEST_CASE("nothing of the minimap is drawn while the player or the game hides it
   CHECK_FALSE(draws());
 }
 
-TEST_CASE("the title continues only with a save") {
+TEST_CASE("the title starts on Continue when there is a save") {
   AppUi on;
   on.ui->setSetting("save.can_continue", true);
   on.ui->show("main_menu", true);
   on.played.frame();
-  on.played.push(GamepadAxis::LeftY, 1.0F);
   on.played.press(GamepadButton::South);
   CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"continue"});
 }
