@@ -146,6 +146,8 @@ def retro(ui):
         pictures[name] = cut(strips, 0, 20 * row, 400, 20)
     icons, glyphs = opened(assets / "icons.png"), opened(assets / "glyphs.png")
     pictures["glyphs"], pictures["marks"] = glyphs, opened(assets / "marks.png")
+    for column in range(2):
+        glyphs.paste(cut(icons, 96 + 36 * column, 257, 36, 33), (396 + 36 * column, 84))
     pictures["plate"] = shaded((0x4C, 0x6A, 0x8C, 255), (0x2B, 0x3E, 0x5A, 255), (0x1C, 0x2A, 0x3E, 255), height=40)
     pictures["carer"] = cut(icons, *RETRO_CARER)
     pictures["heart"] = cut(icons, *RETRO_HEART)
