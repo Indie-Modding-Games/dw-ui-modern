@@ -2,6 +2,8 @@ import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { PromptedText } from "../../parts/PromptedText";
 import { PackIcon } from "../../parts/PackIcon";
+import { DropText } from "../../parts/DropText";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/curling.css";
 import "../../styles/talk.css";
 import "../../styles/text-colors.css";
@@ -16,7 +18,7 @@ const PLATE = 144;
 const READY = 453;
 const HAND = 72;
 const CHEVRON = 48;
-const CHEVRON_STEP = 3;
+const CHEVRON_STEP: PerSkin<number> = { pixel: 13, astra: 9 };
 const CHEVRONS = 10;
 /** Where the gauge of each team is, from the middle of the screen. */
 const GAUGES = [
@@ -29,6 +31,11 @@ const HAND_TOP = -45;
 const HAND_ROW = 30;
 const TITLE_COLOR = 7;
 const TEXT_COLOR = 1;
+/** Retro writes the score and the start sign itself instead of drawing the game's. */
+const WRITTEN: PerSkin<boolean> = { pixel: true, astra: false };
+const PLATE_DROP = 3;
+const MINUS = 10;
+const QUESTION_BAR = 282;
 const QUESTION = ["curling.prompt.play", "curling.prompt.rules"] as const;
 
 function Digit({ of: digit }: { of: number }) {
@@ -36,16 +43,51 @@ function Digit({ of: digit }: { of: number }) {
   return <PackIcon icon={SHEET.digits} rect={rect} size={DIGIT} />;
 }
 
-function Scores() {
-  const second = useSetting("curling_hud.second") === 1;
+interface ScoreProps {
+  /** Of the player, the opponent, or the second opponent of a cup. */
+  look: string;
+  icon: string;
+  tens: number;
+  units: number;
+}
+
+function DrawnScore({ look, icon, tens, units }: ScoreProps) {
   return (
     <>
-      <div className="stones-plate">
-        <PackIcon icon={SHEET.player} rect="24 56 48 32" size={PLATE} />
+      <div className={`stones-plate ${look}`}>
+        <PackIcon icon={icon} rect="24 56 48 32" size={PLATE} />
       </div>
-      <div className="stones-plate opponent">
-        <PackIcon icon={SHEET.opponent} rect="24 56 48 32" size={PLATE} />
+      <div className={`stones-score ${look}`}>
+        <Digit of={tens} />
+        <Digit of={units} />
       </div>
+    </>
+  );
+}
+
+function WrittenScore({ look, tens, units }: ScoreProps) {
+  const text = [tens, units].map((digit) => (digit === MINUS ? "-" : digit)).join("");
+  return (
+    <div className={`stones-plate written ${look}`}>
+      <div className="stones-corners" />
+      <DropText text={text} drop={PLATE_DROP} look="stones-points" />
+    </div>
+  );
+}
+
+function Scores() {
+  const second = useSetting("curling_hud.second") === 1;
+  const Score = useSkin(WRITTEN) ? WrittenScore : DrawnScore;
+  const player = {
+    tens: useSetting("curling_hud.score_0_tens") ?? 0,
+    units: useSetting("curling_hud.score_0_units") ?? 0,
+  };
+  const opponent = {
+    tens: useSetting("curling_hud.score_1_tens") ?? 0,
+    units: useSetting("curling_hud.score_1_units") ?? 0,
+  };
+  return (
+    <>
       <div className="stones-face">
         <PackIcon icon={SHEET.playerFace} rect="112 24 32 32" size={FACE} />
       </div>
@@ -56,25 +98,30 @@ function Scores() {
           <PackIcon icon={SHEET.opponentFace} rect="144 24 32 32" size={FACE} />
         )}
       </div>
-      <div className="stones-score">
-        <Digit of={useSetting("curling_hud.score_0_tens") ?? 0} />
-        <Digit of={useSetting("curling_hud.score_0_units") ?? 0} />
-      </div>
-      <div className="stones-score opponent">
-        <Digit of={useSetting("curling_hud.score_1_tens") ?? 0} />
-        <Digit of={useSetting("curling_hud.score_1_units") ?? 0} />
-      </div>
+      <Score look="" icon={SHEET.player} {...player} />
+      <Score look={second ? "opponent second" : "opponent"} icon={SHEET.opponent} {...opponent} />
     </>
   );
 }
 
+function ReadySign() {
+  const text = useText("curling.ready");
+  if (useSkin(WRITTEN)) return <div className="stones-ready written">{text}</div>;
+  return (
+    <div className="stones-ready">
+      <PackIcon icon={SHEET.ready} rect="104 62 151 10" size={READY} />
+    </div>
+  );
+}
+
 function Gauge({ x, icon }: { x: number; icon: string }) {
+  const step = useSkin(CHEVRON_STEP);
   const chevrons = Math.floor(useSetting("curling_hud.chevrons") ?? 0);
   return (
     <div className="stones-gauge" style={{ left: x * PIXEL }}>
       <PackIcon icon={icon} rect="0 24 48 16" size={PLATE} />
       {Array.from({ length: chevrons }, (_, at) => (
-        <div key={at} className="stones-chevron" style={{ left: at * CHEVRON_STEP * PIXEL }}>
+        <div key={at} className="stones-chevron" style={{ left: at * step }}>
           <PackIcon
             icon={at < CHEVRONS - 1 ? SHEET.player : SHEET.lastChevron}
             rect="48 24 16 16"
@@ -107,9 +154,12 @@ function Hint({ text, color }: { text: string; color: number }) {
 
 function Question({ text, chosen }: { text: string; chosen: boolean }) {
   return (
-    <div className="story-row">
+    <div className={`story-row ${chosen ? "chosen" : ""}`}>
+      {chosen && <div className="choice-bar" style={{ width: QUESTION_BAR }} />}
       {chosen && <div className="choice-mark" />}
-      <span>{useText(text)}</span>
+      <div className="story-words">
+        <span>{useText(text)}</span>
+      </div>
     </div>
   );
 }
@@ -143,16 +193,12 @@ function Match() {
     <>
       <div className="stones-middle">
         <Scores />
-        {ready && (
-          <div className="stones-ready">
-            <PackIcon icon={SHEET.ready} rect="104 62 151 10" size={READY} />
-          </div>
-        )}
+        {ready && <ReadySign />}
         {gauge && <Gauge {...gauge} />}
         {hand !== undefined && <Hand x={hand} row={row} />}
       </div>
-      {useSetting("curling_recruit.shown") === true && <RecruitScore />}
       <Talk />
+      {useSetting("curling_recruit.shown") === true && <RecruitScore />}
     </>
   );
 }

@@ -27,7 +27,7 @@ export function RecruitScore() {
         <span>{left}</span>
       </div>
       <div className="recruit-line">
-        <span className={leads ? "recruit-good" : ""}>{leads ? ahead : standing}</span>
+        <span className={leads ? "recruit-good ahead" : ""}>{leads ? ahead : standing}</span>
         <span className="recruit-good">
           {useSetting("curling_recruit.perfect") === true ? perfect : ""}
         </span>

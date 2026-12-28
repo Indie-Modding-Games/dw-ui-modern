@@ -1,0 +1,30 @@
+.recruit-box,
+.stones-cup {
+  border-image: url("./art/window.png") 30 fill / 15px;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $text;
+  background-color: transparent;
+}
+.recruit-box {
+  padding: 3px 14px;
+  line-height: 22px;
+}
+.recruit-line {
+  height: 24px;
+}
+.recruit-good,
+.stones-cup-name,
+.stones-result.champion,
+.stones-team.you {
+  color: $bright;
+}
+.stones-cup.standings {
+  font-size: 26px;
+  line-height: 40px;
+}
+.stones-face {
+  z-index: 1;
+}
