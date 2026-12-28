@@ -1,0 +1,21 @@
+.order-frame {
+  border: 3px solid $label;
+  background-color: $shade;
+}
+.order-cell,
+.order-well {
+  display: none;
+}
+.order-face {
+  border: 3px solid $blue;
+  background-color: #1d3150;
+}
+.order-tile.current .order-face {
+  border-bottom-color: $good;
+}
+.order-tile.unavailable .order-face {
+  opacity: 0.4;
+}
+.order-cursor {
+  border-image: url("./art/corners.png") 52 fill / 26px;
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { useText } from "../contract/text";
 import "../styles/floating-number.css";
+import { Glyph, isGlyph } from "./Glyph";
 import { OutlinedText } from "./OutlinedText";
 
 const LINE = 2;
@@ -18,7 +18,7 @@ interface FloatingNumberProps {
   value: number;
   /** What the number does to who it is over. */
   kind: "" | "poison" | "gain";
-  /** The key of the word before a number that heals or raises; "" with none. */
+  /** What the number heals or raises, as "hp"; "" with none. */
   icon: string;
   /** What follows the digits. */
   children?: ReactNode;
@@ -26,15 +26,11 @@ interface FloatingNumberProps {
 
 /** A number that rises from a fighter. */
 export function FloatingNumber({ place, value, kind, icon, children }: FloatingNumberProps) {
-  const name = useText(icon);
+  const glyph = `number-${icon}`;
   return (
     <div className="floating-place" style={{ left: `${place.left}%`, top: `${place.top}%` }}>
       <div className={`floating-number ${kind}`} style={{ left: place.across, top: place.down }}>
-        {icon !== "" && (
-          <div className="floating-word">
-            <OutlinedText text={name} line={LINE} look="floating-icon" />
-          </div>
-        )}
+        {isGlyph(glyph) && <Glyph name={glyph} look="floating-icon" />}
         {[...`${Math.floor(value)}`].map((digit, at) => (
           <OutlinedText key={at} text={digit} line={LINE} look="floating-digit" />
         ))}

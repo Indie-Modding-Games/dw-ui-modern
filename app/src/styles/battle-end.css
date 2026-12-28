@@ -1,87 +1,148 @@
 .fight-end {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #05080c80;
 }
 .end-panel {
-  width: 610px;
-  padding: 18px 24px 14px 24px;
-  border: 1px solid $line-soft;
-  border-radius: 14px;
-  background-color: #151b24f0;
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  width: 528px;
+  height: 627px;
+  margin-left: -264px;
 }
 .end-title {
-  margin-bottom: 10px;
-  font-size: 33px;
-  color: $focus;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 528px;
+  height: 42px;
+  font-size: 36px;
+  line-height: 42px;
+  text-align: center;
+  color: #fff371;
+}
+.end-title .drop-shade {
+  color: #000000;
 }
 .end-skip {
+  position: absolute;
+  right: 0;
+  top: -27px;
   display: flex;
   align-items: center;
-  color: #aab4c0;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #ffffff;
 }
 .end-box {
-  padding: 8px 12px;
-  border: 1px solid $line;
-  border-radius: 8px;
-  font-size: 22px;
-  background-color: $deep;
+  position: absolute;
+  left: 0;
+  width: 528px;
+  height: 93px;
+  white-space: nowrap;
+}
+.end-gains {
+  top: 48px;
+  height: 288px;
+}
+.end-divider {
+  position: absolute;
+  left: 366px;
+  width: 6px;
 }
 .end-gain {
-  position: relative;
-  height: 30px;
-  line-height: 26px;
+  position: absolute;
+  left: 0;
+  width: 528px;
+  height: 39px;
+  line-height: 36px;
+}
+.end-label,
+.end-stat,
+.end-gained,
+.end-amount {
+  position: absolute;
+  top: 0;
+}
+.end-label {
+  left: 30px;
 }
 .end-stat {
-  position: absolute;
-  left: 150px;
-  top: 0;
-  width: 80px;
+  left: 192px;
+  width: 120px;
   text-align: right;
+  color: #ffffff;
 }
 .end-bar {
   position: absolute;
-  left: 250px;
-  top: 10px;
-  width: 160px;
-  height: 8px;
-  border-radius: 4px;
-  background-color: #2a3442;
+  left: 192px;
+  top: 33px;
+  width: 159px;
+  height: 6px;
+  border-radius: 0;
+  background-color: #282828;
 }
 .end-bar .fill {
-  border-radius: 4px;
-  background-color: #8a96a8;
+  height: 6px;
+  border-radius: 0;
+  background-color: #787878;
+}
+.end-bar.raised {
+  background-color: #005a96;
 }
 .end-bar.raised .fill {
-  background-color: #6cc4ff;
+  background-color: #69c2ff;
+}
+.end-arrow {
+  position: absolute;
+  left: 390px;
+  top: 0;
 }
 .end-gained {
-  position: absolute;
-  left: 430px;
-  top: 0;
-  color: #6cc4ff;
+  left: 426px;
 }
-.end-money {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
+.end-amount {
+  left: 210px;
+}
+.end-bits,
+.end-balance {
+  top: 336px;
+  line-height: 36px;
+}
+.end-bits .end-label,
+.end-bits .end-amount,
+.end-balance .end-label,
+.end-balance .end-amount {
+  top: 27px;
+}
+.with-balance .end-bits {
+  top: 429px;
+}
+.with-text .end-bits {
+  height: 198px;
+}
+.end-line {
+  position: absolute;
 }
 .end-text {
-  position: relative;
-  height: 60px;
-  margin-top: 10px;
+  position: absolute;
+  left: 30px;
+  top: 444px;
+  width: 468px;
+  height: 72px;
+}
+.with-balance .end-text {
+  top: 537px;
 }
 .end-row {
   display: flex;
-  height: 30px;
-  font-size: 22px;
+  height: 36px;
+  line-height: 36px;
   white-space: pre;
+  color: #e8e8e8;
 }
 .end-name {
-  color: $focus;
+  color: #fff371;
 }
 .end-more {
   position: absolute;

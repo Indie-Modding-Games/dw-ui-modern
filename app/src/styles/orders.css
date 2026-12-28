@@ -1,0 +1,57 @@
+.order-frame,
+.order-cell,
+.order-well {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.order-frame {
+  height: 93px;
+}
+.order-cell,
+.order-well {
+  width: 66px;
+  height: 66px;
+}
+.order-cell.down,
+.order-well.down {
+  top: 27px;
+}
+.order-tile {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-tile.down {
+  top: 30px;
+}
+.order-tile:focus {
+  z-index: 1;
+}
+.order-tile.unavailable .order-face {
+  opacity: 0.5;
+}
+.order-face {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-cursor {
+  position: absolute;
+  left: -12px;
+  top: 0;
+  width: 66px;
+  height: 66px;
+  opacity: 0;
+}
+.order-tile:focus .order-cursor,
+.order-cursor.shown {
+  opacity: 1;
+}

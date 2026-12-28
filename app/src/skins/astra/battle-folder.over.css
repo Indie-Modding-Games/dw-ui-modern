@@ -1,0 +1,125 @@
+.order {
+  border: 2px solid $blue;
+  border-radius: 22px;
+  background-color: $panel;
+}
+.order.technique,
+.order.bag,
+.order.flee {
+  border-radius: 4px;
+}
+.order.current {
+  border-color: $text;
+  background-color: #2a78ac;
+}
+.order.flee {
+  border-color: #e07a5f;
+  color: #ffb4a0;
+}
+.order.unavailable .sprite,
+.order.unavailable .order-text {
+  opacity: 0.5;
+}
+.order-text {
+  font-size: 18px;
+}
+.order-key {
+  left: -11px;
+  top: -14px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 2px solid $blue;
+  font-size: 22px;
+  line-height: 18px;
+  background-color: #0b1c2d;
+}
+.order-ring {
+  border: 3px solid $focus;
+  border-radius: 6px;
+}
+
+.folder-notice {
+  left: 12px;
+  border-left: 3px solid $focus;
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 28px;
+  color: #ffb347;
+  background-color: $panel;
+}
+.folder-notice.status {
+  color: $blue;
+}
+.folder-notice.broken {
+  color: #ff7775;
+}
+.folder-panel {
+  left: 12px;
+  width: 560px;
+  padding: 3px 12px;
+  border: 2px solid $blue;
+  background-color: #10293f;
+  font-family: $small-font;
+  font-size: 24px;
+}
+.folder-line {
+  margin-bottom: 3px;
+}
+.folder-label {
+  margin-right: 12px;
+  font-family: $font;
+  font-size: 30px;
+  line-height: 33px;
+  color: $bright;
+}
+.folder-guard {
+  height: 15px;
+  border: 3px solid $deepest;
+  border-right-color: $blue;
+  border-bottom-color: $blue;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.folder-guard .fill {
+  height: 9px;
+  border-radius: 0;
+  background-color: #36bce8;
+}
+.folder-guard.broken .fill {
+  background-color: #ff7775;
+}
+.folder-stance {
+  border: 2px solid $blue;
+  font-size: 22px;
+  line-height: 26px;
+  color: $blue;
+}
+.folder-stance.forced {
+  border-color: #ff7775;
+  color: #ff7775;
+}
+.folder-active {
+  height: 33px;
+  font-family: $font;
+  font-size: 30px;
+  line-height: 33px;
+}
+.folder-phase {
+  background-color: $deepest;
+}
+.folder-phase.done {
+  background-color: #1d5a80;
+}
+.folder-phase.now {
+  background-color: $bright;
+}
+.folder-lock.locked {
+  background-color: $focus;
+}
+.folder-chip {
+  border: 2px solid #2a5a80;
+  font-size: 22px;
+  line-height: 26px;
+  color: $text;
+}

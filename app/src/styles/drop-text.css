@@ -1,0 +1,11 @@
+.drop-text {
+  white-space: nowrap;
+}
+.drop-shade {
+  position: absolute;
+  width: 100%;
+  color: $on-focus;
+}
+.drop-face {
+  position: relative;
+}

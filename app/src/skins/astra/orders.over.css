@@ -1,0 +1,19 @@
+/* The chain of cells is one piece: every edge first, and the wells over them. */
+.order-cell {
+  border-radius: 14px;
+  background-color: #6f951f;
+}
+.order-well {
+  width: 50px;
+  height: 50px;
+  margin: 8px;
+  border-radius: 10px;
+  background-color: #39461a;
+}
+.order-tile.unavailable .order-face {
+  opacity: 0.5;
+}
+.order-cursor {
+  border: 2px solid $focus;
+  background-color: #ffd51e20;
+}

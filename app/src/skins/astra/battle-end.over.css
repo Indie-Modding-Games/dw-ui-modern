@@ -1,0 +1,43 @@
+.end-panel {
+  font-size: 33px;
+}
+.end-box {
+  border: 3px solid transparent;
+  border-image: url("./art/name.png") 30 fill / 15px;
+}
+.end-balance {
+  background-color: #293942b0;
+}
+.end-divider {
+  top: 0;
+  bottom: 0;
+  border-left: 3px solid #94deff;
+  border-right: 3px solid #000000;
+}
+.end-label {
+  color: #fff371;
+}
+.end-gained {
+  color: #69c2ff;
+}
+.end-bits .end-label {
+  color: #ffff52;
+}
+.end-amount {
+  color: #adffff;
+}
+.end-balance .end-label,
+.end-balance .end-amount {
+  color: #d6d6d6;
+}
+.end-line {
+  left: 0;
+  right: 0;
+  top: 93px;
+  height: 6px;
+  border-top: 3px solid #8c8c8c;
+  border-bottom: 3px solid #101010;
+}
+.end-skip .key {
+  font-size: 14px;
+}

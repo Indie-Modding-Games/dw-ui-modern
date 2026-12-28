@@ -1,23 +1,47 @@
+import { frameWidth } from "../../parts/orders/strip";
+import type { PerSkin } from "../../skins/use-skin";
 import type { Box } from "./clear-spot";
 
-/** Where the panels of the battle stand, in dp; the marks over the fighters keep off them. */
-const SIDE = 24;
-const PANEL_WIDTH = 356;
-const PARTNER = { bottom: 56, height: 153 };
-const ENEMIES = { top: 290, named: 56, withBar: 85 };
-const ALLIES = { top: 132, width: 302, height: 92 };
-const STRIP = { top: 18, height: 55, width: 300 };
-const ORDERS = { left: 400, bottom: 56, height: 134 };
-const PROMPTS = { bottom: 16, width: 300, height: 28 };
+/** Where the panels of the battle stand in each skin, in dp; the marks over the fighters keep off them. */
+interface HudLook {
+  side: number;
+  folder: { left: number; top: number; width: number; height: number };
+  enemy: { left: number; top: number; width: number; height: number };
+  ally: number;
+  orders: { height: number; bottom: number };
+}
+export const HUD_LOOKS: PerSkin<HudLook> = {
+  pixel: {
+    side: 30,
+    folder: { left: 30, top: 72, width: 580, height: 94 },
+    enemy: { left: 30, top: 172, width: 300, height: 66 },
+    ally: 92,
+    orders: { height: 240, bottom: 36 },
+  },
+  astra: {
+    side: 12,
+    folder: { left: 12, top: 72, width: 560, height: 82 },
+    enemy: { left: 12, top: 168, width: 320, height: 56 },
+    ally: 114,
+    orders: { height: 196, bottom: 40 },
+  },
+};
+const PARTNER = { top: 42, width: 312, height: 110 };
+const ALLIES_TOP = 192;
+const STRIP = { left: 51, top: 42, height: 141 };
+const PROMPTS = { side: 16, bottom: 12, width: 420, height: 34 };
+const ORDERS_WIDTH = 480;
 
 interface Shown {
   width: number;
   height: number;
-  /** Whether each enemy shows its health in its panel. */
-  enemies: readonly boolean[];
+  enemies: number;
   allies: number;
   /** Whether the player leads the battle from the bar at the foot. */
   led: boolean;
+  /** How many orders the strip has. */
+  orders: number;
+  look: HudLook;
 }
 
 const box = (left: number, top: number, width: number, height: number): Box => ({
@@ -27,25 +51,27 @@ const box = (left: number, top: number, width: number, height: number): Box => (
   bottom: top + height,
 });
 
-export function hudBoxes({ width, height, enemies, allies, led }: Shown): Box[] {
-  const enemiesHeight = enemies.reduce(
-    (sum, bar) => sum + (bar ? ENEMIES.withBar : ENEMIES.named),
-    0,
-  );
-  const right = width - SIDE;
+export function hudBoxes({ width, height, enemies, allies, led, orders, look }: Shown): Box[] {
+  const right = width - look.side - PARTNER.width;
   const boxes = [
-    box(SIDE, height - PARTNER.bottom - PARTNER.height, PANEL_WIDTH, PARTNER.height),
-    box(right - PANEL_WIDTH, ENEMIES.top, PANEL_WIDTH, enemiesHeight),
+    box(right, PARTNER.top, PARTNER.width, PARTNER.height),
     box(
-      right - PROMPTS.width,
+      width - PROMPTS.side - PROMPTS.width,
       height - PROMPTS.bottom - PROMPTS.height,
       PROMPTS.width,
       PROMPTS.height,
     ),
-    led
-      ? box(ORDERS.left, height - ORDERS.bottom - ORDERS.height, right - ORDERS.left, ORDERS.height)
-      : box((width - STRIP.width) / 2, STRIP.top, STRIP.width, STRIP.height),
   ];
-  if (allies > 0) boxes.push(box(SIDE, ALLIES.top, ALLIES.width, allies * ALLIES.height));
+  if (allies > 0) boxes.push(box(right, ALLIES_TOP, PARTNER.width, allies * look.ally));
+  if (!led) {
+    if (orders > 0) boxes.push(box(STRIP.left, STRIP.top, frameWidth(orders), STRIP.height));
+    return boxes;
+  }
+  const { folder, enemy, orders: bar } = look;
+  boxes.push(
+    box(folder.left, folder.top, folder.width, folder.height),
+    box(enemy.left, enemy.top, enemy.width, enemies * enemy.height),
+    box(look.side, height - bar.bottom - bar.height, ORDERS_WIDTH, bar.height),
+  );
   return boxes;
 }

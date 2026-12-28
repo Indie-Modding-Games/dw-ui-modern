@@ -3,254 +3,199 @@
   inset: 0;
 }
 
-.fight-strip {
+/* The orders of a partner that fights on its own. */
+.fight-orders {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 18px;
-  display: flex;
-  justify-content: center;
+  left: 51px;
+  top: 42px;
+  width: 0;
+  height: 0;
 }
-.fight-strip-row {
-  display: flex;
-  align-items: center;
-  padding: 6px 8px;
-  border: 1px solid $line;
-  border-radius: 8px;
-  background-color: $deep;
+.fight-orders.at-foot {
+  top: 546px;
 }
-.fight-command {
-  margin: 0 3px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 22px;
-  color: $text;
-  background-color: transparent;
-  transition:
-    background-color 120ms ease-out,
-    color 120ms ease-out;
+.fight-orders .order-frame,
+.fight-orders .order-tile {
+  transform-origin: 50% 0;
 }
-.fight-command.current {
-  border: 2px solid $blue;
+.fight-orders .order-tile {
+  transform-origin: 50% 9px;
 }
-.fight-command.bag {
-  margin-left: 15px;
-  color: $body;
-}
-.fight-command.unavailable {
-  color: $faint;
-}
-.fight-command:focus {
-  color: $on-focus;
-  background-color: $focus;
-}
-.fight-command:active {
-  background-color: #ffc36b;
-}
-
-.fight-enemies {
+.order-name {
   position: absolute;
-  right: 24px;
-  top: 290px;
-  width: 356px;
-}
-.fight-partner {
-  position: absolute;
-  left: 24px;
-  bottom: 56px;
-  width: 356px;
-}
-.fight-allies {
-  position: absolute;
-  left: 24px;
-  top: 132px;
-}
-.fight-allies.by-bag {
-  left: 404px;
-  top: 480px;
-}
-.fighter-card {
-  margin-bottom: 8px;
-  padding: 8px 12px 10px 12px;
-  border: 1px solid $line;
-  border-radius: 8px;
-  background-color: $deep;
-}
-.fighter-card.fainted {
-  color: $faint;
-}
-.fighter-card.targeted {
-  border: 2px solid $blue;
-}
-.fighter-card.queued {
-  border-left: 6px solid #ffb347;
-}
-.fighter-head {
-  display: flex;
-  margin-bottom: 4px;
-}
-.fighter-head:last-child {
-  margin-bottom: 2px;
-}
-.fighter-name {
-  font-size: 22px;
-}
-.fighter-tag {
-  align-self: center;
-  margin: 3px 6px 0 0;
-  padding: 0 5px;
-  line-height: 21px;
-  border-radius: 3px;
-  color: $deepest;
-  background-color: $bright;
-}
-.fighter-notes {
-  display: flex;
-  margin-left: auto;
-}
-.fighter-status {
-  font-size: 16px;
-  color: #e07ad0;
-}
-.fighter-pool {
-  display: flex;
-  align-items: center;
-  margin-top: 2px;
-  font-size: 22px;
-}
-.fighter-pool-name {
-  width: 40px;
-}
-.fighter-pool-value {
-  width: 60px;
-  text-align: right;
-}
-.fighter-bar {
-  height: 10px;
-  margin: 0 8px;
-}
-.fighter-bar .fill {
-  height: 10px;
-}
-.fighter-bar.hp .fill {
-  background-color: #54d16a;
-}
-.fighter-bar.mp .fill {
-  background-color: #4f9cff;
-}
-.fighter-card.ally {
-  width: 302px;
-  padding: 6px 10px 8px 10px;
-}
-.fighter-card.ally.compact {
-  padding: 4px 10px 6px 10px;
-}
-.ally .fighter-name,
-.ally .fighter-pool {
-  font-size: 18px;
-}
-.fighter-card.throw-target {
-  border: 2px solid #f0a43a;
-}
-.throw-target .fighter-name {
-  color: #f0a43a;
-}
-.ally-revive {
-  margin-right: 8px;
-  color: $bright;
-}
-.ally-order {
-  margin-right: 8px;
-  font-size: 16px;
-  color: #8fd0ff;
-}
-
-.finisher {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  padding: 6px 12px;
-  border: 1px solid $line;
-  border-radius: 8px;
-  background-color: $deep;
   white-space: nowrap;
 }
-.finisher-label {
-  margin-right: 10px;
-  font-size: 22px;
-  line-height: 26px;
+.fight-orders .order-name {
+  left: 3px;
+  top: 102px;
 }
-.finisher-segment {
-  flex-shrink: 0;
-  width: 30px;
-  height: 12px;
-  margin: 4px 4px 0 0;
-  border-radius: 2px;
-  background-color: #2a323d;
+.fight-orders.at-foot .order-name {
+  top: -42px;
 }
-.finisher-segment.filled {
-  background-color: #ff9a3c;
-}
-.finisher-percent {
-  margin-left: 6px;
-  line-height: 21px;
-  color: $soft;
-}
-.finisher .key {
-  margin-left: 8px;
-}
-.finisher.ready .finisher-segment {
-  background-color: $bright;
-}
-.finisher.ready .finisher-percent {
-  color: $bright;
+.order-words {
+  display: flex;
+  align-items: center;
 }
 
+/* What the partner has left, and its finisher. */
+.fight-partner {
+  position: absolute;
+  top: 42px;
+  width: 312px;
+}
+.fighter-bars.fainted,
+.ally.fainted,
+.enemy-card.fainted {
+  opacity: 0.5;
+}
+.fight-vital {
+  position: relative;
+  width: 312px;
+  height: 24px;
+  margin-bottom: 12px;
+}
+.fight-vital-icon,
+.fight-vital-name,
+.fight-vital-bar,
+.fight-vital-value {
+  position: absolute;
+}
+.fight-vital-name {
+  text-align: center;
+}
+.fight-vital-value {
+  text-align: right;
+}
+.finisher {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 312px;
+  height: 0;
+}
+.finisher-word {
+  position: absolute;
+  left: 27px;
+  top: 63px;
+  display: flex;
+  white-space: nowrap;
+}
+.finisher-ready {
+  position: absolute;
+  right: 3px;
+  top: 72px;
+  min-width: 123px;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+.finisher-ready.crowded {
+  top: 111px;
+}
+.finisher-ready .key {
+  margin: 0 0 0 8px;
+}
+
+/* The partners of the other players. */
+.fight-allies {
+  position: absolute;
+  top: 192px;
+  width: 312px;
+}
+.fight-allies.by-bag {
+  top: 380px;
+}
+.ally-head,
+.fighter-head,
+.enemy-head {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* The rivals of a battle that the player leads. */
+.fight-enemies {
+  position: absolute;
+}
+.fighter-tag {
+  margin-right: 8px;
+  text-align: center;
+}
+.enemy-life {
+  display: flex;
+  align-items: center;
+}
+.enemy-bar {
+  flex: 1;
+}
+.enemy-value {
+  text-align: right;
+}
+
+/* The bar to press for the finisher. */
 .charge {
   position: absolute;
-  left: 50%;
-  top: 40%;
-  width: 396px;
-  margin-left: -180px;
+  left: -240px;
+  top: 270px;
+  width: 480px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 16px;
-  border: 2px solid $bright;
-  border-radius: 8px;
-  background-color: #10161ef0;
+}
+.charge-corners {
+  position: absolute;
+  inset: 0;
 }
 .charge-title {
-  margin-bottom: 8px;
-  font-size: 22px;
+  white-space: nowrap;
 }
 .charge-bar {
   align-self: stretch;
   flex: none;
 }
-.charge-bar .fill {
-  background-color: $bright;
-}
 .charge-hint {
   display: flex;
   align-items: center;
-  margin-top: 8px;
-  font-size: 15px;
-  color: $soft;
+  white-space: nowrap;
 }
 
 .fight-clock {
   position: absolute;
-  left: 50%;
-  top: 112px;
-  width: 120px;
-  margin-left: -60px;
-  padding: 6px 0;
-  border-radius: 12px;
-  font-size: 48px;
-  text-align: center;
-  background-color: #000000b0;
+  left: -99px;
+  top: 48px;
+  width: 198px;
+  height: 87px;
 }
+.clock-side {
+  position: absolute;
+  top: 15px;
+  width: 24px;
+  height: 54px;
+}
+.clock-side.mine {
+  left: 15px;
+}
+.clock-side.theirs {
+  left: 159px;
+}
+.clock-digit {
+  position: absolute;
+  top: 12px;
+  width: 36px;
+  height: 60px;
+  font-size: 60px;
+  line-height: 60px;
+  text-align: center;
+}
+.clock-digit.tens {
+  left: 60px;
+}
+.clock-digit.ones {
+  left: 102px;
+}
+
 .fight-revive {
   position: absolute;
   left: 0;
@@ -261,29 +206,17 @@
 }
 .fight-speed {
   position: absolute;
-  right: 24px;
-  bottom: 60px;
-  padding: 2px 10px;
-  border-radius: 8px;
-  font-size: 20px;
-  color: #ffffff;
-  background-color: #000000b0;
+  right: 16px;
+  bottom: 16px;
+  white-space: nowrap;
 }
 .fight-prompts {
   position: absolute;
-  right: 24px;
-  bottom: 16px;
+  right: 16px;
+  bottom: 12px;
   display: flex;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 15px;
-  color: $soft;
-  background-color: $deep;
-}
-
-/* The line keeps this much under the drawn key. */
-.fight-prompts.with-art {
-  padding-bottom: 7px;
+  padding: 2px 8px;
+  white-space: nowrap;
 }
 .fight-prompts-orders,
 .fight-prompts-others {
@@ -293,24 +226,24 @@
 .fight-prompts-orders {
   margin-right: 14px;
 }
-.fight-prompts-others {
-  margin-left: 14px;
-}
 
 .fight-weather {
   position: absolute;
   left: 16px;
-  top: 16px;
+  bottom: 12px;
+  height: 42px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 12px;
-  border-radius: 12px;
+  padding: 0 9px;
   white-space: nowrap;
-  background-color: #000000b0;
 }
-.fight-weather.under-strip {
-  top: 124px;
+.fight-weather.above-hints {
+  bottom: 64px;
+}
+.fight-weather.at-head {
+  bottom: auto;
+  top: 20px;
 }
 .fight-weather-row {
   display: flex;
@@ -318,23 +251,16 @@
 }
 .fight-weather-names {
   margin-left: 4px;
-  color: #ffffff;
 }
 
+/* Over the fighters. */
 .owner-mark {
   position: absolute;
   margin-top: -48px;
   padding: 4px 12px;
-  border-radius: 10px;
   font-size: 26px;
   white-space: nowrap;
-  color: #ffffff;
-  background-color: #000000b0;
 }
-.owner-mark.own {
-  color: #ffd54a;
-}
-
 .shout {
   position: absolute;
   left: 0;
@@ -359,21 +285,46 @@
   top: -15px;
   color: #000000;
 }
-
 .floating-arrow {
-  margin-left: 2px;
+  margin-left: 3px;
 }
-
-.anger {
+.death-countdown {
   position: absolute;
+  width: 0;
+  height: 0;
+}
+.death-badge {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: 120px;
+  height: 120px;
+}
+.death-digit {
+  position: absolute;
+  left: -24px;
+  top: -24px;
   width: 48px;
   height: 48px;
-  margin: -24px 0 0 -24px;
-  border-radius: 24px;
-  background-color: #d03030;
 }
-.anger.flee {
-  background-color: #3070d0;
+.death-number {
+  width: 48px;
+  height: 48px;
+  font-size: 48px;
+  line-height: 48px;
+  text-align: center;
+  color: #ffffff;
+}
+.anger {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+}
+.anger-mark {
+  position: absolute;
+  left: 12px;
+  top: 12px;
 }
 .banner {
   position: absolute;
@@ -400,7 +351,19 @@
   background-color: #c0383880;
 }
 
+/* What each rival has left, beside it. */
 .rival-life {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.life-line {
+  position: absolute;
+  height: 3px;
+  transform-origin: 0 0;
+}
+.life-bar {
   position: absolute;
   width: 0;
   height: 0;
@@ -409,10 +372,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 165px;
   height: 21px;
-  border: 3px solid $deep;
-  border-radius: 4px;
 }
 .life-fill {
   position: absolute;
@@ -429,24 +389,11 @@
 }
 .life-value {
   position: absolute;
-  left: 99px;
   top: -27px;
-  width: 84px;
-  height: 24px;
   display: flex;
-  justify-content: flex-end;
 }
 .life-digit {
-  width: 21px;
-  height: 24px;
-  font-size: 22px;
-  font-weight: bold;
-  line-height: 24px;
   text-align: center;
-  color: #ffffff;
-}
-.life-digit .outlined-edge {
-  color: #101010;
 }
 .life-tag {
   position: absolute;
@@ -454,46 +401,10 @@
   top: -27px;
   width: 24px;
   height: 24px;
-  border-radius: 4px;
+  font-size: 20px;
   line-height: 24px;
   text-align: center;
-  color: $deepest;
-  background-color: $bright;
-}
-.rival-life.targeted .life-tag {
-  background-color: $blue;
 }
 .rival-life.queued .life-tag {
-  border: 2px solid #ffb347;
   line-height: 20px;
-}
-.life-fill {
-  background-color: #63c563;
-}
-.life-strip {
-  background-color: #ffffce;
-}
-.rival-life.full .life-strip {
-  background-color: #ceffce;
-}
-.rival-life.good .life-fill {
-  background-color: #7bc563;
-}
-.rival-life.fair .life-fill {
-  background-color: #95c563;
-}
-.rival-life.worn .life-fill {
-  background-color: #aec563;
-}
-.rival-life.half .life-fill {
-  background-color: #c5c563;
-}
-.rival-life.low .life-fill {
-  background-color: #c59463;
-}
-.rival-life.last .life-fill {
-  background-color: #c56363;
-}
-.rival-life.last .life-strip {
-  background-color: #ffcece;
 }

@@ -1,0 +1,324 @@
+.order-name {
+  padding: 0 12px;
+  background-color: $shade;
+  font-size: 30px;
+  line-height: 36px;
+  color: $focus;
+}
+.order-name.short {
+  color: #a89a70;
+}
+.order-cost {
+  margin-left: 18px;
+  font-family: $small-font;
+  font-size: 26px;
+  color: $soft;
+}
+.order-problem {
+  margin-left: 16px;
+  font-family: $small-font;
+  font-size: 24px;
+  color: $bad;
+}
+.order-reach {
+  font-family: $small-font;
+  font-size: 24px;
+  line-height: 28px;
+  color: $soft;
+}
+
+.fight-partner,
+.fight-allies {
+  right: 30px;
+}
+.fighter-bars .fighter-head {
+  display: none;
+}
+.fight-vital-name {
+  left: -2px;
+  top: -4px;
+  width: 44px;
+  height: 32px;
+  border: 2px solid $blue;
+  background-color: $on-focus;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+}
+.fight-vital.hp .fight-vital-name {
+  color: #8fe08a;
+}
+.fight-vital.mp .fight-vital-name {
+  color: #7cc4ff;
+}
+.fight-vital-bar {
+  left: 46px;
+  top: 3px;
+  width: 188px;
+  height: 18px;
+  padding: 2px;
+  border: 2px solid #557ea8;
+  border-radius: 0;
+  background-color: $on-focus;
+}
+.fight-vital-bar .fill {
+  height: 10px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/strip_hp.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.fight-vital.mp .fight-vital-bar .fill {
+  border-image: url("./art/strip_mp.png") 0 fill / 0;
+}
+.fight-vital-value {
+  right: 0;
+  top: -2px;
+  width: 72px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.fight-vital-value .outlined-edge,
+.finisher-dim .outlined-edge {
+  color: $on-focus;
+}
+.fight-vital.low .fight-vital-name {
+  border-color: $bad;
+  background-color: #6a1410;
+  color: #ffd0c8;
+}
+.fight-vital.low .fight-vital-bar .fill {
+  border-image: url("./art/strip_rd.png") 0 fill / 0;
+}
+.fight-vital.low .fight-vital-value {
+  color: $bad;
+}
+.finisher-word {
+  height: 36px;
+  font-size: 30px;
+  line-height: 36px;
+}
+.finisher-lit {
+  color: $bright;
+}
+.finisher-lit .outlined-edge {
+  color: #a33a12;
+}
+.finisher-dim {
+  color: $faint;
+}
+.finisher-ready {
+  padding: 0 6px 0 10px;
+  border: 3px solid $focus;
+  background-color: $on-focus;
+}
+.finisher-push {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+}
+
+.ally {
+  margin-bottom: 4px;
+}
+.ally .fight-vital {
+  margin-bottom: 8px;
+}
+.ally-head {
+  margin-bottom: 6px;
+  padding: 0 8px;
+  background-color: #0b1218c8;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+}
+.ally-revive {
+  margin-left: 12px;
+  color: #ffe64a;
+}
+.ally-order {
+  margin-left: 14px;
+  font-size: 24px;
+  color: #9cc2ff;
+}
+.ally.throw-target {
+  border: 2px solid #ffe64a;
+}
+.ally.throw-target .ally-name {
+  color: #ffe64a;
+}
+
+.fight-enemies {
+  left: 30px;
+  top: 172px;
+  width: 300px;
+}
+.enemy-card {
+  margin-bottom: 6px;
+  padding: 4px 10px;
+  font-size: 22px;
+  line-height: 26px;
+  color: #e8e8e8;
+  background-color: #000000b0;
+}
+.enemy-card.targeted {
+  border: 3px solid $blue;
+  padding: 1px 7px;
+  background-color: #1d3f6cf0;
+}
+.fighter-tag {
+  padding: 0 6px;
+  color: $on-focus;
+  background-color: $focus;
+}
+.enemy-status {
+  margin-left: auto;
+  font-size: 18px;
+  color: $soft;
+}
+.enemy-label {
+  width: 36px;
+  font-size: 20px;
+}
+.enemy-bar {
+  height: 10px;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.enemy-bar .fill {
+  height: 10px;
+  border-radius: 0;
+  background-color: $good;
+}
+.enemy-value {
+  width: 60px;
+}
+
+.charge {
+  height: 150px;
+  padding: 18px 24px;
+}
+.charge-corners {
+  border-image: url("./art/window_half.png") 68 fill / 34px;
+}
+.charge-title {
+  position: relative;
+  font-size: 30px;
+  line-height: 36px;
+  color: #fff371;
+}
+.charge-bar {
+  position: relative;
+  height: 15px;
+  margin: 14px 12px;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.charge-bar .fill {
+  height: 15px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/fill_gd.png") 0 fill / 0;
+}
+.charge-hint {
+  position: relative;
+  font-family: $small-font;
+  font-size: 26px;
+  color: #b2b2b2;
+}
+
+.fight-clock {
+  border: 3px solid $label;
+  background-color: $shade;
+}
+.clock-side {
+  margin: -3px 0 0 -3px;
+}
+.clock-side.mine {
+  border-image: url("./art/clock_1p.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.clock-side.theirs {
+  border-image: url("./art/clock_2p.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.clock-digit {
+  color: $focus;
+}
+.clock-digit .drop-shade {
+  color: #7a4a10;
+}
+
+.fight-revive {
+  color: #ffe64a;
+}
+.fight-speed {
+  padding: 4px 14px;
+  border: 2px solid $edge;
+  font-size: 30px;
+  color: #ffffff;
+  background-color: #000000b0;
+}
+.fight-prompts {
+  font-family: $small-font;
+  font-size: 22px;
+  color: $label;
+  background-color: #000000b0;
+}
+.fight-weather {
+  border: 2px solid $blue;
+  background-color: $shade;
+}
+.fight-weather-names {
+  font-family: $small-font;
+  font-size: 16px;
+  color: $label;
+}
+
+.owner-mark {
+  border: 2px solid $blue;
+  color: #ffffff;
+  background-color: $shade;
+}
+.owner-mark.own {
+  color: $focus;
+}
+
+.life-line {
+  background-color: $good;
+}
+.life-frame {
+  border: 3px solid $good;
+  background-color: $deepest;
+}
+.life-fill {
+  background-color: $good;
+}
+.life-strip {
+  display: none;
+}
+.life-value {
+  height: 28px;
+}
+.life-digit {
+  width: 14px;
+  height: 28px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $good;
+}
+.life-digit .outlined-edge {
+  color: $on-focus;
+}
+.life-tag {
+  color: $on-focus;
+  background-color: $focus;
+}
+.rival-life.targeted .life-tag {
+  background-color: $blue;
+}
+.rival-life.queued .life-tag {
+  border: 2px solid #ff9a5c;
+}

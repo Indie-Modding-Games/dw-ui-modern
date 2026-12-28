@@ -1,6 +1,8 @@
 import { memo } from "react";
 import type { Answer, GameEvent } from "../../contract/names";
 import { useQuery } from "../../contract/query";
+import { Mark } from "../../parts/Mark";
+import type { Rect } from "../../parts/Sprite";
 
 type Intro = Answer<"battle.intro">;
 type Piece = Intro["pieces"][number];
@@ -28,9 +30,17 @@ const BannerShadow = memo(function BannerShadow({ of: piece }: { of: Piece }) {
   return <div className="banner-shadow" style={{ ...sizeOf(piece), transform }} />;
 });
 
+/** The bubble of who picks the fight or runs from it, and the mark in it. */
+interface Bubble {
+  bubble: Rect;
+  mark: Rect;
+}
+const ANGER: Bubble = { bubble: [456, 0, 72, 72], mark: [720, 120, 48, 48] };
+const FLIGHT: Bubble = { bubble: [528, 0, 72, 72], mark: [768, 120, 48, 48] };
+
 interface AngerProps {
   marks: Intro["anger"];
-  look: string;
+  look: Bubble;
   scale: number;
 }
 
@@ -40,9 +50,14 @@ function Anger({ marks, look, scale }: AngerProps) {
     .map(({ x, y }, at) => (
       <div
         key={at}
-        className={`anger ${look}`}
+        className="anger"
         style={{ left: `${x}%`, top: `${y}%`, transform: `scale(${scale})` }}
-      />
+      >
+        <Mark rect={look.bubble} />
+        <div className="anger-mark">
+          <Mark rect={look.mark} />
+        </div>
+      </div>
     ));
 }
 
@@ -69,8 +84,8 @@ export function Opening() {
     <>
       {intro.step === "anger" && (
         <>
-          <Anger marks={intro.anger} look="" scale={scale} />
-          <Anger marks={intro.flee} look="flee" scale={scale} />
+          <Anger marks={intro.anger} look={ANGER} scale={scale} />
+          <Anger marks={intro.flee} look={FLIGHT} scale={scale} />
         </>
       )}
       <Banner pieces={intro.pieces} />

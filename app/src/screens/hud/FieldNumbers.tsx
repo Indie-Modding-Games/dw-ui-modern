@@ -7,11 +7,11 @@ const VALUES = 7;
 const PIXEL = 3;
 const KINDS: Readonly<Record<number, "poison" | "gain">> = { 12: "poison", 11: "gain" };
 const ICONS: Readonly<Record<number, string>> = {
-  1: "battle.number_icon.hp",
-  2: "battle.number_icon.mp",
-  3: "battle.number_icon.offense",
-  4: "battle.number_icon.defense",
-  5: "battle.number_icon.speed",
+  1: "hp",
+  2: "mp",
+  3: "offense",
+  4: "defense",
+  5: "speed",
 };
 
 function numbersOf(text: string): number[][] {

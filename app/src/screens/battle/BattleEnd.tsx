@@ -3,7 +3,9 @@ import { act, useSetting, useStep } from "../../contract/game";
 import type { Answer } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useMarkedTexts, useText, useTexts } from "../../contract/text";
+import { Glyph } from "../../parts/Glyph";
 import { Bar, percentOf } from "../../parts/Bar";
+import { DropText } from "../../parts/DropText";
 import { Key } from "../../parts/Prompt";
 import { PromptedText } from "../../parts/PromptedText";
 import { Scrim } from "../../parts/Scrim";
@@ -22,8 +24,10 @@ import {
 type Result = Answer<"battle.result">;
 
 const SECOND = 1000;
+const DROP = 3;
 const SLOTS = [0, 1];
 const YELLOW = 7;
+const GAIN = { top: 24, step: 39 };
 const STAT_LABELS = Array.from(
   { length: 6 },
   (_, at) => `main.stat_labels.${`${at}`.padStart(4, "0")}`,
@@ -52,27 +56,44 @@ function useTally(result: Result, rows: readonly EndRow[], frame: number, fast: 
 function Gains({ tally, result }: { tally: Tally; result: Result }) {
   const labels = useTexts(STAT_LABELS);
   return (
-    <div className="end-box">
+    <div className="end-box end-gains">
       {tally.stats.map(({ value, gain, max }, at) => (
-        <div key={at} className="end-gain">
-          <span>{labels[at]}</span>
+        <div key={at} className="end-gain" style={{ top: GAIN.top + GAIN.step * at }}>
+          <span className="end-label">{labels[at]}</span>
           <span className="end-stat">{value}</span>
           <Bar
             fill={percentOf(value, 0, max)}
             look={`end-bar ${(result.stats[at]?.gain ?? 0) > 0 ? "raised" : ""}`}
           />
-          <span className="end-gained">{gain > 0 ? gain : ""}</span>
+          {gain > 0 && (
+            <>
+              <div className="end-arrow">
+                <Glyph name="gain" />
+              </div>
+              <span className="end-gained">{gain}</span>
+            </>
+          )}
         </div>
       ))}
+      <div className="end-divider" />
     </div>
   );
 }
 
-function Money({ label, value }: { label: string; value: number }) {
+interface MoneyProps {
+  label: string;
+  value: number;
+  look: string;
+  /** Whether what the battle says follows in the same box. */
+  lined?: boolean;
+}
+
+function Money({ label, value, look, lined = false }: MoneyProps) {
   return (
-    <div className="end-box end-money">
-      <span>{useText(label)}</span>
-      <span>{value}</span>
+    <div className={`end-box ${look}`}>
+      {lined && <div className="end-line" />}
+      <span className="end-label">{useText(label)}</span>
+      <span className="end-amount">{value}</span>
     </div>
   );
 }
@@ -111,21 +132,23 @@ function EndBox({ result, rows, frame, fast }: EndProps) {
   const { tally, press } = useTally(result, rows, frame, fast);
   const outcome = useText(result.outcome_key);
   const skip = useText("common.skip_count", { skip: "{prompt:confirm}" });
+  const said = rows.length > 0;
+  const balance = tally.balanceOpen;
   useStep((step) => {
     if (step === "confirm" || step === "cancel") press();
   });
   return (
     <Scrim look="fight-end" onClick={press}>
-      <div className="end-panel">
-        <div className="end-title">{outcome}</div>
+      <div className={`end-panel ${said ? "with-text" : ""} ${balance ? "with-balance" : ""}`}>
+        <DropText text={outcome} drop={DROP} look="end-title" />
         {fast && (counting(tally) || tally.bits > 0) && (
           <div className="end-skip">
             <PromptedText text={skip} />
           </div>
         )}
         <Gains tally={tally} result={result} />
-        {tally.balanceOpen && <Money label="battle.outcome.total" value={tally.balance} />}
-        <Money label="common.bits" value={tally.bits} />
+        {balance && <Money label="battle.outcome.total" value={tally.balance} look="end-balance" />}
+        <Money label="common.bits" value={tally.bits} look="end-bits" lined={said} />
         <Said tally={tally} rows={rows} />
       </div>
     </Scrim>

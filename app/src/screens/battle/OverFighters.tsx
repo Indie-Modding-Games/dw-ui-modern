@@ -5,8 +5,9 @@ import { ArrowMark } from "../../parts/ArrowMark";
 import { FloatingNumber } from "../../parts/FloatingNumber";
 import { type Box, boxOf, clearSpot, type Room } from "./clear-spot";
 import { useInsets, useWindow } from "../../contract/safe-area";
-import { hudBoxes } from "./hud-boxes";
-import { LifeBar, lifeBarBox } from "./LifeBar";
+import { HUD_LOOKS, hudBoxes } from "./hud-boxes";
+import { LIFE_LOOKS, LifeBar, lifeBarBox } from "./LifeBar";
+import { useSkin } from "../../skins/use-skin";
 
 type Number = Answer<"battle.numbers">[number];
 type Fighter = Answer<"battle.fighters">[number];
@@ -15,26 +16,32 @@ type Bars = Answer<"battle.hp_bars">["bars"];
 const OVERLAYS: readonly GameEvent[] = ["battle.overlays"];
 const PIXEL = 3;
 const DIGIT = 24;
-const ARROW = 22;
+const ARROW = 24;
 /** A number belongs to its fighter: it goes two digits aside at most. */
 const NUMBER_REACH = 48;
-const WORD_LETTER = 10;
 const SHOUT = { letter: 36, height: 48, edge: 140, glyph: 12 };
 
 const KINDS: Readonly<Record<string, "poison" | "gain">> = { poison: "poison", gain: "gain" };
-const iconKey = (icon: string | null) => (icon === null ? "" : `battle.number_icon.${icon}`);
 
 function useRoom(): Room {
-  const look = useWindow();
+  const window = useWindow();
   const fighters = useQuery("battle.fighters") ?? [];
   const allies = useQuery("battle.allies")?.length ?? 0;
   const led = useQuery("battle.folder")?.active === true;
-  const width = look?.width ?? 0;
-  const height = look?.height ?? 0;
-  const enemies = fighters.slice(1).map(({ hp_bar }) => hp_bar || led);
+  const width = window?.width ?? 0;
+  const height = window?.height ?? 0;
+  const orders = useQuery("battle.commands")?.length ?? 0;
+  const look = useSkin(HUD_LOOKS);
   const { left, top, right, bottom } = useInsets();
   const inside = { width: width - left - right, height: height - top - bottom };
-  const taken = hudBoxes({ ...inside, enemies, allies, led }).map((box) => ({
+  const taken = hudBoxes({
+    ...inside,
+    enemies: fighters.length - 1,
+    allies,
+    led,
+    orders,
+    look,
+  }).map((box) => ({
     left: box.left + left,
     top: box.top + top,
     right: box.right + left,
@@ -72,9 +79,9 @@ function useSigns(room: Room): Box[] {
   });
 }
 
-function damage(number: Number, at: number, word: string, places: Places) {
+function damage(number: Number, at: number, places: Places) {
   const { advantage } = number;
-  const icon = word === "" ? 0 : Math.max(DIGIT, word.length * WORD_LETTER);
+  const icon = number.icon === null ? 0 : DIGIT;
   const arrows = Math.min(2, Math.abs(advantage));
   const width = icon + (`${number.value}`.length + arrows) * DIGIT;
   const [across, down] = [number.dx * PIXEL, number.dy * PIXEL];
@@ -86,7 +93,7 @@ function damage(number: Number, at: number, word: string, places: Places) {
       place={{ left: 0, top: 0, across: left + icon, down: top }}
       value={number.value}
       kind={KINDS[number.kind] ?? ""}
-      icon={iconKey(number.icon)}
+      icon={number.icon ?? ""}
     >
       {Array.from({ length: arrows }, (_, arrow) => (
         <div key={arrow} className="floating-arrow">
@@ -97,10 +104,16 @@ function damage(number: Number, at: number, word: string, places: Places) {
   );
 }
 
-function lifeBars(bars: Bars, fighters: readonly Fighter[], led: boolean, places: Places) {
+function lifeBars(
+  bars: Bars,
+  fighters: readonly Fighter[],
+  led: boolean,
+  places: Places,
+  look: (typeof LIFE_LOOKS)["pixel"],
+) {
   return bars.map((bar) => {
     const fighter = led ? fighters.find(({ id }) => id === bar.enemy) : undefined;
-    const box = lifeBarBox(bar, fighter?.tag !== undefined && fighter.tag !== "");
+    const box = lifeBarBox(bar, fighter?.tag !== undefined && fighter.tag !== "", look);
     const x = places.across(bar.x);
     const y = places.down(bar.y);
     const [left, top] = places.take(x + box.left, y + box.top, box.width, box.height);
@@ -124,13 +137,13 @@ export function OverFighters() {
   const led = useQuery("battle.folder")?.active === true;
   const life = useQuery("battle.hp_bars", OVERLAYS);
   const numbers = useQuery("battle.numbers") ?? [];
-  const words = useTexts(numbers.map(({ icon }) => iconKey(icon)));
+  const look = useSkin(LIFE_LOOKS);
   const places = new Places(room, signs);
   const always = life?.always === true || led;
   return (
     <>
-      {always && life && lifeBars(life.bars, fighters, led, places)}
-      {numbers.map((number, at) => damage(number, at, words[at] ?? "", places))}
+      {always && life && lifeBars(life.bars, fighters, led, places, look)}
+      {numbers.map((number, at) => damage(number, at, places))}
     </>
   );
 }
