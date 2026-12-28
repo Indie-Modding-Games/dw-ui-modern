@@ -21,7 +21,12 @@ function SaveRow({ of: save, row, cursor }: RowProps<Answer<"versus.saves">[numb
   const { player, nickname: partner, partners: count } = save;
   const text = useText("versus.save_pick.row", { player, partner, count });
   return (
-    <CursorRow at={row === cursor} dimmed={!save.usable} onChoose={() => pick(row)}>
+    <CursorRow
+      look="versus-pick"
+      at={row === cursor}
+      dimmed={!save.usable}
+      onChoose={() => pick(row)}
+    >
       <FitText text={text} room={useSkin(ROW_ROOM)} size={ROW_SIZE} />
     </CursorRow>
   );
@@ -49,7 +54,12 @@ function PartnerRow({ of: partner, row, cursor }: RowProps<Partner>) {
   const species = useText(partner.species_key);
   const text = useText("versus.lineup.row", { name, species, stats });
   return (
-    <CursorRow at={row === cursor} dimmed={partner.picked} onChoose={() => pick(row)}>
+    <CursorRow
+      look="versus-pick"
+      at={row === cursor}
+      dimmed={partner.picked}
+      onChoose={() => pick(row)}
+    >
       <FitText text={text} room={useSkin(ROW_ROOM)} size={ROW_SIZE} />
     </CursorRow>
   );
