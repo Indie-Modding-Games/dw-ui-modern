@@ -39,7 +39,7 @@ export function PagedChoice(props: PagedChoiceProps) {
     if (rows.focused !== "") rows.focus("item-0");
   }, [pages.page]);
   return (
-    <Scrim>
+    <Scrim look={`scrim over-${look}`}>
       <div className={`panel listed ${look}`} data-focus-wrap="vertical">
         <span className="title ruled">{useText(title)}</span>
         {props.children}

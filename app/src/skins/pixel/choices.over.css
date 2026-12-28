@@ -73,7 +73,7 @@
   color: $body;
 }
 .panel.baits {
-  padding: 9px 24px 7px 44px;
+  padding: 12px 24px 11px 44px;
   border-image: url("./art/window_half.png") 68 fill / 34px;
 }
 .baits .title {
@@ -88,6 +88,8 @@
 .baits .entry.leave {
   margin-top: 4px;
 }
-.baits .prompts {
+.panel.baits .prompts {
+  gap: 24px;
   margin-top: 8px;
+  padding-right: 18px;
 }
