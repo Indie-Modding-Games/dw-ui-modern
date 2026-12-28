@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Makes the frames and the icons of the two skins in app/src/skins/<skin>/art, from the sheets of the classic UI
 (2 pixels per dp) and with Astra's windows drawn here:
-    tools/art/make_skin_frames.py <dw-ui-classic>/packs/ui_classic/ui
+    tools/art/make_skin_frames.py <dw-ui-classic>/packs/ui_classic/ui [menu|day|retro|astra]...
 """
 
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 SOURCES = Path(__file__).resolve().parents[2] / "app/src"
 SKINS = SOURCES / "skins"
@@ -35,9 +35,9 @@ RETRO_PARTS = {
     "fill_rd": (400, 240, 20, 32),
     "fill_pk": (424, 240, 20, 32),
     "fill_bl": (448, 240, 20, 32),
-    "arrow_left": (312, 96, 20, 28),
-    "arrow_right": (336, 96, 20, 28),
 }
+ARROW = (336, 96, 20, 28)
+ARROW_COLORS = {"arrow": "#b6e4f7", "arrow_on": "#efc63c", "arrow_end": "#3a4a5c"}
 
 
 MENU_ICONS = ("partner", "items", "player", "praise", "scold", "settings", "sleep")
@@ -106,6 +106,13 @@ def fitted(picture, side):
     return out
 
 
+def tinted(picture, color):
+    """The shape of a picture in one colour."""
+    out = Image.new("RGBA", picture.size, color)
+    out.putalpha(picture.getchannel("A"))
+    return out
+
+
 def cut(sheet, left, top, width, height):
     return sheet.crop((left, top, left + width, top + height))
 
@@ -129,7 +136,7 @@ def retro(ui):
     for column, name in enumerate(("box", "half", "over", "thin")):
         pictures[name] = cut(sheet, column * BOX, 0, BOX, BOX)
     size = 2 * BRACKET + 8
-    for name, box in (("window", "box"), ("window_half", "half")):
+    for name, box in (("window", "box"), ("window_half", "half"), ("window_over", "over")):
         window = stretched(pictures[box], size)
         window.alpha_composite(cut(sheet, 128, 96, BRACKET, BRACKET))
         window.alpha_composite(cut(sheet, 200, 96, BRACKET, BRACKET), (size - BRACKET, size - BRACKET))
@@ -138,6 +145,7 @@ def retro(ui):
     for row, name in enumerate(("strip_hp", "strip_mp", "strip_rd")):
         pictures[name] = cut(strips, 0, 20 * row, 400, 20)
     icons, glyphs = opened(assets / "icons.png"), opened(assets / "glyphs.png")
+    pictures["glyphs"] = glyphs
     pictures["carer"] = cut(icons, *RETRO_CARER)
     pictures["heart"] = cut(icons, *RETRO_HEART)
     save({"heart": pictures["heart"]}, ASTRA)
@@ -145,6 +153,7 @@ def retro(ui):
         pictures[name] = cut(icons, left, 192, 32, 32)
     for name, corner in FACES.items():
         pictures[name] = cut(glyphs, *corner, FACE, FACE)
+    pictures |= {name: tinted(cut(sheet, *ARROW), color) for name, color in ARROW_COLORS.items()}
     save(pictures, RETRO)
 
 
@@ -203,9 +212,55 @@ def shaded(line, top, bottom, width=2, height=128):
     return out
 
 
+def ramp(left, right, width=78, height=4):
+    """The fill of a meter, that goes from one colour to another along it."""
+    out = Image.new("RGBA", (width, height))
+    for x in range(width):
+        colour = tuple(round(a + (b - a) * x / (width - 1)) for a, b in zip(left, right))
+        out.paste((*colour, 255), (x, 0, x + 1, height))
+    return out
+
+
+def tab(fill, line, side, wide=48, lean=15, top=5):
+    """A tab that narrows upwards, with a dark edge and a lit line inside it."""
+    slope = (wide**2 + lean**2) ** 0.5
+
+    def colour(x, y):
+        x = min(x, wide - x)
+        in_side = (x * wide - (wide - y) * lean) / slope
+        in_all = min(in_side, y)
+        if in_side < top and y < top:
+            in_all = top - ((top - in_side) ** 2 + (top - y) ** 2) ** 0.5
+        if in_all < 0:
+            return CLEAR
+        if in_all < LINE:
+            return BLACK
+        if in_all < LINE + 2 or (y >= LINE and y < 2 * LINE):
+            return line
+        return side if in_side < 3 * LINE else fill
+
+    fine = SHARPNESS * SAMPLES
+    many = Image.new("RGBA", (wide * fine, wide * fine))
+    many.putdata([colour((x + 0.5) / fine, (y + 0.5) / fine) for y in range(wide * fine) for x in range(wide * fine)])
+    return many.resize((wide * SHARPNESS, wide * SHARPNESS), Image.Resampling.BOX)
+
+
+def dimmed(colour, share=0.39):
+    return (*(round(part * share) for part in colour[:3]), 255)
+
+
+ASTRA_ARROW = (360, 168, 72, 72)
+ASTRA_TAB = ((0x84, 0xEF, 0xFF, 255), TEAL, (0x4A, 0xCE, 0xEF, 255))
+
+
 def astra(ui):
     glyphs = opened(ui / "skins/devvago/assets/glyphs.png")
     pictures = {name: cut(glyphs, *rect) for name, rect in STATS.items()}
+    arrow = cut(glyphs, *ASTRA_ARROW).transpose(Image.Transpose.ROTATE_270)
+    pictures["arrow"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, CYAN))
+    pictures["arrow_end"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, "#4a5a64"))
+    pictures["tab_on"] = tab(*ASTRA_TAB)
+    pictures["tab"] = tab(*map(dimmed, ASTRA_TAB))
     pictures["window"] = lined((0x0B, 0x1C, 0x2D, 0xF2))
     pictures["hint"] = lined((0x05, 0x0C, 0x14, 0xE0))
     pictures["name"] = lined((0, 0, 0, 0xA8))
@@ -215,11 +270,12 @@ def astra(ui):
         pictures[name] = cut(cards, *rect)
     pictures["danger"] = opened(ui / "skins/devvago/assets/danger.png")
     pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 255), (0x0A, 0x19, 0x29, 255))
+    pictures["glyphs"] = glyphs
+    pictures["fill_pink"] = ramp((0xE7, 0x42, 0x84), (0xF7, 0xC6, 0xEF))
+    pictures["fill_blue"] = ramp((0x31, 0x63, 0xA5), (0x9C, 0xBE, 0xDE))
     save(pictures, ASTRA)
 
 
-UI = Path(sys.argv[1])
-menu_icons(UI)
-day_parts(UI)
-retro(UI)
-astra(UI)
+PARTS = {"menu": menu_icons, "day": day_parts, "retro": retro, "astra": astra}
+for part in sys.argv[2:] or PARTS:
+    PARTS[part](Path(sys.argv[1]))

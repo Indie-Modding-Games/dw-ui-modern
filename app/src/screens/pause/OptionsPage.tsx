@@ -5,6 +5,7 @@ import { useQuery } from "../../contract/query";
 import { useRoom } from "../../contract/safe-area";
 import { useTouch } from "../../contract/touch";
 import { SideScroll, useTopRow } from "../../parts/SideScroll";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { type Ring, useRing } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
 import { ActionInfo, OptionInfo } from "./OptionInfo";
@@ -25,12 +26,16 @@ import { picturedBy, styleGroup } from "./style-group";
 import { StylePictures } from "./StylePictures";
 import { useDeveloperOptions } from "./use-developer-options";
 import { useFlagged } from "./use-flagged";
+import { useOptionRoom } from "./option-room";
 import { useValueColumn } from "./use-value-column";
 
 /** From this size on, what a row does goes beside the list. */
 const WIDE = { width: 1200, height: 700 };
-const WIDE_ROWS = 13;
-const WIDE_ROWS_OVER_TEXT = 11;
+/** The rows of the list there, alone and with the text under it. */
+const WIDE_ROWS: PerSkin<{ alone: number; overText: number }> = {
+  pixel: { alone: 15, overText: 12 },
+  astra: { alone: 12, overText: 10 },
+};
 /** How many rows a window of this height leaves the list, as the panel stays inside it. */
 const ROOM: readonly (readonly [number, number])[] = [
   [520, 5],
@@ -39,10 +44,13 @@ const ROOM: readonly (readonly [number, number])[] = [
 ];
 const MOST_ROWS = 11;
 /** The rows are taller for a finger, so fewer fit. */
-const TOUCH_ROWS = 7;
+const TOUCH_ROOM: readonly (readonly [number, number])[] = [
+  [520, 1],
+  [600, 3],
+  [700, 5],
+];
+const MOST_TOUCH_ROWS = 7;
 const UNKNOWN = { width: 0, height: 0 };
-/** The rows whose value takes a wide column, which the switches of the tab share. */
-const WIDE_VALUES: readonly string[] = ["list", "info"];
 
 function useOptions(): Option[] {
   const list = useQuery("options.list");
@@ -103,6 +111,7 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
   const missing = useFlagged("options.available.<name>", false);
   const { width, height } = useRoom(UNKNOWN);
   const touch = useTouch();
+  const wideRows = useSkin(WIDE_ROWS);
   const wide = !touch && width >= WIDE.width && height >= WIDE.height;
   const rowsShown = rowsOf(
     tab,
@@ -127,18 +136,14 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
   const pictured = wide && option ? picturedBy(option, rowsShown) : null;
   const room = wide
     ? pictured
-      ? WIDE_ROWS_OVER_TEXT
-      : WIDE_ROWS
+      ? wideRows.overText
+      : wideRows.alone
     : touch
-      ? TOUCH_ROWS
+      ? (TOUCH_ROOM.find(([most]) => height <= most)?.[1] ?? MOST_TOUCH_ROWS)
       : (ROOM.find(([most]) => height <= most)?.[1] ?? MOST_ROWS);
   const top = useTopRow(option ? rowsShown.indexOf(option) : -1, room, rowsShown.length);
-  const listLook = [
-    rowsShown.length > room && "scrolls",
-    !rowsShown.some(({ kind }) => WIDE_VALUES.includes(kind)) && "narrow",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const place = wide ? "beside" : touch ? "touch" : "over";
+  const sizes = useOptionRoom(place, rowsShown.length > room, column.texts);
   const info = option ? (
     <OptionInfo
       option={option}
@@ -149,10 +154,15 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
   ) : (
     <ActionInfo text={actionHelp} beside={wide} />
   );
-  const look = [wide && "wide", pictured && "pictured", touch && "touch"].filter(Boolean);
+  const look = [
+    wide && "wide",
+    pictured && "pictured",
+    touch && "touch",
+    asking && "asking",
+  ].filter(Boolean);
   return (
     <div className={`panel pause_menu options-panel ${look.join(" ")}`}>
-      <OptionsHead actions={quick} asking={asking} rows={rows} />
+      <OptionsHead actions={quick} rows={rows} />
       <Tabs tab={tab} onPick={(picked) => !asking && setTab(picked)} />
       {asking && (
         <ResetQuestion
@@ -164,25 +174,28 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
           }}
         />
       )}
-      <div className={asking ? "gone" : ""}>
+      <div>
         <div className="option-room">
-          <div className={`option-list rows-${room} ${listLook}`}>
-            {rowsShown.map((row) => (
-              <OptionRow
-                key={row.name}
-                option={row}
-                locked={locked.has(row.name)}
-                rows={rows}
-                column={column}
-              />
-            ))}
+          <div className={`option-list rows-${room}`} style={{ width: sizes.list }}>
+            <div style={{ transform: `translateY(${(top % 1) * sizes.row}px)` }}>
+              {rowsShown.map((row) => (
+                <OptionRow
+                  key={row.name}
+                  option={row}
+                  locked={locked.has(row.name)}
+                  rows={rows}
+                  room={sizes}
+                  report={column.report}
+                />
+              ))}
+            </div>
           </div>
           <SideScroll top={top} shown={room} total={rowsShown.length} />
           {pictured && option && <StylePictures of={pictured} option={option} />}
           {wide && !pictured && info}
         </div>
         {(!wide || pictured) && info}
-        <OptionsFoot rows={rows} onReset={() => ask(true)} onBack={onBack} />
+        <OptionsFoot rows={rows} wide={wide} onReset={() => ask(true)} onBack={onBack} />
       </div>
     </div>
   );

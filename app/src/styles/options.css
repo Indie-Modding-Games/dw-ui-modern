@@ -1,0 +1,373 @@
+.options-panel {
+  width: 902px;
+}
+.options-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 8px;
+}
+.quick {
+  margin-top: -8px;
+  display: flex;
+  gap: 8px;
+}
+.asking .quick,
+.asking .option-list,
+.asking .option-foot {
+  pointer-events: none;
+}
+.entry.quick-action {
+  height: 35px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid $line-soft;
+  font-size: 14px;
+}
+.entry.quick-action:focus {
+  border-color: $focus;
+  background-color: $focus;
+  color: $on-focus;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  border-bottom: 1px solid $rule;
+}
+.tabs .key {
+  margin: 0 4px;
+}
+.tab {
+  font-weight: bold;
+  position: relative;
+  flex: 1;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px -1px 2px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: $soft;
+}
+.tab:hover {
+  color: $text;
+  background-color: $sheen;
+}
+.tab.selected {
+  border-bottom-color: $focus;
+  color: $focus;
+}
+
+.option-room {
+  display: flex;
+}
+.option-list {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.rows-11 {
+  max-height: 385px;
+}
+.rows-9 {
+  max-height: 306px;
+}
+.rows-7 {
+  max-height: 238px;
+}
+.rows-5 {
+  max-height: 170px;
+}
+.rows-9 .option,
+.rows-7 .option,
+.rows-5 .option {
+  margin-bottom: 0;
+}
+.option .entry-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.option.locked {
+  color: $faint;
+}
+.control {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.option.toggle .control,
+.option.info .control {
+  justify-content: center;
+}
+.option-value {
+  font-weight: bold;
+  min-width: 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $body;
+}
+.entry:focus .option-value {
+  color: $focus;
+}
+.minimap-value {
+  margin-left: auto;
+  font-weight: bold;
+  color: $soft;
+}
+.entry:focus .minimap-value {
+  color: $focus;
+}
+.option.range .option-value {
+  min-width: 28px;
+}
+.option.toggle .option-value {
+  min-width: 80px;
+  height: 24px;
+  padding: 0 12px;
+  border-radius: 12px;
+  line-height: 24px;
+  font-size: 14px;
+  background-color: $edge;
+  color: $soft;
+}
+.option.toggle .option-value.on {
+  background-color: $focus;
+  color: $on-focus;
+}
+.entry:focus.toggle .option-value {
+  color: $text;
+}
+.entry:focus.toggle .option-value.on {
+  color: $on-focus;
+}
+.range-bar {
+  flex: none;
+  width: 140px;
+  margin: 0 8px;
+  border-radius: 4px;
+  background-color: $edge;
+}
+.entry:focus .range-bar .fill {
+  background-color: $focus;
+}
+
+.option-info {
+  display: flex;
+  align-items: flex-start;
+  min-height: 72px;
+  margin: 10px 0 12px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: $well;
+  color: $body;
+  line-height: 26px;
+}
+.option-help {
+  flex: 1;
+}
+.option-tag {
+  font-weight: bold;
+  margin: 2px 12px 0 0;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  background-color: $edge;
+  color: $soft;
+}
+.option-tag.improvement {
+  background-color: $tint;
+  color: $focus;
+}
+.option-tag.locked {
+  background-color: #e0705a29;
+  color: #f08a72;
+}
+
+.option-side,
+.option-info.beside {
+  width: 512px;
+  margin: 0;
+}
+.option-info.beside {
+  flex: none;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 16px 18px;
+}
+.option-info.beside .option-help {
+  flex: none;
+}
+.option-info.beside .option-tag {
+  margin: 4px 0 10px 0;
+}
+.options-panel.wide {
+  width: 1122px;
+}
+.wide .option-list {
+  max-height: 100%;
+}
+.wide .option-room {
+  height: 455px;
+  margin-bottom: 12px;
+  justify-content: space-between;
+}
+.pictured .option-room {
+  height: 389px;
+  margin-bottom: 0;
+}
+.pictured .option-info {
+  margin-top: 6px;
+}
+.style-picture {
+  position: relative;
+  width: 510px;
+  height: 182px;
+  border: 1px solid $line-soft;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.style-picture.retail {
+  margin-top: 19px;
+}
+.style-picture.in-use {
+  border-color: $focus;
+}
+.style-items {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 180px;
+  padding: 24px 14px 0 16px;
+}
+.style-name {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  padding: 6px 12px 0 18px;
+  border-radius: 6px;
+  background-color: #121922e0;
+  font-size: 14px;
+  line-height: 28px;
+  color: $text;
+}
+.in-use .style-name {
+  color: $focus;
+}
+
+.style-head .entry-text {
+  color: $focus;
+}
+.styled .entry-text {
+  height: 34px;
+  line-height: 34px;
+  margin-left: 8px;
+  padding-left: 14px;
+  border-left: 2px solid $line-soft;
+}
+.entry:focus.styled .entry-text {
+  border-left-color: transparent;
+}
+
+.option-foot {
+  padding-top: 10px;
+  border-top: 1px solid $rule;
+  display: flex;
+  align-items: center;
+}
+.entry.foot-action {
+  height: 36px;
+  margin: 0 8px 0 0;
+}
+.entry.warn,
+.entry.warn:focus {
+  color: #e9a08f;
+}
+.hints .key {
+  margin-right: 4px;
+}
+.hints {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  font-size: 14px;
+  color: $soft;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: bold;
+  color: $text;
+}
+.reset-question {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 120px 20px;
+  text-align: center;
+}
+.note {
+  font-size: 14px;
+  color: $soft;
+}
+.answers {
+  display: flex;
+  gap: 12px;
+}
+
+.pause-pages .quick-action:focus {
+  color: $on-focus;
+}
+
+.touch .options-head .title,
+.touch .tabs .key,
+.touch .option-foot .hints {
+  display: none;
+}
+.touch .options-head {
+  justify-content: flex-end;
+}
+.touch .quick {
+  gap: 12px;
+}
+.touch .entry.quick-action {
+  height: 48px;
+  padding: 0 18px;
+  font-size: 22px;
+}
+.touch .tab {
+  height: 56px;
+}
+.touch .option {
+  height: 52px;
+  margin-bottom: 2px;
+}
+.touch .rows-7 {
+  max-height: 378px;
+}
+.touch .option.toggle .option-value {
+  min-width: 84px;
+  height: 40px;
+  border-radius: 20px;
+  line-height: 40px;
+}
+.touch .entry.foot-action {
+  flex: 1;
+  height: 52px;
+  justify-content: center;
+}
+.touch .option .arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 52px;
+}

@@ -2,11 +2,13 @@ import { useText } from "../../contract/text";
 import { PackIcon } from "../../parts/PackIcon";
 import { Sprite, usePicture } from "../../parts/Sprite";
 import { type Pictured, STYLES } from "./style-group";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { useOptionValue } from "./use-option-value";
 import type { Option } from "./options";
 
-const WIDTH = 508;
-const ICON = 64;
+const WIDTH = 464;
+/** An icon of the bag there, in dp. */
+const ICON: PerSkin<number> = { pixel: 48, astra: 64 };
 const CELL = 16;
 const CELLS_ACROSS = 16;
 
@@ -23,6 +25,7 @@ const ITEMS = [
 type Style = (typeof STYLES)[number];
 
 function Items({ style }: { style: Style }) {
+  const size = useSkin(ICON);
   return (
     <div className="style-items">
       {ITEMS.map(([cell, palette]) => {
@@ -33,7 +36,7 @@ function Items({ style }: { style: Style }) {
             key={cell}
             icon={`/texture/etcdat/item?palette=${palette}`}
             rect={`${left} ${top} ${CELL} ${CELL}`}
-            size={ICON}
+            size={size}
             style={style}
           />
         );

@@ -1,31 +1,26 @@
 import { useEffect } from "react";
 import { useText } from "../../contract/text";
 import { Bar, percentOf } from "../../parts/Bar";
+import { FitLabel } from "../../parts/FitLabel";
 import { ValueArrow } from "../../parts/ValueArrow";
 import { useSides } from "../../parts/use-ring";
 import type { Rows } from "../../parts/use-rows";
 import { change, type Option, STYLE_ROW } from "./options";
 import { useOptionValue } from "./use-option-value";
 import { useStilled } from "./use-stilled";
-import type { ValueColumn } from "./use-value-column";
+import type { OptionRoom } from "./option-room";
 import { useValueText } from "./use-value-text";
 
 interface OptionRowProps {
   option: Option;
   locked: boolean;
   rows: Rows;
-  column: ValueColumn;
+  room: OptionRoom;
+  /** Says what the value reads, for the column of values to be as wide as its widest. */
+  report: (name: string, text: string) => void;
 }
 
-/** The space the widest value of the column takes. */
-const Rulers = ({ of: texts }: { of: readonly string[] }) =>
-  texts.map((text) => (
-    <span key={text} className="value-ruler">
-      {text}
-    </span>
-  ));
-
-export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
+export function OptionRow({ option, locked, rows, room, report }: OptionRowProps) {
   const value = useOptionValue(option);
   const stilled = useStilled(option);
   const fixed = locked || stilled;
@@ -43,8 +38,7 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
   };
   const group = option.name === STYLE_ROW ? "style-head" : option.styled ? "styled" : "";
 
-  const { rulers, report } = column;
-  const inColumn = kind !== "range";
+  const inColumn = kind === "list" || kind === "info";
   useEffect(() => {
     if (!inColumn) return undefined;
     report(option.name, text);
@@ -62,17 +56,21 @@ export function OptionRow({ option, locked, rows, column }: OptionRowProps) {
       {...focus}
       onClick={() => !fixed && choose()}
     >
-      <span className="entry-text">{useText(option.label)}</span>
-      <div className="control">
+      <span className="entry-cursor" />
+      <div className="entry-text">
+        <FitLabel text={useText(option.label)} room={room.labelOf(option)} />
+      </div>
+      <div className="control" style={turns ? undefined : { width: room.control }}>
         {turns && (
           <ValueArrow to="left" onPress={press(-1)} ended={kind === "range" && number <= min} />
         )}
         {kind === "range" && <Bar look="range-bar" fill={percentOf(number, min, max)} />}
-        <div className={`option-value ${on ? "on" : ""}`}>
+        <div
+          className={`option-value ${on ? "on" : ""}`}
+          style={inColumn ? { width: room.value } : undefined}
+        >
           <span>{text}</span>
-          {kind === "list" && <Rulers of={rulers} />}
         </div>
-        {inColumn && !turns && <Rulers of={rulers} />}
         {turns && (
           <ValueArrow to="right" onPress={press(1)} ended={kind === "range" && number >= max} />
         )}

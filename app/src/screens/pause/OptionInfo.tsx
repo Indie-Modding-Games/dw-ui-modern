@@ -32,7 +32,8 @@ interface OptionInfoProps {
 
 /** What the focused option does, and whether it plays as the original. */
 export function OptionInfo({ option, locked, hosted, beside }: OptionInfoProps) {
-  const tag = tagOf(option, locked, useOptionValue(option));
+  const value = useOptionValue(option);
+  const tag = tagOf(option, locked, value);
   const variant = useText(useQuery("options.variant") ?? "");
   const key = option.helpPrompt === "" ? "" : `{prompt:${option.helpPrompt}}`;
   const gpu = useSetting("graphics.gpu") ?? "";
@@ -40,7 +41,9 @@ export function OptionInfo({ option, locked, hosted, beside }: OptionInfoProps) 
   const reason = hosted ? "host" : "locked";
   const tagKey = tag === "locked" ? reason : tag;
   const tagText = useText(tagKey === "" ? "" : `pause_menu.tag.${tagKey}`, { variant });
-  const own = useStilled(option) ? "pause_menu.help.card_motion_still" : option.help;
+  const own = useStilled(option)
+    ? "pause_menu.help.card_motion_still"
+    : (option.helpOf?.(value) ?? option.help);
   const help = useText(tag === "locked" ? `pause_menu.help.${reason}` : own, {
     variant,
     key,

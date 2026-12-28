@@ -25,6 +25,8 @@ export interface Option {
   label: string;
   help: string;
   helpPrompt: string;
+  /** Says what each of its values is instead. */
+  helpOf?: (value: string) => string;
   tab: string;
   /** The values as text, the way the contract lists them. */
   values: readonly string[];
@@ -163,7 +165,8 @@ export function displayOptions(
       name: "ui_skin",
       kind: "list",
       label: "pause_menu.ui_skin",
-      help: "pause_menu.help.ui_skin",
+      help: "",
+      helpOf: (value) => `ui_skin.${skinOf(value).saved}.hint`,
       tab: "interface",
       values: SKINS.map(({ saved }) => saved),
       offeredFor: (value) => skinOf(value).saved,

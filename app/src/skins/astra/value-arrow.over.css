@@ -1,0 +1,42 @@
+.arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+}
+.arrow:hover {
+  background-color: transparent;
+}
+.arrow-line {
+  display: none;
+}
+.arrow-lines {
+  width: 36px;
+  height: 36px;
+  border-image: url("./art/arrow.png") 0 fill / 0;
+}
+.arrow.ended {
+  opacity: 1;
+}
+.arrow.ended .arrow-lines {
+  border-image-source: url("./art/arrow_end.png");
+}
+.key.arrow-key {
+  width: 50px;
+  height: 38px;
+  padding: 0;
+}
+.arrow-key .arrow-lines {
+  left: 0;
+  top: 2px;
+  width: 30px;
+  height: 30px;
+  border-image: none;
+  transform: scale(0.8);
+}
+.arrow-key .arrow-lines.left {
+  transform: scale(-0.8, 0.8);
+}
+.arrow-key .arrow-line {
+  display: flex;
+  background-color: #ffffff;
+}

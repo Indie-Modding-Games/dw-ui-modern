@@ -12,6 +12,7 @@ import type { Room } from "../../contract/safe-area";
 import { useTouch } from "../../contract/touch";
 import { Fitted } from "../../parts/Fitted";
 import { Scrim } from "../../parts/Scrim";
+import "../../styles/options.css";
 import "../../styles/pause.css";
 import "../../styles/player.css";
 
