@@ -1,5 +1,6 @@
 .title-menu .panel,
-.panel.language-box {
+.panel.language-box,
+.panel.skin-picker {
   border-image: url("./art/plate.png") 2 fill / 2px;
 }
 .title-menu {
@@ -85,12 +86,34 @@
   display: block;
 }
 .skin-picker {
+  position: relative;
+  left: 0;
+  top: 0;
   width: 780px;
-  margin-left: -390px;
+  margin: 0;
+  padding: 26px 32px 20px 32px;
+}
+.skin-picker .title {
+  padding: 0 11px 10px 11px;
+  border-bottom: 2px solid $edge;
+  color: $text;
 }
 .entry.skin-choice {
   margin: 0 0 5px 0;
   padding: 6px 15px 8px 15px;
+}
+.entry.skin-choice:focus {
+  padding: 5px 14px 7px 14px;
+  border-width: 2px;
+}
+.skin-picker .prompts {
+  margin-top: 10px;
+  padding: 9px 18px 0 0;
+  border-top: 1px solid $edge;
+  color: $soft;
+}
+.skin-picker .key {
+  color: $blue;
 }
 .skin-hint {
   font-family: $small-font;

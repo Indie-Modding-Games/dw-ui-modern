@@ -68,7 +68,18 @@
   margin-right: 8px;
 }
 
+.skin-picker {
+  padding: 15px 25px 17px 39px;
+}
+.skin-picker .title {
+  margin: 0 -10px 8px -24px;
+  padding: 0 12px 4px 24px;
+}
+.skin-picker .prompts {
+  display: none;
+}
 .entry.skin-choice {
+  margin-bottom: 2px;
   padding: 4px 12px;
 }
 .skin-hint {
