@@ -24,8 +24,10 @@ fi
 
 # No folder of this computer may be named in the library: a package of the game that names one is refused.
 cargo_home=$(realpath "${CARGO_HOME:-$HOME/.cargo}")
-export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$cargo_home=cargo --remap-path-prefix=$(realpath "$orion")=orion"
-maps="-ffile-prefix-map=$cargo_home=cargo -ffile-prefix-map=$(realpath "$orion")=orion"
+source=$(realpath "$orion")
+RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$cargo_home=cargo --remap-path-prefix=$source=orion"
+export RUSTFLAGS
+maps="-ffile-prefix-map=$cargo_home=cargo -ffile-prefix-map=$source=orion"
 [[ $target != *-pc-windows-msvc ]] || maps=${maps//-ffile/\/clang:-ffile}
 suffix=${target//-/_}
 export "CFLAGS_$suffix=$maps"
@@ -67,7 +69,7 @@ sed -n 's/^.*native-static-libs: //p' "$log" | tail -1 | sed 's/-framework /-fra
   sed 's/^-l//; s/\.lib$//; s/^-framework:/-framework /' |
   grep -vE '^(c|gcc_s|gcc|/defaultlib:.*|)$' | awk '!seen[$0]++' >"$stage/lib/system-libraries.txt"
 python3 "$root/tools/licenses.py" library "$orion" "$stage/licenses.txt" "$target"
-named=$(strings -n 6 "$stage/lib/$library" | grep -F -e "$HOME/" -e "$(realpath "$orion")/" || true)
+named=$(strings -n 6 "$stage/lib/$library" | grep -F -e "$HOME/" -e "$source/" || true)
 if [[ -n $named ]]; then
   echo "$library names a folder of this computer:" >&2
   printf '%s\n' "${named::400}" >&2
