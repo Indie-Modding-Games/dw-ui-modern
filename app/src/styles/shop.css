@@ -17,3 +17,15 @@
 .shop-description {
   white-space: pre-wrap;
 }
+.shop-pages {
+  display: flex;
+  align-items: center;
+}
+.shop-amount {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.goods-rule {
+  display: none;
+}

@@ -18,8 +18,8 @@ function Owned() {
   const after = useText("shop.money_after", { bits });
   return (
     <>
-      <span>{owned}</span>
-      <span>{after}</span>
+      <span className="amount-owned">{owned}</span>
+      <span className="amount-after">{after}</span>
     </>
   );
 }
@@ -48,14 +48,16 @@ export function ShopAmount() {
   const amount = useText("shop.amount", { value, max: useSetting("shop.amount.max") ?? 0 });
   const total = useText("shop.total", { total: useSetting("shop.amount.total") ?? 0 });
   return (
-    <>
-      {[name, price, amount, total].map((line, at) => (
-        <span key={at}>{line}</span>
-      ))}
+    <div className="shop-amount">
+      <span className="amount-name">{name}</span>
+      <span className="amount-price">{price}</span>
+      <span className="amount-count">{amount}</span>
+      <span className="amount-total">{total}</span>
       {useSetting("shop_extras") === true && <Owned />}
       {OTHERS_BEFORE.map(({ id, text, choose }) => (
         <Entry key={id} id={id} text={text} focus={row(id)} onChoose={choose} />
       ))}
+      <div className="shop-rule" />
       <Entry
         id={CONFIRM}
         text="common.accept"
@@ -68,6 +70,6 @@ export function ShopAmount() {
         focus={row(CANCEL)}
         onChoose={() => send("shop_back", true)}
       />
-    </>
+    </div>
   );
 }

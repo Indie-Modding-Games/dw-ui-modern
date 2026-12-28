@@ -1,0 +1,32 @@
+.bits-box,
+.bits-box.shop {
+  padding: 8px 0 0 65px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  font-size: 33px;
+  line-height: 34px;
+  color: $body;
+  background-color: transparent;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.bits-name {
+  color: $soft;
+}
+.bits-amount,
+.bits-box.shop .bits-amount {
+  width: 111px;
+  font-size: 33px;
+  font-weight: normal;
+  color: $bright;
+}
+.bits-box.shop .bits-amount {
+  margin-top: 3px;
+}
+.bits-box.points {
+  padding-top: 12px;
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.bits-box.points .bits-name,
+.bits-box.points .bits-amount {
+  color: $body;
+}

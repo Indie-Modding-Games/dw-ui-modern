@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { send, useSetting } from "../../contract/game";
 import { type Places, usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
-import { useDescription } from "../../parts/DescriptionBox";
+import { DescriptionBox, useDescription } from "../../parts/DescriptionBox";
 import { Entry } from "../../parts/Entry";
 import type { Pages } from "../../parts/use-pages";
 import { type RowFocus, useRows } from "../../parts/use-rows";
@@ -19,8 +19,6 @@ function useGoods() {
     count: usePlaces("shop.row.<n>.count"),
     owned: usePlaces("shop.row.<n>.owned"),
     favorite: usePlaces("shop.row.<n>.favorite"),
-    description: usePlaces("shop.row.<n>.description"),
-    species: usePlaces("shop.row.<n>.description_species"),
   } satisfies Record<string, Places>;
 }
 type Goods = ReturnType<typeof useGoods>;
@@ -53,21 +51,35 @@ function Good({ goods, row, focus, onChoose }: GoodProps) {
   return (
     <Entry id="good" look={liked ? "favorite" : ""} focus={focus} onChoose={onChoose}>
       <span className="entry-text">{name.trimEnd()}</span>
-      <span>{after === undefined ? "" : goods.price.text(at) + after}</span>
+      <span className="good-price">{after === undefined ? "" : goods.price.text(at) + after}</span>
     </Entry>
   );
 }
 
-function Description({ goods, row }: { goods: Goods; row: number }) {
+/** What the item under the cursor does; `look` puts it in a box of its own. */
+export function ShopDescription({ row, look }: { row: number; look?: string }) {
   const at = `${row}`;
-  const text = useDescription(goods.description.text(at), goods.species.text(at));
-  return text === "" ? null : <span className="shop-description">{text}</span>;
+  const text = usePlaces("shop.row.<n>.description").text(at);
+  const species = usePlaces("shop.row.<n>.description_species").text(at);
+  const words = useDescription(text, species);
+  if (words === "") return null;
+  return look === undefined ? (
+    <span className="shop-description">{words}</span>
+  ) : (
+    <DescriptionBox text={text} species={species} look={look} />
+  );
 }
 
-/** The goods, a page at a time; while one is described the list only waits. */
-export function ShopList({ pages, described }: { pages: Pages; described: boolean }) {
+interface ShopListProps {
+  pages: Pages;
+  /** One is described and the list only waits. */
+  described: boolean;
+  onRow: (row: number) => void;
+}
+
+/** The goods, a page at a time. */
+export function ShopList({ pages, described, onRow }: ShopListProps) {
   const goods = useGoods();
-  const extras = useSetting("shop_extras") === true;
   const { page, items, turn } = pages;
   const rows = useRows(items.length > 0 ? "row-0" : BACK);
   const slot = items.findIndex((_, at) => rows.focused === `row-${at}`);
@@ -76,6 +88,7 @@ export function ShopList({ pages, described }: { pages: Pages; described: boolea
   const label = useText("shop.page", { page: page + 1, pages: pages.pages });
   const empty = useText("shop.empty");
 
+  useEffect(() => onRow(row), [row]);
   useEffect(() => {
     if (rows.focused !== "") send("shop_cursor", row);
   }, [row, rows.focused]);
@@ -85,6 +98,7 @@ export function ShopList({ pages, described }: { pages: Pages; described: boolea
 
   return (
     <>
+      <div className="goods-rule" />
       {items.map((item, at) => (
         <Good
           key={at}
@@ -94,23 +108,27 @@ export function ShopList({ pages, described }: { pages: Pages; described: boolea
           onChoose={() => !described && send("shop_pick", item)}
         />
       ))}
-      {items.length === 0 && <span>{empty}</span>}
+      {items.length === 0 && <span className="shop-empty">{empty}</span>}
       {several && (
-        <>
-          <span>{label}</span>
+        <div className="shop-pages">
           <Entry
             id="previous"
             text="shop.previous"
             focus={rows.row("previous")}
             onChoose={() => turn(-1)}
-          />
+          >
+            <span className="turn-arrow left" />
+          </Entry>
+          <span className="shop-page">{label}</span>
           <Entry
             id="next-page"
             text="shop.next_page"
             focus={rows.row("next-page")}
             onChoose={() => turn(1)}
-          />
-        </>
+          >
+            <span className="turn-arrow" />
+          </Entry>
+        </div>
       )}
       <Entry
         id={BACK}
@@ -118,7 +136,6 @@ export function ShopList({ pages, described }: { pages: Pages; described: boolea
         focus={rows.row(BACK)}
         onChoose={() => !described && send("shop_back", true)}
       />
-      {extras && row !== NO_ROW && <Description goods={goods} row={row} />}
     </>
   );
 }

@@ -1,0 +1,182 @@
+.scrim.shop {
+  background-color: transparent;
+}
+.scrim.shop .panel {
+  position: absolute;
+  left: 50%;
+  top: 180px;
+  width: 620px;
+  margin-left: -276px;
+  padding: 12px 24px 10px 44px;
+}
+.scrim.shop.at-talk .panel,
+.scrim.shop.at-choice .panel {
+  top: auto;
+  bottom: 57px;
+  width: 852px;
+  min-height: 207px;
+  margin-left: -390px;
+  padding: 15px 33px;
+}
+.at-talk .prompts,
+.at-choice .prompts,
+.at-description .prompts,
+.at-list .shop-line,
+.at-description .shop-line,
+.at-amount .shop-line {
+  display: none;
+}
+.shop-line {
+  padding: 0 12px;
+  line-height: 36px;
+}
+.shop .entry {
+  height: 30px;
+  margin: 0;
+}
+.shop .entry.next {
+  padding-left: 40px;
+}
+.at-choice .entry {
+  margin-left: 40px;
+}
+.good-price {
+  color: $body;
+}
+.good:focus .good-price {
+  color: $focus;
+}
+.good:disabled .good-price {
+  color: $faint;
+}
+.entry.favorite,
+.entry.favorite:focus {
+  border-left-width: 0;
+  color: $focus;
+}
+.shop-empty {
+  padding: 6px 0 0 10px;
+  color: $body;
+}
+.shop-pages {
+  height: 34px;
+  margin-top: 6px;
+}
+.shop-page {
+  width: 120px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 34px;
+  text-align: center;
+  color: $body;
+}
+.shop-pages .entry {
+  width: 180px;
+  height: 34px;
+  padding: 0 0 0 24px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 34px;
+  color: $body;
+}
+.shop-pages .entry.next-page {
+  width: 187px;
+  padding: 0 24px 0 0;
+  justify-content: flex-end;
+}
+.shop-pages .entry:focus {
+  color: $focus;
+  border-image: none;
+}
+.shop-pages .entry-cursor,
+.shop-pages .entry:focus .entry-cursor {
+  display: none;
+}
+.shop .entry.list-back {
+  margin-top: 4px;
+}
+.shop .entry.list-back,
+.shop .entry.amount-cancel {
+  border-image: url("./art/plate.png") 2 fill / 0;
+}
+.shop .entry.list-back:focus,
+.shop .entry.amount-cancel:focus {
+  border-image: url("./art/row.png") 12 fill / 6px;
+}
+
+.shop-amount > span {
+  height: 46px;
+  padding-left: 12px;
+  line-height: 46px;
+  white-space: nowrap;
+}
+.shop-amount > .amount-name {
+  color: $focus;
+}
+.shop-amount > .amount-count {
+  width: 150px;
+  height: 40px;
+  margin: 5px 0 5px 72px;
+  padding: 0;
+  border: 2px solid $edge;
+  line-height: 36px;
+  text-align: center;
+  background-color: #0b1424;
+}
+.shop-amount > .amount-owned,
+.shop-amount > .amount-after {
+  color: $label;
+}
+.shop .entry.amount-less,
+.shop .entry.amount-more,
+.shop .entry.amount-max {
+  position: absolute;
+  top: 97px;
+  min-width: 61px;
+  height: 40px;
+  padding: 0 8px;
+  justify-content: center;
+  border: 0 solid transparent;
+  color: $label;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.shop .entry.amount-less {
+  left: 12px;
+}
+.shop .entry.amount-more {
+  left: 232px;
+}
+.shop .entry.amount-max {
+  right: 0;
+  min-width: 74px;
+}
+.shop .entry.amount-less:focus,
+.shop .entry.amount-more:focus,
+.shop .entry.amount-max:focus {
+  border: 3px solid $focus;
+  color: $focus;
+  border-image: url("./art/plate.png") 2 fill / 0;
+}
+.amount-less .entry-cursor,
+.amount-more .entry-cursor,
+.amount-max .entry-cursor {
+  opacity: 0;
+}
+.shop .entry.amount-confirm {
+  height: 32px;
+  margin-top: 9px;
+}
+.shop .entry.amount-cancel {
+  margin-top: 7px;
+}
+.shop-rule {
+  height: 3px;
+  margin: 8px 0 -9px -26px;
+  background-color: $blue;
+}
+.shop .prompts {
+  gap: 24px;
+  justify-content: flex-end;
+  margin: 8px -14px 0 -34px;
+  padding: 9px 26px 3px 20px;
+}

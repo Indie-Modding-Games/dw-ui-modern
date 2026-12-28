@@ -1,0 +1,159 @@
+.scrim.shop {
+  background-color: transparent;
+}
+.scrim.shop .panel {
+  position: absolute;
+  left: 50%;
+  top: 90px;
+  width: 690px;
+  margin-left: -200px;
+  padding: 18px 24px 16px 24px;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.scrim.shop.narrow .panel {
+  width: 672px;
+  margin-left: -202px;
+}
+.shop-line {
+  min-height: 56px;
+  margin-bottom: 12px;
+  padding: 2px 9px 24px 9px;
+  border-bottom: 2px solid $edge;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+}
+.shop .entry {
+  height: 42px;
+  margin: 0;
+  border-color: $edge;
+}
+.scrim.shop.at-choice .panel {
+  padding-top: 28px;
+}
+.at-choice .entry {
+  margin-bottom: 6px;
+}
+.goods-rule {
+  display: block;
+  height: 1px;
+  margin-bottom: 7px;
+  background-color: $edge;
+}
+.shop .entry.good {
+  height: 34px;
+  margin-bottom: 2px;
+  border-color: $line;
+}
+.shop .entry:focus {
+  border: 2px solid $focus;
+  padding: 0 11px;
+}
+.shop .entry.good:disabled {
+  color: $faint;
+}
+.shop .entry.favorite {
+  border-left: 3px solid $focus;
+  padding-left: 10px;
+  color: $bright;
+}
+.shop-empty {
+  margin: 9px 0;
+  color: $soft;
+}
+.shop-pages {
+  gap: 9px;
+  margin-top: 6px;
+}
+.shop-page {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $soft;
+}
+.shop-pages .entry {
+  height: 33px;
+  padding: 0 9px;
+  border-color: $line;
+  font-family: $small-font;
+  font-size: 26px;
+}
+.shop-pages .entry:focus {
+  padding: 0 8px;
+}
+.shop .entry.list-back {
+  color: $soft;
+}
+.shop .entry.amount-cancel {
+  border-color: $line;
+}
+.shop .entry.list-back {
+  margin-top: 6px;
+}
+.shop .entry.list-back:focus,
+.shop .entry.amount-cancel:focus {
+  color: $bright;
+}
+.shop-description {
+  margin-top: 9px;
+  padding: 9px 12px;
+  border-left: 3px solid $blue;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $soft;
+  background-color: #0a2035;
+}
+
+.shop-amount {
+  min-height: 300px;
+  padding: 12px 18px 52px 18px;
+  border: 1px solid $line;
+  font-family: $small-font;
+  font-size: 26px;
+  background-color: #0a2035;
+}
+.shop-amount > span {
+  margin-bottom: 5px;
+}
+.shop-amount > .amount-name {
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid $edge;
+  color: $bright;
+}
+.shop .entry.amount-less,
+.shop .entry.amount-more,
+.shop .entry.amount-max {
+  min-width: 105px;
+  margin-bottom: 6px;
+  border-color: $line;
+}
+.shop-amount .entry {
+  font-family: $font;
+  font-size: 30px;
+}
+.shop .entry.amount-confirm,
+.shop .entry.amount-cancel {
+  position: absolute;
+  bottom: 12px;
+  width: 46%;
+  justify-content: center;
+}
+.shop .entry.amount-confirm {
+  left: 2%;
+}
+.shop .entry.amount-cancel {
+  right: 2%;
+}
+.shop .prompts {
+  justify-content: flex-end;
+  gap: 32px;
+  margin-top: 8px;
+  padding: 9px 14px 0 0;
+  border-top: 1px solid $edge;
+  color: $soft;
+}
+.shop .prompts .key {
+  color: $blue;
+}

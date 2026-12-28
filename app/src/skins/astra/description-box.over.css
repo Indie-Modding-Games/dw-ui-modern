@@ -1,0 +1,25 @@
+.description-box {
+  padding: 9px 15px;
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 33px;
+  line-height: 39px;
+  color: $body;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 30 fill / 15px;
+}
+.description-box.low {
+  bottom: 14px;
+  width: 690px;
+  margin-left: -200px;
+  padding: 9px;
+  border-width: 2px;
+  font-size: 33px;
+  line-height: 34px;
+  color: $text;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.narrow .description-box.low {
+  width: 672px;
+  margin-left: -202px;
+}

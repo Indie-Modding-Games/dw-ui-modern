@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
+import { useWindow } from "../../contract/safe-area";
 import { useText } from "../../contract/text";
 import { BitsBox } from "../../parts/BitsBox";
 import { DescriptionBox } from "../../parts/DescriptionBox";
@@ -9,11 +10,18 @@ import { Prompt, Prompts } from "../../parts/Prompt";
 import { pageStep, usePages } from "../../parts/use-pages";
 import { useRows } from "../../parts/use-rows";
 import { Scrim } from "../../parts/Scrim";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
+import "../../styles/page-turn.css";
 import "../../styles/shop.css";
 import { ShopAmount } from "./ShopAmount";
-import { ShopList } from "./ShopList";
+import { ShopDescription, ShopList } from "./ShopList";
 
 const PAGE_SIZE = 8;
+const NO_ROW = -1;
+/** From this width there is room for the money beside the shop. */
+const WIDE_FROM = 1100;
+/** Where what the item under the cursor does is said: in a box of its own or under the list. */
+const DESCRIBED_APART: PerSkin<boolean> = { pixel: true, astra: false };
 const LISTED: readonly string[] = ["list", "description"];
 /** The phases the list comes back from as it was. */
 const KEPT_FROM: readonly string[] = [...LISTED, "amount"];
@@ -91,6 +99,9 @@ export function ShopMenu() {
   const phase = useSetting("shop.phase") ?? "";
   const line = useLine();
   const pages = usePages(useSetting("shop.rows") ?? 0, PAGE_SIZE);
+  const [row, setRow] = useState(NO_ROW);
+  const apart = useSkin(DESCRIBED_APART);
+  const narrow = (useWindow()?.width ?? WIDE_FROM) < WIDE_FROM ? "narrow" : "";
   const last = useRef("");
   useEffect(() => {
     if (phase === "list" && !KEPT_FROM.includes(last.current)) pages.show(0);
@@ -99,13 +110,18 @@ export function ShopMenu() {
   useShopSteps(phase, (step) => pages.pages > 1 && pages.turn(step));
   const money = useSetting("shop.money") ?? 0;
   const moneyText = useSetting("shop.bits_key") || "shop.bits";
+  const helped = apart ? phase === "list" : LISTED.includes(phase);
+  const helps = useSetting("shop_extras") === true && helped && row !== NO_ROW;
   return (
-    <Scrim look="scrim shop">
+    <Scrim look={`scrim shop at-${phase} ${narrow}`}>
       <div className="panel" data-focus-wrap="vertical">
         {phase !== "choice" && <span className="shop-line">{line}</span>}
         {phase === "talk" && <Next />}
         {phase === "choice" && <Choices line={line} />}
-        {LISTED.includes(phase) && <ShopList pages={pages} described={phase === "description"} />}
+        {LISTED.includes(phase) && (
+          <ShopList pages={pages} described={phase === "description"} onRow={setRow} />
+        )}
+        {helps && !apart && <ShopDescription row={row} />}
         {phase === "amount" && <ShopAmount />}
         <Prompts>
           <Prompt action="confirm" text="common.accept" />
@@ -115,6 +131,7 @@ export function ShopMenu() {
       {useSetting("shop.bits_shown") === true && (
         <BitsBox text={moneyText} money={money} look="shop" />
       )}
+      {helps && apart && <ShopDescription row={row} look="low" />}
       {phase === "description" && <Described />}
     </Scrim>
   );
