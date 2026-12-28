@@ -1662,6 +1662,7 @@ declare module "@adoriona/orion-host" {
     "setting.card_duel.lesson.steps": number | null;
     "setting.card_duel.lesson.portrait": string | null;
     "setting.card_duel_hub.new": boolean | null;
+    "setting.hud.minimap_exit": string | null;
     "setting.minimap": string | null;
     "setting.minimap_size": string | null;
     "setting.digital_time": boolean | null;
@@ -2201,7 +2202,7 @@ declare module "@adoriona/orion-host" {
     "query.clock.now": { args: { args: string }; result: { year: number; day: number; hour: number; minute: number; night: boolean; phase: string; running: boolean }[] };
     "query.field.fade": { args: { args: string }; result: number[] };
     "query.field.map_title": { args: { args: string }; result: string[] };
-    "query.field.minimap": { args: { args: string }; result: { shown: boolean; covered: boolean; size: string }[] };
+    "query.field.minimap": { args: { args: string }; result: ({ shown: boolean; covered: boolean; size: string; exit: string | null })[] };
     "query.field.player": { args: { args: string }; result: { x: number; y: number }[] };
     "query.field.shop_job": { args: { args: string }; result: { tally: number; goal: number; better_pay: number; customer: number; customers: number; top: number; bonus: number; bonus_icon: string; bonus_icon_rect: string; tier: string; improved: boolean }[] };
     "query.field.dangers": { args: { args: string }; result: { slot: number; x: number; y: number }[][] };
