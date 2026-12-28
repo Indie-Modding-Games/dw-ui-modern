@@ -56,9 +56,8 @@ let remembered = "";
 function firstOf(entries: readonly TitleEntry[], afterEnding: boolean): string {
   const last = entries.find((entry) => entry.id === remembered && !entry.disabled);
   if (last) return last.id;
-  return afterEnding && entries.some((entry) => entry.id === "new-game-plus")
-    ? "new-game-plus"
-    : "play";
+  if (afterEnding && entries.some((entry) => entry.id === "new-game-plus")) return "new-game-plus";
+  return entries.some((entry) => entry.id === "continue" && !entry.disabled) ? "continue" : "play";
 }
 
 export function TitleMenu() {

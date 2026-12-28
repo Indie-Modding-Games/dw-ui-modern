@@ -23,3 +23,6 @@
 .asked-at-title .prompts {
   display: none;
 }
+.asks .prompts {
+  padding: 10px 24px 6px 0;
+}

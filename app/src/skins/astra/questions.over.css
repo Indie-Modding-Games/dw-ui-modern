@@ -35,3 +35,6 @@
   border: 2px solid $focus;
   background-color: $tint;
 }
+.asks .key {
+  color: $blue;
+}
