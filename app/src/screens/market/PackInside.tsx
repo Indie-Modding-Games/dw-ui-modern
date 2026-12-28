@@ -34,6 +34,7 @@ import {
 import { type ShownCard, useShownCards } from "./shown-cards";
 import { ViewPanel } from "./ViewPanel";
 import { useStock } from "./stock";
+import { BODY, SMALL } from "./letters";
 
 const PILLAR = { across: 13, low: 6.7, room: 54.7 };
 const FEATURED = { left: 856, top: 341, width: 102 };
@@ -79,7 +80,7 @@ function Contents() {
   return (
     <MarketBox look="pack-has">
       <div className="market-box-title market-title ruled-title">
-        <FitText text={useShopText("has.title")} room={380} size={20} />
+        <FitText text={useShopText("has.title")} room={380} {...BODY} />
       </div>
       {useCardGroups().map((group, at) => (
         <Group key={at} group={group} at={at} />
@@ -100,10 +101,10 @@ function LastPacks() {
   return (
     <MarketBox look="recent-packs">
       <div className="recent-title market-small gold">
-        <FitText text={useShopText("recent.title")} room={200} size={15} />
+        <FitText text={useShopText("recent.title")} room={200} {...SMALL} />
       </div>
       <div className="recent-note market-small mut">
-        <FitText text={useShopText("recent.note")} room={182} size={15} held="right" />
+        <FitText text={useShopText("recent.note")} room={182} {...SMALL} held="right" />
       </div>
       {count === 0 && <div className="recent-none market-small mut">{none}</div>}
       <div className="recent-list">
@@ -149,10 +150,10 @@ function Luck({ card }: { card: ShownCard | undefined }) {
       <div className="luck-scarce">
         <RarityIcon rarity={SCARCE} look="luck-icon" />
         <div className="luck-name market-small">
-          <FitText text={useShopText("luck.s")} room={130} size={15} />
+          <FitText text={useShopText("luck.s")} room={130} {...SMALL} />
         </div>
         <div className="luck-count market-small lab">
-          <FitText text={useScarceText()} room={220} size={15} held="right" />
+          <FitText text={useScarceText()} room={220} {...SMALL} held="right" />
         </div>
         <ScarceBoxes look="luck-row" />
       </div>
@@ -166,7 +167,7 @@ function Luck({ card }: { card: ShownCard | undefined }) {
           <FitText
             text={useShopText("luck.rises", { count: from })}
             room={300}
-            size={15}
+            {...SMALL}
             held="center"
           />
           <span>{at}</span>
@@ -174,10 +175,10 @@ function Luck({ card }: { card: ShownCard | undefined }) {
       </div>
       <div className="luck-featured">
         <div className="market-body gold">
-          <FitText text={name} room={270} size={18} />
+          <FitText text={name} room={270} {...BODY} />
         </div>
         <div className="luck-kind market-small mut">
-          <FitText text={useShopText("featured")} room={270} size={15} />
+          <FitText text={useShopText("featured")} room={270} {...SMALL} />
         </div>
         <div className="luck-sure market-small">{useShopText(`luck.${sure}`)}</div>
         <div className="market-small soft">{useShopText(`luck.${sure}_why`)}</div>
@@ -217,12 +218,12 @@ function Notes() {
   const left = sold && stock ? `${stock.leftText}  -  ${stock.moreText}` : "";
   return (
     <MarketBox look="pack-notes market-small">
-      <FitText text={owned} room={340} size={15} />
+      <FitText text={owned} room={340} {...SMALL} />
       <div className="lab">
-        <FitText text={left} room={490} size={15} held="center" />
+        <FitText text={left} room={490} {...SMALL} held="center" />
       </div>
       <div className="mut">
-        <FitText text={spares} room={370} size={15} held="right" />
+        <FitText text={spares} room={370} {...SMALL} held="right" />
       </div>
     </MarketBox>
   );
@@ -247,7 +248,7 @@ export function PackInside() {
         <LastPacks />
         <MarketBox look="pack-luck">
           <div className="market-box-title market-title ruled-title">
-            <FitText text={useShopText("luck.title", { pack: name })} room={390} size={20} />
+            <FitText text={useShopText("luck.title", { pack: name })} room={390} {...BODY} />
           </div>
           {lucky ? <Luck card={featured} /> : <PlainLuck />}
         </MarketBox>

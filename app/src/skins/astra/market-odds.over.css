@@ -1,0 +1,15 @@
+.odds-row {
+  border-bottom-color: #397ca4;
+}
+.curve-line {
+  background-color: #397ca4;
+}
+.curve-note {
+  background-color: #0a2238e0;
+}
+.curve-column {
+  background-color: #6cc0f0;
+}
+.curve-column.rising {
+  background-color: #ffe14a;
+}

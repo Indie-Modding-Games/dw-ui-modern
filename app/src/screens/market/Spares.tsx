@@ -13,6 +13,7 @@ import { MarketHead, usePlaceName } from "./MarketFrame";
 import { Hints, MarketBox, MarketIcon, RarityIcon, useShopText } from "./MarketParts";
 import { ViewPanel } from "./ViewPanel";
 import { type ShownCard, useShownCards } from "./shown-cards";
+import { BODY, SMALL } from "./letters";
 
 const GRID = { columns: 6, left: 39.3, top: 136, across: 132, down: 257.3, width: 121.3 };
 const LABEL = { left: 2, down: 174.7, width: 117.3 };
@@ -94,7 +95,7 @@ function Marked() {
   return (
     <MarketBox look="marked-box">
       <div className="market-box-title market-body gold ruled-title">
-        <FitText text={title} room={370} size={18} />
+        <FitText text={title} room={370} {...BODY} />
       </div>
       {RARITIES.map((rarity) => (
         <MarkedOf key={rarity} rarity={rarity} />
@@ -120,10 +121,15 @@ export function Spares() {
       <ViewPanel>
         <MarketBox look="spares-box">
           <div className="market-box-title market-body gold">
-            <FitText text={useShopText("sell.title")} room={400} size={18} />
+            <FitText text={useShopText("sell.title")} room={400} {...BODY} />
           </div>
           <div className="spares-note market-small mut">
-            <FitText text={useShopText("sell.note", { count })} room={390} size={15} held="right" />
+            <FitText
+              text={useShopText("sell.note", { count })}
+              room={390}
+              {...SMALL}
+              held="right"
+            />
           </div>
           {cards.length === 0 && <div className="spares-none market-body soft">{none}</div>}
         </MarketBox>

@@ -1,0 +1,19 @@
+.pack-notes {
+  border: 3px solid transparent;
+  border-radius: 0;
+  border-image: url("./art/box.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.luck-pillar {
+  background-color: #2f4a68;
+}
+.luck-pillar.rising {
+  background-color: #8a6a20;
+}
+.luck-pillar.passed {
+  background-color: #efc63c;
+}
+.luck-kind {
+  border-bottom-color: #4a79a8;
+}

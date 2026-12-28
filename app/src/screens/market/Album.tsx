@@ -27,6 +27,7 @@ import {
 } from "./MarketParts";
 import { type ShownCard, useShownCards } from "./shown-cards";
 import { ViewPanel } from "./ViewPanel";
+import { BODY, SMALL } from "./letters";
 
 const GRID = { columns: 13, left: 360, top: 134.7, across: 68.3, down: 92, width: 63.3 };
 
@@ -93,14 +94,14 @@ function Page({ set, cards }: { set: CardSet | undefined; cards: readonly ShownC
       <MarketBox look="album-page">
         <div className="page-top">
           <div className="page-title market-body gold">
-            <FitText text={title} room={290} size={18} />
+            <FitText text={title} room={290} {...BODY} />
           </div>
           {[...RARITIES].reverse().map((rarity) => (
             <RarityCount key={rarity} rarity={rarity} />
           ))}
         </div>
         <div className="page-count market-small mut">
-          <FitText text={count} room={220} size={15} held="right" />
+          <FitText text={count} room={220} {...SMALL} held="right" />
         </div>
         {cards.length === 0 && <div className="page-none market-body soft">{none}</div>}
       </MarketBox>
@@ -153,7 +154,7 @@ function CollectionStep({ at, id, cards, done, total }: StepProps) {
         <FitText
           text={`${cards} · ${prize}`}
           room={last ? 150 : 240}
-          size={15}
+          {...SMALL}
           held={last ? "right" : "center"}
         />
       </div>
@@ -176,13 +177,13 @@ function Goal() {
   return (
     <MarketBox look="album-goal">
       <div className="goal-title market-body gold">
-        <FitText text={useShopText("album.goal")} room={220} size={18} />
+        <FitText text={useShopText("album.goal")} room={220} {...BODY} />
       </div>
       <div className="goal-steps market-small soft">
-        <FitText text={steps} room={260} size={15} />
+        <FitText text={steps} room={260} {...SMALL} />
       </div>
       <div className="goal-note market-small mut">
-        <FitText text={useShopText("album.backs")} room={580} size={15} held="right" />
+        <FitText text={useShopText("album.backs")} room={580} {...SMALL} held="right" />
       </div>
       <MarketBar look="goal-share" fills={[{ name: "gold", share }]} />
       <div

@@ -3,6 +3,7 @@ import { FitText } from "../../parts/FitText";
 import { type MarketTab, press, spaced, TABS, useFlag, useNumber, useWord } from "./market";
 import { MarketBox, MarketIcon, MarketKey, useShopText } from "./MarketParts";
 import { MONEY, NOTE, shop, TABS_ID } from "./motion/shop";
+import { BODY, SMALL } from "./letters";
 
 const HEAD_ROOM = 310;
 const NOTES = [
@@ -22,10 +23,10 @@ export function MarketHead({ title, text }: { title: string; text: string }) {
   return (
     <MarketBox look="market-head">
       <div className="market-title">
-        <FitText text={title} room={HEAD_ROOM} size={20} />
+        <FitText text={title} room={HEAD_ROOM} {...BODY} />
       </div>
       <div className="market-small mut">
-        <FitText text={text} room={HEAD_ROOM} size={15} />
+        <FitText text={text} room={HEAD_ROOM} {...SMALL} />
       </div>
     </MarketBox>
   );

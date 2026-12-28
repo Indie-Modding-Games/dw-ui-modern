@@ -36,6 +36,7 @@ import {
 import { type ShownCard, useShownCards } from "./shown-cards";
 import { ViewPanel } from "./ViewPanel";
 import { useStock } from "./stock";
+import { BODY, SMALL } from "./letters";
 
 const CENTRE = 640;
 const SHELF = 482.7;
@@ -137,13 +138,13 @@ function SetInfo({ pack }: { pack: Pack }) {
     <div className="info-set">
       <SetSign set={pack.id} look="info-sign" />
       <div className="info-name market-title">
-        <FitText text={name} room={220} size={20} />
+        <FitText text={name} room={220} {...BODY} />
       </div>
       <div className="info-inside market-small soft">
-        <FitText text={inside} room={116} size={15} />
+        <FitText text={inside} room={116} {...SMALL} />
       </div>
       <div className="info-missing market-small">
-        <FitText text={left} room={116} size={15} held="right" />
+        <FitText text={left} room={116} {...SMALL} held="right" />
       </div>
       <MarketBar
         look="info-bar"
@@ -164,7 +165,7 @@ const LuckInfo = memo(function LuckInfo() {
   return (
     <div className="info-luck">
       <div className="info-last market-small mut">
-        <FitText text={card} room={88} size={15} />
+        <FitText text={card} room={88} {...SMALL} />
       </div>
       <OddsLine look={`info-odds ${lucky ? "" : "plain"}`} odds={odds} />
       {lucky && (
@@ -172,7 +173,7 @@ const LuckInfo = memo(function LuckInfo() {
           <RarityIcon rarity={SCARCE} look="info-scarce" />
           <ScarceBoxes look="info-boxes" />
           <div className="info-scarce-text market-small lab">
-            <FitText text={scarce} room={184} size={15} held="right" />
+            <FitText text={scarce} room={184} {...SMALL} held="right" />
           </div>
           <RarityIcon rarity={SCARCEST} look="info-best" />
           <MarketBar look="info-best-bar" fills={[{ name: "gold", share: shareOf(since, at) }]} />
@@ -190,10 +191,10 @@ function FeaturedInfo({ card }: { card: ShownCard }) {
   return (
     <div className="info-featured">
       <div className="market-body gold">
-        <FitText text={name} room={160} size={18} />
+        <FitText text={name} room={160} {...BODY} />
       </div>
       <div className="featured-kind market-small">
-        <FitText text={kind} room={172} size={15} />
+        <FitText text={kind} room={172} {...SMALL} />
       </div>
       <div className="featured-sure market-small lab">{sure}</div>
     </div>
@@ -225,7 +226,7 @@ function StockBox() {
   return (
     <MarketBox look="stock-box">
       <div className="market-small gold">
-        <FitText text={stock.leftText} room={286} size={15} />
+        <FitText text={stock.leftText} room={286} {...SMALL} />
       </div>
       <div className="stock-pips">
         {countTo(PIPS)
@@ -236,7 +237,7 @@ function StockBox() {
           ))}
       </div>
       <div className="market-small lab">
-        <FitText text={stock.moreText} room={286} size={15} />
+        <FitText text={stock.moreText} room={286} {...SMALL} />
       </div>
     </MarketBox>
   );

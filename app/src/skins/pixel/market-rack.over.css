@@ -1,0 +1,53 @@
+.rack-shelf {
+  border-radius: 3px;
+  border-image: url("./art/shelf.png") 0 fill / 0;
+}
+.rack-shelf .fade {
+  display: none;
+}
+.price-tag {
+  border: 2.7px solid #557ea8;
+  border-radius: 5px;
+  background-color: #101a29;
+}
+.price-line {
+  font-family: $font;
+  font-size: 15px;
+  font-weight: normal;
+}
+.price-owned {
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 20px;
+  color: #93a6bc;
+}
+.price-tag.won .price-line {
+  color: #efc63c;
+}
+.price-tag.chosen {
+  border-color: #efc63c;
+  background-color: #3a3320;
+  color: #f2f0e1;
+}
+.price-tag.chosen .price-line {
+  color: #ffffff;
+}
+.price-tag.chosen .price-owned {
+  color: #efc63c;
+}
+.info-luck {
+  border-left-width: 0;
+}
+.stock-pip {
+  border: 2.7px solid #4a79a8;
+  border-radius: 2px;
+  background-color: #101a29;
+}
+.stock-pip.here {
+  border-color: #ffe39a;
+  background-color: #c98a2b;
+}
+.stock-pip.coming {
+  border-color: #efc63c;
+}

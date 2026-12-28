@@ -18,6 +18,7 @@ import { MarketHead } from "./MarketFrame";
 import { Hints, MarketBox, RarityIcon, usePackName, useShopText } from "./MarketParts";
 import { useGroupName } from "./PackInside";
 import { ViewPanel } from "./ViewPanel";
+import { BODY, SMALL } from "./letters";
 
 const DASH = "–";
 const TENTHS = 10;
@@ -40,7 +41,7 @@ function OddsRow({ name, tenths }: { name: string; tenths: (rarity: Rarity) => n
   return (
     <div className="odds-row">
       <div className="odds-name">
-        <FitText text={name} room={200} size={15} />
+        <FitText text={name} room={200} {...SMALL} />
       </div>
       {RARITIES.map((rarity) => (
         <div key={rarity} className={`odds-cell of-${rarity}`}>
@@ -97,7 +98,7 @@ function Rule({ icon, text }: { icon: ReactNode; text: string }) {
   return (
     <div className="odds-rule market-small">
       {icon}
-      <FitText text={text} room={560} size={15} />
+      <FitText text={text} room={560} {...SMALL} />
     </div>
   );
 }
@@ -111,7 +112,7 @@ function Rules() {
   return (
     <div className="odds-rules">
       <div className="market-title">
-        <FitText text={useShopText("odds.rules")} room={600} size={20} />
+        <FitText text={useShopText("odds.rules")} room={600} {...BODY} />
       </div>
       <Rule icon={<RarityIcon rarity={SCARCE} />} text={scarce} />
       <Rule icon={<RarityIcon rarity={SCARCEST} />} text={best} />
@@ -134,7 +135,7 @@ function CurveNote({ pack, reached, room }: { pack: number; reached: number; roo
         top: CURVE.top + CURVE.height - heightOf(reached) - 26,
       }}
     >
-      <FitText text={text} room={room} size={15} held="right" />
+      <FitText text={text} room={room} {...SMALL} held="right" />
     </div>
   );
 }
@@ -161,7 +162,7 @@ function Curve() {
   return (
     <MarketBox look="odds-curve">
       <div className="market-box-title market-title">
-        <FitText text={useShopText("odds.when")} room={550} size={20} />
+        <FitText text={useShopText("odds.when")} room={550} {...BODY} />
       </div>
       {LINES.map((share) => (
         <div
@@ -211,7 +212,7 @@ export function PackOdds() {
     <ViewPanel>
       <MarketBox look="pack-odds">
         <div className="market-box-title market-title">
-          <FitText text={useShopText("odds.each")} room={600} size={20} />
+          <FitText text={useShopText("odds.each")} room={600} {...BODY} />
         </div>
         <OddsTable />
         {lucky && <Rules />}

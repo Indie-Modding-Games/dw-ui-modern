@@ -2,6 +2,7 @@ import { memo } from "react";
 import { FitText } from "../../parts/FitText";
 import { countTo, press, spaced, useChosenPack, useMarketPlaces, useNumber } from "./market";
 import { type Hint, MarketIcon, RarityIcon, useShopText } from "./MarketParts";
+import { BODY, SMALL } from "./letters";
 
 const AMOUNTS = 3;
 const BOX = AMOUNTS - 1;
@@ -45,7 +46,7 @@ const Amount = memo(function Amount({ amount, look, nameRoom, waitRoom, waitHeld
       onClick={() => press(`amount:${amount}`)}
     >
       <div className="amount-name market-body">
-        <FitText text={name} room={nameRoom} size={18} />
+        <FitText text={name} room={nameRoom} {...BODY} />
       </div>
       {box && wait === 0 && (
         <div className="amount-extra market-small">
@@ -55,7 +56,7 @@ const Amount = memo(function Amount({ amount, look, nameRoom, waitRoom, waitHeld
       )}
       {wait > 0 ? (
         <div className="amount-wait market-small">
-          <FitText text={waiting} room={waitRoom} size={15} held={waitHeld} />
+          <FitText text={waiting} room={waitRoom} {...SMALL} held={waitHeld} />
         </div>
       ) : (
         <div className="amount-price market-body">

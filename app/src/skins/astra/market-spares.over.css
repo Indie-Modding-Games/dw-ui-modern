@@ -1,0 +1,13 @@
+.spare-label {
+  border: 2px solid #397ca4;
+  border-radius: 0;
+  background-color: #0a2238;
+}
+.spare-label.chosen {
+  border-color: #ffe14a;
+  background-color: #17466f;
+  color: #d8f1ff;
+}
+.marked-sums {
+  border-top-color: #397ca4;
+}

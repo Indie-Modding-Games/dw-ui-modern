@@ -30,8 +30,6 @@ COPIES = {
 MARKET = UI / "card_market/art"
 # Drawn in a square place too, where they need room around.
 SQUARED = ["shine", "crown", "table", "title"]
-BOARD_TILE = "skins/modern/card_market/board.png"
-BOARD_SIZE = (1230, 209)
 # Upper left corner of a glow of the cards' sheet, and its side.
 GLOWS = {"play": (1746, 1818), "chosen": (1884, 1818), "shadow": (12, 1959)}
 GLOW_SIDE = 126
@@ -79,14 +77,6 @@ def bars():
     return made
 
 
-def tiled(tile, size):
-    made = Image.new("RGBA", size)
-    for left in range(0, size[0], tile.width):
-        for top in range(0, size[1], tile.height):
-            made.paste(tile, (left, top))
-    return made
-
-
 def squared(picture):
     side = max(picture.size)
     made = Image.new("RGBA", (side, side))
@@ -104,7 +94,6 @@ def card_art():
     sheet = Image.open(ASSETS / "cards/sheet.png").convert("RGBA")
     for name, (left, top) in GLOWS.items():
         sheet.crop((left, top, left + GLOW_SIDE, top + GLOW_SIDE)).save(ASSETS / f"cards/glow_{name}.png")
-    tiled(Image.open(UI / BOARD_TILE).convert("RGBA"), BOARD_SIZE).save(ASSETS / "market/board.png")
     fades().save(ASSETS / "fades.png")
     bars().save(ASSETS / "deck_bars.png")
 

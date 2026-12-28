@@ -1,0 +1,165 @@
+.market-scrim {
+  color: #f2f0e1;
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+}
+.market-box {
+  border: 3px solid transparent;
+  border-radius: 0;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.market-hints {
+  border: 3px solid transparent;
+  border-radius: 0;
+  border-image: url("./art/box.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.ruled-title {
+  border-bottom-color: #4a79a8;
+}
+.market-title {
+  font-family: $font;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 24px;
+  color: #efc63c;
+}
+.market-body {
+  font-family: $font;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 24px;
+}
+.market-small {
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 21px;
+}
+.market-big {
+  font-family: $font;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 36px;
+}
+.gold {
+  color: #efc63c;
+}
+.mut {
+  color: #93a6bc;
+}
+.soft {
+  color: #cfd8e2;
+}
+.lab {
+  color: #b6e4f7;
+}
+.market-bar {
+  border: 2px solid #557ea8;
+  border-radius: 0;
+  background-color: #050c1a;
+}
+.market-choice {
+  border: 2.7px solid #4a79a8;
+  border-radius: 3px;
+  background-color: #101a29;
+}
+.market-choice.chosen {
+  border-color: #efc63c;
+  background-color: #3a3320;
+  color: #f2f0e1;
+}
+.market-choice.chosen .market-body {
+  color: #ffffff;
+}
+.market-choice.off {
+  background-color: #101a29;
+  color: #93a6bc;
+}
+.market-choice.off .market-body,
+.market-choice.off .market-small {
+  color: #93a6bc;
+}
+.market-key {
+  min-width: 35px;
+  height: 25px;
+  margin-right: 5px;
+  padding: 0 8px;
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 21px;
+  border: none;
+  border-radius: 0;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  image-rendering: pixelated;
+  color: #e4e4e4;
+}
+.market-key.face {
+  min-width: 35px;
+  padding: 0 4px;
+  border-radius: 0;
+}
+.market-hint .market-key.worded {
+  margin-top: 0;
+}
+.market-arrow {
+  width: 21px;
+  height: 21px;
+  margin: 0 -6px;
+}
+.market-tabs .market-key {
+  margin: 0 5px 8px 5px;
+}
+.market-tab {
+  font-family: $font;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 24px;
+  padding: 8px 22px 0 22px;
+  border: none;
+  border-radius: 0;
+  border-image: url("./art/tab.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  background-color: transparent;
+  color: #93a6bc;
+}
+.market-tab.chosen {
+  border: none;
+  border-image: url("./art/tab_on.png") 32 fill / 16px;
+  color: #efc63c;
+}
+.market-hint {
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 21px;
+}
+.market-note {
+  border: 2.7px solid #efc63c;
+  border-radius: 5px;
+  line-height: 34px;
+  color: #efc63c;
+  background-color: #101a29;
+}
+.label-word {
+  font-family: $font;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 24px;
+}
+.luck-box {
+  border: 2px solid #4a79a8;
+  border-radius: 0;
+  background-color: #101a29;
+}
+.luck-box.filled {
+  background-color: #c07bff;
+}
+.market-box img {
+  image-rendering: auto;
+}

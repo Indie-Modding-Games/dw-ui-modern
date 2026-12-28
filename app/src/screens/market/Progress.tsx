@@ -11,6 +11,7 @@ import {
 } from "./market";
 import { GAVE } from "./motion/shop";
 import { MarketBar, MarketBox, RarityIcon, usePackName, useShopText } from "./MarketParts";
+import { BODY, SMALL } from "./letters";
 
 /** The prize the purchase reached, or how many cards the next one takes. */
 function usePrizeText(): string {
@@ -52,10 +53,10 @@ export function Progress({ left, middle, right, rooms, lucky = false }: Progress
   return (
     <MarketBox look="result-progress" moves={GAVE}>
       <div className="progress-title market-body">
-        <FitText text={title} room={600} size={18} />
+        <FitText text={title} room={600} {...BODY} />
       </div>
       <div className="progress-prize market-small mut">
-        <FitText text={usePrizeText()} room={600} size={15} held="right" />
+        <FitText text={usePrizeText()} room={600} {...SMALL} held="right" />
       </div>
       <MarketBar
         look="progress-bar"
@@ -70,14 +71,14 @@ export function Progress({ left, middle, right, rooms, lucky = false }: Progress
       />
       <div className="progress-left market-small soft">
         {lucky && <RarityIcon rarity={SCARCE} />}
-        <FitText text={left} room={rooms[0]} size={15} />
+        <FitText text={left} room={rooms[0]} {...SMALL} />
       </div>
       <div className="progress-middle market-small">
         {lucky && <RarityIcon rarity={SCARCEST} look="progress-best" />}
         {middle}
       </div>
       <div className="progress-right market-small soft">
-        <FitText text={right} room={rooms[1]} size={15} held="right" />
+        <FitText text={right} room={rooms[1]} {...SMALL} held="right" />
       </div>
     </MarketBox>
   );

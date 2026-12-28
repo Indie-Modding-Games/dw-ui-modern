@@ -356,7 +356,6 @@ def card_table(ui):
         save({"cards": cut(art, 0, 0, art.width, CARD_ROWS), "card_lights": lights, **glows}, out)
 
 
-BOARD = (1232, 211)
 SHELF = (4, 35)
 
 
@@ -369,18 +368,14 @@ def shelf(line, top, bottom, foot=None):
     return picture
 
 
-def market(ui):
-    """The peg board and the shelf of the pack shop, and the windows Astra has there."""
+def market(_ui):
+    """The shelf of the pack shop, and the windows Astra has there."""
     shelves = {
         "pixel": shelf((0xB6, 0xE4, 0xF7, 255), (0x5F, 0x93, 0xC4, 255), (0x1D, 0x33, 0x50, 255), (0x0B, 0x10, 0x1C, 255)),
         "devvago": shelf((0xBF, 0xE8, 0xFF, 255), (0x39, 0x7C, 0xA4, 255), (0x12, 0x39, 0x5C, 255)),
     }
     for skin, out in (("pixel", RETRO), ("devvago", ASTRA)):
-        peg, board = opened(ui / f"skins/{skin}/card_market/board.png"), Image.new("RGBA", BOARD)
-        for left in range(0, BOARD[0], peg.width):
-            for top in range(0, BOARD[1], peg.height):
-                board.paste(peg, (left, top))
-        save({"board": board, "shelf": shelves[skin]}, out)
+        save({"shelf": shelves[skin]}, out)
     box = shaded((0x6C, 0xC0, 0xF0, 255), (0x17, 0x40, 0x6A, 0xF2), (0x0A, 0x1A, 0x2E, 0xF5))
     save({"market_box": box}, ASTRA)
 

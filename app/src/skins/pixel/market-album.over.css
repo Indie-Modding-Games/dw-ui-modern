@@ -1,0 +1,9 @@
+.goal-step {
+  color: #93a6bc;
+}
+.goal-step.done {
+  color: #efc63c;
+}
+.set-row.chosen .set-name {
+  color: #f2f0e1;
+}
