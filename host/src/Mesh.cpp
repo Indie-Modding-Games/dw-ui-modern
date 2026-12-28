@@ -157,19 +157,21 @@ void Mesh::fan(const std::vector<Point>& points, const std::vector<Point>& uv,
   }
 }
 
-void Mesh::strip(const std::vector<Point>& inner, const Colour& innerColour,
-                 const std::vector<Point>& outer, const Colour& outerColour, Point uv) {
+void Mesh::lattice(const std::vector<Point>& points, const std::vector<Colour>& colours,
+                   std::size_t across, Point uv) {
   Run& run = runs_.back();
   const auto first = static_cast<std::int32_t>(run.vertices.size());
-  const auto count = static_cast<std::int32_t>(inner.size());
-  for (std::size_t at = 0; at < inner.size(); ++at) {
-    vertex(inner[at], uv, innerColour);
-    vertex(outer[at], uv, outerColour);
+  const auto line = static_cast<std::int32_t>(across);
+  const auto count = static_cast<std::int32_t>(points.size());
+  for (std::size_t at = 0; at < points.size(); ++at) {
+    vertex(points[at], uv, colours[at]);
   }
-  for (std::int32_t at = 0; at < count; ++at) {
-    const std::int32_t here = first + (at * 2);
-    const std::int32_t next = first + (((at + 1) % count) * 2);
-    run.indices.insert(run.indices.end(), {here, here + 1, next + 1, here, next + 1, next});
+  for (std::int32_t at = 0; at + line < count; ++at) {
+    if ((at + 1) % line != 0) {
+      const std::int32_t here = first + at;
+      const std::int32_t next = here + line;
+      run.indices.insert(run.indices.end(), {here, here + 1, next + 1, here, next + 1, next});
+    }
   }
 }
 

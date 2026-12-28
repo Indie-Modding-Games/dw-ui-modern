@@ -146,6 +146,10 @@ void markers(dwe_ui_backend* backend, const dwe_ui_marker* player, const dwe_ui_
   self(backend).setMarkers(*player, partner, {enemies, enemyCount}, {items, itemCount});
 }
 
+void marks(dwe_ui_backend* backend, const dwe_ui_minimap_mark* marks, std::uint32_t count) {
+  self(backend).setMarks({marks, count});
+}
+
 std::uint32_t setImage(dwe_ui_backend* backend, const char* name, std::uint32_t length,
                        const dwe_ui_image* image) {
   self(backend).setImage({name, length}, *image);
@@ -160,10 +164,6 @@ int elementRect(const dwe_ui_backend* backend, const char* /*screen*/, const cha
   return give(self(backend).boxOf(id), out);
 }
 
-std::uint32_t text(const dwe_ui_backend* backend, const char* /*screen*/, const char* id, char* out,
-                   std::uint32_t capacity) {
-  return give(self(backend).textOf(id), out, capacity);
-}
 // The box of a screen has its name with hyphens as a class.
 std::uint32_t drawnRects(const dwe_ui_backend* backend, const char* exceptScreen, dwe_ui_rect* out,
                          std::uint32_t capacity) {
@@ -174,6 +174,10 @@ std::uint32_t drawnRects(const dwe_ui_backend* backend, const char* exceptScreen
   return static_cast<std::uint32_t>(drawn.size());
 }
 
+std::uint32_t text(const dwe_ui_backend* backend, const char* /*screen*/, const char* id, char* out,
+                   std::uint32_t capacity) {
+  return give(self(backend).textOf(id), out, capacity);
+}
 
 constexpr dwe_ui_frame_api Frame{.size = sizeof(dwe_ui_frame_api),
                                  .event = event,
@@ -203,7 +207,7 @@ constexpr dwe_ui_hud_api Hud{.size = sizeof(dwe_ui_hud_api),
                              .markers = markers,
                              .set_image = setImage,
                              .set_split = setSplit,
-                             .minimap_marks = nullptr};
+                             .minimap_marks = marks};
 
 constexpr dwe_ui_dev_api Dev{.size = sizeof(dwe_ui_dev_api),
                              .reload_changed = nullptr,

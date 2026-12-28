@@ -17,8 +17,12 @@ add_library(ui_backend_orion STATIC
     host/src/Contract.cpp
     host/src/Fit.cpp
     host/src/Json.cpp
+    host/src/MapGround.cpp
+    host/src/MapPaint.cpp
     host/src/Mesh.cpp
     host/src/Minimap.cpp
+    host/src/MinimapDisc.cpp
+    host/src/MinimapMarks.cpp
     host/src/Painter.cpp
     host/src/PictureQueue.cpp
     host/src/Pictures.cpp

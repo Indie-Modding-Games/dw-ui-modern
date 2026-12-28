@@ -3,6 +3,7 @@
 #include <dwe_ui_backend.h>
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <vector>
@@ -61,9 +62,9 @@ public:
   // A fan round the first point, each point with its own colour.
   void fan(const std::vector<Point>& points, const std::vector<Point>& uv,
            const std::vector<Colour>& colours);
-  // Quads between two lines of as many points.
-  void strip(const std::vector<Point>& inner, const Colour& innerColour,
-             const std::vector<Point>& outer, const Colour& outerColour, Point uv);
+  // Quads between lines of `across` points each, one line after another.
+  void lattice(const std::vector<Point>& points, const std::vector<Colour>& colours,
+               std::size_t across, Point uv);
 
   // Makes the draws of what was added; they stay until the next build.
   void build(const Atlas& atlas);

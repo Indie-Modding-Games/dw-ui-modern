@@ -40,6 +40,7 @@ public:
   void setMinimap(const dwe_ui_minimap_grid& grid, std::uint32_t mapName);
   void setMarkers(const dwe_ui_marker& player, const dwe_ui_marker* partner,
                   std::span<const dwe_ui_marker> enemies, std::span<const dwe_ui_marker> items);
+  void setMarks(std::span<const dwe_ui_minimap_mark> marks);
   void setImage(std::string_view name, const dwe_ui_image& image);
 
   [[nodiscard]] Screens& screens() { return screens_; }
@@ -48,9 +49,9 @@ public:
   // A box of the runtime in pixels: the field being written, or the first element of a class.
   [[nodiscard]] std::optional<dwe_ui_rect> editingField() const;
   [[nodiscard]] std::optional<dwe_ui_rect> boxOf(const char* className) const;
-  [[nodiscard]] std::string_view textOf(const char* className) const;
   // The boxes of what is drawn, without an element and all it holds; none while it is not there.
   [[nodiscard]] std::vector<dwe_ui_rect> drawnBeside(const char* className) const;
+  [[nodiscard]] std::string_view textOf(const char* className) const;
 
 private:
   Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime);

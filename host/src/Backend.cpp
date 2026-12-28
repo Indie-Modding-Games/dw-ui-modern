@@ -200,6 +200,7 @@ void Backend::publishLook() {
       .set("skin", Json{std::string_view{look_.skin}})
       .set("textFont", Json{static_cast<double>(look_.text_font)});
   runtime_.setState("host.look", state);
+  painter_.minimap().setSkin(look_.skin);
   repaint_ = true;
 }
 
@@ -327,6 +328,7 @@ void Backend::update(double seconds) {
     }
   }
   repaint_ = painter_.takeLent() || repaint_;
+  repaint_ = painter_.minimap().takePainting() || repaint_;
   if (!std::exchange(repaint_, false)) {
     return;
   }
@@ -366,9 +368,12 @@ void Backend::setMinimap(const dwe_ui_minimap_grid& grid, std::uint32_t mapName)
 void Backend::setMarkers(const dwe_ui_marker& player, const dwe_ui_marker* partner,
                          std::span<const dwe_ui_marker> enemies,
                          std::span<const dwe_ui_marker> items) {
-  repaint_ = painter_.minimap().setMarkers(player, partner, {enemies.begin(), enemies.end()},
-                                           {items.begin(), items.end()}) ||
-             repaint_;
+  repaint_ = painter_.minimap().setMarkers(player, partner, enemies, items) || repaint_;
+}
+
+void Backend::setMarks(std::span<const dwe_ui_minimap_mark> marks) {
+  painter_.minimap().setMarks(marks);
+  repaint_ = true;
 }
 
 void Backend::setImage(std::string_view name, const dwe_ui_image& image) {
@@ -400,11 +405,6 @@ std::optional<dwe_ui_rect> Backend::boxOf(const char* className) const {
                                                                    : std::nullopt;
 }
 
-std::string_view Backend::textOf(const char* className) const {
-  const char* text = orion_text_by_class(runtime_.get(), className);
-  return text == nullptr ? std::string_view{} : std::string_view{text};
-}
-
 std::vector<dwe_ui_rect> Backend::drawnBeside(const char* className) const {
   std::vector<dwe_ui_rect> drawn;
   const std::optional<dwe_ui_rect> own = boxOf(className);
@@ -430,6 +430,11 @@ std::vector<dwe_ui_rect> Backend::drawnBeside(const char* className) const {
     }
   }
   return drawn;
+}
+
+std::string_view Backend::textOf(const char* className) const {
+  const char* text = orion_text_by_class(runtime_.get(), className);
+  return text == nullptr ? std::string_view{} : std::string_view{text};
 }
 
 } // namespace dw_ui_modern

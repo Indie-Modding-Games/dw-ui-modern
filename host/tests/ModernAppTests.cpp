@@ -166,6 +166,46 @@ TEST_CASE("the save notice is told what is drawn beside it") {
   CHECK_FALSE(covers(*notice));
 }
 
+TEST_CASE("nothing of the minimap is drawn while the player or the game hides it") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->setSetting("minimap", std::string{"on"});
+  on.ui->setSetting("hud.minimap_allowed", true);
+  on.ui->setSetting("hud.shown", true);
+  on.ui->show("hud");
+  on.ui->show("save_indicator", false);
+  on.played.frame();
+  const auto place = on.ui->elementRect("hud", "minimap");
+  REQUIRE(place.has_value());
+  // An answer of the game is on screen one frame after its setting.
+  const auto draws = [&on, &place] {
+    on.played.frame();
+    on.played.frame();
+    return std::ranges::any_of(on.ui->drawnRects("save_indicator"), [&](const ui::Ui::Rect& box) {
+      return box.left < place->right && place->left < box.right && box.top < place->bottom &&
+             place->top < box.bottom;
+    });
+  };
+  REQUIRE(draws());
+
+  // The option changes in a menu, which covers the minimap meanwhile.
+  const auto choose = [&on](const char* option) {
+    on.ui->setSetting("hud.minimap_covered", true);
+    on.ui->setSetting("minimap", std::string{option});
+    on.played.frame();
+    on.ui->setSetting("hud.minimap_covered", false);
+  };
+  choose("off");
+  CHECK_FALSE(draws());
+  choose("on");
+  CHECK(draws());
+  on.ui->setSetting("hud.minimap_allowed", false);
+  CHECK_FALSE(draws());
+  on.ui->setSetting("hud.minimap_allowed", true);
+  on.ui->setSetting("hud.minimap_covered", true);
+  CHECK_FALSE(draws());
+}
+
 TEST_CASE("the title continues only with a save") {
   AppUi on;
   on.ui->setSetting("save.can_continue", true);
