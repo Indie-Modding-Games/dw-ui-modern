@@ -85,10 +85,11 @@
 .skin-shade {
   display: block;
 }
+/* As high as Retro's, so that a row stays under the pointer when its look goes on. */
 .skin-picker {
   position: relative;
   left: 0;
-  top: 0;
+  top: -100px;
   width: 780px;
   margin: 0;
   padding: 26px 32px 20px 32px;

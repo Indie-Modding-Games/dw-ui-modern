@@ -113,6 +113,21 @@ TEST_CASE("a press on nothing leaves the focus on its row") {
   CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"title_options"});
 }
 
+TEST_CASE("a skin stays under the pointer when its look goes on") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  REQUIRE(on.ui->setSkin("pixel"));
+  on.ui->show("skin_picker", true);
+  on.played.frame();
+  const auto astra = on.ui->elementRect("skin_picker", "skin-astra");
+  REQUIRE(astra.has_value());
+  REQUIRE(on.ui->setSkin("devvago"));
+  on.played.frame();
+  const auto retro = on.ui->elementRect("skin_picker", "skin-pixel");
+  REQUIRE(retro.has_value());
+  CHECK(retro->bottom <= astra->top);
+}
+
 TEST_CASE("the save notice has its place before the game shows it") {
   AppUi on;
   on.ui->setSetting("save_indicator.opacity", 0.0);
