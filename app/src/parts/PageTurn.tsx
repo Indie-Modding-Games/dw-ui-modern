@@ -12,11 +12,13 @@ export function PageTurn({ pages }: { pages: Pages }) {
   return (
     <div className="page-turn">
       <button className="page-turn-button" tabIndex={-1} onClick={() => turn(-1)}>
+        <span className="turn-arrow left" />
         <span>{previous}</span>
       </button>
       <span className="page-turn-label">{label}</span>
       <button className="page-turn-button next" tabIndex={-1} onClick={() => turn(1)}>
         <span>{next}</span>
+        <span className="turn-arrow" />
       </button>
     </div>
   );

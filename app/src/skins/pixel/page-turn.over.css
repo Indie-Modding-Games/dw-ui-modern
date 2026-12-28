@@ -1,0 +1,30 @@
+.turn-arrow {
+  display: block;
+  position: absolute;
+  right: 4px;
+  top: 10px;
+  width: 10px;
+  height: 14px;
+  border-image: url("./art/arrow_on.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.turn-arrow.left {
+  left: 4px;
+  right: auto;
+  transform: scale(-1, 1);
+}
+.page-turn {
+  height: 34px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 34px;
+  color: $body;
+}
+.page-turn-button {
+  width: 180px;
+  padding: 0 24px;
+  border-radius: 0;
+}
+.page-turn-label {
+  width: 120px;
+}

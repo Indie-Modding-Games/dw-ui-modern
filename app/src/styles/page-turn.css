@@ -8,6 +8,7 @@
   color: $soft;
 }
 .page-turn-button {
+  position: relative;
   width: 160px;
   padding: 0 12px;
   border-radius: 6px;
@@ -18,4 +19,7 @@
 }
 .page-turn-label {
   width: 80px;
+}
+.turn-arrow {
+  display: none;
 }

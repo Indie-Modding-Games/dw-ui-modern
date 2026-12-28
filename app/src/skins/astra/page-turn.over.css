@@ -1,0 +1,28 @@
+.page-turn {
+  justify-content: center;
+  gap: 12px;
+  height: 36px;
+  margin-top: 8px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 32px;
+  color: $soft;
+}
+.page-turn-button,
+.page-turn-button.next {
+  width: auto;
+  min-width: 135px;
+  border: 1px solid $edge;
+  border-radius: 0;
+  text-align: center;
+  color: $text;
+  background-color: $well;
+}
+.page-turn-button:hover {
+  border-color: $focus;
+  color: $bright;
+  background-color: $tint;
+}
+.page-turn-label {
+  width: auto;
+}
