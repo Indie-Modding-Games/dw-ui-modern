@@ -1,0 +1,87 @@
+/* A colour for each stage of growth. */
+.stage-badge {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+.stage-badge.fresh {
+  border-color: #c8a0aa;
+  background-color: #a55a73;
+}
+.stage-badge.in_training {
+  border-color: #a578a0;
+  background-color: #6e2d5a;
+}
+.stage-badge.rookie {
+  border-color: #5082c8;
+  background-color: #0f5082;
+}
+.stage-badge.champion {
+  border-color: #5aaf6e;
+  background-color: #008741;
+}
+.stage-badge.ultimate {
+  border-color: #d29669;
+  background-color: #af642d;
+}
+.stage-badge.mega {
+  border-color: #f08c8c;
+  background-color: #b41e28;
+}
+
+.stage-box {
+  border: 3px solid #ffffff;
+}
+.stage-box.fresh {
+  border-color: #c8a0aa;
+  border-right-color: #8c3c5a;
+  border-bottom-color: #8c3c5a;
+  background-color: #a55a73;
+}
+.stage-text.fresh {
+  color: #e6b4c3;
+}
+.stage-box.in_training {
+  border-color: #a578a0;
+  border-right-color: #4b1446;
+  border-bottom-color: #4b1446;
+  background-color: #6e2d5a;
+}
+.stage-text.in_training {
+  color: #d2a0cd;
+}
+.stage-box.rookie {
+  border-color: #5082c8;
+  border-right-color: #0a375f;
+  border-bottom-color: #0a375f;
+  background-color: #0f5082;
+}
+.stage-text.rookie {
+  color: #78aaf0;
+}
+.stage-box.champion {
+  border-color: #5aaf6e;
+  border-right-color: #005a28;
+  border-bottom-color: #005a28;
+  background-color: #008741;
+}
+.stage-text.champion {
+  color: #78d28c;
+}
+.stage-box.ultimate {
+  border-color: #d29669;
+  border-right-color: #78411e;
+  border-bottom-color: #78411e;
+  background-color: #af642d;
+}
+.stage-text.ultimate {
+  color: #f0b482;
+}
+.stage-box.mega {
+  border-color: #f08c8c;
+  border-right-color: #6e0a14;
+  border-bottom-color: #6e0a14;
+  background-color: #b41e28;
+}
+.stage-text.mega {
+  color: #ff8c8c;
+}

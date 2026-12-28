@@ -1,0 +1,93 @@
+/* Where each thing of the page stands is the skin's. */
+.tech-heading,
+.tech-column,
+.tech-row,
+.tech-name,
+.tech-number,
+.tech-range,
+.tech-effect,
+.entry.tech-change,
+.tech-cancel,
+.tech-message,
+.tech-rule,
+.tech-row-names,
+.tech-column-names,
+.tech-picker,
+.tech-cell,
+.tech-shade,
+.tech-info,
+.tech-info-heading,
+.tech-info-row,
+.tech-info-label,
+.tech-info-value,
+.tech-help-hint,
+.tech-help,
+.tech-help-line,
+.tech-legends {
+  position: absolute;
+}
+.tech-heading,
+.tech-help-line,
+.tech-legend {
+  white-space: nowrap;
+}
+
+.tech-number {
+  text-align: right;
+}
+.boost {
+  position: absolute;
+}
+
+.tech-change,
+.tech-cancel,
+.tech-help-hint,
+.tech-help-line {
+  display: flex;
+  align-items: center;
+}
+.tech-editing {
+  position: absolute;
+  inset: 0;
+}
+.tech-editing.covered {
+  opacity: 0;
+}
+.tech-column-names,
+.tech-picker {
+  display: flex;
+}
+.tech-column-name {
+  text-align: center;
+}
+.tech-picker {
+  flex-wrap: wrap;
+}
+.tech-choice {
+  position: relative;
+  border-radius: 0;
+  background-color: transparent;
+}
+.tech-shade {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+.tech-cell.known .tech-shade {
+  background-color: #0000008c;
+}
+.tech-cell.known.compatible .tech-shade {
+  background-color: transparent;
+}
+.tech-cell.known.equipped .tech-shade {
+  background-color: #c8002880;
+}
+.pack-specialty {
+  width: 100%;
+  height: 100%;
+}
+.tech-legend {
+  display: flex;
+  align-items: center;
+}

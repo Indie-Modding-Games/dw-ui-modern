@@ -1,6 +1,7 @@
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
+import "../../styles/partner-traits.css";
 
 interface TraitProps {
   id: string;
@@ -32,7 +33,7 @@ export function TraitsPage() {
   const empty = useText("partner_menu.traits.empty");
   return (
     <>
-      <span className="card-title">{useText("partner_menu.traits.heading")}</span>
+      <div className="traits-heading">{useText("partner_menu.traits.heading")}</div>
       {count === 0 && <span className="no-traits">{empty}</span>}
       {Array.from({ length: count }, (_, row) => (
         <Trait

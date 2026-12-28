@@ -1,4 +1,5 @@
 import { memo } from "react";
+import "../styles/fit-text.css";
 import { type Face, textWidth } from "./text-width";
 
 /** Where a squeezed text stays. */

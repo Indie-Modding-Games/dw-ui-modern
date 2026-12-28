@@ -1,0 +1,283 @@
+.tech-heading {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $bright;
+}
+.tech-heading.set {
+  left: 638px;
+  top: 282px;
+}
+.tech-heading.final {
+  left: 638px;
+  top: 436px;
+  width: 242px;
+  height: 26px;
+  padding-left: 9px;
+  line-height: 28px;
+  border-left: 4px solid $focus;
+  background-color: $well;
+}
+.tech-heading.choices {
+  left: 18px;
+  top: 24px;
+}
+.tech-cancel,
+.tech-help-hint,
+.tech-rule {
+  display: none;
+}
+
+.tech-row {
+  left: 638px;
+  top: 304px;
+  width: 242px;
+  height: 38px;
+  border-bottom: 1px solid $line-soft;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $text;
+}
+.tech-row.row-1 {
+  top: 342px;
+}
+.tech-row.row-2 {
+  top: 380px;
+}
+.tech-row.final {
+  top: 460px;
+  height: 44px;
+  border: 2px solid #527c98;
+  background-color: $well;
+}
+.tech-name {
+  left: 0;
+  top: 4px;
+}
+.tech-row.final .tech-name {
+  left: 6px;
+}
+.tech-row .tech-number {
+  right: 0;
+  top: 4px;
+  width: 50px;
+  color: $soft;
+}
+.tech-number.power.boosted,
+.tech-number.mp.boosted {
+  color: $soft;
+}
+.tech-row.final .tech-number {
+  right: 8px;
+}
+.tech-row .boost {
+  right: -15px;
+  top: 7px;
+}
+
+.entry.tech-change {
+  left: 16px;
+  top: 510px;
+  width: 864px;
+  height: 34px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0 solid transparent;
+  border-left: 4px solid $blue;
+  font-family: $small-font;
+  font-size: 26px;
+  color: $text;
+  background-color: $well;
+}
+.entry.tech-change:focus {
+  border-left-color: $focus;
+  color: $text;
+  background-color: $well;
+}
+.tech-change .key {
+  min-width: 0;
+  margin-right: 12px;
+  padding: 0;
+  border: 0 solid transparent;
+  color: #90d9fa;
+  background-color: transparent;
+}
+.tech-message {
+  left: 460px;
+  top: 512px;
+  width: 412px;
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 30px;
+  text-align: right;
+  color: $bright;
+}
+
+.editing .tech-heading.set {
+  left: 514px;
+  top: 334px;
+  width: 368px;
+  text-align: center;
+}
+.editing .tech-row {
+  left: 514px;
+  top: 356px;
+  width: 368px;
+  height: 34px;
+}
+.editing .tech-row.row-1 {
+  top: 390px;
+}
+.editing .tech-row.row-2 {
+  top: 424px;
+}
+.editing .tech-name {
+  left: 8px;
+}
+.editing .tech-row .tech-number {
+  right: 8px;
+  width: 84px;
+}
+.editing .tech-message {
+  left: 513px;
+  top: 255px;
+  width: 368px;
+  padding: 4px 8px;
+  line-height: 26px;
+  text-align: left;
+}
+
+.tech-row-names {
+  left: 19px;
+  top: 84px;
+  width: 110px;
+}
+.tech-row-name {
+  height: 44px;
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 40px;
+  color: #9cbad0;
+}
+.tech-column-names {
+  left: 139px;
+  top: 56px;
+  font-family: $small-font;
+  font-size: 20px;
+  line-height: 22px;
+  color: $soft;
+}
+.tech-column-name {
+  width: 44px;
+}
+.tech-picker {
+  left: 136px;
+  top: 78px;
+  width: 358px;
+  height: 314px;
+  padding: 4px 0 0 4px;
+  border: 1px solid $line;
+  background-color: $deepest;
+}
+.tech-choice {
+  width: 40px;
+  height: 40px;
+  margin: 0 4px 4px 0;
+  border: 2px solid #2b4d68;
+  background-color: #0a2035;
+}
+.tech-choice:focus {
+  border-color: $focus;
+  background-color: #1d4968;
+}
+.tech-cell {
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+}
+.tech-cell.compatible {
+  background-color: #4e606e;
+}
+.tech-cell.equipped {
+  background-color: #c80028;
+}
+.tech-cell .boost {
+  right: -6px;
+  top: -6px;
+}
+
+.tech-info-heading {
+  left: 514px;
+  top: 12px;
+  width: 368px;
+  height: 32px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 32px;
+  text-align: center;
+  color: $label;
+  background-color: #223b4b;
+}
+.tech-info {
+  left: 514px;
+  top: 50px;
+  width: 368px;
+  height: 200px;
+  border: 1px solid $line;
+  background-color: $well;
+}
+.tech-info-name {
+  height: 38px;
+  margin: 8px 10px 0 10px;
+  padding: 0 8px;
+  border: 1px solid #527c98;
+  border-radius: 3px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 34px;
+  color: #e2f3ff;
+  background-color: $raised;
+}
+.tech-info-row {
+  left: 12px;
+  width: 342px;
+  height: 32px;
+  font-family: $small-font;
+  line-height: 32px;
+}
+.tech-info-row.power {
+  top: 54px;
+}
+.tech-info-row.mp {
+  top: 88px;
+}
+.tech-info-row.range {
+  top: 122px;
+}
+.tech-info-row.effect {
+  top: 156px;
+}
+.tech-info-label {
+  left: 0;
+  top: 0;
+  font-size: 22px;
+  color: #9cbad0;
+}
+.tech-info-value {
+  right: 0;
+  top: 0;
+  font-size: 26px;
+  color: #e2f3ff;
+}
+.tech-info-value .tech-number {
+  position: relative;
+}
+.tech-info-value .tech-number.boosted {
+  color: #e2f3ff;
+}
+.tech-info-value .boost {
+  right: -15px;
+  top: 8px;
+}

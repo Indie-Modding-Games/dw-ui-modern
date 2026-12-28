@@ -1,4 +1,104 @@
+/* The pages of the partner are one window, with its tabs on the frame. */
+.at-status .partner-menu,
+.at-tech .partner-menu,
+.at-traits .partner-menu {
+  position: absolute;
+  left: 50%;
+  top: 26px;
+  width: 1020px;
+  margin-left: -510px;
+  padding: 0;
+  border-image: none;
+}
+.at-status .page,
+.at-tech .page,
+.at-traits .page {
+  height: 616px;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.at-tech .page,
+.at-traits .page {
+  height: 570px;
+}
+.page-tabs {
+  height: 45px;
+  gap: 0;
+  align-items: flex-start;
+  margin: 0;
+  border-bottom: 0 solid transparent;
+}
+.page-tab {
+  width: 228px;
+  height: 48px;
+  margin: 0 -3px 0 0;
+  padding: 0;
+  border-bottom: 0 solid transparent;
+  border-image: url("./art/tab.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 48px;
+  text-align: center;
+  color: #6f9cc4;
+}
+.page-tab.of-tech {
+  width: 192px;
+}
+.page-tab.of-traits {
+  width: auto;
+  min-width: 192px;
+  padding: 0 21px;
+}
+.page-tab-back {
+  display: none;
+}
+.page-tab.selected,
+.page-tab.selected:focus {
+  font-weight: normal;
+  border-image-source: url("./art/tab_on.png");
+  color: $focus;
+}
+.page-tab:focus {
+  color: $bright;
+}
+.at-status .prompts,
+.at-tech .prompts,
+.at-traits .prompts {
+  display: none;
+}
+
+.carer-bar {
+  bottom: 4px;
+  height: auto;
+  padding: 3px 12px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/thin.png") 24 fill / 12px;
+  image-rendering: pixelated;
+  font-family: $small-font;
+  color: $text;
+}
+.carer-bar .score,
+.carer-bar .hint {
+  color: $soft;
+}
+.carer-bar .bar {
+  height: 10px;
+  border: 1px solid #557ea8;
+  border-radius: 0;
+  background-color: $on-focus;
+}
+.carer-bar .fill {
+  height: 8px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/strip_hp.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+
 /* The bag is two windows over the field, with nothing around them. */
+.scrim.partner,
 .scrim.at-items {
   background-color: transparent;
 }

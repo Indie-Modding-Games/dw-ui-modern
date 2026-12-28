@@ -1,0 +1,37 @@
+.page-traits {
+  padding: 60px 27px 0 27px;
+}
+.traits-heading {
+  left: 24px;
+  top: 15px;
+  height: 34px;
+  padding: 0 14px;
+  border: 3px solid #8cc6ec;
+  font-size: 30px;
+  line-height: 28px;
+  color: $focus;
+}
+.no-traits {
+  font-size: 30px;
+  color: #8cc6ec;
+}
+.trait {
+  margin-bottom: 9px;
+  padding: 6px 21px 9px 21px;
+  border: 3px solid #1c2028;
+  border-right-color: #8cc6ec;
+  border-bottom-color: #8cc6ec;
+  background-color: #23272f;
+}
+.trait-name {
+  font-size: 30px;
+  color: #ffffff;
+}
+.trait-from {
+  font-size: 24px;
+  color: $focus;
+}
+.trait-text {
+  font-size: 24px;
+  color: #8cc6ec;
+}

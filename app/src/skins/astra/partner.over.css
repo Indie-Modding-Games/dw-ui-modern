@@ -1,4 +1,86 @@
+/* The pages of the partner are one window, with its tabs on it and the keys below. */
+.at-status .partner-menu,
+.at-tech .partner-menu,
+.at-traits .partner-menu {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 900px;
+  height: 660px;
+  margin-left: -450px;
+  padding: 0;
+  border-image: none;
+}
+.at-status .page,
+.at-traits .page {
+  position: absolute;
+  left: 0;
+  top: 48px;
+  width: 900px;
+  height: 570px;
+  border: 2px solid transparent;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.at-tech .partner-menu {
+  top: 32px;
+  height: 566px;
+}
+.at-tech .page {
+  position: absolute;
+  left: 0;
+  top: 48px;
+  width: 900px;
+  height: 480px;
+  border: 1px solid transparent;
+  border-image: url("./art/plate.png") 2 fill / 1px;
+}
+.at-status .prompts,
+.at-tech .prompts,
+.at-traits .prompts {
+  position: absolute;
+  right: 0;
+  top: 624px;
+  height: 36px;
+  align-items: center;
+  margin: 0;
+  padding: 0 10px;
+  border: 2px solid $line;
+  color: $text;
+  background-color: $shade;
+}
+.at-tech .prompts {
+  top: 532px;
+}
+
+.carer-bar {
+  bottom: 2px;
+  height: 32px;
+  padding: 2px 12px;
+  border-radius: 0;
+  font-family: $small-font;
+  color: $text;
+  background-color: $shade;
+}
+.carer-bar .score,
+.carer-bar .hint {
+  color: $soft;
+}
+.carer-bar .bar {
+  height: 10px;
+  border: 2px solid #020202;
+  border-right-color: $edge;
+  border-bottom-color: $edge;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.carer-bar .fill {
+  height: 6px;
+  border-radius: 0;
+  background-color: #32c8c8;
+}
+
 /* The bag is a window over the field, with its name above and the keys below. */
+.scrim.partner,
 .scrim.at-items {
   background-color: transparent;
 }

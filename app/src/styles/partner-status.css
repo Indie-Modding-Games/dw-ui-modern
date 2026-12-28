@@ -1,0 +1,61 @@
+/* Where each thing of the page stands is the skin's. */
+.status-heading,
+.status-box,
+.field-label,
+.field,
+.specials,
+.type-mark,
+.favourite-weather,
+.portrait,
+.life-label,
+.hearts,
+.conditions,
+.meters,
+.parameters,
+.page-status .stage-badge {
+  position: absolute;
+}
+.field-label,
+.status-heading,
+.life-label {
+  white-space: nowrap;
+}
+.field {
+  overflow: hidden;
+}
+
+.specials,
+.hearts,
+.conditions {
+  display: flex;
+}
+.conditions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.portrait {
+  overflow: hidden;
+}
+.portrait-picture {
+  position: absolute;
+}
+
+.meters,
+.parameters {
+  display: flex;
+  flex-direction: column;
+}
+.meter-row,
+.parameter-row {
+  position: relative;
+  flex-shrink: 0;
+}
+.row-icon,
+.row-label,
+.row-value,
+.pool-slash,
+.pool-most,
+.meter-row .bar,
+.parameter-row .bar {
+  position: absolute;
+}

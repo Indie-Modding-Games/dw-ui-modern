@@ -1,0 +1,349 @@
+.tech-heading {
+  font-size: 30px;
+  line-height: 34px;
+  color: $focus;
+}
+.tech-heading.set {
+  left: 24px;
+  top: 18px;
+}
+.tech-heading.final {
+  left: 24px;
+  top: 232px;
+}
+.tech-heading.choices {
+  left: 24px;
+  top: 214px;
+}
+.tech-heading.help {
+  left: 21px;
+  top: 31px;
+}
+
+.tech-column {
+  top: 39px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $label;
+}
+.tech-columns.final .tech-column {
+  top: 240px;
+}
+.tech-column.power {
+  left: 516px;
+}
+.tech-column.mp {
+  left: 654px;
+}
+.tech-column.range {
+  left: 744px;
+}
+.tech-column.effect {
+  left: 816px;
+}
+
+.tech-row {
+  left: 3px;
+  top: 69px;
+  width: 894px;
+  height: 45px;
+  font-size: 30px;
+  line-height: 37px;
+  color: $text;
+}
+.tech-row.row-1 {
+  top: 114px;
+}
+.tech-row.row-2 {
+  top: 159px;
+}
+.tech-row.final {
+  top: 270px;
+}
+.tech-name {
+  left: 75px;
+  top: 0;
+}
+.tech-row .tech-number {
+  top: -3px;
+  width: 72px;
+}
+.tech-row .tech-number.boosted {
+  padding-right: 16px;
+}
+.tech-row .tech-number.power {
+  left: 495px;
+}
+.tech-row .tech-number.mp {
+  left: 618px;
+}
+.tech-row .boost {
+  right: 0;
+  top: 10px;
+}
+.tech-number.power.boosted {
+  color: #ff5a48;
+}
+.tech-number.mp.boosted {
+  color: #8ad6ff;
+}
+.tech-range {
+  left: 750px;
+  top: 0;
+}
+.tech-effect {
+  left: 822px;
+  top: 4px;
+}
+
+.tech-rule {
+  left: 9px;
+  right: 9px;
+  height: 9px;
+  border-top: 3px solid $on-focus;
+  border-bottom: 3px solid $on-focus;
+  background-color: $blue;
+}
+.tech-rule.upper {
+  top: 204px;
+}
+.tech-rule.lower {
+  top: 315px;
+}
+.tech-rule.help {
+  left: 0;
+  right: 0;
+  top: 252px;
+}
+.entry.tech-change {
+  left: 60px;
+  top: 342px;
+  height: 36px;
+}
+.tech-cancel {
+  left: 60px;
+  top: 384px;
+  height: 36px;
+  color: $text;
+}
+.tech-message {
+  left: 60px;
+  top: 485px;
+  width: 900px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $bright;
+}
+
+.editing .tech-message {
+  left: 623px;
+  top: 465px;
+  width: 366px;
+}
+.tech-row-names {
+  left: 15px;
+  top: 249px;
+  width: 146px;
+}
+.tech-row-name {
+  height: 45px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $label;
+}
+.tech-column-names {
+  left: 169px;
+  top: 226px;
+  font-family: $small-font;
+  font-size: 20px;
+  line-height: 22px;
+  color: $label;
+}
+.tech-column-name {
+  width: 54px;
+}
+.tech-picker {
+  left: 169px;
+  top: 246px;
+  width: 432px;
+}
+.tech-choice {
+  width: 54px;
+  height: 45px;
+}
+.tech-choice:focus {
+  border-image: url("./art/corners.png") 52 fill / 20px;
+  image-rendering: pixelated;
+}
+.tech-cell {
+  left: 9px;
+  top: 5px;
+  width: 36px;
+  height: 36px;
+  background-color: #000000;
+}
+.tech-cell.compatible {
+  background-color: #4e606e;
+}
+.tech-cell.equipped {
+  background-color: #c80028;
+}
+.tech-cell .boost {
+  right: -6px;
+  top: -8px;
+}
+
+.tech-info {
+  left: 619px;
+  top: 225px;
+  width: 370px;
+  height: 226px;
+  border-image: url("./art/over.png") 32 fill / 16px;
+  image-rendering: pixelated;
+}
+.tech-info-name {
+  height: 48px;
+  margin: 9px 9px 0 9px;
+  padding: 0 15px;
+  border-bottom: 3px solid $blue;
+  font-size: 30px;
+  line-height: 45px;
+  color: $focus;
+}
+.tech-info-row {
+  left: 24px;
+  width: 316px;
+  height: 36px;
+  line-height: 36px;
+  color: $text;
+}
+.tech-info-row.power {
+  top: 66px;
+}
+.tech-info-row.mp {
+  top: 103px;
+}
+.tech-info-row.range {
+  top: 140px;
+}
+.tech-info-row.effect {
+  top: 177px;
+}
+.tech-info-label {
+  left: 0;
+  top: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  color: $label;
+}
+.tech-info-value {
+  right: 0;
+  top: 0;
+  font-size: 30px;
+}
+.tech-info-value .tech-number {
+  position: relative;
+}
+.tech-info-value .tech-number.power,
+.tech-info-value .tech-number.mp {
+  color: $text;
+}
+.tech-info-value .boost {
+  right: -17px;
+  top: 11px;
+}
+
+.tech-help-hint {
+  left: 619px;
+  top: 519px;
+  width: 370px;
+  height: 38px;
+  justify-content: flex-end;
+  gap: 8px;
+  font-family: $small-font;
+  font-size: 26px;
+  color: $body;
+}
+.tech-help-hint .key {
+  margin-right: 0;
+}
+.tech-help {
+  left: 3px;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+}
+.tech-help-line {
+  left: 60px;
+  height: 42px;
+  font-size: 30px;
+  color: #e8f3f8;
+}
+.tech-help-line.choose {
+  top: 66px;
+}
+.tech-help-line.leave {
+  top: 159px;
+}
+.tech-help-line .key {
+  margin: 0 21px 0 26px;
+}
+.tech-help-mark {
+  width: 24px;
+  height: 24px;
+  margin: 0 14px 0 6px;
+  background-color: #ffffff;
+  transform: rotate(45deg);
+}
+.tech-help-line .tech-help-cell {
+  margin: 0 14px 0 8px;
+}
+.tech-help-line.leave .tech-help-cell {
+  margin-left: 24px;
+}
+.tech-help-cell {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 3px solid #000000;
+  background-color: #000000;
+}
+.tech-help-cell.current {
+  background-color: #c80028;
+}
+.tech-help-cell.current .sprite {
+  opacity: 0.5;
+}
+.tech-help-cell.unmastered {
+  background-color: #4e606e;
+}
+.tech-help-cell.unusable .sprite {
+  opacity: 0.45;
+}
+.tech-help-ring {
+  position: absolute;
+  left: -9px;
+  top: -6px;
+  width: 54px;
+  height: 48px;
+  border: 3px solid #ffee00;
+  border-left-width: 5px;
+  border-right-width: 5px;
+  border-radius: 5px;
+}
+.tech-legends {
+  left: 84px;
+  top: 265px;
+}
+.tech-legend {
+  height: 48px;
+  gap: 16px;
+  font-size: 36px;
+  color: #e8f3f8;
+}
+.tech-legend span {
+  margin-top: 6px;
+}

@@ -1,0 +1,13 @@
+.traits-heading {
+  position: absolute;
+  white-space: nowrap;
+}
+.trait {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.trait-head {
+  display: flex;
+  justify-content: space-between;
+}

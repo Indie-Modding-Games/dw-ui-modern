@@ -1,0 +1,75 @@
+/* A colour for each stage of growth. */
+.stage-badge {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+.stage-badge.fresh {
+  border-color: #ff8fc0;
+  background-color: #a8436e;
+}
+.stage-badge.in_training {
+  border-color: #c49bff;
+  background-color: #6a3fa8;
+}
+.stage-badge.rookie {
+  border-color: #7cc4ff;
+  background-color: #1f6fc4;
+}
+.stage-badge.champion {
+  border-color: #7cf0a0;
+  background-color: #1f9a4c;
+}
+.stage-badge.ultimate {
+  border-color: #ffc07a;
+  background-color: #c4711f;
+}
+.stage-badge.mega {
+  border-color: #ff6b6b;
+  background-color: #c41e2e;
+}
+
+.stage-box {
+  border: 2px solid #ffffff;
+}
+.stage-box.fresh {
+  border-color: #ff8fc0;
+  background-color: #a8436e;
+}
+.stage-text.fresh {
+  color: #e08aa8;
+}
+.stage-box.in_training {
+  border-color: #c49bff;
+  background-color: #6a3fa8;
+}
+.stage-text.in_training {
+  color: #c08ae0;
+}
+.stage-box.rookie {
+  border-color: #7cc4ff;
+  background-color: #1f6fc4;
+}
+.stage-text.rookie {
+  color: #72c7ff;
+}
+.stage-box.champion {
+  border-color: #7cf0a0;
+  background-color: #1f9a4c;
+}
+.stage-text.champion {
+  color: #6fe08a;
+}
+.stage-box.ultimate {
+  border-color: #ffc07a;
+  background-color: #c4711f;
+}
+.stage-text.ultimate {
+  color: #f0a868;
+}
+.stage-box.mega {
+  border-color: #ff6b6b;
+  background-color: #c41e2e;
+}
+.stage-text.mega {
+  color: #ff6b78;
+}

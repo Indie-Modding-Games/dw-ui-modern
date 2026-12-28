@@ -1,0 +1,16 @@
+.fit-text {
+  white-space: nowrap;
+}
+
+/* Where a text of a line of its own stands. */
+.held-left,
+.held-center,
+.held-right {
+  display: flex;
+}
+.held-center {
+  justify-content: center;
+}
+.held-right {
+  justify-content: flex-end;
+}

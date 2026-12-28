@@ -89,7 +89,8 @@ function wantCounted(place: string, key: string, values: TextValues): void {
   void askCounted(place, key, values);
 }
 
-const filled = (text: string, values: TextValues): string =>
+/** A text with its values in place of their names. */
+export const filled = (text: string, values: TextValues): string =>
   text.replace(/\{(\w+)\}/g, (all, name) => String(values[name] ?? all));
 
 const subscribeLook = (notify: Notify) => subscribe("host.look", notify);

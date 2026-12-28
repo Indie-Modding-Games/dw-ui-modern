@@ -1,0 +1,361 @@
+.status-box {
+  border: 3px solid #3f5f82;
+  background-color: #151d2bf0;
+}
+.status-box.profile {
+  left: 16px;
+  top: 16px;
+  width: 988px;
+  height: 188px;
+}
+.status-box.condition {
+  left: 16px;
+  top: 212px;
+  width: 408px;
+  height: 388px;
+}
+.status-box.parameter {
+  left: 432px;
+  top: 212px;
+  width: 572px;
+  height: 388px;
+}
+.status-heading {
+  height: 36px;
+  padding: 0 14px;
+  border: 3px solid #8cc6ec;
+  font-size: 30px;
+  line-height: 32px;
+  color: $focus;
+}
+.status-heading.profile {
+  left: 34px;
+  top: 24px;
+}
+.status-heading.condition {
+  left: 34px;
+  top: 220px;
+}
+.status-heading.parameter {
+  left: 450px;
+  top: 220px;
+}
+
+.field-label,
+.life-label {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 24px;
+  color: $label;
+}
+.field {
+  height: 38px;
+  padding: 0 12px;
+  border: 3px solid #050a14;
+  border-right-color: $line;
+  border-bottom-color: $line;
+  font-size: 30px;
+  line-height: 28px;
+  color: $text;
+  background-color: $deepest;
+}
+.field.held-center {
+  padding: 0;
+}
+.field-label.name {
+  left: 34px;
+  top: 62px;
+}
+.field.name {
+  left: 34px;
+  top: 86px;
+  width: 236px;
+}
+.field-label.species {
+  left: 282px;
+  top: 62px;
+}
+.field.species {
+  left: 282px;
+  top: 86px;
+  width: 260px;
+}
+.field-label.food {
+  left: 554px;
+  top: 62px;
+}
+.field.food {
+  left: 554px;
+  top: 86px;
+  width: 256px;
+}
+.field-label.active {
+  left: 822px;
+  top: 62px;
+}
+.field.active {
+  left: 822px;
+  top: 86px;
+  width: 164px;
+}
+.field-label.age {
+  left: 34px;
+  top: 132px;
+}
+.field.age {
+  left: 34px;
+  top: 156px;
+  width: 112px;
+}
+.field-label.weight {
+  left: 158px;
+  top: 132px;
+}
+.field.weight {
+  left: 158px;
+  top: 156px;
+  width: 112px;
+}
+.field-label.battles {
+  left: 282px;
+  top: 132px;
+}
+.field.battles {
+  left: 282px;
+  top: 156px;
+  width: 124px;
+}
+.field-label.mistakes {
+  left: 418px;
+  top: 132px;
+}
+.field.mistakes {
+  left: 418px;
+  top: 156px;
+  width: 124px;
+}
+.field-label.special {
+  left: 554px;
+  top: 132px;
+}
+.specials {
+  left: 554px;
+  top: 158px;
+  gap: 8px;
+}
+.field-label.type {
+  left: 822px;
+  top: 132px;
+}
+.type-mark {
+  left: 822px;
+  top: 158px;
+}
+.field-label.lifetime {
+  left: 450px;
+  top: 526px;
+}
+.field.lifetime {
+  left: 450px;
+  top: 550px;
+  width: 262px;
+}
+.field-label.evolution {
+  left: 724px;
+  top: 526px;
+}
+.field.evolution {
+  left: 724px;
+  top: 550px;
+  width: 262px;
+}
+.field.lifetime,
+.field.evolution {
+  height: 40px;
+  line-height: 32px;
+}
+.field.life-short {
+  color: #ff6a6a;
+}
+
+.favourite-weather {
+  left: 824px;
+  top: -50px;
+  width: 176px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 2px solid $blue;
+  background-color: $shade;
+}
+.weather {
+  display: flex;
+  align-items: center;
+}
+
+.portrait {
+  left: 34px;
+  top: 262px;
+  width: 178px;
+  height: 164px;
+  border: 3px solid #050a14;
+  border-right-color: $line;
+  border-bottom-color: $line;
+  background-color: $deepest;
+}
+.portrait-picture {
+  left: -57px;
+  top: -147px;
+  width: 480px;
+  height: 360px;
+}
+.page-status .stage-badge {
+  left: 222px;
+  top: 262px;
+  padding: 0 8px;
+  border-color: #ffffff;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.life-label {
+  left: 222px;
+  top: 300px;
+}
+.hearts {
+  left: 222px;
+  top: 327px;
+  gap: 6px;
+}
+.conditions {
+  left: 222px;
+  top: 360px;
+  width: 190px;
+  height: 72px;
+  justify-content: center;
+  gap: 0 3px;
+}
+
+.meters {
+  left: 34px;
+  top: 432px;
+  width: 372px;
+  gap: 4px;
+}
+.meter-row {
+  height: 36px;
+}
+.row-icon {
+  left: 0;
+  top: 1px;
+}
+.meter-row .row-label {
+  left: 42px;
+  top: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 36px;
+  color: $text;
+}
+.meter-row .bar {
+  left: 198px;
+  top: 9px;
+  width: 106px;
+}
+.meter-row .bar,
+.parameter-row .bar {
+  height: 18px;
+  border: 3px solid $line;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.meter-row .fill,
+.parameter-row .fill {
+  height: 12px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/fill_bl.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.meter-row.happiness .fill {
+  border-image: none;
+  background-color: #5a2a4c;
+}
+.meter-row.happiness .fill.high {
+  background-color: transparent;
+  border-image: url("./art/fill_pk.png") 0 fill / 0;
+}
+.meter-row.virus .fill {
+  border-image-source: url("./art/fill_gd.png");
+}
+.meter-row .row-value {
+  left: 308px;
+  top: 0;
+  width: 64px;
+  font-size: 30px;
+  line-height: 36px;
+  color: $text;
+}
+
+.parameters {
+  left: 453px;
+  top: 265px;
+  width: 536px;
+  gap: 2px;
+}
+.parameter-row {
+  height: 40px;
+}
+.parameter-row .row-icon {
+  top: 3px;
+}
+.parameter-row .row-label {
+  left: 42px;
+  top: 0;
+  font-size: 30px;
+  line-height: 40px;
+  color: $focus;
+}
+.parameter-row .bar {
+  left: 158px;
+  top: 10px;
+  width: 194px;
+  height: 20px;
+}
+.parameter-row .fill {
+  height: 14px;
+  border-image-source: url("./art/fill_st.png");
+}
+.parameter-row.hp .fill {
+  background-color: transparent;
+  border-image-source: url("./art/fill_hp.png");
+}
+.parameter-row.mp .fill {
+  background-color: transparent;
+  border-image-source: url("./art/fill_mp.png");
+}
+.parameter-row .row-value,
+.pool-slash,
+.pool-most {
+  top: 0;
+  font-size: 30px;
+  line-height: 40px;
+  color: $text;
+}
+.parameter-row .row-value {
+  left: 360px;
+  width: 80px;
+}
+.pool-slash {
+  left: 440px;
+}
+.pool-slash,
+.pool-most {
+  color: $label;
+}
+.pool-most {
+  left: 460px;
+  width: 76px;
+}

@@ -145,7 +145,8 @@ def retro(ui):
     for row, name in enumerate(("strip_hp", "strip_mp", "strip_rd")):
         pictures[name] = cut(strips, 0, 20 * row, 400, 20)
     icons, glyphs = opened(assets / "icons.png"), opened(assets / "glyphs.png")
-    pictures["glyphs"] = glyphs
+    pictures["glyphs"], pictures["marks"] = glyphs, opened(assets / "marks.png")
+    pictures["plate"] = shaded((0x4C, 0x6A, 0x8C, 255), (0x2B, 0x3E, 0x5A, 255), (0x1C, 0x2A, 0x3E, 255), height=40)
     pictures["carer"] = cut(icons, *RETRO_CARER)
     pictures["heart"] = cut(icons, *RETRO_HEART)
     save({"heart": pictures["heart"]}, ASTRA)
@@ -245,6 +246,32 @@ def tab(fill, line, side, wide=48, lean=15, top=5):
     return many.resize((wide * SHARPNESS, wide * SHARPNESS), Image.Resampling.BOX)
 
 
+def vital():
+    """The plate of a bar of the partner, with the well its bar fills, in pixels of three dp."""
+    wide, high = 104, 8
+    dark, deep, fill, lit, glow, well = "#040608", "#254052", "#335a73", "#5ca1ce", "#72c7ff", "#0f1a21"
+    out = Image.new("RGBA", (wide, high))
+
+    def box(left, top, right, bottom, colour):
+        out.paste(colour, (left, top, right + 1, bottom + 1))
+
+    box(1, 0, wide - 2, high - 1, dark)
+    box(0, 1, wide - 1, high - 2, dark)
+    box(1, 1, wide - 2, high - 2, fill)
+    box(1, 1, wide - 2, 1, lit)
+    box(1, 2, 1, 4, lit)
+    box(2, 6, wide - 2, 6, deep)
+    box(wide - 2, 2, wide - 2, 5, deep)
+    box(15, 1, 70, 6, "#467a9c")
+    box(15, 2, 16, 4, glow)
+    box(69, 2, 70, 3, glow)
+    box(17, 2, 68, 5, well)
+    box(71, 1, 71, 6, deep)
+    for corner in ((1, 1), (wide - 2, 1), (1, 6), (wide - 2, 6)):
+        out.putpixel(corner, (4, 6, 8, 255))
+    return out
+
+
 def dimmed(colour, share=0.39):
     return (*(round(part * share) for part in colour[:3]), 255)
 
@@ -262,6 +289,7 @@ def astra(ui):
     pictures["tab_on"] = tab(*ASTRA_TAB)
     pictures["tab"] = tab(*map(dimmed, ASTRA_TAB))
     pictures["window"] = lined((0x0B, 0x1C, 0x2D, 0xF2))
+    pictures["window_over"] = lined((0x10, 0x2A, 0x40, 0xF5))
     pictures["hint"] = lined((0x05, 0x0C, 0x14, 0xE0))
     pictures["name"] = lined((0, 0, 0, 0xA8))
     pictures["corners"] = lined(CLEAR, GOLD, DEEP_GOLD, (GOLD, BRIGHT_GOLD))
@@ -270,7 +298,9 @@ def astra(ui):
         pictures[name] = cut(cards, *rect)
     pictures["danger"] = opened(ui / "skins/devvago/assets/danger.png")
     pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 255), (0x0A, 0x19, 0x29, 255))
-    pictures["glyphs"] = glyphs
+    pictures["glyphs"], pictures["marks"] = glyphs, opened(ui / "skins/devvago/assets/marks.png")
+    pictures["map_box"] = shaded((0x7C, 0xC4, 0xFF, 255), (0x17, 0x4A, 0x7E, 0xF5), (0x0B, 0x24, 0x44, 0xF5), 4)
+    pictures["vital"] = vital()
     pictures["fill_pink"] = ramp((0xE7, 0x42, 0x84), (0xF7, 0xC6, 0xEF))
     pictures["fill_blue"] = ramp((0x31, 0x63, 0xA5), (0x9C, 0xBE, 0xDE))
     save(pictures, ASTRA)
