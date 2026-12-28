@@ -70,6 +70,7 @@ export function BirdTransport() {
       <SpeakerBox
         look="counter"
         speaker={answers ? player : speaker}
+        player={answers}
         text={useText(useSetting("bird.line_key") ?? "")}
         chosen={answers ? chosen : undefined}
         waits={phase === "greeting" || phase === "farewell"}

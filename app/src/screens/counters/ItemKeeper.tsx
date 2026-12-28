@@ -3,7 +3,7 @@ import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { DescriptionBox } from "../../parts/DescriptionBox";
 import type { ListColumns } from "../../parts/GameList";
-import { type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { EmptyRow, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { KeyFace } from "../../parts/KeyFace";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { PackIcon } from "../../parts/PackIcon";
@@ -59,11 +59,13 @@ function Items({ shape, title, active, columns, place }: ItemsProps) {
   );
   return (
     <ListWindow shape={shape} labels={labels} {...place}>
-      {rowsOf(ROWS)
-        .filter((at) => columns.name.text(at) !== "")
-        .map((at) => (
+      {rowsOf(ROWS).map((at) =>
+        columns.name.text(at) === "" ? (
+          <EmptyRow key={at} />
+        ) : (
           <Item key={at} columns={columns} at={at} />
-        ))}
+        ),
+      )}
     </ListWindow>
   );
 }

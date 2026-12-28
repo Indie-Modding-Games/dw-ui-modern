@@ -2,7 +2,7 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
-import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { EmptyRow, LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 
@@ -46,11 +46,13 @@ function Songs() {
       top={useSetting("jukebox.top") ?? 0}
       total={useSetting("jukebox.total") ?? 0}
     >
-      {rowsOf(LIST_ROWS)
-        .filter((at) => names.text(at) !== "")
-        .map((at) => (
+      {rowsOf(LIST_ROWS).map((at) =>
+        names.text(at) === "" ? (
+          <EmptyRow key={at} />
+        ) : (
           <Song key={at} number={numbers.text(at)} name={names.text(at)} playing={playing.on(at)} />
-        ))}
+        ),
+      )}
     </ListWindow>
   );
 }

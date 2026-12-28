@@ -16,6 +16,9 @@ export const LIST_ROWS = 6;
 export const rowsOf = (count: number): string[] =>
   Array.from({ length: count }, (_, at) => `${at}`);
 
+/** The place of a thing the list leaves out; the cursor still stops on it. */
+export const EmptyRow = () => <div className="list-row" />;
+
 interface ScrollbarProps {
   top: number;
   total: number;

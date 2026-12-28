@@ -1,7 +1,7 @@
 import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
-import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { EmptyRow, LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { RarityCard } from "../../parts/RarityCard";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { YesNoBox } from "../../parts/YesNoBox";
@@ -72,9 +72,10 @@ function Cards({ shape, labels }: CardList) {
       top={useSetting("card_shop.top") ?? 0}
       total={useSetting("card_shop.total") ?? 0}
     >
-      {rowsOf(LIST_ROWS)
-        .filter((at) => names.text(at) !== "")
-        .map((at) => (
+      {rowsOf(LIST_ROWS).map((at) =>
+        names.text(at) === "" ? (
+          <EmptyRow key={at} />
+        ) : (
           <Card
             key={at}
             rarity={Number(rarities.text(at) || -1)}
@@ -83,7 +84,8 @@ function Cards({ shape, labels }: CardList) {
             count={labels.count === "" ? "" : counts.text(at)}
             ink={inks.text(at)}
           />
-        ))}
+        ),
+      )}
     </ListWindow>
   );
 }

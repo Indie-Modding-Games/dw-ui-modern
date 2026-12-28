@@ -3,7 +3,7 @@ import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { AmountBox } from "../../parts/AmountBox";
 import { BitsBox } from "../../parts/BitsBox";
-import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { EmptyRow, LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { RarityCard } from "../../parts/RarityCard";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { PackIcon } from "../../parts/PackIcon";
@@ -74,9 +74,10 @@ function Goods({ shape, second }: { shape: ListShape; second: string }) {
       total={useSetting("merit_shop.total") ?? 0}
       {...(useSetting("merit_shop.held") === 0 && { empty: nothing })}
     >
-      {rowsOf(LIST_ROWS)
-        .filter((at) => names.text(at) !== "")
-        .map((at) => (
+      {rowsOf(LIST_ROWS).map((at) =>
+        names.text(at) === "" ? (
+          <EmptyRow key={at} />
+        ) : (
           <Good
             key={at}
             name={names.text(at)}
@@ -86,7 +87,8 @@ function Goods({ shape, second }: { shape: ListShape; second: string }) {
             icon={icons.text(at)}
             iconRect={iconRects.text(at)}
           />
-        ))}
+        ),
+      )}
     </ListWindow>
   );
 }
