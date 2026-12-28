@@ -1,4 +1,5 @@
 #include <array>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -28,6 +29,8 @@ private:
   std::string app_ = appFile("app.js");
   std::string font_ = appFile("fonts/noto_sans.ttf");
   std::string bold_ = appFile("fonts/noto_sans_bold.ttf");
+  std::string pixelBody_ = appFile("fonts/pixel_body.ttf");
+  std::string pixelSmall_ = appFile("fonts/pixel_small.ttf");
   std::string chinese_ = appFile("fonts/noto_sans_cjk_sc.otf");
   std::string traditional_ = appFile("fonts/noto_sans_cjk_tc.otf");
   std::string japanese_ = appFile("fonts/noto_sans_cjk_jp.otf");
@@ -38,6 +41,8 @@ private:
        {"ui/addons/modern/app/app.js", app_},
        {"ui/addons/modern/app/fonts/noto_sans.ttf", font_},
        {"ui/addons/modern/app/fonts/noto_sans_bold.ttf", bold_},
+       {"ui/addons/modern/app/fonts/pixel_body.ttf", pixelBody_},
+       {"ui/addons/modern/app/fonts/pixel_small.ttf", pixelSmall_},
        {"ui/addons/modern/app/fonts/noto_sans_cjk_sc.otf", chinese_},
        {"ui/addons/modern/app/fonts/noto_sans_cjk_tc.otf", traditional_},
        {"ui/addons/modern/app/fonts/noto_sans_cjk_jp.otf", japanese_},
@@ -60,7 +65,7 @@ TEST_CASE("the title starts on a new game and its rows wrap") {
   on.played.push(GamepadAxis::LeftY, -1.0F);
   CHECK(on.ui->takeCues() == std::vector<ui::UiCue>{ui::UiCue::Move});
   on.played.press(GamepadButton::South);
-  CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"quit"});
+  CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"title_options"});
 }
 
 TEST_CASE("the title goes to the game with the row the player confirms") {
@@ -77,8 +82,8 @@ TEST_CASE("the mouse takes the focus once it is known where it was") {
   on.ui->resize(1280, 720);
   on.ui->show("main_menu", true);
   on.played.frame();
-  const auto quit = on.ui->elementRect("main_menu", "quit");
-  REQUIRE(quit.has_value());
+  const auto options = on.ui->elementRect("main_menu", "options");
+  REQUIRE(options.has_value());
   const auto confirmed = [&] {
     on.played.press(GamepadButton::South);
     const std::vector<std::string> names = namesOf(on.ui->takeCommands());
@@ -86,12 +91,12 @@ TEST_CASE("the mouse takes the focus once it is known where it was") {
     on.played.frame();
     return names;
   };
-  on.played.point(quit->left + 10.0F, quit->top + 10.0F);
+  on.played.point(options->left + 10.0F, options->top + 10.0F);
   CHECK(confirmed() == std::vector<std::string>{"play"});
 
   on.played.point(1.0F, 1.0F);
-  on.played.point(quit->left + 10.0F, quit->top + 10.0F);
-  CHECK(confirmed() == std::vector<std::string>{"quit"});
+  on.played.point(options->left + 10.0F, options->top + 10.0F);
+  CHECK(confirmed() == std::vector<std::string>{"title_options"});
 }
 
 TEST_CASE("a press on nothing leaves the focus on its row") {
@@ -99,13 +104,13 @@ TEST_CASE("a press on nothing leaves the focus on its row") {
   on.ui->resize(1280, 720);
   on.ui->show("main_menu", true);
   on.played.frame();
-  const auto quit = on.ui->elementRect("main_menu", "quit");
-  REQUIRE(quit.has_value());
+  const auto options = on.ui->elementRect("main_menu", "options");
+  REQUIRE(options.has_value());
   on.played.point(1.0F, 1.0F);
-  on.played.point(quit->left + 10.0F, quit->top + 10.0F);
+  on.played.point(options->left + 10.0F, options->top + 10.0F);
   on.played.click(2.0F, 2.0F);
   on.played.press(GamepadButton::South);
-  CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"quit"});
+  CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"title_options"});
 }
 
 TEST_CASE("the save notice has its place before the game shows it") {
@@ -179,6 +184,8 @@ TEST_CASE("the corners of the HUD keep clear of a cut-out, and a mark over an ac
                              "safe_area.bottom"};
   constexpr std::array Corners{"minimap", "menu-button", "field-status"};
   constexpr double CutOut = 90.0;
+  // How far the mark moves up and down by itself.
+  constexpr float Bob = 5.0F;
   constexpr float Width = 1280.0F;
   constexpr float Height = 720.0F;
   AppUi on;
@@ -209,7 +216,10 @@ TEST_CASE("the corners of the HUD keep clear of a cut-out, and a mark over an ac
       CHECK(piece->right <= Width - inset[2]);
       CHECK(piece->bottom <= Height - inset[3]);
     }
-    CHECK(on.ui->elementRect("hud", "danger") == mark);
+    const auto now = on.ui->elementRect("hud", "danger");
+    REQUIRE(now.has_value());
+    CHECK(now->left == mark->left);
+    CHECK(std::abs(now->top - mark->top) <= Bob);
     on.ui->setSetting(Sides.at(cut), 0.0);
   }
 }

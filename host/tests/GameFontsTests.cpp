@@ -22,6 +22,9 @@ std::string contentsOf(const std::filesystem::path& file) {
 class Game {
 public:
   Game() {
+    files_.size = sizeof(dwe_ui_host_files);
+    files_.read = readFile;
+    files_.release = release;
     host_.user = this;
     host_.files = &files_;
     host_.log = &log_;
@@ -51,7 +54,7 @@ private:
   }
 
   std::string font_ = contentsOf(std::filesystem::path{DW_UI_MODERN_APP} / "fonts/noto_sans.ttf");
-  dwe_ui_host_files files_{.size = sizeof(dwe_ui_host_files), .read = readFile, .release = release};
+  dwe_ui_host_files files_{};
   dwe_ui_host_log log_{.size = sizeof(dwe_ui_host_log), .write = write};
   dwe_ui_host host_{};
   std::vector<std::string> read_;
