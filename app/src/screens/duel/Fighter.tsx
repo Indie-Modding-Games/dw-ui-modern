@@ -15,7 +15,7 @@ import { table } from "./motion/table";
 import { attacksOf } from "./motion/table-motion";
 import { Piece, PILLS, PILLS_LIT, TableKey, Word } from "./TableParts";
 
-const FIGHTER_WIDTH = 164;
+export const FIGHTER_WIDTH = 164;
 const SUPPORT_WIDTH = 86;
 const LOW_LIFE = 0.5;
 const LAST_LIFE = 0.25;
@@ -112,6 +112,7 @@ export function Fighter({ who }: { who: Who }) {
             left={0}
             top={0}
             width={FIGHTER_WIDTH}
+            look="on-field"
             glow={striking ? "chosen" : "shadow"}
             moved={{ mover: table, id: `${who}-active`, back }}
           />

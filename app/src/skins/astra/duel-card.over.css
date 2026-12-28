@@ -1,0 +1,35 @@
+.duel-glow {
+  border-image-source: url("./art/glow_shadow.png");
+}
+.duel-glow.play {
+  border-image-source: url("./art/glow_play.png");
+}
+.duel-glow.chosen {
+  border-image-source: url("./art/glow_chosen.png");
+}
+.duel-blank,
+.duel-title,
+.duel-level,
+.duel-value,
+.duel-hp,
+.duel-kind {
+  font-weight: normal;
+}
+
+/* The numbers of the creatures on the field, in whole steps of the pixel letters. */
+.on-field .duel-values {
+  margin-left: 3.6px;
+}
+.on-field .duel-value {
+  width: 24.2px;
+  font-family: $small-font;
+  font-size: 13px;
+  line-height: 18px;
+}
+.on-field .duel-value.wide {
+  font-size: 11px;
+}
+.on-field .duel-hp {
+  font-size: 15px;
+  line-height: 31px;
+}

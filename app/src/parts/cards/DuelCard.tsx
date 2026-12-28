@@ -5,7 +5,8 @@ import { useHeld } from "../motion/held";
 import { type Mover, type Shade, shadeOf } from "../motion/mover";
 import { backOf as backId, coverOf } from "../motion/poses";
 import { Cut, type Picture, type Rect, usePicture } from "../Sprite";
-import { backOf, CARD_SHEET, frameOf } from "./card-sheet";
+import { CardCut } from "./CardCut";
+import { backOf, frameOf } from "./card-sheet";
 import { useCardName } from "./card-texts";
 import { FittedName } from "./FittedName";
 
@@ -103,6 +104,8 @@ function CardArt({ card }: { card: CardFace }) {
   );
 }
 
+const WIDE_DAMAGE = 999;
+
 function CreatureValues({ card }: { card: CardFace }) {
   const level = useText(`card_duel.level_short.${card.level}`);
   const word = useText("card_duel.hp_word");
@@ -111,7 +114,7 @@ function CreatureValues({ card }: { card: CardFace }) {
       <div className="duel-level">{level}</div>
       <div className="duel-values">
         {card.attacks.map((damage, slot) => (
-          <span key={slot} className="duel-value">
+          <span key={slot} className={`duel-value ${damage > WIDE_DAMAGE ? "wide" : ""}`}>
             {damage}
           </span>
         ))}
@@ -148,8 +151,7 @@ const CardFront = memo(function CardFront({
     <>
       <CardArt card={card} />
       {card.kind !== "classic" && (
-        <Cut
-          of={CARD_SHEET}
+        <CardCut
           rect={frameOf(card.kind === "creature" ? card.specialty : null)}
           look="duel-frame"
         />
@@ -160,7 +162,7 @@ const CardFront = memo(function CardFront({
 });
 
 export function CardBack({ name }: { name: string }) {
-  return <Cut of={CARD_SHEET} rect={backOf(name)} look="duel-back" />;
+  return <CardCut rect={backOf(name)} look="duel-back" />;
 }
 
 /** The light or shadow over a card that moves. */

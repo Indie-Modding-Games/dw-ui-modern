@@ -1,0 +1,36 @@
+.table-scrim {
+  color: #f2f0e1;
+  font-family: $font;
+  font-size: 15px;
+  font-weight: normal;
+}
+.table-shade {
+  background-color: #0e1b28c0;
+}
+.table-key {
+  border-bottom: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  color: #f2f0e1;
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 18px;
+}
+.table-tag,
+.hand-mark {
+  border-radius: 0;
+  background-color: #0e1b28e0;
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+}
+.table-tag {
+  color: #cfd8e2;
+}
+.tag-count {
+  color: #f2f0e1;
+  font-family: $font;
+  font-size: 15px;
+  font-weight: normal;
+}

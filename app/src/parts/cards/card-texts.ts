@@ -99,7 +99,7 @@ const CARD_ROOM: NameRoom = { tight: 18, split: 24 };
 
 export interface FittedName {
   lines: readonly string[];
-  look: "" | "tight" | "long";
+  look: "" | "tight" | "tight word" | "long";
 }
 
 /** A name in a room: smaller letters for a long one, two lines for a longer one. */
@@ -112,5 +112,6 @@ export function fitName(name: string, room = CARD_ROOM): FittedName {
       return { lines: [name.slice(0, split), name.slice(split + 1)], look: "long" };
     }
   }
-  return { lines: [name], look: name.length > room.tight ? "tight" : "" };
+  const tight = name.includes(" ") ? "tight" : "tight word";
+  return { lines: [name], look: name.length > room.tight ? tight : "" };
 }

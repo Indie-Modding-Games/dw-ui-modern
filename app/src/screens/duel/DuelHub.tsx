@@ -1,6 +1,8 @@
 import { useLayoutEffect } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText, useTexts } from "../../contract/text";
+import { OnlineBack } from "../../parts/OnlineBack";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { Mover, useLanding } from "../../parts/motion/mover";
 import { isStill } from "../../parts/motion/timeline";
 import { Prompt, Prompts } from "../../parts/Prompt";
@@ -55,15 +57,25 @@ const ROWS: readonly (readonly HubEntry[])[] = [
 const ENTRIES = ROWS.flat();
 
 /** Of a button and of the panel's row, as in the style sheet. */
-const BUTTON = { least: 172, sides: 30, size: 22, apart: 12 };
-const ROOM = 802;
+interface Measures {
+  least: number;
+  sides: number;
+  size: number;
+  small?: boolean;
+  room: number;
+}
+const MEASURES: PerSkin<Measures> = {
+  pixel: { least: 144, sides: 52, size: 30, room: 972 },
+  astra: { least: 178, sides: 32, size: 26, small: true, room: 860 },
+};
+const APART = 12;
 
 /** How much a row with long names is squeezed to stay inside the panel. */
-function squeezeOf(names: readonly string[]): number {
+function squeezeOf(names: readonly string[], of: Measures): number {
   const widths = names.map((name) =>
-    Math.max(BUTTON.least, textWidth(name) * BUTTON.size + BUTTON.sides),
+    Math.max(of.least, textWidth(name, of.small ? "small" : "body") * of.size + of.sides),
   );
-  return Math.min(1, ROOM / widths.reduce((sum, width) => sum + width + BUTTON.apart, 0));
+  return Math.min(1, of.room / widths.reduce((sum, width) => sum + width + APART, 0));
 }
 
 /** The hub comes in from its title down. */
@@ -96,7 +108,7 @@ export function DuelHub() {
   });
 
   return (
-    <Scrim look="duel-hub">
+    <Scrim look="duel-hub" back={<OnlineBack />}>
       <div className="duel-hub-panel">
         <div className="duel-hub-title">
           <div ref={hub.poses.ref("title")}>{title}</div>
@@ -128,7 +140,10 @@ interface HubRowProps {
 function HubRow({ entries, open, row }: HubRowProps) {
   const names = useTexts(entries.map((entry) => entry.text));
   return (
-    <div className="duel-hub-row" style={{ transform: `scale(${squeezeOf(names)}, 1)` }}>
+    <div
+      className="duel-hub-row"
+      style={{ transform: `scale(${squeezeOf(names, useSkin(MEASURES))}, 1)` }}
+    >
       {entries.map((entry, at) => (
         <div key={entry.id} className="duel-hub-place" ref={hub.poses.ref(entry.id)}>
           <button

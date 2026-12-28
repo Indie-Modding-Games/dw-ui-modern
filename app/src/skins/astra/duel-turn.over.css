@@ -1,0 +1,56 @@
+.turn-name {
+  border-radius: 0;
+  background-color: #061321e0;
+  color: #a8c7d9;
+  font-family: $small-font;
+  font-size: 13px;
+}
+/* Two long names do not fit side by side in these letters. */
+.turn-name.long {
+  display: none;
+  font-size: 13px;
+}
+.turn-stage.current .turn-name {
+  display: flex;
+  color: #ffe64a;
+  font-weight: normal;
+}
+.next-word {
+  font-size: 30px;
+  font-weight: normal;
+}
+.table-next.off .outlined-face {
+  color: #a8c7d9;
+}
+.table-goal {
+  font-size: 15px;
+}
+.goal-said {
+  border-radius: 0;
+  background-color: #061321e0;
+}
+.table-hint,
+.table-note {
+  border: 2px solid #345875;
+  border-radius: 0;
+  background-color: #061321e0;
+}
+.hint-title,
+.hint-row,
+.table-note {
+  font-size: 15px;
+  font-weight: normal;
+}
+.table-band {
+  border-color: #ffd51e;
+  background-color: #061321f0;
+}
+.band-title {
+  font-size: 60px;
+  font-weight: normal;
+}
+.band-text {
+  color: #ffe64a;
+  font-size: 30px;
+  font-weight: normal;
+}

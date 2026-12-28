@@ -6,12 +6,12 @@ import glow from "../assets/market/glow.png";
 import rays from "../assets/market/rays.png";
 import shine from "../assets/market/shine.png";
 import sparks from "../assets/market/sparks.png";
-import { CARD_SHEET } from "../parts/cards/card-sheet";
+import { CARD_SHEETS } from "../parts/cards/card-sheet";
+import { useSkin } from "../skins/use-skin";
 import "../styles/early-pictures.css";
 import { ICONS, OWN_PACKS, SET_SIGNS } from "./market/market-pictures";
 
 const PICTURES: readonly string[] = [
-  CARD_SHEET.src,
   cardTable,
   crown,
   glow,
@@ -30,11 +30,13 @@ const PICTURES: readonly string[] = [
 export function EarlyPictures() {
   const talking = useHostState("screen.story_textbox")?.open === true;
   const choosing = useHostState("screen.card_duel_hub")?.open === true;
+  const cards = useSkin(CARD_SHEETS);
   const near = useRef(false);
   near.current ||= talking || choosing;
   if (!near.current) return null;
   return (
     <div className="early-pictures">
+      <img src={cards.src} />
       {PICTURES.map((src) => (
         <img key={src} src={src} />
       ))}

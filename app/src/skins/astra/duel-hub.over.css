@@ -1,0 +1,67 @@
+.duel-hub {
+  background-color: #061321;
+}
+.duel-hub-panel {
+  width: 920px;
+  height: 430px;
+  padding: 18px 28px;
+  border: 2px solid $blue;
+  border-radius: 0;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.duel-hub-title {
+  height: 56px;
+  margin-bottom: 16px;
+  padding: 0 6px 6px 6px;
+  border-bottom: 2px solid $edge;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 48px;
+}
+.duel-hub-words {
+  padding: 0;
+  font-size: 30px;
+  line-height: 40px;
+  text-align: center;
+}
+.duel-hub-missing {
+  margin-top: 14px;
+  padding: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  text-align: center;
+}
+.duel-hub-button {
+  min-width: 178px;
+  height: 52px;
+  border: 2px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+  color: $text;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 48px;
+}
+.duel-hub-button:hover {
+  border-color: $blue;
+  background-color: $raised;
+  color: $text;
+}
+.duel-hub-button:focus {
+  border-color: $focus;
+  background-color: $raised;
+  color: $bright;
+}
+.duel-hub-button:disabled {
+  color: $text;
+}
+.duel-hub-keys {
+  padding-top: 0;
+  border-top: 0 solid transparent;
+}
+.duel-hub-keys .prompts {
+  color: $soft;
+  font-size: 26px;
+  line-height: 36px;
+}

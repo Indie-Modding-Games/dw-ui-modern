@@ -1,9 +1,9 @@
 import { memo } from "react";
 import { useControl } from "../../contract/game";
 import { useText } from "../../contract/text";
-import { CARD_SHEET } from "../../parts/cards/card-sheet";
+import { CardCut } from "../../parts/cards/CardCut";
 import { KeyFace } from "../../parts/KeyFace";
-import { Cut, type Rect } from "../../parts/Sprite";
+import type { Rect } from "../../parts/Sprite";
 
 /** The drawings of the table beside those of the cards. */
 export const PIECES = {
@@ -50,7 +50,7 @@ export const STAGE_ICONS_LIT: readonly Rect[] = [
 ];
 
 export const Piece = memo(function Piece({ rect, look }: { rect: Rect; look: string }) {
-  return <Cut of={CARD_SHEET} rect={rect} look={look} />;
+  return <CardCut rect={rect} look={look} />;
 });
 
 export const TableKey = memo(function TableKey({ action }: { action: string }) {

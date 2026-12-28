@@ -1,0 +1,106 @@
+.table-panel {
+  border: 2px solid #72c7ff;
+  border-radius: 0;
+  background-color: #0a2035f5;
+}
+.deck-heading,
+.detail-name,
+.menu-heading {
+  font-size: 30px;
+  font-weight: normal;
+}
+.deck-count,
+.end-hint {
+  color: #a8c7d9;
+  font-size: 15px;
+}
+.end-hint {
+  font-family: $small-font;
+  font-size: 13px;
+}
+.detail-name.tight,
+.detail-name.long {
+  font-size: 30px;
+}
+.card-what {
+  font-size: 15px;
+  font-weight: normal;
+}
+.card-fact {
+  border-radius: 0;
+  background-color: #061321e0;
+}
+.fact-label {
+  color: #a8c7d9;
+  font-family: $small-font;
+  font-size: 13px;
+}
+.fact-value {
+  font-size: 30px;
+  font-weight: normal;
+}
+.known-attack {
+  border-bottom: 1px solid #345875;
+}
+.known-attack .attack-name,
+.known-attack .attack-name.tight,
+.known-attack .attack-name.long {
+  font-family: $font;
+  font-size: 15px;
+}
+.known-cross {
+  color: #a8c7d9;
+  font-family: $small-font;
+  font-size: 13px;
+}
+.detail-support {
+  color: #ffe64a;
+  font-family: $small-font;
+  font-weight: normal;
+}
+.detail-text {
+  font-size: 15px;
+}
+.detail-keys {
+  border: 2px solid #345875;
+  border-radius: 0;
+  background-color: #061321e0;
+  font-size: 15px;
+}
+
+.table-choice {
+  border: 2px solid #345875;
+  border-radius: 0;
+  background-color: #0a2035;
+  color: #a8c7d9;
+  font-size: 30px;
+  font-weight: normal;
+}
+.table-choice.focused,
+.table-choice:hover {
+  border-color: #ffd51e;
+  background-color: #153653;
+  color: #ffe64a;
+}
+/* These letters are wide: the longest answers of the languages need larger boxes. */
+.table-question {
+  left: 260px;
+  width: 760px;
+}
+.question-text {
+  width: 708px;
+  font-size: 30px;
+  font-weight: normal;
+}
+.answer-yes,
+.answer-no {
+  width: 344px;
+}
+.table-menu {
+  left: 420px;
+  width: 440px;
+}
+.end-result {
+  font-size: 60px;
+  font-weight: normal;
+}

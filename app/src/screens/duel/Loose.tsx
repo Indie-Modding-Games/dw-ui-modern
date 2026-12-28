@@ -1,15 +1,22 @@
-import fx from "../../assets/cards/fx.png";
 import { CardBack, DuelCard } from "../../parts/cards/DuelCard";
 import { CARD_SHAPE } from "./motion/places";
 import { useHeld } from "../../parts/motion/held";
 import { Cut, type Picture, type Rect } from "../../parts/Sprite";
+import astra from "../../skins/astra/art/card_lights.png";
+import retro from "../../skins/pixel/art/card_lights.png";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { countTo } from "./duel";
+import { FIGHTER_WIDTH } from "./Fighter";
 import { type Effect, effectId, EFFECTS } from "./motion/effects";
 import { COPIES, looseId, type LooseCard } from "./motion/loose";
 import { table } from "./motion/table";
 import { CURTAIN_ID } from "./motion/table-motion";
 
-const FX: Picture = { src: fx, width: 1368, height: 330 };
+const LIGHTS = { width: 1368, height: 330 };
+const EFFECT_SHEETS: PerSkin<Picture> = {
+  pixel: { src: retro, ...LIGHTS },
+  astra: { src: astra, ...LIGHTS },
+};
 const EFFECT_CUTS: Readonly<Record<Effect, Rect>> = {
   light: [0, 0, 330, 330],
   burst: [342, 0, 330, 330],
@@ -23,7 +30,16 @@ function Copy({ id }: { id: string }) {
   const { face, back, width } = card;
   const moved = { mover: table, id, back };
   const place = { left: -width / 2, top: (-width * CARD_SHAPE) / 2, width };
-  if (face) return <DuelCard card={face} {...place} moved={moved} glow="shadow" />;
+  if (face)
+    return (
+      <DuelCard
+        card={face}
+        {...place}
+        moved={moved}
+        glow="shadow"
+        look={width === FIGHTER_WIDTH ? "on-field" : ""}
+      />
+    );
   return (
     <div
       ref={table.poses.ref(id)}
@@ -36,11 +52,12 @@ function Copy({ id }: { id: string }) {
 }
 
 function EffectPicture({ id }: { id: string }) {
+  const sheet = useSkin(EFFECT_SHEETS);
   const kind = useHeld<Effect>(table.held, id);
   if (!kind) return null;
   return (
     <div className="table-effect" ref={table.poses.ref(id)}>
-      <Cut of={FX} rect={EFFECT_CUTS[kind]} look="effect-picture" />
+      <Cut of={sheet} rect={EFFECT_CUTS[kind]} look="effect-picture" />
     </div>
   );
 }

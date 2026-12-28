@@ -1,8 +1,14 @@
-import sheet from "../../assets/cards/sheet.png";
+import astra from "../../skins/astra/art/cards.png";
+import retro from "../../skins/pixel/art/cards.png";
+import type { PerSkin } from "../../skins/use-skin";
 import type { Picture, Rect } from "../Sprite";
 
 /** The drawings of the cards and of the table, in three pixels for two dp. */
-export const CARD_SHEET: Picture = { src: sheet, width: 2046, height: 2100 };
+const SHEET = { width: 2046, height: 1950 };
+export const CARD_SHEETS: PerSkin<Picture> = {
+  pixel: { src: retro, ...SHEET },
+  astra: { src: astra, ...SHEET },
+};
 
 const FRAME = { width: 330, height: 450, across: 342 };
 const FRAMES_TOP = 12;
