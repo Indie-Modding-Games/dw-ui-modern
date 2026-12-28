@@ -4,13 +4,7 @@ import { FitText } from "../../parts/FitText";
 import type { Rows } from "../../parts/use-rows";
 import { cellId, RESET, type Side, SIDES } from "./groups";
 import { KeysCell } from "./KeysCell";
-
-/** The widths that the texts and the keys of a row may take, in dp. */
-export interface Columns {
-  name: number;
-  keys: number;
-  reset: number;
-}
+import { type Columns, useSizes } from "./sizes";
 
 interface SideCellProps {
   action: string;
@@ -59,10 +53,11 @@ export function ControlRow({
   rows,
 }: ControlRowProps) {
   const reset = useText("touch_layout.reset");
+  const { letters } = useSizes();
   return (
     <div className={`control-row ${changed ? "changed" : ""}`} style={{ height }}>
       <div className="control-name">
-        <FitText text={name} room={columns.name} size={18} />
+        <FitText text={name} room={columns.name} size={letters} face="small" />
       </div>
       {SIDES.map((side) => (
         <SideCell
@@ -81,7 +76,7 @@ export function ControlRow({
           {...rows.row(cellId(action, RESET))}
           onClick={() => send("controls_reset", action)}
         >
-          <FitText text={reset} room={columns.reset} size={14} held="center" />
+          <FitText text={reset} room={columns.reset} size={letters} face="small" held="center" />
         </button>
       )}
     </div>

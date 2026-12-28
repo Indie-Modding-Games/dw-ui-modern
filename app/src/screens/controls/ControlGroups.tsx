@@ -3,6 +3,7 @@ import { FitText } from "../../parts/FitText";
 import { Key } from "../../parts/Prompt";
 import { groupKey } from "./action-names";
 import type { Group } from "./groups";
+import { useSizes } from "./sizes";
 
 interface GroupTabProps {
   name: string;
@@ -14,7 +15,7 @@ interface GroupTabProps {
 function GroupTab({ name, shown, room, onPick }: GroupTabProps) {
   return (
     <div className={`control-group ${shown ? "shown" : ""}`} onClick={onPick}>
-      <FitText text={useText(groupKey(name))} room={room} size={18} />
+      <FitText text={useText(groupKey(name))} room={room} size={useSizes().letters} face="small" />
     </div>
   );
 }

@@ -68,6 +68,7 @@
 
 .control-table {
   flex: 1;
+  min-width: 0;
   margin-left: 14px;
 }
 .control-row {
@@ -113,6 +114,7 @@
 }
 .control-reset {
   flex: 1;
+  min-width: 0;
   height: 94%;
   display: flex;
   align-items: center;
@@ -216,4 +218,10 @@
 }
 .touch .control-groups .key {
   display: none;
+}
+.controls-button.away {
+  opacity: 0;
+}
+.touch .controls-notice {
+  margin-bottom: 2px;
 }

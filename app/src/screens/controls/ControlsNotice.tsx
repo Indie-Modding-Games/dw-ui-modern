@@ -2,12 +2,24 @@ import { usePrompt, useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { sizeFor } from "../../parts/text-lines";
+import { textWidth } from "../../parts/text-width";
 import { useRows } from "../../parts/use-rows";
 import { useActionNames } from "./action-names";
+import { useSizes } from "./sizes";
 
-/** The two lines of the message, its letters and the width that the answers leave it. */
-const MESSAGE = { height: 48, size: 18, line: 4 / 3 };
-const ANSWERS = 330;
+/** The space before the answers. */
+const ANSWERS_GAP = 12;
+
+/** The width that the answers to a question take, in dp. */
+function useAnswersWidth(asked: Asked): number {
+  const { letters, buttonSides } = useSizes();
+  const texts = [useText(yesKey(asked)), useText("controls.leave")];
+  if (asked === "") return 0;
+  return texts.reduce(
+    (sum, text) => sum + textWidth(text, "small") * letters + buttonSides,
+    ANSWERS_GAP,
+  );
+}
 
 /** What the page asks: every control back, or the exchange of one that something else has. */
 export type Asked = "all" | "swap" | "";
@@ -21,6 +33,8 @@ export interface ControlsState {
   taken: string;
   takenBy: string;
 }
+
+const yesKey = (asked: Asked) => (asked === "all" ? "touch_layout.reset" : "controls.swap");
 
 function keyOf({ asked, capture, side, taken, takenBy }: ControlsState): string {
   if (asked === "all") return "controls.ask_all";
@@ -54,7 +68,7 @@ function Answers({ asked, onAnswer }: AnswersProps) {
     <div className="controls-answers" data-focus-wrap="horizontal">
       <Entry
         id="controls-yes"
-        text={asked === "all" ? "touch_layout.reset" : "controls.swap"}
+        text={yesKey(asked)}
         look="controls-button"
         focus={rows.row("controls-yes")}
         onChoose={() => onAnswer(true)}
@@ -81,8 +95,15 @@ interface ControlsNoticeProps {
 export function ControlsNotice({ state, width, onAnswer }: ControlsNoticeProps) {
   const message = useMessage(state);
   const { asked, capture, taken } = state;
-  const room = width - (asked === "" ? 0 : ANSWERS);
-  const size = sizeFor(message, { ...MESSAGE, width: room });
+  const room = width - useAnswersWidth(asked);
+  const { letters, line } = useSizes();
+  const size = sizeFor(message, {
+    width: room,
+    height: 2 * line,
+    size: letters,
+    line: line / letters,
+    face: "small",
+  });
   return (
     <div className={`controls-notice ${capture !== "" || taken !== "" ? "telling" : ""}`}>
       <div className="controls-message" style={{ width: room, fontSize: size }}>

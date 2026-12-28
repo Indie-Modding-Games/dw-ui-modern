@@ -7,34 +7,22 @@ import { useText } from "../../contract/text";
 import { useTouch } from "../../contract/touch";
 import { Entry } from "../../parts/Entry";
 import { FitText } from "../../parts/FitText";
+import { useHintScale } from "../../parts/hint-scale";
+import { textWidth } from "../../parts/text-width";
 import { Prompt } from "../../parts/Prompt";
 import { Scrim } from "../../parts/Scrim";
 import { useRing } from "../../parts/use-ring";
 import { type Rows, useRows } from "../../parts/use-rows";
 import { useActionNames } from "./action-names";
 import { ControlGroups } from "./ControlGroups";
-import { type Columns, ControlRow } from "./ControlRow";
+import { ControlRow } from "./ControlRow";
 import { ControlsNotice, type ControlsState } from "./ControlsNotice";
 import { BACK, cellId, type Group, groupsOf, RESET, RESET_ALL, ringOf, SIDES } from "./groups";
+import { type Columns, useLayout, useSizes } from "./sizes";
 import "../../styles/controls.css";
 
 const UNKNOWN = { width: 0, height: 0 };
-const PANEL = { most: 1080, share: 0.96, sides: 46 };
-/** From this width of the panel on, the columns have their full size. */
-const FULL = 1060;
-const WIDE = { groups: 180, name: 210, cell: 244 };
-const NARROW = { groups: 160, name: 170, cell: 200 };
-const GAPS = { table: 14, column: 6, cell: 16, group: 28 };
 const ARROWS: readonly string[] = ["up", "down", "left", "right"];
-
-function layoutOf(window: number) {
-  const width = Math.min(PANEL.most, Math.floor(window * PANEL.share));
-  const { groups, name, cell } = width >= FULL ? WIDE : NARROW;
-  const table = width - PANEL.sides - groups - GAPS.table;
-  const left = table - name - GAPS.column - 2 * (cell + GAPS.column);
-  const columns: Columns = { name, keys: cell - GAPS.cell, reset: left - GAPS.cell };
-  return { width, columns, group: groups - GAPS.group, narrow: width < FULL };
-}
 
 function useControlsState(askingAll: boolean): ControlsState {
   const taken = useSetting("controls.taken") ?? "";
@@ -50,12 +38,13 @@ function useControlsState(askingAll: boolean): ControlsState {
 
 function Captions({ columns }: { columns: Columns }) {
   const captions = [useText("controls.keyboard"), useText("controls.gamepad")];
+  const { letters } = useSizes();
   return (
     <div className="control-row head">
       <div className="control-name" />
       {captions.map((caption, at) => (
         <div key={SIDES[at]} className="control-cell">
-          <FitText text={caption} room={columns.keys} size={14} />
+          <FitText text={caption} room={columns.keys} size={letters} face="small" />
         </div>
       ))}
     </div>
@@ -101,21 +90,38 @@ function Table({ group, changed, state, columns, touch, rows }: TableProps) {
   );
 }
 
+const HINT_KEYS = ["confirm", "cancel"] as const;
+
 interface FootProps {
   all: boolean;
   touch: boolean;
+  /** The width of the notice over it, in dp. */
+  width: number;
   rows: Rows;
   onResetAll: () => void;
 }
 
-function Foot({ all, touch, rows, onResetAll }: FootProps) {
+function Foot({ all, touch, width, rows, onResetAll }: FootProps) {
+  const { letters, buttonSides } = useSizes();
+  const back = useText("common.back");
+  const buttons = [useText("pause_menu.options_reset"), back].reduce(
+    (sum, text) => sum + textWidth(text, "small") * letters + buttonSides,
+    0,
+  );
+  const hints = useHintScale(
+    { actions: HINT_KEYS, texts: [useText("controls.open"), back] },
+    width - buttons,
+    "right",
+  );
+  // Its place is kept while nothing has changed, so Back does not move.
   return (
     <div className="controls-foot">
-      {all && (
+      {(!touch || all) && (
         <Entry
           id={RESET_ALL}
           text="pause_menu.options_reset"
-          look="controls-button"
+          look={`controls-button ${all ? "" : "away"}`}
+          disabled={!all}
           focus={rows.row(RESET_ALL)}
           onChoose={onResetAll}
         />
@@ -128,7 +134,7 @@ function Foot({ all, touch, rows, onResetAll }: FootProps) {
         onChoose={() => send("controls_done")}
       />
       {!touch && (
-        <div className="hints">
+        <div className="hints" style={hints}>
           <Prompt action="confirm" text="controls.open" />
           <Prompt action="cancel" text="common.back" />
         </div>
@@ -158,7 +164,7 @@ export function Controls() {
     getState("host.device") === "gamepad" ? "gamepad" : "keyboard",
   );
   const touch = useTouch();
-  const { width, columns, group: groupRoom, narrow } = layoutOf(useRoom(UNKNOWN).width);
+  const layout = useLayout(useRoom(UNKNOWN).width);
 
   const group = groups[page] ?? { name: "", actions: [] };
   const first = cellId(group.actions[0] ?? "", column);
@@ -201,24 +207,33 @@ export function Controls() {
     }
   });
 
-  const look = [touch && "touch", narrow && "narrow"];
+  const look = [touch && "touch", layout.narrow && "narrow"];
   return (
     <Scrim look="controls-scrim">
-      <div className={`controls-panel ${look.filter(Boolean).join(" ")}`} style={{ width }}>
+      <div
+        className={`controls-panel ${look.filter(Boolean).join(" ")}`}
+        style={{ width: layout.width }}
+      >
         <div className="controls-title">{useText("controls.title")}</div>
         <div className="controls-page">
-          <ControlGroups groups={groups} shown={page} room={groupRoom} onPick={show} />
+          <ControlGroups groups={groups} shown={page} room={layout.group} onPick={show} />
           <Table
             group={group}
             changed={changed}
             state={state}
-            columns={columns}
+            columns={layout.columns}
             touch={touch}
             rows={rows}
           />
         </div>
-        <ControlsNotice state={state} width={width - PANEL.sides - GAPS.group} onAnswer={answer} />
-        <Foot all={all} touch={touch} rows={rows} onResetAll={() => setAskingAll(true)} />
+        <ControlsNotice state={state} width={layout.notice} onAnswer={answer} />
+        <Foot
+          all={all}
+          touch={touch}
+          width={layout.notice}
+          rows={rows}
+          onResetAll={() => setAskingAll(true)}
+        />
       </div>
     </Scrim>
   );

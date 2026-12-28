@@ -3,24 +3,26 @@ import { type Control, useControls } from "../../contract/game";
 import { isFace } from "../../parts/key-art";
 import { KeyFace } from "../../parts/KeyFace";
 import { textWidth } from "../../parts/text-width";
+import { type PageSizes, useSizes } from "./sizes";
 
 const MOST = 4;
 /** Keys are drawn down to this part of their width; past it the last ones become a count. */
 const NARROWEST = 0.8;
-const LETTERS = 14;
-/** What a key takes besides its name, and the least it takes. */
-const KEY = { around: 18, least: 36, face: 30, gap: 6 };
-const COUNT = 26;
+const FACE = 30;
+const GAP = 6;
+const COUNT = 34;
 
-function widthOf(control: Control): number {
-  if (isFace(control)) return KEY.face + KEY.gap;
-  return Math.max(KEY.least, textWidth(control.label) * LETTERS + KEY.around) + KEY.gap;
+function widthOf(control: Control, { letters, keySides, key }: PageSizes): number {
+  if (isFace(control)) return FACE + GAP;
+  return Math.max(key, textWidth(control.label, "small") * letters + keySides) + GAP;
 }
 
 /** How many of the keys fit the room, and how much of their width they keep. */
-function fitted(controls: readonly Control[], count: number, room: number) {
+function fitted(controls: readonly Control[], count: number, room: number, sizes: PageSizes) {
   for (let shown = Math.min(count, MOST); shown > 0; shown -= 1) {
-    const width = controls.slice(0, shown).reduce((sum, control) => sum + widthOf(control), 0);
+    const width = controls
+      .slice(0, shown)
+      .reduce((sum, control) => sum + widthOf(control, sizes), 0);
     if (shown > 1 && width * NARROWEST > room) continue;
     const all = shown < count ? width + COUNT : width;
     return { shown, squeeze: Math.min(1, room / all) };
@@ -38,8 +40,9 @@ interface KeysCellProps {
 export const KeysCell = memo(function KeysCell({ controls: list, room }: KeysCellProps) {
   const names = list.split(" ").filter(Boolean);
   const controls = useControls(names.map((name) => `control:${name}`));
+  const sizes = useSizes();
   if (controls.length !== names.length) return null;
-  const { shown, squeeze } = fitted(controls, names.length, room);
+  const { shown, squeeze } = fitted(controls, names.length, room, sizes);
   return (
     <div className="control-keys" style={{ transform: `scale(${squeeze}, 1)` }}>
       {controls.slice(0, shown).map((control, at) => (
