@@ -7,6 +7,7 @@ import { type MachineView, useMachineState } from "./machine-views";
 import { MachineSlots } from "./MachineSlots";
 import { MachineStats } from "./MachineStats";
 import { Scrim } from "../../parts/Scrim";
+import { WireBack } from "../../parts/WireBack";
 import "../../styles/save-machine.css";
 
 const LABELS = "main.main_menu_save_labels";
@@ -30,7 +31,7 @@ function Box({ look, texts, children }: { look: string; texts?: number[]; childr
 const Line = ({ text }: { text: string }) => <span className="machine-line">{useText(text)}</span>;
 
 const NameLine = () => (
-  <span className="machine-line">{useSetting("save_machine.name") ?? ""}</span>
+  <span className="machine-line machine-name">{useSetting("save_machine.name") ?? ""}</span>
 );
 
 function PartnerLine({ text, species }: { text: string; species: string }) {
@@ -96,13 +97,13 @@ function Boxes({ view }: { view: MachineView }) {
       );
     case "intro":
       return (
-        <Box look="machine-dialog">
+        <Box look="machine-dialog machine-extra">
           <PartnerLine text={dialog} species={species} />
         </Box>
       );
     default:
       return (
-        <Box look="machine-dialog">
+        <Box look="machine-dialog machine-extra">
           <PartnerLine text={`save.machine_${view}`} species={before} />
         </Box>
       );
@@ -125,10 +126,11 @@ function Answers({ view, asking, first }: { view: MachineView; asking: boolean; 
         return (
           <button
             key={id}
-            className="gold-row machine-answer"
+            className="entry machine-answer"
             {...focus}
             onClick={() => send("save_machine_choose", answer)}
           >
+            <span className="entry-cursor" />
             <Line text={text} />
           </button>
         );
@@ -153,7 +155,7 @@ export function SaveMachine() {
   const first = asking ? (startsOnNo ? "no" : "yes") : "ok";
   const canGoBack = view === "slots" || (asking && view !== "save_question");
   return (
-    <Scrim>
+    <Scrim look="machine-scrim" back={<WireBack />}>
       <div className="machine-centre">
         {headed && (
           <div className="machine-box machine-heading">

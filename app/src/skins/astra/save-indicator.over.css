@@ -1,0 +1,5 @@
+.save-indicator {
+  height: 38px;
+  padding: 0 14px 0 10px;
+  border-image: url("./art/window.png") 30 fill / 15px;
+}

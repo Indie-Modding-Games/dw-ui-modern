@@ -1,0 +1,42 @@
+.save-list {
+  top: 52px;
+  min-width: 624px;
+  margin-left: -412px;
+  padding: 10px 24px 10px 40px;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  letter-spacing: 4px;
+}
+.save-list .entry {
+  min-width: 560px;
+  height: 36px;
+  line-height: 36px;
+}
+.save-list .at .entry-cursor {
+  display: block;
+}
+.save-list .dimmed {
+  color: $faint;
+}
+.slots-more {
+  width: 18px;
+  height: 14px;
+  margin-left: -444px;
+  border-image: url("./art/up.png") 0 fill / 0;
+}
+.slots-more.up {
+  top: 70px;
+}
+.slots-more.down {
+  top: 326px;
+  transform: rotate(180deg);
+}
+.slot-detail {
+  top: 420px;
+  width: 680px;
+  min-height: 56px;
+  margin-left: -412px;
+  padding: 13px 24px;
+  border-image: url("./art/box.png") 32 fill / 16px;
+  image-rendering: pixelated;
+}

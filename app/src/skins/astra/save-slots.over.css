@@ -1,0 +1,59 @@
+.save-list {
+  top: 42px;
+  width: 850px;
+  margin-left: -425px;
+  padding: 16px 22px 20px 22px;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.save-list .entry {
+  min-width: 806px;
+  height: 48px;
+  margin-bottom: 4px;
+  padding: 0 15px;
+  line-height: 45px;
+}
+.save-list .entry.at {
+  border: 2px solid $focus;
+  background-color: $tint;
+  padding: 0 14px;
+  line-height: 43px;
+}
+.save-list .dimmed,
+.save-list .entry.dimmed.at {
+  border-color: #263b4b;
+  color: #7890a2;
+  background-color: #0a1a29;
+}
+.save-list .no-save {
+  margin: 12px 0 0 0;
+  border-color: $edge;
+  background-color: #102a40;
+}
+.slots-more {
+  width: 36px;
+  height: 36px;
+  margin-left: -475px;
+  border-image: url("./art/arrow.png") 0 fill / 0;
+}
+.slots-more.up {
+  top: 60px;
+  transform: rotate(-90deg);
+}
+.slots-more.down {
+  top: 438px;
+  transform: rotate(90deg);
+}
+.slot-detail {
+  top: 558px;
+  width: 850px;
+  min-height: 66px;
+  margin-left: -425px;
+  padding: 14px 22px;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 36px;
+}
+.slot-when {
+  color: $bright;
+}

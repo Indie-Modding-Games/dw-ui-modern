@@ -1,0 +1,6 @@
+.save-indicator {
+  height: 40px;
+  padding: 0 14px 0 10px;
+  border-image: url("./art/thin.png") 16 fill / 8px;
+  image-rendering: pixelated;
+}

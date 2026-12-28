@@ -57,7 +57,7 @@ export function SleepMenu() {
   const waiting = useSetting("sleep_menu.waiting") === true;
   return (
     <Scrim>
-      <div className="panel" data-focus-wrap="vertical">
+      <div className="panel listed sleep-panel" data-focus-wrap="vertical">
         {waiting ? <Waiting /> : <Choices />}
       </div>
     </Scrim>

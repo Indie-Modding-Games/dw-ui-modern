@@ -9,7 +9,7 @@ const TECHNIQUES = [`${MESSAGES}.0013`, `${MESSAGES}.0014`, `${MESSAGES}.0015`];
 function Stat({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="machine-stat">
-      <span>{useText(label)}</span>
+      <span className="machine-stat-label">{useText(label)}</span>
       <span className="machine-stat-value">{value}</span>
     </div>
   );

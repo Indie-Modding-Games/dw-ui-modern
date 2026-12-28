@@ -15,10 +15,11 @@ function Slot({ at, taken, name, species, focus }: SlotProps) {
   const empty = useText("save.machine_empty_slot");
   return (
     <button
-      className={`gold-row machine-slot ${taken ? "" : "empty"}`}
+      className={`entry machine-slot ${taken ? "" : "empty"}`}
       {...focus}
       onClick={() => send("save_machine_choose", at)}
     >
+      <span className="entry-cursor" />
       <span className="machine-slot-name">{taken ? name : empty}</span>
       <span className="machine-slot-species">{useText(species)}</span>
     </button>

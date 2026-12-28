@@ -1,8 +1,23 @@
-.slots-full {
-  margin: 0 0 12px 18px;
+.save-list {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  white-space: nowrap;
 }
-.entry.save-slot {
-  height: auto;
-  padding: 8px 12px 8px 9px;
-  line-height: 24px;
+.save-list .entry {
+  margin: 0;
+}
+.slots-more {
+  position: absolute;
+  left: 50%;
+  image-rendering: pixelated;
+}
+.slot-detail {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+}
+.slot-when {
+  color: $focus;
 }

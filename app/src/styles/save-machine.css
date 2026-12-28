@@ -1,18 +1,10 @@
-.gold-row {
-  border-radius: 8px;
-  color: $body;
-  transition:
-    background-color 0.12s,
-    color 0.12s;
+.machine-scrim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
 }
-.gold-row:focus {
-  background-color: $focus;
-  color: $on-focus;
-}
-.gold-row:active {
-  background-color: #ffc36b;
-}
-
 .machine-centre {
   position: absolute;
   left: 50%;
@@ -25,9 +17,6 @@
   display: flex;
   flex-direction: column;
   padding: 12px 27px 0 27px;
-  border: 1px solid $line-soft;
-  border-radius: 10px;
-  background-color: #151b24f0;
   line-height: 36px;
   white-space: pre;
 }
@@ -138,6 +127,11 @@
   min-height: 102px;
   white-space: pre-wrap;
 }
+.machine-extra {
+  left: -342px;
+  width: 744px;
+  padding: 15px 30px 21px 30px;
+}
 
 .machine-answers {
   left: -300px;
@@ -158,7 +152,7 @@
 }
 .machine-answer {
   height: 42px;
-  padding: 0 18px;
+  margin: 0;
   line-height: 42px;
   text-align: left;
 }

@@ -1,0 +1,49 @@
+.machine-box {
+  border-image: url("./art/box.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  color: $text;
+}
+.machine-heading,
+.slots-question,
+.no-slot,
+.in-training,
+.machine-extra {
+  border-image: url("./art/window.png") 68 fill / 34px;
+}
+.machine-heading {
+  color: $text;
+  letter-spacing: 4px;
+}
+.machine-stat-label {
+  color: $label;
+}
+.machine-stat-value {
+  left: 273px;
+}
+.confirm-note {
+  color: $focus;
+}
+.machine-answers {
+  padding: 12px 18px 0 36px;
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+}
+.machine-slots {
+  padding-left: 41px;
+}
+.machine-slot {
+  width: 586px;
+  height: 36px;
+  line-height: 36px;
+}
+.machine-slot-name {
+  left: 61px;
+}
+.machine-slot-species {
+  left: 295px;
+}
+.machine-slot.empty .machine-slot-name {
+  color: $faint;
+}
+.machine-prompts {
+  display: none;
+}

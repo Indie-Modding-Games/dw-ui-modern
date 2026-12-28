@@ -1,0 +1,31 @@
+.panel.sleep-panel {
+  width: 720px;
+  padding: 18px;
+}
+.sleep-panel .entry {
+  height: 60px;
+  margin: 0 0 9px 0;
+  padding: 0 18px;
+  font-family: $small-font;
+  font-size: 26px;
+}
+.sleep-panel .sleep {
+  border-color: $focus;
+  color: $on-focus;
+  background-color: $focus;
+}
+.sleep-panel .entry:focus {
+  border: 2px solid $focus;
+  color: $bright;
+  background-color: $tint;
+}
+.sleep-panel .sleep:focus {
+  border-color: $blue;
+}
+.sleep-panel .prompts {
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.sleep-panel .key {
+  color: $blue;
+}

@@ -50,18 +50,19 @@ function useMode(slots: Slots, at: string): string {
   return [name, code === "" ? "" : run].filter((part) => part !== "").join(SEPARATOR);
 }
 
-/** A save in a line: its number, the partner, the place, the time and the date. */
-export function SlotLabel({ slots, slot }: { slots: Slots; slot: number }) {
-  const at = `${slot}`;
-  const kind = slots.kind.text(at) === "autosave" ? "autosave" : "slot";
-  const number = useText(`save.slots.${kind}`, { number: slots.number.number(at) });
+/** A save in two lines: the partner and its mode, then the place, the time and the date. */
+export function useSlotLines(slots: Slots, entry: number): readonly [string, string] {
+  const at = `${entry}`;
   const state = slots.state.text(at);
   const saved = state === "saved";
   const stateText = useText(saved ? "" : `save.slots.${state}`, { pack: slots.pack.text(at) });
+  const autosave = slots.kind.text(at) === "autosave";
+  const number = useText("save.slots.autosave", { number: slots.number.number(at) });
   const partner = usePartner(slots, at);
   const map = useNamed(slots.mapKey.text(at), slots.map.text(at));
   const mode = useMode(slots, at);
-  const save = [partner, map, clock(slots.played.number(at)), slots.updated.text(at), mode];
-  const parts = [number, ...(saved ? save : [stateText])].filter((part) => part !== "");
-  return <span className="slot-label">{parts.join(SEPARATOR)}</span>;
+  if (!saved) return [stateText, ""];
+  const who = mode === "" ? partner : `${partner}  -  ${mode}`;
+  const when = [map, clock(slots.played.number(at)), slots.updated.text(at)];
+  return [autosave ? `${number}  ${who}` : who, when.filter((part) => part !== "").join("  ")];
 }

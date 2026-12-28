@@ -1,0 +1,75 @@
+.machine-box {
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.machine-heading,
+.machine-name {
+  font-family: $small-font;
+  font-size: 26px;
+  color: $bright;
+}
+.machine-name {
+  margin-top: 6px;
+}
+.machine-stat {
+  font-family: $small-font;
+  font-size: 26px;
+}
+.machine-stat-label {
+  color: $blue;
+}
+.confirm-note {
+  border: 2px solid $focus;
+  color: $bright;
+  background-color: #302b16;
+  border-image: none;
+}
+.machine-slot {
+  height: 36px;
+  margin: 0 0 1px 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 32px;
+}
+.machine-slot:focus,
+.machine-answer:focus {
+  border: 2px solid $focus;
+}
+.machine-slot-species {
+  color: $soft;
+}
+.machine-slot.empty .machine-slot-name,
+.machine-slot.empty .machine-slot-species {
+  color: #7890a2;
+}
+.machine-slot:focus .machine-slot-name,
+.machine-slot:focus .machine-slot-species {
+  color: $bright;
+}
+.machine-answers {
+  height: 114px;
+}
+.machine-answer {
+  width: 144px;
+  height: 42px;
+  margin-bottom: 6px;
+  border-color: $edge;
+  background-color: #102a40;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 38px;
+}
+.machine-answer:focus {
+  background-color: $tint;
+}
+.machine-prompts {
+  display: flex;
+  justify-content: flex-end;
+}
+.machine-prompts .prompts {
+  padding: 4px 10px;
+  color: $text;
+  background-color: #0a1420d0;
+}
+.machine-prompts .key {
+  color: $blue;
+}
