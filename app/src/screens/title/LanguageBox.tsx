@@ -17,7 +17,9 @@ function Language({ code, focus, onChoose }: LanguageProps) {
   return (
     <Entry id={`language-${code}`} look="language" focus={focus} onChoose={onChoose}>
       {flag ? <img className="flag" src={flag.src} /> : <div className="flag" />}
-      <span className={`entry-text ${lettersOf(code)}`}>{capitalsOf(name, code)}</span>
+      <span className={`entry-text language-name ${lettersOf(code)}`}>
+        {capitalsOf(name, code)}
+      </span>
     </Entry>
   );
 }
