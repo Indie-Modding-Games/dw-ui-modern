@@ -1,0 +1,23 @@
+.speaker-box {
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 33px;
+  color: $body;
+  background-color: transparent;
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.speaker-name {
+  font-weight: normal;
+  color: $bright;
+}
+.speaker-name.player {
+  color: $body;
+}
+.answer.selected .answer-bar {
+  height: 42px;
+  margin-bottom: -3px;
+  border: 2px solid $focus;
+  line-height: 39px;
+  color: $bright;
+  background-color: #153653e8;
+}

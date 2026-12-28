@@ -2,6 +2,7 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { RarityCard } from "../../parts/RarityCard";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { YesNoBox } from "../../parts/YesNoBox";
 import "../../styles/amount-box.css";
@@ -29,9 +30,20 @@ const LISTS: Readonly<Record<string, CardList>> = {
 };
 const LISTED: readonly string[] = ["list", "confirm", "amount", "summary"];
 
-function Card({ name, price, count, ink }: Record<"name" | "price" | "count" | "ink", string>) {
+interface CardProps {
+  rarity: number;
+  name: string;
+  price: string;
+  count: string;
+  ink: string;
+}
+
+function Card({ rarity, name, price, count, ink }: CardProps) {
   return (
     <div className={`card-row ${ink}`}>
+      <div className="card-rarity">
+        <RarityCard rarity={rarity} />
+      </div>
       <span className="card-name">{useText(name)}</span>
       <span className="card-price">{price}</span>
       <span className="card-count">{count}</span>
@@ -40,6 +52,7 @@ function Card({ name, price, count, ink }: Record<"name" | "price" | "count" | "
 }
 
 function Cards({ shape, labels }: CardList) {
+  const rarities = usePlaces("card_shop.row.<n>.rarity");
   const names = usePlaces("card_shop.row.<n>.name");
   const prices = usePlaces("card_shop.row.<n>.price");
   const counts = usePlaces("card_shop.row.<n>.count");
@@ -64,6 +77,7 @@ function Cards({ shape, labels }: CardList) {
         .map((at) => (
           <Card
             key={at}
+            rarity={Number(rarities.text(at) || -1)}
             name={names.text(at)}
             price={labels.price === "" ? "" : prices.text(at)}
             count={labels.count === "" ? "" : counts.text(at)}
@@ -74,9 +88,20 @@ function Cards({ shape, labels }: CardList) {
   );
 }
 
-function CardAmount(props: { name: string; price: number; value: number; total: number }) {
+interface CardAmountProps {
+  rarity: number;
+  name: string;
+  price: number;
+  value: number;
+  total: number;
+}
+
+function CardAmount(props: CardAmountProps) {
   return (
     <div className="card-amount">
+      <div className="card-amount-rarity">
+        <RarityCard rarity={props.rarity} />
+      </div>
       <span className="card-amount-name">{props.name}</span>
       <div className="game-rule" />
       <span className="card-amount-price">{props.price}</span>
@@ -91,6 +116,7 @@ function CardAmount(props: { name: string; price: number; value: number; total: 
 function OneCard() {
   return (
     <CardAmount
+      rarity={useSetting("card_shop.amount.rarity") ?? -1}
       name={useText(useSetting("card_shop.amount.name") ?? "")}
       price={useSetting("card_shop.amount.price") ?? 0}
       value={useSetting("card_shop.amount.value") ?? 0}
@@ -102,6 +128,7 @@ function OneCard() {
 function PackAmount() {
   return (
     <CardAmount
+      rarity={-1}
       name={useText("bulk.packs")}
       price={useSetting("card_shop.packs.price") ?? 0}
       value={useSetting("card_shop.packs.value") ?? 0}
@@ -134,7 +161,11 @@ export function CardShop() {
   return (
     <>
       {LISTED.includes(phase) && list && <Cards {...list} />}
-      <SpeakerBox speaker={useText(useSetting("card_shop.speaker") ?? "")} text={line} />
+      <SpeakerBox
+        speaker={useText(useSetting("card_shop.speaker") ?? "")}
+        text={line}
+        waits={phase === "talk"}
+      />
       {phase === "confirm" && <YesNoBox text={question} choice={choice} />}
       {phase === "amount" && <OneCard />}
       {phase === "packs" && <PackAmount />}

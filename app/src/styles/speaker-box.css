@@ -32,24 +32,18 @@
 .speaker-name.player {
   color: $text;
 }
+.spoken-line.answer {
+  display: flex;
+}
+.answer-cursor,
+.speaker-wait {
+  display: none;
+}
 .answer-bar {
-  display: block;
   height: 39px;
-  padding: 3px 3px 0;
-  line-height: 33px;
+  padding: 0 3px;
 }
-.answer-bar.selected {
-  height: 42px;
-  border: 0 solid #b5b5b5;
-  border-top-width: 3px;
+.answer.selected .answer-bar {
+  border-top: 3px solid #b5b5b5;
   background-color: #525a63;
-}
-.answer-bar.hugs {
-  position: absolute;
-}
-.answer-bar.hugs.selected {
-  height: 30px;
-  margin-top: 4px;
-  padding-top: 0;
-  line-height: 24px;
 }

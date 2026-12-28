@@ -155,6 +155,7 @@ export function ItemKeeper() {
         text={windows ? "" : said}
         chosen={answering ? chosen : undefined}
         hugs
+        waits={phase === "ask" || phase === "farewell"}
       >
         {windows && HELP.map((help) => <HelpLine key={help.ink} {...help} />)}
       </SpeakerBox>

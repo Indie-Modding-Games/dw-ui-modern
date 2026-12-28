@@ -1,0 +1,52 @@
+.kept-title {
+  height: 57px;
+  border: 0 solid transparent;
+  font-size: 30px;
+  color: $soft;
+}
+.kept-title.active {
+  color: $focus;
+  background-color: transparent;
+  border-image: url("./art/plate.png") 2 fill / 2px 2px 0 2px;
+}
+.kept-head {
+  border: 2px solid $line;
+  border-right-width: 0;
+  border-bottom-color: #2a3a52;
+  background-color: #1b2638;
+}
+.kept-head.second {
+  border-right-width: 2px;
+  border-left-width: 0;
+}
+.list-window.kept .list-cursor {
+  left: 21px;
+  width: 366px;
+}
+.list-window.kept .list-track {
+  left: 403px;
+}
+.kept-row {
+  padding: 12px 10px 0 10px;
+  font-size: 30px;
+}
+.kept-row.stuck {
+  color: #5d6b7c;
+}
+.keeper-help {
+  height: 36px;
+  line-height: 36px;
+}
+.help-key {
+  height: 34px;
+  margin: 3px 7px 0 7px;
+  padding: 0 6px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  image-rendering: pixelated;
+}
+.kept-icon {
+  margin-left: -10px;
+}

@@ -1,0 +1,48 @@
+.place-list {
+  border: 3px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.place-label {
+  top: 15px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $label;
+}
+.place-list .game-rule {
+  top: 45px;
+  height: 6px;
+  border-width: 0;
+}
+.place-track {
+  left: 628px;
+  top: 78px;
+  width: 22px;
+  height: 288px;
+  border: 2px solid $line-soft;
+  background-color: $deepest;
+}
+.place-bar {
+  left: 630px;
+  top: 80px;
+  width: 18px;
+  height: 284px;
+  border-width: 0;
+  background-color: $label;
+}
+.place-rows {
+  top: 54px;
+}
+.place-row {
+  font-size: 30px;
+  line-height: 54px;
+}
+.place-row.stuck {
+  color: $soft;
+}
+.place-row.stuck .place-cost {
+  color: $bad;
+}

@@ -47,7 +47,7 @@
 .trade-give.after-mark {
   width: 342px;
 }
-.trade-give.stuck {
+.missing .trade-give {
   color: #e03028;
 }
 .trade-mark {

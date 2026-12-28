@@ -1,18 +1,29 @@
 import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
+import { FitText } from "../../parts/FitText";
 import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { SpeakerBox } from "../../parts/SpeakerBox";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 
 const SHAPE: ListShape = { look: "songs", shown: LIST_ROWS, cursorTop: 51, row: 54, track: 270 };
+const WAITING: readonly string[] = ["greeting", "farewell"];
+/** How the number of a song under ten is filled. */
+const FILLED_WITH: PerSkin<string> = { pixel: "0", astra: " " };
+/** From the left of a name to the end of the chosen row, in dp. */
+const NAME_ROOM = 510;
+const NAME_SIZE = 30;
 /** Where the line names the song that was chosen. */
 const CHOSEN_SONG = /\{bgm:pstat=\d+\}/g;
 
 function Song({ number, name, playing }: { number: string; name: string; playing: boolean }) {
   return (
     <div className={`song-row ${playing ? "playing" : ""}`}>
-      <span className="song-number">{number.padStart(2)}</span>
-      <span>{useText(name)}</span>
+      <span className="song-number">{number.padStart(2, useSkin(FILLED_WITH))}</span>
+      <span className="song-name">
+        <FitText text={useText(name)} room={NAME_ROOM} size={NAME_SIZE} />
+      </span>
+      <span className="song-mark" />
     </div>
   );
 }
@@ -53,7 +64,11 @@ export function Jukebox() {
   return (
     <>
       {phase === "list" && <Songs />}
-      <SpeakerBox speaker={useText(useSetting("jukebox.speaker") ?? "")} text={line} />
+      <SpeakerBox
+        speaker={useText(useSetting("jukebox.speaker") ?? "")}
+        text={line}
+        waits={WAITING.includes(phase)}
+      />
     </>
   );
 }

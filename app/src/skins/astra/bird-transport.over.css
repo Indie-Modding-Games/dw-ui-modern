@@ -1,0 +1,26 @@
+.place-list {
+  border: 3px solid transparent;
+  border-radius: 0;
+  color: $body;
+  background-color: transparent;
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.place-label {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $label;
+}
+.place-track {
+  background-color: $line;
+}
+.place-bar {
+  border-left-color: #90d9fa;
+  background-color: #2674a2;
+}
+.place-row {
+  font-size: 30px;
+}
+.place-row.stuck {
+  color: #ff7775;
+}

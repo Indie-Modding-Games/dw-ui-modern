@@ -1,0 +1,27 @@
+.list-window.priced-counts {
+  width: 654px;
+  margin-left: -201px;
+}
+.list-window.opened .list-label {
+  font-family: $font;
+  font-size: 24px;
+  color: $label;
+}
+.card-row {
+  font-size: 30px;
+  color: $body;
+}
+.card-row.new {
+  color: $bright;
+}
+.card-row.stuck {
+  color: #ff7775;
+}
+.card-amount {
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 33px;
+  color: $body;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 30 fill / 15px;
+}

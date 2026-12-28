@@ -72,6 +72,7 @@ export function BirdTransport() {
         speaker={answers ? player : speaker}
         text={useText(useSetting("bird.line_key") ?? "")}
         chosen={answers ? chosen : undefined}
+        waits={phase === "greeting" || phase === "farewell"}
       />
     </>
   );

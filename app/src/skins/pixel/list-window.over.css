@@ -1,0 +1,92 @@
+.list-window {
+  border: 3px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.list-label {
+  top: 10px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $label;
+}
+.list-row {
+  height: 54px;
+  padding: 12px 12px 0 0;
+  font-size: 30px;
+  line-height: 33px;
+}
+.list-row.stuck {
+  color: #5d6b7c;
+}
+.list-icon {
+  width: 48px;
+  height: 48px;
+  margin: -9px 6px 0 0;
+}
+.list-cursor {
+  border: 0 solid transparent;
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+.list-track {
+  width: 22px;
+  border: 2px solid $line-soft;
+  background-color: $deepest;
+}
+.list-thumb {
+  background-color: $label;
+}
+.list-empty {
+  top: 63px;
+  font-size: 30px;
+  color: #5d6b7c;
+}
+.list-window.items .list-track {
+  left: 457px;
+}
+.list-window.prices .list-track {
+  left: 529px;
+}
+.list-window.songs .list-track {
+  left: 628px;
+}
+.song-row {
+  position: relative;
+  font-size: 30px;
+  line-height: 42px;
+}
+.song-number {
+  color: $soft;
+}
+.song-row.playing {
+  color: $text;
+}
+.playing .song-mark {
+  display: block;
+  position: absolute;
+  right: 6px;
+  top: 14px;
+  width: 10px;
+  height: 14px;
+  border-image: url("./art/arrow_on.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.list-prompts {
+  top: 453px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $text;
+}
+.list-prompts .prompt {
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+.list-prompts .key {
+  background-color: transparent;
+}

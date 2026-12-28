@@ -1,0 +1,28 @@
+.trade-window {
+  margin-left: -264px;
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 30px;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.trade-label {
+  color: $label;
+}
+.trade-window .list-cursor {
+  width: 624px;
+}
+.trade-row {
+  line-height: 48px;
+}
+.trade-row.missing,
+.trade-row.missing .trade-give {
+  color: #5d6b7c;
+}
+.trade-mark {
+  color: $good;
+}
+.amount-box.left {
+  margin-left: -264px;
+}

@@ -1,0 +1,13 @@
+.amount-box {
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 30px;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.amount-inset,
+.card-amount .amount-inset {
+  border: 2px solid $edge;
+  background-color: #0b1424;
+}

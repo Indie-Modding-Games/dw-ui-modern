@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { type PerSkin, useSkin } from "../skins/use-skin";
+import { Key } from "./Prompt";
 import "../styles/speaker-box.css";
 
-/** The original's bar is as wide as the letters of the longest answer. */
-const LETTER = 36;
-const BAR_ENDS = 12;
+/** A bar as wide as the letters of the longest answer; 0 when each is as wide as the box or its own. */
+const LETTER: PerSkin<number> = { pixel: 0, astra: 36 };
+const BAR_ENDS = 6;
 
 const linesOf = (text: string): string[] => text.split("\n").filter((line) => line !== "");
 
@@ -14,12 +16,13 @@ interface AnswersProps {
 }
 
 function Answers({ answers, chosen, hugs }: AnswersProps) {
+  const letter = useSkin(LETTER);
   const longest = Math.max(...answers.map((answer) => [...answer].length));
-  const look = hugs ? "hugs" : "";
-  const width = hugs ? "auto" : longest * LETTER + BAR_ENDS;
+  const wide = letter > 0 && !hugs && { style: { width: longest * letter + BAR_ENDS } };
   return answers.map((answer, at) => (
-    <div key={at} className="spoken-line">
-      <span className={`answer-bar ${look} ${at === chosen ? "selected" : ""}`} style={{ width }}>
+    <div key={at} className={`spoken-line answer ${at === chosen ? "selected" : ""}`}>
+      <span className="answer-cursor" />
+      <span className="answer-bar" {...wide}>
         {answer}
       </span>
     </div>
@@ -33,6 +36,8 @@ interface SpeakerBoxProps {
   chosen?: number | undefined;
   /** The bar is only as wide as its answer. */
   hugs?: boolean;
+  /** It only waits for the player to go on. */
+  waits?: boolean;
   /** The player is who speaks. */
   player?: boolean;
   look?: string;
@@ -42,7 +47,7 @@ interface SpeakerBoxProps {
 /** What the people of a counter say; the game moves the answers. */
 export function SpeakerBox(props: SpeakerBoxProps) {
   const { speaker, text, chosen, look = "", children } = props;
-  const { hugs = false, player = false } = props;
+  const { hugs = false, waits = false, player = false } = props;
   const lines = linesOf(text);
   return (
     <div className={`speaker-box ${look}`}>
@@ -59,6 +64,11 @@ export function SpeakerBox(props: SpeakerBoxProps) {
         <Answers answers={lines} chosen={chosen} hugs={hugs} />
       )}
       {children}
+      {waits && (
+        <div className="speaker-wait">
+          <Key action="confirm" />
+        </div>
+      )}
     </div>
   );
 }

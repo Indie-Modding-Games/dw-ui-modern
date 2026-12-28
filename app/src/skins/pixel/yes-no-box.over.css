@@ -1,0 +1,23 @@
+.yes-no-box {
+  padding: 8px 22px;
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 30px;
+  line-height: 40px;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.yes-no-answers {
+  margin: 12px 0 0 11px;
+}
+.yes-no-answer {
+  line-height: 36px;
+}
+.yes-no-answer.selected {
+  border: 0 solid transparent;
+  color: $focus;
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}

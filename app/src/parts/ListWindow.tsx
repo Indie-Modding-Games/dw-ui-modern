@@ -57,7 +57,7 @@ export function ListWindow({
     <div className={`list-window ${shape.look}`}>
       {labels}
       {nothing && <span className="list-empty">{empty}</span>}
-      {!nothing && (
+      {total > 0 && !nothing && (
         <div className="list-cursor" style={{ top: shape.cursorTop + shape.row * cursor }} />
       )}
       <div className="list-rows">{children}</div>

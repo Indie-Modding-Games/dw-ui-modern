@@ -1,0 +1,50 @@
+.list-window {
+  border: 3px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.list-label {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $soft;
+}
+.list-row,
+.song-row {
+  font-size: 30px;
+  color: $body;
+}
+.list-row.stuck {
+  color: #ff7775;
+}
+.list-cursor {
+  border: 3px solid $focus;
+  background-color: #153653b8;
+}
+.list-track {
+  border-color: $line;
+  background-color: #0a2035;
+}
+.list-thumb {
+  background-color: $blue;
+}
+.list-empty {
+  top: 160px;
+  font-size: 30px;
+  line-height: 34px;
+  color: $blue;
+}
+.song-row.playing {
+  color: $bright;
+}
+.list-prompts {
+  top: 447px;
+  font-size: 30px;
+  color: $body;
+}
+.list-prompts .prompt {
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+}

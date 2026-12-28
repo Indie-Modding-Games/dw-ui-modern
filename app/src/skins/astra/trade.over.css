@@ -1,0 +1,13 @@
+.trade-window {
+  border: 3px solid transparent;
+  border-radius: 0;
+  color: $body;
+  background-color: transparent;
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.missing .trade-give {
+  color: #ff7775;
+}
+.trade-mark {
+  color: $focus;
+}

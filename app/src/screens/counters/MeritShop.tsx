@@ -4,6 +4,7 @@ import { useText } from "../../contract/text";
 import { AmountBox } from "../../parts/AmountBox";
 import { BitsBox } from "../../parts/BitsBox";
 import { LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
+import { RarityCard } from "../../parts/RarityCard";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { PackIcon } from "../../parts/PackIcon";
 
@@ -32,14 +33,16 @@ interface GoodProps {
   name: string;
   value: string;
   stuck: boolean;
+  rarity: number;
   icon: string;
   iconRect: string;
 }
 
-function Good({ name, value, stuck, icon, iconRect }: GoodProps) {
+function Good({ name, value, stuck, rarity, icon, iconRect }: GoodProps) {
   return (
     <div className={`list-row ${stuck ? "stuck" : ""}`}>
-      <div className="list-icon">
+      <div className={`list-icon ${rarity < 0 ? "" : "little"}`}>
+        <RarityCard rarity={rarity} />
         {icon !== "" && <PackIcon icon={icon} rect={iconRect} size={ICON} />}
       </div>
       <span className="list-name cut">{useText(name)}</span>
@@ -52,6 +55,7 @@ function Goods({ shape, second }: { shape: ListShape; second: string }) {
   const names = usePlaces("merit_shop.row.<n>.name");
   const values = usePlaces("merit_shop.row.<n>.value");
   const stuck = usePlaces("merit_shop.row.<n>.stuck");
+  const rarities = usePlaces("merit_shop.row.<n>.rarity");
   const icons = usePlaces("merit_shop.row.<n>.icon");
   const iconRects = usePlaces("merit_shop.row.<n>.icon_rect");
   const nothing = useText("shop.empty");
@@ -78,6 +82,7 @@ function Goods({ shape, second }: { shape: ListShape; second: string }) {
             name={names.text(at)}
             value={values.text(at)}
             stuck={stuck.on(at)}
+            rarity={Number(rarities.text(at) || -1)}
             icon={icons.text(at)}
             iconRect={iconRects.text(at)}
           />
@@ -106,6 +111,7 @@ function Talk({ phase }: { phase: string }) {
       speaker={answers ? player : speaker}
       text={useText(useSetting("merit_shop.line_key") ?? "", { shopvar })}
       chosen={answers ? chosen : undefined}
+      waits={phase === "greeting"}
     />
   );
 }

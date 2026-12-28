@@ -37,6 +37,9 @@
   height: 48px;
   margin: -3px 6px 0 0;
 }
+.list-icon.little {
+  padding: 6px;
+}
 .list-name {
   flex: 1;
 }
@@ -149,7 +152,11 @@
 .song-row.playing {
   color: #94adff;
 }
+.song-mark {
+  display: none;
+}
 .song-number {
+  flex-shrink: 0;
   width: 60px;
 }
 

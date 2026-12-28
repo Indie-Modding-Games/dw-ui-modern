@@ -3,6 +3,7 @@ import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { AmountBox } from "../../parts/AmountBox";
 import { SpeakerBox } from "../../parts/SpeakerBox";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/game-rule.css";
 import "../../styles/list-window.css";
 import "../../styles/trade.css";
@@ -11,6 +12,10 @@ const ROWS = 3;
 const CURSOR_TOP = 75;
 const ROW = 54;
 const LISTED: readonly string[] = ["list", "confirm", "choice", "amount"];
+/** The keeper only waits for the player to go on. */
+const WAITING: readonly string[] = ["greeting", "thanks", "bag_full", "farewell"];
+/** Whether the columns say what is wanted and had, in place of the names the story gives them. */
+const PLAIN_COLUMNS: PerSkin<boolean> = { pixel: true, astra: false };
 /** Where the line names what the player offers. */
 const OFFERED = /\{item:pstat=\d+\}/g;
 /** The names of both columns are one text, with a gap between them. */
@@ -34,11 +39,9 @@ interface TradeProps {
 
 function Trade({ give, get, owned, traded }: TradeProps) {
   return (
-    <div className="trade-row">
+    <div className={`trade-row ${owned ? "" : "missing"}`}>
       {traded && <span className="trade-mark">{TRADED}</span>}
-      <span className={`trade-give ${traded ? "after-mark" : ""} ${owned ? "" : "stuck"}`}>
-        {useText(give)}
-      </span>
+      <span className={`trade-give ${traded ? "after-mark" : ""}`}>{useText(give)}</span>
       <span>{useText(get)}</span>
     </div>
   );
@@ -50,7 +53,9 @@ function Trades({ only }: { only: boolean }) {
   const gets = usePlaces("trade.row.<n>.get");
   const owned = usePlaces("trade.row.<n>.owned");
   const traded = usePlaces("trade.row.<n>.traded");
-  const [give, get] = columnsOf(useText(useSetting("trade.label_key") ?? ""));
+  const named = columnsOf(useText(useSetting("trade.label_key") ?? ""));
+  const plain: [string, string] = [useText("list_labels.want"), useText("list_labels.have")];
+  const [give, get] = useSkin(PLAIN_COLUMNS) ? plain : named;
   const cursor = useSetting("trade.cursor") ?? 0;
   const total = Math.min(ROWS, useSetting("trade.total") ?? 0);
   const shown = only ? [cursor] : Array.from({ length: total }, (_, row) => row);
@@ -107,6 +112,7 @@ function Talk({ phase }: { phase: string }) {
       player={answers}
       text={useText(useSetting("trade.line_key") ?? "").replace(OFFERED, () => offered)}
       chosen={answers ? chosen : undefined}
+      waits={WAITING.includes(phase)}
     />
   );
 }

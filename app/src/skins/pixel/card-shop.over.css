@@ -1,0 +1,32 @@
+.list-window.prices,
+.list-window.priced-counts {
+  margin-left: -147px;
+}
+.list-window.priced-counts {
+  margin-left: -195px;
+}
+.list-window.priced-counts .list-track {
+  left: 625px;
+}
+.list-window.opened .list-label {
+  top: 10px;
+  font-size: 26px;
+}
+.card-row {
+  padding-top: 12px;
+  font-size: 30px;
+}
+.card-row.new {
+  color: $bright;
+}
+.card-row.stuck {
+  color: #5d6b7c;
+}
+.card-amount {
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 30px;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}

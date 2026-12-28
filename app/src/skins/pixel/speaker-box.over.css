@@ -1,0 +1,57 @@
+.speaker-box {
+  padding: 15px 33px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  font-size: 30px;
+  line-height: 36px;
+  color: $text;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.speaker-name,
+.spoken-line {
+  height: 36px;
+}
+.counter .spoken-line.plain,
+.keeper .spoken-line.plain {
+  padding-left: 0;
+}
+.speaker-name,
+.speaker-name.player {
+  font-weight: normal;
+  color: $focus;
+}
+.answer-bar {
+  flex: 1;
+  height: 36px;
+  padding: 0;
+}
+.answer.selected .answer-bar {
+  padding: 0 12px;
+  border-top: 0 solid transparent;
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+.answer.selected .answer-cursor {
+  display: block;
+  position: absolute;
+  left: -22px;
+  width: 18px;
+  height: 22px;
+  margin-top: 7px;
+  border-image: url("./art/cursor.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.speaker-wait {
+  display: block;
+  position: absolute;
+  right: 21px;
+  bottom: 17px;
+}
+.speaker-wait .key {
+  min-width: 28px;
+  margin-right: 0;
+  height: 34px;
+}

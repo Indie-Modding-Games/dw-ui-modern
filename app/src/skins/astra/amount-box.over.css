@@ -1,0 +1,14 @@
+.amount-box {
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 33px;
+  color: $body;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 30 fill / 15px;
+}
+.amount-inset {
+  border-color: $deepest;
+  border-right-color: #4a9fc5;
+  border-bottom-color: #4a9fc5;
+  background-color: #0b1c2d;
+}

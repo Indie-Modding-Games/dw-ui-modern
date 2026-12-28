@@ -1,0 +1,6 @@
+.game-rule {
+  border-color: $on-focus;
+  border-top-width: 2px;
+  border-bottom-width: 2px;
+  background-color: $blue;
+}
