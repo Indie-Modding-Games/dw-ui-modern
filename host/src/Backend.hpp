@@ -49,6 +49,8 @@ public:
   [[nodiscard]] std::optional<dwe_ui_rect> editingField() const;
   [[nodiscard]] std::optional<dwe_ui_rect> boxOf(const char* className) const;
   [[nodiscard]] std::string_view textOf(const char* className) const;
+  // The boxes of what is drawn, without an element and all it holds; none while it is not there.
+  [[nodiscard]] std::vector<dwe_ui_rect> drawnBeside(const char* className) const;
 
 private:
   Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime);

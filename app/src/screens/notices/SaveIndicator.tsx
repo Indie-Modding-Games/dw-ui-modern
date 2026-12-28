@@ -1,8 +1,9 @@
+import { useHostState } from "@adoriona/orion-react";
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import "../../styles/save-indicator.css";
 
-const CORNER = 24;
+const CORNER = 27;
 const SAVING = "save.saving";
 /** The texts the small figure runs beside. */
 const RUNS_WITH: readonly string[] = [SAVING, "save.loading"];
@@ -14,7 +15,7 @@ const RUNS_WITH: readonly string[] = [SAVING, "save.loading"];
 export function SaveIndicator() {
   const text = useSetting("save_indicator.text") ?? SAVING;
   const label = useText(text);
-  const lift = useSetting("save_indicator.lift") ?? 0;
+  const lift = (useSetting("save_indicator.lift") ?? 0) / (useHostState("host.look")?.unit ?? 1);
   const runs = useSetting("save_indicator.figure") === true && RUNS_WITH.includes(text);
   const opacity = useSetting("save_indicator.opacity") ?? 0;
   return (

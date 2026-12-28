@@ -1,6 +1,9 @@
 #include <DweUiBackend.hpp>
 
 #include <algorithm>
+#include <ranges>
+#include <string>
+#include <vector>
 
 #include "Backend.hpp"
 #include "Skins.hpp"
@@ -161,6 +164,16 @@ std::uint32_t text(const dwe_ui_backend* backend, const char* /*screen*/, const 
                    std::uint32_t capacity) {
   return give(self(backend).textOf(id), out, capacity);
 }
+// The box of a screen has its name with hyphens as a class.
+std::uint32_t drawnRects(const dwe_ui_backend* backend, const char* exceptScreen, dwe_ui_rect* out,
+                         std::uint32_t capacity) {
+  std::string className{exceptScreen};
+  std::ranges::replace(className, '_', '-');
+  const std::vector<dwe_ui_rect> drawn = self(backend).drawnBeside(className.c_str());
+  std::ranges::copy(drawn | std::views::take(capacity), out);
+  return static_cast<std::uint32_t>(drawn.size());
+}
+
 
 constexpr dwe_ui_frame_api Frame{.size = sizeof(dwe_ui_frame_api),
                                  .event = event,
@@ -195,7 +208,7 @@ constexpr dwe_ui_hud_api Hud{.size = sizeof(dwe_ui_hud_api),
 constexpr dwe_ui_dev_api Dev{.size = sizeof(dwe_ui_dev_api),
                              .reload_changed = nullptr,
                              .element_rect = elementRect,
-                             .drawn_rects = nullptr,
+                             .drawn_rects = drawnRects,
                              .text = text,
                              .overflowing_texts = nullptr,
                              .eval = nullptr};

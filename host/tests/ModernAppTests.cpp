@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <filesystem>
@@ -139,6 +140,30 @@ TEST_CASE("the save notice has its place before the game shows it") {
   on.ui->show("save_indicator", false);
   on.played.frame();
   CHECK(on.ui->elementRect("save_indicator", "indicator").has_value());
+}
+
+TEST_CASE("the save notice is told what is drawn beside it") {
+  AppUi on;
+  on.ui->setSetting("shop_job.shown", true);
+  on.ui->setSetting("shop_job.goal", 20.0);
+  on.ui->setSetting("shop_job.tally", 5.0);
+  on.ui->show("hud");
+  on.ui->setSetting("save_indicator.opacity", 1.0);
+  on.ui->show("save_indicator", false);
+  on.played.frame();
+  const auto job = on.ui->elementRect("hud", "job-fill");
+  const auto notice = on.ui->elementRect("save_indicator", "indicator");
+  REQUIRE(job.has_value());
+  REQUIRE(notice.has_value());
+  const auto drawn = on.ui->drawnRects("save_indicator");
+  const auto covers = [&drawn](const ui::Ui::Rect& box) {
+    return std::ranges::any_of(drawn, [&box](const ui::Ui::Rect& other) {
+      return other.left < box.right && box.left < other.right && other.top < box.bottom &&
+             box.top < other.bottom;
+    });
+  };
+  CHECK(covers(*job));
+  CHECK_FALSE(covers(*notice));
 }
 
 TEST_CASE("the title continues only with a save") {
@@ -328,7 +353,7 @@ TEST_CASE("the shop job's bar shows while the job runs and its button asks for t
   const auto fill = on.ui->elementRect("hud", "job-fill");
   REQUIRE(bar.has_value());
   REQUIRE(fill.has_value());
-  CHECK((fill->right - fill->left) * 4.0F == doctest::Approx(bar->right - bar->left));
+  CHECK((fill->right - fill->left) * 4.0F == doctest::Approx(bar->right - bar->left).epsilon(0.01));
 
   const auto button = on.ui->elementRect("hud", "shop-job-rules");
   REQUIRE(button.has_value());

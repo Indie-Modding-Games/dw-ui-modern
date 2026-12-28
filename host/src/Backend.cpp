@@ -5,13 +5,26 @@
 #include <cmath>
 #include <cstddef>
 #include <format>
+#include <span>
 #include <utility>
+#include <vector>
 
 #include "Schema.hpp"
 #include "Skins.hpp"
 
 namespace dw_ui_modern {
 namespace {
+
+// What is left of an item inside its clip, in whole pixels.
+dwe_ui_rect seen(const OrionDrawItem& item) {
+  const auto& [left, top, width, height] = item.rect;
+  const auto& [clipLeft, clipTop, clipWidth, clipHeight] = item.clip;
+  const auto whole = [](float value) { return static_cast<std::int32_t>(std::lround(value)); };
+  return {.left = whole(std::max(left, clipLeft)),
+          .top = whole(std::max(top, clipTop)),
+          .right = whole(std::min(left + width, clipLeft + clipWidth)),
+          .bottom = whole(std::min(top + height, clipTop + clipHeight))};
+}
 
 // Rounds of questions and answers within one frame, so a screen draws with what it asked for.
 constexpr int Rounds = 6;
@@ -390,6 +403,33 @@ std::optional<dwe_ui_rect> Backend::boxOf(const char* className) const {
 std::string_view Backend::textOf(const char* className) const {
   const char* text = orion_text_by_class(runtime_.get(), className);
   return text == nullptr ? std::string_view{} : std::string_view{text};
+}
+
+std::vector<dwe_ui_rect> Backend::drawnBeside(const char* className) const {
+  std::vector<dwe_ui_rect> drawn;
+  const std::optional<dwe_ui_rect> own = boxOf(className);
+  if (!own) {
+    return drawn;
+  }
+  std::size_t count = 0;
+  const OrionDrawItem* items = orion_display_list(runtime_.get(), &count, nullptr, nullptr);
+  for (const OrionDrawItem& item : std::span{items, count}) {
+    const bool painted = item.color[3] > 0.0F || (item.border_color[3] > 0.0F &&
+                                                  std::ranges::max(item.border_widths) > 0.0F);
+    if (item.kind == ORION_DRAW_KIND_GLYPH || !painted) {
+      continue;
+    }
+    const dwe_ui_rect box = seen(item);
+    const bool inside = box.left >= own->left && box.top >= own->top && box.right <= own->right &&
+                        box.bottom <= own->bottom;
+    const bool backdrop = box.left <= 0 && box.top <= 0 &&
+                          box.right >= static_cast<std::int32_t>(look_.width) &&
+                          box.bottom >= static_cast<std::int32_t>(look_.height);
+    if (box.left < box.right && box.top < box.bottom && !inside && !backdrop) {
+      drawn.push_back(box);
+    }
+  }
+  return drawn;
 }
 
 } // namespace dw_ui_modern
