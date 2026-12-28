@@ -6,14 +6,53 @@
   opacity: 0.85;
 }
 
-/* Its foot clears the speech box under it. */
-.egg-panel {
-  margin-bottom: 72px;
+.story-mark {
+  white-space: pre;
+}
+
+.panel.egg-panel {
+  position: absolute;
+  left: 50%;
+  top: 150px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: 504px;
+  height: 240px;
+  margin-left: -252px;
+  padding: 66px 36px 0;
+}
+.panel.egg-panel.two-rows {
+  top: 96px;
+  height: 348px;
+}
+.entry.egg,
+.entry.egg:hover,
+.entry.egg:focus {
+  width: 108px;
+  height: 108px;
+  margin: 0;
+  padding: 6px;
+  border: 0 solid transparent;
+  background-color: transparent;
+  border-image: none;
 }
 .egg-icon {
-  width: 36px;
-  height: 36px;
-  margin-right: 12px;
+  width: 96px;
+  height: 96px;
+}
+.egg-ring {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 108px;
+  height: 108px;
+  border: 5px solid $focus;
+  border-radius: 8px;
+}
+.egg:focus .egg-ring {
+  display: block;
 }
 
 .scrim.look {

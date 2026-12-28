@@ -1,17 +1,19 @@
 import { useRef } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
-import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
-import { Prompt, Prompts } from "../../parts/Prompt";
 import { PackIcon } from "../../parts/PackIcon";
 import { pageStep } from "../../parts/use-pages";
 import { type RowFocus, useRows } from "../../parts/use-rows";
 import { Scrim } from "../../parts/Scrim";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/choices.css";
 
 const SLOTS = 8;
-const ICON = 36;
-const OWN_ICON = "0 0 96 96";
+const ROW = 4;
+const ICON = 96;
+/** An egg's own sheet has it as the game would draw it, in pixels and smooth. */
+const RETAIL_EGG = "0 0 96 96";
+const DRAWN_EGG: PerSkin<string> = { pixel: "0 96 96 96", astra: "96 0 192 192" };
 /** The eggs of the game in its own sheet, by what their shell looks like. */
 const SHELLS = [
   { rect: "96 0 32 32", icon: "/texture/etcdat/tama?palette=4" },
@@ -29,14 +31,15 @@ interface EggProps {
 function Egg({ slot, focus, onChoose }: EggProps) {
   const own = useSetting(`egg_box_egg_${slot}_icon` as "egg_box_egg_1_icon") ?? "";
   const shell = SHELLS[useSetting(`egg_box_egg_${slot}_shell` as "egg_box_egg_1_shell") ?? -1];
-  const label = useText("egg_box.egg", { number: slot });
   const icon = own || (shell?.icon ?? "");
+  const drawn = useSkin(DRAWN_EGG);
+  const ownRect = useSetting("item_art") === "classic" ? RETAIL_EGG : drawn;
   return (
     <Entry id="egg" focus={focus} onChoose={onChoose}>
+      <div className="egg-ring" />
       <div className="egg-icon">
-        <PackIcon icon={icon} rect={own ? OWN_ICON : (shell?.rect ?? "")} size={ICON} />
+        <PackIcon icon={icon} rect={own ? ownRect : (shell?.rect ?? "")} size={ICON} />
       </div>
-      <span className="entry-text">{label}</span>
     </Entry>
   );
 }
@@ -57,9 +60,8 @@ export function EggBox() {
     rows.focus(`${(Number(rows.focused) + pageStep(step) + count) % count}`);
   });
   return (
-    <Scrim>
-      <div className="panel egg-panel" data-focus-wrap="vertical">
-        <span className="title ruled">{useText("egg_box.title")}</span>
+    <Scrim look="scrim bare">
+      <div className={`panel egg-panel ${count > ROW ? "two-rows" : ""}`}>
         {Array.from({ length: count }, (_, egg) => {
           const focus = rows.row(`${egg}`);
           const moved = () => {
@@ -75,9 +77,6 @@ export function EggBox() {
             />
           );
         })}
-        <Prompts>
-          <Prompt action="confirm" text="egg_box.take" />
-        </Prompts>
       </div>
     </Scrim>
   );

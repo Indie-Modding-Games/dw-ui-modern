@@ -37,11 +37,13 @@ export function Dialog() {
   });
   if (!dialog) return null;
   return (
-    <Scrim>
-      <div className="panel" data-focus-wrap="vertical">
+    <Scrim look={`scrim ${dialog.at_title ? "asked-at-title" : ""}`}>
+      <div className="panel listed asks" data-focus-wrap="vertical">
         <span className="dialog-text">{text}</span>
         {dialog.file !== "" && <span className="dialog-file">{dialog.file}</span>}
-        <Answers key={dialog.text_key} {...dialog} />
+        <div className="dialog-answers">
+          <Answers key={dialog.text_key} {...dialog} />
+        </div>
         <Prompts>
           <Prompt action="confirm" text="common.accept" />
         </Prompts>

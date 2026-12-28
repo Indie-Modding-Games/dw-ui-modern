@@ -19,6 +19,7 @@ export function FishingBait() {
   const counts = usePlaces("fishing_bait_count.<n>");
   return (
     <PagedChoice
+      look="baits"
       title="fishing.bait.title"
       count={count}
       startsOnLeave={count === 0}

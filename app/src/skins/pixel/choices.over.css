@@ -1,0 +1,93 @@
+.panel.egg-panel {
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+}
+.egg-ring {
+  left: -6px;
+  top: -6px;
+  width: 120px;
+  height: 120px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("./art/corners.png") 52 fill / 26px;
+  image-rendering: pixelated;
+}
+.entry.egg:focus .entry-cursor {
+  display: none;
+}
+.panel.places {
+  width: 580px;
+  margin-left: -290px;
+  padding: 12px 24px 10px 24px;
+}
+.places .title {
+  margin: 0 0 3px -6px;
+  padding: 0;
+  border-bottom-width: 0;
+}
+.choice-note {
+  padding: 0;
+  font-size: 24px;
+  line-height: 30px;
+}
+.places .entry {
+  height: 33px;
+  margin: 0 -12px;
+  font-family: $small-font;
+  font-size: 26px;
+}
+.places .entry .entry-cursor {
+  display: none;
+}
+.places .entry.leave {
+  border-image: none;
+  margin-top: 6px;
+  color: $body;
+}
+.places .entry.leave:focus {
+  border-image: url("./art/row.png") 12 fill / 6px;
+  color: $text;
+}
+.places .prompts {
+  justify-content: flex-start;
+  margin: 10px 0 0 0;
+  padding: 6px 0 0 0;
+}
+.story-mark {
+  color: $focus;
+}
+.panel.look-panel {
+  left: 48px;
+  top: 96px;
+  width: 628px;
+  margin-left: 0;
+}
+.look-panel .entry.hinted {
+  height: auto;
+  padding: 4px 12px;
+  line-height: 36px;
+}
+.entry .hint,
+.entry:focus .hint {
+  font-size: 30px;
+  line-height: 30px;
+  color: $body;
+}
+.panel.baits {
+  padding: 9px 24px 7px 44px;
+  border-image: url("./art/window_half.png") 68 fill / 34px;
+}
+.baits .title {
+  margin: 0 0 6px 0;
+  padding: 0 0 0 10px;
+  border-bottom-width: 0;
+  line-height: 40px;
+}
+.baits .entry {
+  height: 30px;
+}
+.baits .entry.leave {
+  margin-top: 4px;
+}
+.baits .prompts {
+  margin-top: 8px;
+}

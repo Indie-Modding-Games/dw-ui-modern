@@ -11,6 +11,7 @@ import { Scrim } from "../../parts/Scrim";
 const PAGE_SIZE = 8;
 
 interface PagedChoiceProps {
+  look: string;
   title: string;
   count: number;
   /** The item whose page it opens on. */
@@ -27,7 +28,7 @@ interface PagedChoiceProps {
 
 /** A list by pages whose last entry leaves it. */
 export function PagedChoice(props: PagedChoiceProps) {
-  const { title, count, start = 0, startsOnLeave, leave, onChoose, onLeave, labelOf } = props;
+  const { look, title, count, start = 0, startsOnLeave, leave, onChoose, onLeave, labelOf } = props;
   const pages = usePages(count, PAGE_SIZE, Math.max(0, Math.floor(start / PAGE_SIZE)));
   const rows = useRows(startsOnLeave ? "leave" : "item-0");
   useStep((step) => {
@@ -39,7 +40,7 @@ export function PagedChoice(props: PagedChoiceProps) {
   }, [pages.page]);
   return (
     <Scrim>
-      <div className="panel" data-focus-wrap="vertical">
+      <div className={`panel listed ${look}`} data-focus-wrap="vertical">
         <span className="title ruled">{useText(title)}</span>
         {props.children}
         {pages.items.map((item, at) => (

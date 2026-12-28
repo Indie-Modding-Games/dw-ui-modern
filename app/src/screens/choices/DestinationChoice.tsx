@@ -17,7 +17,10 @@ function Place({ name, map, shared, story }: PlaceProps) {
   const both = useText("exploration.place", { name, map });
   const mark = useText("exploration.story");
   return (
-    <span className="entry-text">{`${shared ? both : name}${story ? ` · ${mark}` : ""}`}</span>
+    <>
+      <span className="entry-text">{shared ? both : name}</span>
+      {story && <span className="story-mark">{` · ${mark}`}</span>}
+    </>
   );
 }
 
@@ -32,6 +35,7 @@ export function DestinationChoice() {
   const names = places.map((at, place) => texts[place] || maps.text(at));
   return (
     <PagedChoice
+      look="places"
       title="exploration.title"
       count={count}
       start={story}

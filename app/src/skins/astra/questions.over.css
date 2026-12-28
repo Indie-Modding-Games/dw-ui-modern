@@ -1,0 +1,37 @@
+.asks .dialog-text {
+  margin: 0 0 15px 0;
+  padding: 0 9px 12px 9px;
+  border-bottom: 2px solid $edge;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $text;
+}
+.asks .dialog-file {
+  margin: 0 0 15px 0;
+  padding: 9px 12px;
+  border-left: 3px solid $blue;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $soft;
+  background-color: #0a2035;
+}
+.dialog-answers {
+  display: flex;
+  gap: 12px;
+}
+.asks .entry {
+  flex: 1 1 0;
+  justify-content: center;
+  height: 48px;
+  margin: 6px 0 0 0;
+  border-color: $edge;
+  font-family: $small-font;
+  font-size: 26px;
+  background-color: $well;
+}
+.asks .entry:focus {
+  border: 2px solid $focus;
+  background-color: $tint;
+}

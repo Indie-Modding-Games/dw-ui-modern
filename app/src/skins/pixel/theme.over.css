@@ -35,6 +35,18 @@
 .entry.short {
   height: 34px;
 }
+.entry.back,
+.entry.mode-back,
+.entry.rules-start,
+.entry.rules-back,
+.entry.start,
+.entry.paste,
+.entry.reseed,
+.entry.no-save,
+.entry.leave,
+.entry.look-done {
+  border-image: url("./art/plate.png") 2 fill / 0;
+}
 .entry:focus,
 .entry.at {
   border-left-color: transparent;
@@ -46,9 +58,7 @@
 .entry:active {
   background-color: $tint;
 }
-.entry.back {
-  color: $text;
-}
+.entry.back,
 .entry.back:focus {
   color: $text;
 }
@@ -92,4 +102,25 @@
   font-size: 26px;
   line-height: 30px;
   color: $body;
+}
+
+/* The panel of a list of its own, where the menu stands. */
+.scrim {
+  background-color: transparent;
+}
+.panel.listed {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+  width: 620px;
+  margin-left: -276px;
+  padding: 14px 24px 10px 44px;
+}
+.listed .entry {
+  height: 36px;
+  margin: 0;
+}
+.listed .prompts {
+  margin: 12px -14px 0 -34px;
+  padding: 8px 12px 0 20px;
 }

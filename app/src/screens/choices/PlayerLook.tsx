@@ -46,12 +46,12 @@ export function PlayerLook() {
   });
   return (
     <Scrim look="scrim look">
-      <div className="panel look-panel" data-focus-wrap="vertical">
+      <div className="panel listed look-panel" data-focus-wrap="vertical">
         <span className="title ruled">{useText("tamer_look.title")}</span>
         {slots.map((slot) => (
           <LookSlot key={slot} slot={slot} part={parts.text(slot)} focus={rows.row(slot)} />
         ))}
-        <Entry id="hinted" focus={rows.row(DONE)} onChoose={done}>
+        <Entry id="hinted" look="look-done" focus={rows.row(DONE)} onChoose={done}>
           <span>{useText("tamer_look.done")}</span>
         </Entry>
         <Prompts>

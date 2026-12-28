@@ -1,0 +1,140 @@
+.panel.naming {
+  top: 87px;
+  width: 870px;
+  height: 414px;
+  margin-left: -435px;
+  padding: 0;
+  border: 3px solid transparent;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+}
+.naming .title {
+  position: absolute;
+  left: 39px;
+  top: 15px;
+  margin: 0;
+  padding: 0;
+  border-bottom-width: 0;
+  line-height: 39px;
+}
+.whose {
+  display: none;
+}
+.naming-buttons {
+  position: absolute;
+  left: 27px;
+  top: 255px;
+  width: 180px;
+  margin: 0;
+}
+.naming-buttons .naming-button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180px;
+  height: 45px;
+  padding: 0 0 0 12px;
+  line-height: 45px;
+  text-align: left;
+}
+.naming-buttons .naming-button.button-ok {
+  top: 84px;
+  width: 144px;
+}
+.naming-letters {
+  height: auto;
+}
+.letter-grid {
+  position: absolute;
+  left: 219px;
+  top: 3px;
+}
+.letter-row {
+  height: 42px;
+}
+.letter-cell {
+  width: 54px;
+  height: 45px;
+  padding: 0 0 0 12px;
+  line-height: 45px;
+  text-align: left;
+}
+.letter-cell.second-half {
+  margin-left: 66px;
+}
+.letter-cell.selected {
+  background-color: transparent;
+  border-image: url("./art/corners.png") 52 fill / 20px;
+}
+.naming-button.selected {
+  background-color: transparent;
+  border-image: url("./art/corners.png") 52 fill / 20px;
+}
+.naming .prompts {
+  position: absolute;
+  left: 12px;
+  top: 414px;
+  justify-content: flex-start;
+  width: 870px;
+  margin: 0;
+  padding: 0;
+  border-top-width: 0;
+}
+.name-box {
+  top: 540px;
+  width: 531px;
+  height: 126px;
+  margin-left: -435px;
+  padding: 0;
+  border: 3px solid transparent;
+  background-color: transparent;
+  border-image: url("./art/box.png") 32 fill / 16px;
+}
+.name-letters {
+  position: absolute;
+  left: 9px;
+  top: 15px;
+}
+.name-letter {
+  width: 36px;
+  height: 43px;
+  line-height: 36px;
+  border-bottom-width: 4px;
+  text-align: left;
+}
+.name-letter.current {
+  border-bottom-color: $focus;
+}
+.typing {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 12px;
+  margin: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $body;
+}
+.naming-touch .naming-button {
+  border: 3px solid $blue;
+  border-radius: 0;
+  line-height: 42px;
+  color: $text;
+  background-color: #0d1a33;
+}
+.name-box.touch {
+  top: 178px;
+  width: 560px;
+  height: auto;
+  margin-left: -280px;
+  padding: 6px 24px;
+  border: 3px solid $blue;
+  background-color: #0d1a33;
+  border-image: none;
+}
+.touch .name-letters {
+  position: relative;
+  left: 0;
+  top: 0;
+}

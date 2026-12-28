@@ -6,7 +6,7 @@ import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { useTouch } from "../../contract/touch";
 import { Key, Prompt, Prompts } from "../../parts/Prompt";
-import "../../styles/talk.css";
+import "../../styles/naming.css";
 
 type Naming = Answer<"naming.state">;
 
@@ -27,7 +27,7 @@ function Letters({ naming, cells }: { naming: Naming; cells: Places }) {
               key={column}
               className={`letter-cell cell-${row}-${column} ${column === HALF ? "second-half" : ""} ${
                 chosen(row, column) ? "selected" : ""
-              }`}
+              } ${cells.text(`${row}.${column}`).trim() === "" ? "empty" : ""}`}
             >
               <span>{cells.text(`${row}.${column}`)}</span>
             </div>

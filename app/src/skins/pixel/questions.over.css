@@ -1,0 +1,25 @@
+.asks .dialog-text {
+  margin: 0 0 12px 18px;
+  padding: 0 0 6px 12px;
+  line-height: 36px;
+}
+.asks .dialog-file {
+  margin: 0 0 12px 18px;
+  padding: 0 0 6px 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $body;
+}
+.panel.asks {
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+}
+.asked-at-title .panel {
+  top: 244px;
+  width: 660px;
+  margin-left: -136px;
+  padding: 10px 24px 14px 40px;
+}
+.asked-at-title .prompts {
+  display: none;
+}

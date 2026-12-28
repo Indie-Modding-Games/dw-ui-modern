@@ -75,3 +75,18 @@
   line-height: 34px;
   color: #b2b2b2;
 }
+
+/* The panel of a list of its own, in the middle of the darkened field. */
+.scrim {
+  background-color: #061321a8;
+}
+.panel.listed {
+  width: 700px;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.listed .prompts {
+  margin-top: 15px;
+  padding-top: 9px;
+  border-top: 1px solid $edge;
+  color: $soft;
+}

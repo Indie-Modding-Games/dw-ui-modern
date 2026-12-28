@@ -1,0 +1,169 @@
+.panel.naming {
+  top: 36px;
+  width: 870px;
+  height: 468px;
+  margin-left: -435px;
+  padding: 0;
+  border: 2px solid transparent;
+  background-color: transparent;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.naming .title {
+  position: absolute;
+  left: 39px;
+  top: 15px;
+  margin: 0;
+  padding: 0;
+  border-bottom-width: 0;
+  color: $bright;
+}
+.whose {
+  position: absolute;
+  left: 39px;
+  top: 57px;
+  width: 170px;
+  height: auto;
+  margin: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $soft;
+}
+.naming-buttons {
+  position: absolute;
+  left: 27px;
+  top: 255px;
+  gap: 24px;
+  width: 168px;
+  margin: 0;
+}
+.naming-buttons .naming-button {
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid $line;
+  line-height: 46px;
+  text-align: left;
+  color: $text;
+  background-color: #0a2035;
+}
+.naming-buttons .naming-button.selected {
+  padding: 0 11px;
+  border: 2px solid $focus;
+  line-height: 44px;
+  color: $bright;
+  background-color: $tint;
+}
+.naming-letters {
+  height: auto;
+}
+.letter-grid {
+  position: absolute;
+  left: 219px;
+  top: 12px;
+}
+.letter-row {
+  height: 42px;
+}
+.letter-cell {
+  width: 50px;
+  height: 38px;
+  margin: 2px;
+  line-height: 38px;
+  color: $text;
+  background-color: #0a2035;
+}
+.letter-cell.second-half {
+  margin-left: 68px;
+}
+.letter-cell.empty {
+  background-color: transparent;
+}
+.letter-cell.selected {
+  width: 54px;
+  height: 42px;
+  margin: 0;
+  border: 2px solid $focus;
+  color: $bright;
+  background-color: $tint;
+}
+.letter-cell.second-half.selected {
+  margin-left: 66px;
+}
+.letter-cell.empty.selected {
+  background-color: transparent;
+}
+.naming .prompts {
+  position: absolute;
+  left: 24px;
+  top: 402px;
+  justify-content: flex-end;
+  gap: 27px;
+  width: 818px;
+  margin: 0;
+  padding: 12px 0 0 0;
+  border-top: 1px solid $edge;
+  color: $soft;
+}
+.naming .key {
+  height: 38px;
+  line-height: 34px;
+  color: $blue;
+}
+.name-box {
+  top: 522px;
+  width: 660px;
+  height: 144px;
+  margin-left: -330px;
+  padding: 0;
+  border: 2px solid transparent;
+  background-color: transparent;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.name-letters {
+  position: absolute;
+  left: 24px;
+  top: 18px;
+}
+.name-letter {
+  width: 42px;
+  height: 54px;
+  border-bottom-width: 6px;
+  line-height: 45px;
+  color: $text;
+}
+.name-letter.current {
+  border-bottom-color: $focus;
+  color: $bright;
+}
+.typing {
+  position: absolute;
+  left: 24px;
+  top: 89px;
+  margin: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $soft;
+}
+.naming-touch .naming-button {
+  border: 2px solid $blue;
+  border-radius: 0;
+  line-height: 44px;
+  color: $text;
+  background-color: $panel;
+}
+.name-box.touch {
+  top: 178px;
+  width: 560px;
+  height: auto;
+  margin-left: -280px;
+  padding: 6px 24px;
+  border: 2px solid $blue;
+  background-color: $panel;
+  border-image: none;
+}
+.touch .name-letters {
+  position: relative;
+  left: 0;
+  top: 0;
+}
