@@ -15,6 +15,12 @@ function givesFocus(target: Element, box: Element): boolean {
   return at !== null && at !== box;
 }
 
+function isInside(element: Element, box: Element): boolean {
+  let at: Element | null = element;
+  while (at && at !== box) at = at.parentNode as Element | null;
+  return at === box;
+}
+
 /** A press on nothing leaves the focus where it was: a menu always has a row for the keys. */
 export function useKeptFocus() {
   const last = useRef<HTMLElement | null>(null);
@@ -23,7 +29,8 @@ export function useKeptFocus() {
       last.current = target;
     },
     onPointerDown: ({ target, currentTarget }: PointerEvent<HTMLElement>) => {
-      if (!givesFocus(target as Element, currentTarget)) last.current?.focus();
+      if (givesFocus(target as Element, currentTarget)) return;
+      if (last.current && isInside(last.current, currentTarget)) last.current.focus();
     },
   };
 }
