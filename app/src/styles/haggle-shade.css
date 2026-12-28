@@ -1,6 +1,5 @@
 .haggle-shade {
+  position: absolute;
   inset: 0;
-}
-.haggle-shade .shade-strip {
-  background-color: #06090d;
+  background-color: #06090d99;
 }

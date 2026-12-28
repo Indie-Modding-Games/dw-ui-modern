@@ -1,0 +1,102 @@
+.panel.rules-panel {
+  padding: 11px 22px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.rules-head {
+  margin-bottom: 9px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid $edge;
+}
+.rules-title {
+  font-size: 30px;
+  line-height: 33px;
+  font-weight: normal;
+  color: $bright;
+}
+.rules-tier,
+.rules-tier.bonus {
+  padding: 4px 10px 4px 14px;
+  border: 1px solid $line;
+  border-left: 6px solid $edge;
+  color: $text;
+  background-color: #0a2035;
+}
+.rules-tier.lowest {
+  border-left-color: #2674a2;
+}
+.rules-tier.better {
+  border-left-color: #c69c15;
+}
+.rules-tier.bonus {
+  border-left-color: $good;
+}
+.rules-tier.joins {
+  font-weight: normal;
+  border-color: $focus;
+  border-left-color: $text;
+  color: $bright;
+  background-color: $tint;
+}
+.rules-characters {
+  font-weight: normal;
+  color: $bright;
+}
+.rules-line,
+.rules-group .rules-line {
+  padding: 2px 10px 2px 14px;
+  border-left: 3px solid $blue;
+  color: $text;
+}
+.rules-group .rules-line {
+  color: $soft;
+}
+.rules-faces {
+  gap: 0;
+  border: 1px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.rules-face {
+  width: 132px;
+  gap: 2px;
+  font-size: 26px;
+  font-weight: normal;
+  color: #7ee8a0;
+}
+.rules-face.doubtful {
+  color: $bright;
+}
+.rules-face.annoyed {
+  color: #ffa94d;
+}
+.rules-face.furious {
+  color: #ff7775;
+}
+.rules-foot {
+  padding-top: 6px;
+  border-top: 2px solid $edge;
+}
+.rules-close {
+  height: 42px;
+  padding: 0 18px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  color: $text;
+  background-color: #0a2035;
+}
+.rules-close:hover {
+  border-color: $blue;
+  color: #ffffff;
+  background-color: $tint;
+}
+.rules-close:focus {
+  border-color: $focus;
+  color: $bright;
+  background-color: $tint;
+}
+.rules-close .key {
+  color: $blue;
+}

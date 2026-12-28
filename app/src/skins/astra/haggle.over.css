@@ -1,0 +1,194 @@
+.haggle {
+  padding: 12px 22px 14px 22px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+  color: $text;
+  background-color: transparent;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.haggle-head {
+  border-bottom: 2px solid $edge;
+  font-size: 26px;
+  font-weight: normal;
+}
+.haggle-title {
+  font-size: 30px;
+  color: $bright;
+}
+.haggle-next {
+  color: $bright;
+}
+.haggle-rules {
+  height: 48px;
+  margin: -8px 0 -2px 0;
+  padding: 0 12px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  font-size: 26px;
+  color: $text;
+  background-color: #0a2035;
+}
+.haggle-rules:hover {
+  border-color: $blue;
+  color: #ffffff;
+  background-color: $tint;
+}
+.haggle-rules .key {
+  color: $blue;
+}
+.haggle-customer,
+.haggle-item {
+  border: 1px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.haggle-customer {
+  height: auto;
+  min-height: 120px;
+}
+.haggle-item {
+  height: auto;
+}
+.haggle-portrait {
+  width: 76px;
+  height: 76px;
+  border: 2px solid $blue;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.haggle-species {
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 27px;
+  color: $bright;
+}
+.haggle-character,
+.haggle-regular,
+.haggle-patience,
+.haggle-history {
+  font-size: 26px;
+  line-height: 27px;
+}
+.haggle-tag {
+  border-radius: 0;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 27px;
+  color: $text;
+  background-color: $tint;
+}
+.haggle-tag.cheerful,
+.haggle-tag.delighted,
+.haggle-tag.pleased {
+  color: #7ee8a0;
+}
+.haggle-tag.serious,
+.haggle-tag.annoyed,
+.haggle-offer.annoyed {
+  color: #ffa94d;
+}
+.haggle-tag.doubtful,
+.haggle-offer.doubtful {
+  color: $bright;
+}
+.haggle-tag.furious,
+.haggle-offer.furious {
+  color: #ff7775;
+}
+.patience-pip {
+  border-color: $edge;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.haggle-offer {
+  color: $text;
+}
+.haggle-columns {
+  height: 29px;
+  border-bottom: 2px solid $edge;
+  font-size: 26px;
+}
+.entry.haggle-price {
+  height: 34px;
+  margin: 0 0 1px 0;
+  border: 2px solid #1d3b55;
+  line-height: 30px;
+  background-color: #0a2035;
+}
+.entry.haggle-price:hover {
+  border-color: $blue;
+  background-color: $tint;
+}
+.entry.haggle-price:focus {
+  border-color: $focus;
+  background-color: $tint;
+}
+.haggle-price:focus,
+.haggle-price:focus .price-asked,
+.haggle-price:focus .price-adds {
+  color: $bright;
+}
+.haggle-price .price-asked,
+.price-chance {
+  font-weight: normal;
+}
+.haggle-price.regular .price-asked {
+  color: $blue;
+}
+.haggle-price.regular:focus .price-asked {
+  color: $bright;
+}
+.haggle-price .price-face {
+  top: 1px;
+}
+.price-meter {
+  top: 11px;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.price-meter-fill {
+  border-radius: 0;
+}
+.sure .price-meter-fill {
+  background-color: #9cffb6;
+}
+.even .price-meter-fill {
+  background-color: $bright;
+}
+.poor .price-meter-fill {
+  background-color: #ffa94d;
+}
+.bad .price-meter-fill {
+  background-color: #ff7775;
+}
+.even .price-chance {
+  color: $bright;
+}
+.poor .price-chance {
+  color: #ffa94d;
+}
+.bad .price-chance {
+  color: #ff7775;
+}
+.haggle-price.offered .price-meter-fill {
+  background-color: $line;
+}
+.haggle-actions {
+  gap: 12px;
+}
+.entry.haggle-action,
+.entry.haggle-action:hover {
+  padding: 0 18px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  color: $text;
+  background-color: #0a2035;
+}
+.entry.haggle-action:focus {
+  border-color: $focus;
+  color: $bright;
+  background-color: $tint;
+}

@@ -1,0 +1,92 @@
+.panel.rules-panel {
+  padding: 13px 23px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 24px;
+  border-image: url("./art/window_over.png") 68 fill / 34px;
+}
+.rules-head {
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 3px solid $blue;
+}
+.rules-title {
+  font-family: $font;
+  font-size: 30px;
+  line-height: 34px;
+  font-weight: normal;
+  color: $focus;
+}
+.rules-group,
+.rules-group.rules-pay {
+  margin-bottom: 8px;
+}
+.rules-tier,
+.rules-tier.bonus {
+  padding: 3px 12px 3px 16px;
+  border-left: 6px solid $edge;
+  color: $text;
+  background-color: $on-focus;
+}
+.rules-tier.lowest {
+  border-left-color: #e05890;
+}
+.rules-tier.better {
+  border-left-color: #0080d0;
+}
+.rules-tier.bonus {
+  border-left-color: $focus;
+}
+.rules-tier.joins {
+  font-weight: normal;
+  border-left-color: #d0d0d0;
+  color: $bright;
+  background-color: #1a2a40;
+}
+.rules-characters {
+  font-family: $font;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 30px;
+  color: $label;
+}
+.rules-line {
+  margin-bottom: 4px;
+  padding: 2px 10px 2px 14px;
+  border-left: 3px solid $edge;
+  color: $text;
+}
+.rules-group .rules-line {
+  padding: 1px 10px 1px 14px;
+  color: $soft;
+}
+.rules-faces {
+  gap: 18px;
+  margin: 6px 0 8px 0;
+  padding: 11px 9px;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/thin.png") 24 fill / 12px;
+  image-rendering: pixelated;
+}
+.rules-face {
+  font-size: 26px;
+  font-weight: normal;
+}
+.rules-face.doubtful {
+  color: $bright;
+}
+.rules-foot {
+  padding-top: 6px;
+  border-top: 3px solid $blue;
+}
+.rules-close,
+.rules-close:hover,
+.rules-close:focus {
+  height: 34px;
+  padding: 0;
+  border: 0 solid transparent;
+  border-radius: 0;
+  color: $text;
+  background-color: transparent;
+}
