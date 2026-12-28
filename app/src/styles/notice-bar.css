@@ -2,14 +2,11 @@
   position: absolute;
   left: 18%;
   right: 18%;
-  top: 64px;
-  padding: 12px 20px;
-  border: 1px solid $edge;
-  border-left: 3px solid $focus;
-  border-radius: 12px;
+  top: 72px;
+  font-size: 30px;
+  line-height: 34px;
   text-align: center;
   color: $text;
-  background-color: $panel;
 }
 .notice-bar.problem {
   display: flex;
@@ -17,16 +14,14 @@
   left: 10%;
   right: 10%;
   top: 24px;
-  padding: 14px 20px;
 }
-.notice-title {
-  font-size: 22px;
-  font-weight: bold;
+.notice-reason,
+.notice-details {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $soft;
 }
 .notice-reason {
   margin-top: 6px;
-  color: $soft;
-}
-.notice-details {
-  color: $soft;
 }

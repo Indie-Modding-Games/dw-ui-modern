@@ -52,15 +52,16 @@ export function CareAchievements() {
 
   return (
     <Scrim>
-      <div className="panel care-achievements">
+      <div className="panel collection-sheet care-sheet">
         <CollectionHead
           tabs={TABS}
           tab={section}
           onPick={setSection}
-          small
+          title="poop_care.screen.title"
           count={useText("poop_care.screen.earned", { held, total: achievements.length })}
         />
         {carer && <Summary carer={carer} />}
+        <div className="sheet-line under-summary" />
         <Page key={section} section={section} carer={carer} />
         <Prompts>
           <Prompt back="move_up" action="move_down" text="poop_care.screen.move" />

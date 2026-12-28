@@ -14,6 +14,7 @@ function EntryRow(props: { entry: CareRow; at: boolean; onPick: () => void }) {
   const look = entry.held ? "held" : entry.news ? "" : "locked";
   return (
     <div className={`care-row ${look} ${at ? "at" : ""}`} onClick={onPick}>
+      <div className="entry-cursor" />
       <div className="care-ribbon">
         <Ribbon height={ROW_RIBBON} held={entry.held} won={entry.held} />
       </div>

@@ -8,13 +8,10 @@
   bottom: 22%;
   display: flex;
   align-items: center;
-  padding: 6px 14px 6px 8px;
-  border: 1px solid $line-soft;
-  border-radius: 8px;
-  font-size: 14px;
+  font-family: $small-font;
+  font-size: 26px;
   white-space: nowrap;
   color: $text;
-  background-color: $shade;
   transform: translate(-50%, 0);
 }
 .care-prompt-key {
@@ -46,17 +43,10 @@
 }
 .carer-level {
   position: absolute;
-  right: 20px;
-  bottom: 20px;
-  width: 226px;
-  height: 64px;
-  padding: 8px 12px;
-  border: 1px solid $line-soft;
-  border-radius: 8px;
-  font-size: 14px;
-  line-height: 16px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
   color: $text;
-  background-color: $shade;
 }
 .carer-line {
   display: flex;
@@ -66,7 +56,7 @@
 }
 .carer-popup {
   margin-left: 10px;
-  color: $focus;
+  color: $bright;
 }
 .carer-popup.lost {
   color: $bad;
@@ -76,6 +66,4 @@
 }
 .carer-level .bar {
   flex: none;
-  margin-top: 6px;
-  background-color: $edge;
 }

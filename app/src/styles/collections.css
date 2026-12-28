@@ -1,50 +1,40 @@
-.panel.collections {
-  width: 862px;
-}
-
 .medal-grid {
-  width: 443px;
-  height: 400px;
+  position: absolute;
+  left: 21px;
+  top: 90px;
+  width: 446px;
+  height: 396px;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 8px;
+  gap: 2px;
 }
 .medal-cell {
   position: relative;
-  width: 66px;
-  height: 90px;
-  padding: 9px 10px;
-  border-radius: 6px;
-  background-color: $sheen;
-}
-.medal-cell.at {
-  margin: 0 -4px -4px 0;
-  width: 70px;
-  height: 94px;
-  border: 2px solid $focus;
-  background-color: #f2a93b40;
+  width: 72px;
+  height: 96px;
+  padding: 12px 14px;
 }
 .medal-picture {
   position: absolute;
-  left: 3px;
-  top: 12px;
+  left: 6px;
+  top: 18px;
 }
 .medal-picture.locked {
   opacity: 0.25;
 }
 .added-mark {
   position: absolute;
-  right: 4px;
-  top: 4px;
+  right: 6px;
+  top: 18px;
   width: 9px;
   height: 9px;
-  border-radius: 5px;
-  background-color: #d8b44a;
+  transform: rotate(45deg);
+  background-color: $focus;
 }
 
 .card-art .medal-picture {
-  left: 110px;
+  left: 150px;
   top: 0;
 }
 .card-art.turning {
@@ -53,18 +43,19 @@
 }
 .medal-figure {
   position: absolute;
-  left: -642px;
+  left: -621px;
   top: -219px;
   width: 960px;
   height: 720px;
 }
 .medal-goals {
-  margin-top: 4px;
+  margin-top: 8px;
 }
 .medal-goal {
-  height: 34px;
-  font-size: 18px;
-  line-height: 22px;
+  height: 36px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
 }
 .goal-line {
   display: flex;
@@ -74,93 +65,61 @@
   width: 16px;
   height: 16px;
   margin-right: 8px;
-  border: 2px solid #8a94a3;
-  border-radius: 3px;
-}
-.medal-goal.done .goal-mark {
-  border-color: $focus;
-  background-color: $focus;
 }
 .goal-count {
   margin-left: auto;
-  color: #8a94a3;
-}
-.medal-goal.done .goal-count {
-  color: $focus;
 }
 .goal-bar {
   height: 6px;
   margin-top: 2px;
-  background-color: #ffffff1a;
 }
 
 .cup-list {
-  width: 443px;
+  position: absolute;
+  left: 12px;
+  top: 80px;
+  width: 462px;
   display: flex;
   flex-direction: column;
 }
 .cup-filter {
   display: flex;
   align-items: center;
-  height: 34px;
-  font-size: 20px;
+  justify-content: center;
+  height: 47px;
 }
 .cup-filter .key {
   margin-right: 0;
 }
 .filter-name {
-  margin: 0 12px;
-  color: $focus;
+  margin: 0 14px;
 }
 .cups-row {
+  position: relative;
   display: flex;
   align-items: center;
-  height: 42px;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-size: 21px;
-  color: $body;
-}
-.cups-row.at {
-  background-color: #f2a93b33;
-}
-.won-star {
-  width: 22px;
-  color: #d8b44a;
+  height: 45px;
+  padding: 0 9px;
+  font-size: 26px;
 }
 .cups-name {
   flex: 1;
-}
-.cups-row.added .cups-name {
-  color: #e8d79a;
+  min-width: 0;
 }
 .cups-rank {
   margin-left: 10px;
-  font-size: 17px;
-  opacity: 0.8;
-}
-.cups-rank.day {
-  color: #7fd08a;
+  font-family: $small-font;
 }
 .cup-empty {
   padding: 12px;
-  opacity: 0.7;
+  font-size: 26px;
+}
+.cup-banner,
+.cup-banner img {
+  width: 371px;
+  height: 93px;
 }
 .cup-banner {
-  width: 300px;
-  height: 75px;
+  flex-shrink: 0;
   margin-bottom: 8px;
-}
-.cup-banner img {
-  width: 300px;
-  height: 75px;
-}
-.card-tag.admits {
-  margin-top: 4px;
-}
-.cup-notice {
-  margin-top: 4px;
-  font-size: 20px;
-  line-height: 24px;
-  color: #ff8a7a;
 }

@@ -1,46 +1,45 @@
+.panel.care-panel {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+}
+.care-panel .title {
+  margin-bottom: 6px;
+}
 .care-empty {
   margin: 6px 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
   color: $soft;
 }
 .entry.care-need {
+  position: relative;
   flex-direction: column;
   align-items: flex-start;
   height: auto;
-  padding: 7px 12px 7px 9px;
-}
-.entry.care-need.urgent .entry-text {
-  color: $focus;
-}
-.entry.care-need:hover {
-  background-color: $sheen;
-}
-.entry.care-need:focus {
-  background-color: $tint;
-}
-.care-need .entry-text {
-  line-height: 21.7px;
 }
 .need-help {
-  font-size: 14px;
-  line-height: 17px;
+  font-family: $small-font;
+  font-size: 26px;
   color: $soft;
 }
-.idle .need-help {
-  color: #8391a3;
-}
 .entry.care-need:focus .need-help {
-  color: $body;
+  color: $text;
 }
 .need-mark {
   position: absolute;
-  top: 7px;
+  top: 3px;
   right: 12px;
-  font-size: 14px;
-  color: $focus;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $bad;
 }
 .care-answer {
-  margin: 8px 12px 0;
-  font-size: 14px;
-  line-height: 19px;
-  color: $focus;
+  margin: 6px 12px 0 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $bright;
 }

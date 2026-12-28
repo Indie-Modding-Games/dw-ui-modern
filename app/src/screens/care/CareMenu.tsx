@@ -81,7 +81,7 @@ export function CareMenu() {
   if (!care) return null;
   return (
     <Scrim>
-      <div className="panel" data-focus-wrap="vertical">
+      <div className="panel care-panel" data-focus-wrap="vertical">
         <span className="title ruled">{title}</span>
         {care.rows.length === 0 && <span className="care-empty">{empty}</span>}
         <Needs needs={care.rows.slice(0, LONGEST)} />

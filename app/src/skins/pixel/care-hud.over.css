@@ -1,0 +1,35 @@
+.care-prompt {
+  padding: 5px 12px 5px 5px;
+  border-image: url("./art/thin.png") 16 fill / 8px;
+  image-rendering: pixelated;
+  line-height: 34px;
+}
+.care-prompt-key {
+  min-width: 30px;
+  height: 34px;
+  padding: 0 6px;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  text-align: center;
+  line-height: 30px;
+}
+.carer-level {
+  right: 40px;
+  bottom: 138px;
+  width: 288px;
+  padding: 6px 12px 9px 12px;
+  border-image: url("./art/thin.png") 16 fill / 8px;
+  image-rendering: pixelated;
+}
+.carer-level .bar {
+  height: 18px;
+  margin-top: 4px;
+  padding: 2px;
+  border: 2px solid #557ea8;
+  background-color: $on-focus;
+}
+.carer-level .fill {
+  border-image: url("./art/strip_hp.png") 0 fill / 0;
+}
+.arrow-mark.to-bin {
+  -orion-tint: $label;
+}

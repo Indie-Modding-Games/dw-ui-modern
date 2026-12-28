@@ -1,0 +1,27 @@
+.panel.care-panel {
+  width: 792px;
+  margin-left: -396px;
+  padding: 12px 30px 24px 18px;
+}
+.care-panel .title {
+  padding: 0 12px 3px 12px;
+}
+.entry.care-need {
+  margin: 0 0 0 26px;
+  padding: 3px 12px;
+}
+.care-need .entry-text {
+  line-height: 30px;
+}
+.care-need .entry-cursor {
+  left: -24px;
+}
+.need-help {
+  line-height: 26px;
+}
+.entry.care-need.urgent .entry-text {
+  color: $bright;
+}
+.care-panel .prompts {
+  margin-top: 12px;
+}

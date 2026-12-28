@@ -11,8 +11,8 @@ import { Scrim } from "../../parts/Scrim";
 import "../../styles/collections.css";
 
 const TABS = [
-  { name: "medals", text: "collections.medals" },
-  { name: "cups", text: "collections.cups" },
+  { name: "medals", text: "collections.medals", title: "pause_menu.medals_chart" },
+  { name: "cups", text: "collections.cups", title: "collections.cups" },
 ] as const;
 type Page = (typeof TABS)[number]["name"];
 
@@ -31,11 +31,12 @@ export function Collections() {
 
   return (
     <Scrim>
-      <div className="panel collections">
+      <div className="panel collection-sheet">
         <CollectionHead
           tabs={TABS}
           tab={page}
           onPick={setPage}
+          title={TABS.find(({ name }) => name === page)!.title}
           count={`${has.filter(Boolean).length} / ${has.length}`}
         />
         {page === "medals" ? (

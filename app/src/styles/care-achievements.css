@@ -1,98 +1,81 @@
-.panel.care-achievements {
-  width: 902px;
-}
 .care-summary {
+  position: absolute;
+  left: 18px;
+  top: 72px;
+  width: 858px;
+  height: 48px;
   display: flex;
   align-items: center;
-  height: 36px;
-  margin-bottom: 8px;
-  padding: 0 8px;
+}
+.care-level,
+.care-score {
+  flex-shrink: 0;
+  margin-right: 18px;
 }
 .care-summary .bar {
-  border-radius: 4px;
-  background-color: $well;
-}
-.care-summary .fill {
-  background-color: $focus;
-}
-.care-level {
-  font-weight: bold;
-  margin-right: 12px;
-  color: $text;
-}
-.care-score {
-  margin-right: 16px;
-  color: $soft;
-  opacity: 0.8;
+  min-width: 0;
 }
 .care-next {
-  margin-left: 16px;
-  font-size: 14px;
-  color: $soft;
+  flex-shrink: 0;
+  margin-left: 18px;
 }
-
-.care-page {
-  height: 372px;
+.sheet-line.under-summary {
+  top: 120px;
+}
+.care-sheet .upright {
+  top: 126px;
+  height: 378px;
 }
 .care-page .collection-card {
-  margin-right: 12px;
+  top: 141px;
 }
 .care-list {
-  width: 470px;
+  position: absolute;
+  left: 12px;
+  top: 135px;
+  width: 462px;
   display: flex;
   flex-direction: column;
 }
 .care-row {
+  position: relative;
   display: flex;
   align-items: center;
-  height: 44px;
-  padding: 0 8px;
-  border-radius: 6px;
-  font-size: 22px;
-  color: $text;
-}
-.care-row.at {
-  background-color: #f2a93b33;
+  height: 45px;
+  padding: 0 9px;
+  font-size: 26px;
 }
 .care-ribbon {
   width: 23px;
   height: 36px;
-  margin-right: 10px;
+  margin-right: 8px;
 }
 .care-name {
   flex: 1;
-  white-space: nowrap;
+  min-width: 0;
   overflow: hidden;
-}
-.care-row.locked .care-name {
-  color: $faint;
+  white-space: nowrap;
 }
 .care-brief {
-  margin-left: 10px;
-  font-size: 14px;
+  flex-shrink: 0;
+  margin-left: 12px;
+  font-family: $small-font;
   white-space: nowrap;
-  color: $soft;
-}
-.care-row.held .care-brief {
-  color: $focus;
 }
 .bar.row-progress {
   width: 72px;
-  height: 6px;
   flex: none;
   margin-left: 10px;
-  background-color: $well;
 }
 .bar.card-progress {
   flex: none;
-  margin-bottom: 4px;
-  background-color: $well;
+  margin: 4px 0;
 }
 .care-art .ribbon {
-  left: 140px;
+  left: 163px;
   top: 6px;
 }
 .care-none {
   padding: 12px;
-  opacity: 0.7;
+  font-size: 26px;
 }

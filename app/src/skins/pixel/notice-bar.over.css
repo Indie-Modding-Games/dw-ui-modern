@@ -1,0 +1,11 @@
+.notice-bar {
+  padding: 15px 27px;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.notice-bar.problem {
+  padding: 15px 18px 18px 18px;
+}
+.notice-title {
+  color: $focus;
+}

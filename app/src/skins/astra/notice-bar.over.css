@@ -1,0 +1,10 @@
+.notice-bar {
+  padding: 12px 21px;
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.notice-bar.problem {
+  padding: 12px 21px 15px 21px;
+}
+.notice-title {
+  color: $bright;
+}

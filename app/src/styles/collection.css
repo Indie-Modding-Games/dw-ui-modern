@@ -1,57 +1,73 @@
-.collection-head {
+.panel.collection-sheet {
+  position: absolute;
+  left: 50%;
+  top: 93px;
+  width: 900px;
+  height: 570px;
+  margin-left: -450px;
+  padding: 0;
+}
+.collection-tabs {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  width: 870px;
+  height: 48px;
   display: flex;
-  align-items: center;
-  height: 57px;
-  padding: 0 12px 10px 12px;
+  align-items: flex-end;
 }
 .collection-tab {
-  font-weight: bold;
-  height: 43px;
   flex-shrink: 0;
-  margin-right: 18px;
-  padding: 0 10px;
-  border-bottom: 3px solid transparent;
-  border-left: 3px solid transparent;
-  border-radius: 6px;
-  font-size: 30px;
-  line-height: 42px;
-  color: $body;
-  opacity: 0.55;
+  overflow: hidden;
 }
-.collection-tab.selected {
-  border-bottom-color: $focus;
-  opacity: 1;
+.collection-title {
+  position: absolute;
+  left: 120px;
+  top: 21px;
+  width: 654px;
+  height: 36px;
+  font-size: 30px;
+  line-height: 36px;
+  text-align: center;
+}
+.care-sheet .collection-title {
+  left: 18px;
+  width: 640px;
+  text-align: left;
 }
 .collection-count {
-  font-weight: bold;
-  flex-shrink: 0;
-  margin-left: auto;
-  font-size: 20px;
-  color: $text;
-  opacity: 0.8;
+  position: absolute;
+  right: 36px;
+  top: 21px;
+  font-size: 26px;
+  line-height: 36px;
 }
-.collection-head.small .collection-tab {
-  margin-right: 6px;
-  padding: 0 8px;
-  font-size: 22px;
+.sheet-line {
+  position: absolute;
+  left: 6px;
+  width: 885px;
+  height: 9px;
 }
-.collection-head.small .collection-count {
-  font-size: 18px;
+.sheet-line.under-title {
+  top: 63px;
+}
+.sheet-line.over-prompts {
+  top: 501px;
+}
+.sheet-line.upright {
+  left: 486px;
+  top: 69px;
+  width: 9px;
+  height: 435px;
 }
 
-.collection-page {
-  display: flex;
-  height: 420px;
-}
 .collection-card {
-  position: relative;
-  flex: 1;
+  position: absolute;
+  left: 503px;
+  top: 84px;
+  width: 371px;
   display: flex;
   flex-direction: column;
-  margin-left: 20px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background-color: #ffffff0a;
 }
 .card-art {
   position: relative;
@@ -59,34 +75,11 @@
   flex-shrink: 0;
 }
 .shown-name {
-  font-weight: bold;
-  margin-bottom: 6px;
-  font-size: 26px;
-  line-height: 31px;
+  flex-shrink: 0;
+  overflow: hidden;
 }
-.card-tag {
-  margin-bottom: 8px;
-  font-size: 20px;
-  line-height: 24px;
-  color: $focus;
-}
-.card-tag.dimmed {
-  color: #8a94a3;
-}
-.card-line {
-  margin-bottom: 4px;
-  font-size: 20px;
-  line-height: 24px;
-}
-.card-origin {
-  margin-top: 6px;
-  font-size: 17px;
-  line-height: 20px;
-  opacity: 0.6;
-}
-
 .card-art .ribbon {
-  left: 120px;
+  left: 163px;
 }
 .ribbon {
   position: relative;
@@ -97,7 +90,14 @@
   left: 0;
   top: 0;
 }
-
-.collection-page .fill {
-  background-color: $focus;
+.collection-sheet .prompts {
+  position: absolute;
+  right: 32px;
+  top: 510px;
+  height: 45px;
+  margin: 0;
+  padding: 0;
+  border-top: 0 solid transparent;
+  display: flex;
+  align-items: center;
 }

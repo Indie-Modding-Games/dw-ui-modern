@@ -15,6 +15,7 @@ function CupRow({ cup, at, onPick }: { cup: Cup; at: boolean; onPick: () => void
   const day = useText(cup.day === "" ? "" : `collections.${cup.day}`);
   return (
     <div className={`cups-row ${at ? "at" : ""} ${cup.added ? "added" : ""}`} onClick={onPick}>
+      <div className="entry-cursor" />
       <span className="won-star">{cup.won ? "*" : ""}</span>
       <span className="cups-name">{useText(cup.name)}</span>
       <span className="cups-rank">{cup.grade}</span>

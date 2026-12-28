@@ -1,0 +1,50 @@
+.care-level {
+  font-size: 30px;
+  color: $focus;
+}
+.care-score,
+.care-next {
+  font-family: $small-font;
+  font-size: 26px;
+  color: $soft;
+}
+.care-summary .bar,
+.bar.row-progress,
+.bar.card-progress {
+  height: 18px;
+  padding: 2px;
+  border: 2px solid #557ea8;
+  background-color: $on-focus;
+}
+.care-summary .fill,
+.row-progress .fill,
+.card-progress .fill {
+  border-image: url("./art/strip_hp.png") 0 fill / 0;
+}
+.bar.row-progress {
+  height: 14px;
+}
+.care-row {
+  margin-left: 26px;
+  color: $text;
+}
+.care-row.at {
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+.care-row .entry-cursor {
+  left: -24px;
+}
+.care-row.at .entry-cursor {
+  display: block;
+}
+.care-row.held .care-name {
+  color: $focus;
+}
+.care-row.locked .care-name,
+.care-none {
+  color: $faint;
+}
+.care-brief {
+  color: $blue;
+}

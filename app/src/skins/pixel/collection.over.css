@@ -1,0 +1,67 @@
+.collection-tab {
+  width: 171px;
+  height: 48px;
+  margin-right: 3px;
+  padding: 0 12px;
+  border-image: url("./art/tab.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  font-size: 30px;
+  line-height: 46px;
+  color: #6f9cc4;
+}
+.collection-tab.wide {
+  width: 214px;
+}
+.collection-tab.selected {
+  border-image-source: url("./art/tab_on.png");
+  color: $focus;
+}
+.collection-title {
+  color: $focus;
+}
+.sheet-line {
+  border-top: 3px solid $on-focus;
+  border-bottom: 3px solid $on-focus;
+  background-color: $blue;
+}
+.sheet-line.upright {
+  border-top-width: 0;
+  border-bottom-width: 0;
+  border-left: 3px solid $on-focus;
+  border-right: 3px solid $on-focus;
+}
+.shown-name {
+  height: 44px;
+  margin-bottom: 9px;
+  padding: 0 8px;
+  border: 3px solid #050a14;
+  border-right-color: #4c6a8c;
+  border-bottom-color: #4c6a8c;
+  font-size: 30px;
+  line-height: 38px;
+  background-color: #0b1322;
+}
+.card-tag {
+  font-size: 30px;
+  line-height: 36px;
+  color: $focus;
+}
+.card-tag.dimmed {
+  color: $faint;
+}
+.card-line {
+  margin-bottom: 4px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 31px;
+}
+.card-origin {
+  margin-top: 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $blue;
+}
+.collection-sheet .prompts {
+  color: $text;
+}
