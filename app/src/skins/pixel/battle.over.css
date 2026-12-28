@@ -120,18 +120,28 @@
 }
 
 .ally {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin-bottom: 4px;
 }
 .ally .fight-vital {
-  margin-bottom: 8px;
+  width: 312px;
+}
+.ally .fight-vital .fight-vital-name {
+  color: $text;
+}
+.ally .fight-vital.low .fight-vital-name {
+  color: #ffd0c8;
 }
 .ally-head {
-  margin-bottom: 6px;
+  height: 37px;
+  margin-left: 13px;
   padding: 0 8px;
   background-color: #0b1218c8;
   font-family: $small-font;
   font-size: 26px;
-  line-height: 26px;
+  line-height: 37px;
 }
 .ally-revive {
   margin-left: 12px;
