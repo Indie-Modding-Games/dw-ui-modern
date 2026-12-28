@@ -1,0 +1,59 @@
+.calendar-page {
+  font-family: $font;
+  font-weight: normal;
+  color: #f4f4ee;
+}
+.calendar-plate {
+  border: none;
+  border-radius: 0;
+  border-image: url("./art/thin.png") 16 fill / 11.4px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.calendar-heading {
+  font-weight: normal;
+  color: #f6e25a;
+}
+.calendar .quiet,
+.calendar-none-note {
+  color: #a9b6d2;
+}
+.calendar-rule {
+  background-color: #3b5683;
+}
+
+.calendar-cup {
+  border-radius: 0;
+}
+.calendar-cup:hover {
+  background-color: #2b3860;
+}
+.calendar-cup.on {
+  background-color: #f6e25a;
+}
+.calendar-cup.on .calendar-line,
+.calendar-cup.on .calendar-grade {
+  color: #171d33;
+}
+
+.calendar-number,
+.calendar-riddle,
+.calendar-letter {
+  font-weight: normal;
+}
+.calendar .outlined-edge {
+  color: #171d33;
+}
+.calendar-corner,
+.calendar-stroke {
+  background-color: #f6e25a;
+}
+
+.calendar-key,
+.calendar-close {
+  border: 2.8px solid #78b8f0;
+  border-radius: 4px;
+  font-weight: normal;
+  color: #f6e25a;
+  background-color: #222b4a;
+}
