@@ -12,6 +12,7 @@ import { ScoreBoard } from "./ScoreBoard";
 import { HostSetup, Menu, type StepProps } from "./Setup";
 import { SafeArea } from "../../parts/SafeArea";
 import { Scrim } from "../../parts/Scrim";
+import { WireBack } from "../../parts/WireBack";
 import "../../styles/battle.css";
 import "../../styles/versus.css";
 import "../../styles/versus-arena.css";
@@ -54,7 +55,7 @@ function Steps({ state }: StepProps) {
   const Step = STEPS[state.view];
   return (
     <SafeArea centred>
-      <Scrim look="scrim versus-scrim">
+      <Scrim look="scrim versus-scrim" back={<WireBack />}>
         <div className="panel">
           <span className="title ruled">{title}</span>
           {Step && <Step state={state} />}

@@ -1,0 +1,47 @@
+.versus-scrim .panel {
+  width: 576px;
+  margin-top: 120px;
+  padding: 9px 12px 12px 12px;
+}
+.versus-scrim .title {
+  margin-bottom: 6px;
+}
+.versus-scrim p {
+  font-size: 30px;
+  line-height: 34px;
+}
+.versus-scrim {
+  background-color: transparent;
+}
+.versus-scrim .entry {
+  height: 40px;
+  margin: 0;
+  border-color: transparent;
+  background-color: transparent;
+}
+.versus-scrim .entry:focus,
+.versus-scrim .entry.at {
+  padding: 0 11px;
+  border: 2px solid $focus;
+  background-color: $tint;
+}
+.versus-scrim .prompts {
+  padding: 6px 9px 3px 0;
+}
+.versus-scrim .versus-about {
+  margin-left: 12px;
+  font-size: 18px;
+  line-height: 21px;
+}
+.versus-scrim .versus-code {
+  letter-spacing: 8px;
+}
+.versus-value .arrow {
+  top: 0;
+}
+.versus-value.at .arrow-lines {
+  border-image-source: url("./art/arrow_on.png");
+}
+.versus-value.at .ended .arrow-lines {
+  border-image-source: url("./art/arrow_end.png");
+}

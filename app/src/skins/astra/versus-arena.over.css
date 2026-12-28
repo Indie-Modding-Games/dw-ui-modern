@@ -1,0 +1,10 @@
+.arena-order {
+  color: #d0d0d0;
+}
+.arena-order .drop-shade {
+  display: none;
+}
+.score-word,
+.score-total {
+  color: #e0e0e0;
+}

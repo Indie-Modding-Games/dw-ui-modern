@@ -27,6 +27,9 @@
   font-size: 26px;
   line-height: 31px;
 }
+.versus-cells {
+  display: flex;
+}
 .versus-warning {
   color: #ffb070;
 }

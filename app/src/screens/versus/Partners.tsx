@@ -2,8 +2,12 @@ import type { Answer } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { CursorRow } from "../../parts/CursorRow";
+import { FitText } from "../../parts/FitText";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { pick, type StepProps } from "./Setup";
 
+const ROW_ROOM: PerSkin<number> = { pixel: 750, astra: 526 };
+const ROW_SIZE = 30;
 const MOST_SAVES = 8;
 const MOST_PARTNERS = 10;
 
@@ -15,9 +19,10 @@ interface RowProps<Item> {
 
 function SaveRow({ of: save, row, cursor }: RowProps<Answer<"versus.saves">[number]>) {
   const { player, nickname: partner, partners: count } = save;
+  const text = useText("versus.save_pick.row", { player, partner, count });
   return (
     <CursorRow at={row === cursor} dimmed={!save.usable} onChoose={() => pick(row)}>
-      {useText("versus.save_pick.row", { player, partner, count })}
+      <FitText text={text} room={useSkin(ROW_ROOM)} size={ROW_SIZE} />
     </CursorRow>
   );
 }
@@ -42,9 +47,10 @@ type Partner = Answer<"versus.lineup">["partners"][number];
 function PartnerRow({ of: partner, row, cursor }: RowProps<Partner>) {
   const { name, stats } = partner;
   const species = useText(partner.species_key);
+  const text = useText("versus.lineup.row", { name, species, stats });
   return (
     <CursorRow at={row === cursor} dimmed={partner.picked} onChoose={() => pick(row)}>
-      {useText("versus.lineup.row", { name, species, stats })}
+      <FitText text={text} room={useSkin(ROW_ROOM)} size={ROW_SIZE} />
     </CursorRow>
   );
 }

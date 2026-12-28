@@ -1,0 +1,18 @@
+.arena-order {
+  font-size: 30px;
+  line-height: 36px;
+  color: $focus;
+}
+.arena-order .drop-shade {
+  color: $on-focus;
+}
+.arena-warning {
+  font-size: 30px;
+}
+.score-player {
+  color: #e0e0e0;
+}
+.score-word,
+.score-total {
+  color: #e0e0e0;
+}
