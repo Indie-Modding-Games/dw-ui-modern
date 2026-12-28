@@ -51,14 +51,14 @@
   left: 18px;
   top: 6px;
   height: 45px;
-  padding: 0 30px;
+  padding: 0 32px;
   border-bottom: 0 solid transparent;
-  border-image: url("./art/tab.png") 32 fill / 16px;
+  border-image: url("./art/tab_on.png") 32 fill / 16px;
   image-rendering: pixelated;
   font-family: $small-font;
   font-size: 26px;
   font-weight: normal;
-  line-height: 41px;
+  line-height: 35px;
   color: #ffd84a;
 }
 .mode-row {
@@ -156,8 +156,10 @@
   background-color: transparent;
 }
 .seat.own {
-  border-image: url("./art/row.png") 12 fill / 6px;
-  background-color: transparent;
+  padding-left: 12px;
+  border: 3px solid $blue;
+  border-image: none;
+  background-color: #0c2030;
 }
 .seat.own .seat-name {
   color: $focus;
@@ -303,4 +305,7 @@
   width: 1232px;
   min-height: 48px;
   padding: 6px 18px;
+}
+.online .of-room .prompt {
+  font-size: 22px;
 }
