@@ -1,0 +1,82 @@
+.growing-box.stats {
+  border-color: #808080;
+}
+.growing-box.reels {
+  border: 3px solid $label;
+  border-radius: 0;
+  background-color: transparent;
+}
+.gym-box,
+.gym-notes,
+.slot-box {
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.gym-line {
+  left: 366px;
+  top: 24px;
+  width: 3px;
+  height: 240px;
+  background-color: $blue;
+}
+.gym-stat {
+  font-size: 30px;
+}
+.gym-label {
+  left: 24px;
+  top: -1px;
+  font-family: $small-font;
+  font-size: 26px;
+  color: $focus;
+}
+.gym-value {
+  left: 150px;
+  width: 78px;
+}
+.gym-bar {
+  left: 234px;
+  top: 12px;
+  width: 124px;
+  height: 12px;
+  border: 2px solid #557ea8;
+  border-radius: 0;
+  background-color: #0b1220;
+}
+.gym-fill {
+  height: 8px;
+  border-image: url("./art/fill_st.png") 0 fill / 0;
+}
+.gym-fill.raised {
+  border-image-source: url("./art/fill_gd.png");
+}
+.gym-plus {
+  left: 396px;
+  top: 6px;
+  width: 24px;
+  height: 24px;
+  border-image: url("./art/raised.png") 0 fill / 0;
+}
+.gym-note.of-order {
+  color: $focus;
+}
+.slot-box {
+  padding: 36px 0 0 72px;
+}
+.slot-reel {
+  width: 102px;
+  height: 198px;
+  border: 3px solid $blue;
+  background-color: #0b1424;
+}
+.slot-shade {
+  display: none;
+}
+.slot-middle {
+  background-color: #efc63ccc;
+}
+.slot-mark {
+  background-color: $focus;
+}
+.slot-payout {
+  color: $focus;
+}

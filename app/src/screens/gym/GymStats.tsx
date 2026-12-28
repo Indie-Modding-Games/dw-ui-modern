@@ -3,6 +3,7 @@ import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { rowsOf } from "../../parts/ListWindow";
 import { PromptedText } from "../../parts/PromptedText";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/gym.css";
 import { GrowingBox } from "./GrowingBox";
 
@@ -11,6 +12,8 @@ const PIXEL = 3;
 const BAR_WIDTH = 120;
 /** The bar counts in steps of the original's fifty pixels. */
 const BAR_STEPS = 50;
+/** Retro has room for the whole name. */
+const LONG_NAMES: PerSkin<boolean> = { pixel: true, astra: false };
 const OPENING = 1;
 const OPEN = 2;
 
@@ -34,7 +37,7 @@ function Stat({ label, value, gain, most, raised }: StatProps) {
           style={{ width: (steps * BAR_WIDTH) / BAR_STEPS }}
         />
       </div>
-      <span className="gym-plus">{gain === 0 ? "" : "+"}</span>
+      {gain !== 0 && <div className="gym-plus" />}
       <span className="gym-gain">{gain === 0 ? "" : gain}</span>
     </div>
   );
@@ -57,6 +60,7 @@ function Stats() {
   const changed = usePlaces("gym.stat.<n>.changed");
   const stats = rowsOf(STATS);
   const counting = stats.some((at) => gains.number(at) > 0);
+  const long = useSkin(LONG_NAMES);
   const quick = useSetting("fast_tallies") === true;
   return (
     <div className="gym-box">
@@ -65,7 +69,7 @@ function Stats() {
       {stats.map((at) => (
         <Stat
           key={at}
-          label={labels.text(at)}
+          label={long ? `gym.stat.${at}` : labels.text(at)}
           value={Math.floor(values.number(at))}
           gain={Math.floor(gains.number(at))}
           most={Math.max(1, Math.floor(most.number(at)))}
@@ -76,9 +80,18 @@ function Stats() {
   );
 }
 
-function Note({ text, row }: { text: string; row: number }) {
+interface NoteProps {
+  text: string;
+  row: number;
+  order: boolean;
+}
+
+function Note({ text, row, order }: NoteProps) {
   return (
-    <span className="gym-note" style={{ top: Math.floor(row) * PIXEL }}>
+    <span
+      className={`gym-note ${order ? "of-order" : ""}`}
+      style={{ top: Math.floor(row) * PIXEL }}
+    >
       {useText(text)}
     </span>
   );
@@ -87,11 +100,17 @@ function Note({ text, row }: { text: string; row: number }) {
 function Notes({ count }: { count: number }) {
   const texts = usePlaces("gym.notice.<n>.text");
   const rows = usePlaces("gym.notice.<n>.row");
+  const orders = usePlaces("gym.notice.<n>.order");
   const move = useSetting("gym.notice.move") === 1;
   return (
     <div className={`gym-notes ${move ? "move" : ""}`}>
       {rowsOf(count).map((at) => (
-        <Note key={at} text={texts.text(at)} row={rows.number(at)} />
+        <Note
+          key={at}
+          text={texts.text(at)}
+          row={rows.number(at)}
+          order={orders.number(at) === 1}
+        />
       ))}
     </div>
   );

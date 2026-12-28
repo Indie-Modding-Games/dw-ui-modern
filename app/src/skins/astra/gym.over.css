@@ -1,0 +1,71 @@
+.growing-box.reels {
+  border: 2px solid $edge;
+  border-radius: 0;
+  background-color: #0b1c2dcc;
+}
+.gym-box,
+.gym-notes,
+.slot-box {
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.gym-line {
+  left: 366px;
+  top: 6px;
+  width: 6px;
+  height: 276px;
+  border-right: 3px solid #020202;
+  background-color: $label;
+}
+.gym-stat {
+  font-size: 30px;
+}
+.gym-label {
+  left: 30px;
+  color: $label;
+}
+.gym-value {
+  z-index: 1;
+  left: 204px;
+  width: 96px;
+}
+.gym-bar {
+  left: 192px;
+  top: 33px;
+  width: 162px;
+  height: 12px;
+  padding: 0 3px;
+  border: 3px solid #020202;
+  border-right-color: #666666;
+  border-bottom-color: #666666;
+  border-radius: 0;
+  background-color: #282828;
+}
+.gym-fill {
+  background-color: #787878;
+}
+.gym-fill.raised {
+  background-color: #69c2ff;
+}
+.gym-plus {
+  border-image: url("./art/arrow_up.png") 0 fill / 0;
+}
+.gym-gain,
+.gym-note.of-order {
+  color: $bright;
+}
+.slot-reel {
+  border-color: $line;
+  background-color: #0b1c2d;
+}
+.slot-middle {
+  display: none;
+}
+.slot-shade .shade-strip {
+  background-color: #000000;
+}
+.slot-mark {
+  background-color: $bright;
+}
+.slot-payout {
+  color: $bright;
+}

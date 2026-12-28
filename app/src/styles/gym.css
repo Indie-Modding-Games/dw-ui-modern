@@ -49,7 +49,6 @@
   position: absolute;
   left: 131px;
   width: 90px;
-  font-weight: bold;
   text-align: right;
   color: $text;
 }
@@ -71,10 +70,9 @@
 }
 .gym-plus {
   position: absolute;
-  left: 389px;
+  left: 390px;
   width: 36px;
-  text-align: center;
-  color: $blue;
+  height: 36px;
 }
 .gym-gain {
   position: absolute;
@@ -109,7 +107,7 @@
   position: absolute;
   left: 27px;
   margin-top: -3px;
-  font-size: 33px;
+  font-size: 30px;
   line-height: 36px;
   white-space: pre;
 }
@@ -180,7 +178,7 @@
   left: 0;
   top: 230px;
   width: 490px;
-  font-size: 22px;
+  font-size: 30px;
   line-height: 36px;
   text-align: center;
   color: #ffd27a;
