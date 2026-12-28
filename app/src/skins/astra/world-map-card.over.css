@@ -1,0 +1,46 @@
+.map-card {
+  width: 19.84em;
+}
+.place-title {
+  font-weight: normal;
+  color: #ffe64a;
+}
+.card-note,
+.card-aside {
+  color: #a3c6ea;
+}
+.card-bar {
+  border-radius: 0;
+  background-color: #06182e;
+}
+.card-fill {
+  background-color: #ffe64a;
+}
+.card-service .map-icon {
+  -orion-tint: #ffe64a;
+}
+.card-act {
+  border: 2px solid #7cc4ff;
+  background-color: #0b2a4e;
+}
+
+.legend-road,
+.legend-dash {
+  border-color: #0b2444;
+  background-color: #e9f5ff;
+}
+.legend-drop {
+  border-color: #0b2444;
+}
+.legend-point {
+  background-color: #0b2444;
+}
+.legend-point.next {
+  background-color: #ffe64a;
+}
+.legend-point.door {
+  background-color: #e9f5ff;
+}
+.legend-point.door .map-icon {
+  -orion-tint: #0b2444;
+}

@@ -7,6 +7,12 @@
   pointer-events: none;
 }
 
+.map-edge {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
 .map-icon {
   width: 1.3em;
   height: 1.3em;

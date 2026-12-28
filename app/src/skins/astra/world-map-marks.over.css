@@ -1,0 +1,35 @@
+.map-label-text {
+  font-weight: normal;
+}
+.map-label .outlined-edge {
+  color: #0b2444;
+}
+.map-badge {
+  background-color: #0b2444;
+}
+.map-badge.found {
+  border-color: #0b2444;
+  background-color: #f6e25a;
+}
+.map-badge.found .map-icon {
+  -orion-tint: #0b2444;
+}
+.stand-pin,
+.friend.picked .stand-pin,
+.stand-dot {
+  -orion-tint: #f6e25a;
+}
+.stand-face {
+  border-color: #0b2444;
+  background-color: #0b2a4e;
+}
+.map-plate {
+  border: 2px solid #7cc4ff;
+  border-radius: 0;
+  border-image: url("./art/map_box.png") 4 fill / 2px;
+  background-color: transparent;
+}
+.plate-name {
+  font-weight: normal;
+  color: #ffe64a;
+}

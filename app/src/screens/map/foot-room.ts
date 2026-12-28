@@ -5,6 +5,7 @@ import { isShortened } from "../../parts/FlatKey";
 import { capOf, isFace } from "../../parts/key-art";
 import { STAGE } from "../../parts/Stage";
 import { textWidth } from "../../parts/text-width";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 
 export interface FootHint {
   action: string;
@@ -19,7 +20,11 @@ interface Foot {
 }
 
 /** The measures of world-map.css: the first ones in dp, the others in letters. */
-const ROW = { letters: 14, sides: 24, gap: 12, border: 1 };
+const ROW = { sides: 24, gap: 12 };
+const LOOKS: PerSkin<{ letters: number; border: number }> = {
+  pixel: { letters: 16, border: 24 },
+  astra: { letters: 17, border: 2 },
+};
 const LEVEL = { sides: 1.2, after: 0.15 };
 const HINTS = { sides: 0.7, after: 1.2 };
 const TOOL = { sides: 0.66, before: 0.15, icon: 1.25, key: 0.35 };
@@ -38,6 +43,7 @@ const total = (widths: readonly number[]) => widths.reduce((sum, width) => sum +
 export function useFootLetters({ levels, hints, tools }: Foot): number | undefined {
   const touch = useTouch();
   const { width, height } = useRoom(STAGE);
+  const look = useSkin(LOOKS);
   const controls = useControls([...hints.map(({ action }) => action), ...tools]);
   if (touch || height > width) return undefined;
   const keyOf = (at: number): number => (controls[at] ? keyWidth(controls[at]) : 0);
@@ -50,7 +56,7 @@ export function useFootLetters({ levels, hints, tools }: Foot): number | undefin
     total(hints.map(({ text }, at) => keyOf(at) + KEY.after + textWidth(text) + HINTS.after)) +
     total(tools.map(toolOf));
   const boxes = [levels, hints, tools].length;
-  const room = width - 2 * ROW.sides - (boxes - 1) * ROW.gap - 2 * boxes * ROW.border;
+  const room = width - 2 * ROW.sides - (boxes - 1) * ROW.gap - 2 * boxes * look.border;
   const size = room / letters;
-  return size < ROW.letters ? Math.floor(size * 100) / 100 : undefined;
+  return size < look.letters ? Math.floor(size * 100) / 100 : undefined;
 }

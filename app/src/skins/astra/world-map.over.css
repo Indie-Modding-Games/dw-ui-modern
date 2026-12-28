@@ -1,0 +1,96 @@
+.world-map {
+  font-family: $font;
+  font-size: 17px;
+  font-weight: normal;
+  color: #eef6ff;
+}
+.map-edge {
+  display: flex;
+  border: 5px solid #0b2444;
+}
+.map-edge-line {
+  flex: 1;
+  border: 2px solid #7cc4ff;
+}
+
+.map-icon {
+  -orion-tint: #eef6ff;
+}
+.map-icon.amber {
+  -orion-tint: #ffe64a;
+}
+
+.map-box {
+  border: 2px solid #7cc4ff;
+  border-radius: 0;
+  border-image: url("./art/map_box.png") 4 fill / 2px;
+  background-color: transparent;
+}
+.map-choice {
+  border-radius: 0;
+}
+.map-choice.chosen,
+.map-choice.focused,
+.map-choice:hover {
+  color: #0b2444;
+  background-color: #ffe64a;
+}
+.map-choice.chosen .map-icon,
+.map-choice:hover .map-icon {
+  -orion-tint: #0b2444;
+}
+.map-aside,
+.crumb,
+.crumb-turn,
+.map-level,
+.search-text.ask {
+  color: #a3c6ea;
+}
+.map-choice.chosen .map-aside,
+.map-choice:hover .map-aside,
+.map-level.chosen,
+.map-level:hover {
+  color: #0b2444;
+}
+
+.world-map .key {
+  border: 2px solid #7cc4ff;
+  border-radius: 0px;
+  border-image: none;
+  font-family: $font;
+  line-height: 1.4;
+  color: #f6e25a;
+  background-color: #0b2a4e;
+}
+.world-map .key .map-icon {
+  -orion-tint: #ffe64a;
+}
+
+.crumb.chosen,
+.route-name {
+  font-weight: normal;
+  color: #ffe64a;
+}
+.map-time {
+  color: #ffe64a;
+}
+.map-clock .map-icon.amber {
+  -orion-tint: #ffd84a;
+}
+.mate-face {
+  background-color: #0b2a4e;
+}
+.map-foot {
+  height: 2.335em;
+}
+.map-filters {
+  width: 29.67em;
+}
+.map-search {
+  width: 26.44em;
+}
+.search-line {
+  border: 2px solid #7cc4ff;
+  border-radius: 0;
+  background-color: #0b2a4e;
+}

@@ -1,0 +1,104 @@
+.world-map {
+  font-family: $font;
+  font-size: 16px;
+  font-weight: normal;
+  color: #f4f4ee;
+}
+.map-edge {
+  display: flex;
+  border: 8px solid #171d33;
+}
+.map-edge-line {
+  flex: 1;
+  border: 2px solid #78b8f0;
+}
+
+.map-icon {
+  -orion-tint: #f4f4ee;
+}
+.map-icon.amber {
+  -orion-tint: #f6e25a;
+}
+
+.map-box {
+  border: 8px solid transparent;
+  border-radius: 0;
+  border-image: url("./art/thin.png") 16 fill / 8px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.map-choice {
+  border-radius: 0;
+}
+.map-choice.chosen,
+.map-choice.focused,
+.map-choice:hover {
+  color: #1b2138;
+  background-color: #f6e25a;
+}
+.map-choice.chosen .map-icon,
+.map-choice:hover .map-icon {
+  -orion-tint: #1b2138;
+}
+.map-aside,
+.crumb,
+.crumb-turn,
+.map-level,
+.search-text.ask {
+  color: #a9b6d2;
+}
+.map-choice.chosen .map-aside,
+.map-choice:hover .map-aside,
+.map-level.chosen,
+.map-level:hover {
+  color: #1b2138;
+}
+
+.world-map .key {
+  border: 2px solid #78b8f0;
+  border-radius: 3px;
+  border-image: none;
+  font-family: $font;
+  line-height: 1.4;
+  color: #f6e25a;
+  background-color: #222b4a;
+}
+.world-map .key .map-icon {
+  -orion-tint: #f6e25a;
+}
+
+.crumb.chosen,
+.route-name {
+  font-weight: normal;
+  color: #f6e25a;
+}
+.map-time {
+  color: #f6e25a;
+}
+.map-clock .map-icon.amber {
+  -orion-tint: #ffd84a;
+}
+.mate-face {
+  background-color: #222b4a;
+}
+.map-top {
+  padding: 11px 17px;
+}
+.map-foot {
+  height: 3.1em;
+  padding: 0 16px;
+}
+.map-hints {
+  padding: 0 1.35em;
+}
+.map-filters {
+  width: 30.54em;
+}
+.map-search {
+  width: 27.2em;
+}
+.search-line {
+  border: 2px solid #78b8f0;
+  border-radius: 0;
+  background-color: #222b4a;
+}
