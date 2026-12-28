@@ -73,6 +73,9 @@
 .skin-picker {
   padding: 15px 25px 17px 39px;
 }
+.skin-picker.held-astra {
+  top: 230px;
+}
 .skin-picker .title {
   margin: 0 -10px 8px -24px;
   padding: 0 12px 4px 24px;

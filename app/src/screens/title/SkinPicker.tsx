@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { send, useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
@@ -29,6 +30,8 @@ export function SkinPicker() {
   const worn = skinOf(useSetting("ui_skin") ?? "");
   const rows = useRows(worn.id);
   const heading = useText("skin_picker.title");
+  /** The look the box had as the pointer came in: it keeps that place, so no row slips from under it. */
+  const [held, setHeld] = useState("");
 
   const focusOf = (skin: Skin): RowFocus => {
     const focus = rows.row(skin.id);
@@ -36,7 +39,11 @@ export function SkinPicker() {
       focus.onFocus();
       if (skin !== worn) send("ui_skin_preview", skin.saved);
     };
-    return { ...focus, onFocus: show };
+    const enter = () => {
+      setHeld((before) => before || worn.id);
+      focus.onPointerEnter();
+    };
+    return { ...focus, onFocus: show, onPointerEnter: enter };
   };
   const choose = (skin: Skin) => {
     send("ui_skin", skin.saved);
@@ -46,7 +53,11 @@ export function SkinPicker() {
   return (
     <Scrim look="scrim title-back" back={<Scenery soft />}>
       <div className="skin-shade" />
-      <div className="panel skin-picker" data-focus-wrap="vertical">
+      <div
+        className={`panel skin-picker ${held && `held-${held}`}`}
+        data-focus-wrap="vertical"
+        onPointerLeave={() => setHeld("")}
+      >
         <span className="title ruled">{heading}</span>
         {SKINS.map((skin) => (
           <Choice key={skin.id} skin={skin} focus={focusOf(skin)} onChoose={() => choose(skin)} />

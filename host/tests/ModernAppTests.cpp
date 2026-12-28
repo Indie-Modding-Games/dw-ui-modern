@@ -121,11 +121,16 @@ TEST_CASE("a skin stays under the pointer when its look goes on") {
   on.played.frame();
   const auto astra = on.ui->elementRect("skin_picker", "skin-astra");
   REQUIRE(astra.has_value());
+  const auto x = (astra->left + astra->right) / 2.0F;
+  const auto y = (astra->top + astra->bottom) / 2.0F;
+  on.played.point(1.0F, 1.0F);
+  on.played.point(x, y);
+  CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"ui_skin_preview"});
   REQUIRE(on.ui->setSkin("devvago"));
   on.played.frame();
-  const auto retro = on.ui->elementRect("skin_picker", "skin-pixel");
-  REQUIRE(retro.has_value());
-  CHECK(retro->bottom <= astra->top);
+  on.played.click(x, y);
+  const auto chosen = on.ui->takeCommands();
+  CHECK(namesOf(chosen) == std::vector<std::string>{"ui_skin", "skin_picker_done"});
 }
 
 TEST_CASE("the save notice has its place before the game shows it") {
