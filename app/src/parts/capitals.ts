@@ -11,9 +11,13 @@ const BARE: Readonly<Record<string, string>> = {
   Ώ: "Ω",
 };
 
-/** The text in capitals, as its language writes them. */
-export function useCapitals(text: string): string {
-  const turkish = useHostState("host.look")?.language === "tr";
-  const capitals = (turkish ? text.replaceAll("i", "İ") : text).toUpperCase();
+/** The text in capitals, as that language writes them. */
+export function capitalsOf(text: string, language: string): string {
+  const capitals = (language === "tr" ? text.replaceAll("i", "İ") : text).toUpperCase();
   return capitals.replace(/[Ά-Ώ]/g, (letter) => BARE[letter] ?? letter);
+}
+
+/** The same in the language of the game. */
+export function useCapitals(text: string): string {
+  return capitalsOf(text, useHostState("host.look")?.language ?? "");
 }

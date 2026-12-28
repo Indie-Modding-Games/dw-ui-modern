@@ -19,12 +19,16 @@ const leaveFor = (go: () => void) => () => {
   go();
 };
 
+/** The texts of the title, which are written in capitals. */
+const own = (name: string) => `main_menu.original.${name}`;
+
+/** Quitting is on the options page. */
 function entriesOf(canContinue: boolean, cleared: boolean): TitleEntry[] {
   const entries: TitleEntry[] = [
-    { id: "play", text: "main_menu.new_game", choose: leaveFor(() => send("play")) },
+    { id: "play", text: own("new_game"), choose: leaveFor(() => send("play")) },
     {
       id: "continue",
-      text: "main_menu.continue",
+      text: own("continue"),
       choose: leaveFor(() => send("continue")),
       disabled: !canContinue,
     },
@@ -34,10 +38,15 @@ function entriesOf(canContinue: boolean, cleared: boolean): TitleEntry[] {
       choose: leaveFor(() => send("new_game_plus")),
       hidden: !cleared,
     },
-    { id: "versus", text: "main_menu.versus", choose: () => send("versus") },
-    { id: "multiplayer", text: "main_menu.coop", choose: leaveFor(() => openScreen("online_hub")) },
-    { id: "options", text: "main_menu.options", choose: () => send("title_options") },
-    { id: "quit", text: "main_menu.quit", choose: () => send("quit") },
+    {
+      id: "erase",
+      text: own("erase"),
+      choose: leaveFor(() => send("erase")),
+      disabled: !canContinue,
+    },
+    { id: "multiplayer", text: own("coop"), choose: leaveFor(() => openScreen("online_hub")) },
+    { id: "versus", text: own("battle_mode"), choose: () => send("versus") },
+    { id: "options", text: own("options"), choose: () => send("title_options") },
   ];
   return entries.filter((entry) => !entry.hidden);
 }

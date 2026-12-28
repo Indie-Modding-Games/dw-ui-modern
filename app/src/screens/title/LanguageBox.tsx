@@ -2,6 +2,7 @@ import { command } from "@adoriona/orion-host";
 import { useEffect, useState } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
+import { capitalsOf } from "../../parts/capitals";
 import { Entry } from "../../parts/Entry";
 import { lettersOf } from "../../parts/letters";
 import { Prompt, Prompts } from "../../parts/Prompt";
@@ -16,7 +17,7 @@ function Language({ code, focus, onChoose }: LanguageProps) {
   return (
     <Entry id={`language-${code}`} look="language" focus={focus} onChoose={onChoose}>
       {flag ? <img className="flag" src={flag.src} /> : <div className="flag" />}
-      <span className={`entry-text ${lettersOf(code)}`}>{name}</span>
+      <span className={`entry-text ${lettersOf(code)}`}>{capitalsOf(name, code)}</span>
     </Entry>
   );
 }

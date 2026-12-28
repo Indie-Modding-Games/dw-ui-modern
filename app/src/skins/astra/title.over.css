@@ -92,3 +92,10 @@
 .entry.skin-choice:focus .skin-hint {
   color: $text;
 }
+.language .entry-text {
+  font-size: 26px;
+}
+/* One class, so that the languages with their own forms keep theirs. */
+.letters {
+  font-family: $small-font;
+}

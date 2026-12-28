@@ -14,6 +14,11 @@ import { SlotLabel, useSlots } from "./SlotLabel";
 const PAGE_SIZE = 6;
 const NOTHING_CHOSEN = -1;
 
+const TITLES: Readonly<Record<string, string>> = {
+  new: "save.slots.title_new",
+  erase: "main_menu.original.erase",
+};
+
 /** The slot taken last, for when a new game's next screens come back here. */
 let taken = NOTHING_CHOSEN;
 
@@ -44,13 +49,14 @@ function useFirstSlot(count: number, isNew: boolean): number {
 /** The saves to go on with, or the slot of a new game. */
 export function SaveSlots() {
   const count = useSetting("save.slots") ?? 0;
-  const isNew = useSetting("save.slots.mode") === "new";
+  const mode = useSetting("save.slots.mode");
+  const isNew = mode === "new";
   const slots = useSlots();
   const start = useRef(useFirstSlot(count, isNew)).current;
   const pages = usePages(count, PAGE_SIZE, Math.max(0, Math.floor(start / PAGE_SIZE)));
   const nowhere = isNew ? "no-save" : "back";
   const rows = useRows(count > 0 ? `slot-${Math.max(0, start) % PAGE_SIZE}` : nowhere);
-  const title = useText(isNew ? "save.slots.title_new" : "save.slots.title_continue");
+  const title = useText(TITLES[mode ?? ""] ?? "save.slots.title_continue");
   const full = useText("save.slots.full");
   useStep((step) => {
     if (step === "cancel" || step === "menu") leave();
