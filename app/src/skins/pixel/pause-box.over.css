@@ -1,0 +1,11 @@
+.pause-box {
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.pause-hint-line {
+  min-width: 174px;
+  height: 40px;
+  padding: 0 12px;
+  border-image: url("./art/thin.png") 16 fill / 8px;
+  image-rendering: pixelated;
+}

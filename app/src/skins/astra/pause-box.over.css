@@ -1,0 +1,10 @@
+.pause-box {
+  border-image: url("./art/window.png") 30 fill / 15px;
+}
+.pause-hint-line {
+  min-width: 240px;
+  height: 46px;
+  padding: 0 10px;
+  border: 2px solid $line;
+  background-color: #0b1c2de8;
+}

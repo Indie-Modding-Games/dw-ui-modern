@@ -3,9 +3,6 @@
 }
 .lives-box {
   position: absolute;
-  border: 1px solid $edge;
-  border-radius: 12px;
-  background-color: #121922;
 }
 .lives-box.outline {
   border: 3px solid #808080;
@@ -19,25 +16,9 @@
 .lives-name {
   width: 192px;
   height: 72px;
-  padding-left: 12px;
-  border-left: 3px solid $focus;
-  font-size: 22px;
-  font-weight: bold;
-  line-height: 72px;
-  color: $text;
 }
 .life-slot {
   width: 72px;
   height: 72px;
-  padding: 4px;
-  border-bottom: 1px solid $rule;
-}
-.life {
-  width: 60px;
-  height: 60px;
-}
-.life.empty {
-  border: 1px solid #8a97a8;
-  border-radius: 30px;
-  background-color: $edge;
+  padding: 6px;
 }

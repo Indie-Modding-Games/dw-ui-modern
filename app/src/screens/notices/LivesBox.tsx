@@ -1,12 +1,17 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { PackIcon } from "../../parts/PackIcon";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/lives-box.css";
 
 const PICTURE = "/texture/etchi/life";
 const FULL = "0 0 24 24";
 const EMPTY = "24 0 24 24";
-const LIFE = 60;
+const LIFE = 72;
+/** The word as the game draws it, where the skin does not write it. */
+const WORD = "48 0 64 24";
+const WORD_WIDTH = 192;
+const DRAWN: PerSkin<boolean> = { pixel: false, astra: true };
 const MOST = 5;
 
 /** Where the box starts to grow from, around its anchor, and where it ends, in dp and percent. */
@@ -31,6 +36,24 @@ function usePlace() {
   return { anchor, box };
 }
 
+function Life({ full }: { full: boolean }) {
+  const drawn = useSkin(DRAWN);
+  return (
+    <div className={`life-slot ${full ? "" : "empty"}`}>
+      {drawn && <PackIcon icon={PICTURE} rect={full ? FULL : EMPTY} size={LIFE} />}
+    </div>
+  );
+}
+
+function Name() {
+  const text = useText("hud.lives_box.label");
+  return (
+    <div className="lives-name">
+      {useSkin(DRAWN) ? <PackIcon icon={PICTURE} rect={WORD} size={WORD_WIDTH} /> : text}
+    </div>
+  );
+}
+
 function Lives() {
   const lives = useSetting("lives_box.lives") ?? 0;
   const slots = Math.min(MOST, useSetting("lives_box.slots") ?? 0);
@@ -38,13 +61,9 @@ function Lives() {
   const isFull = (at: number) => at < lives || (at === lives && lostStillFull);
   return (
     <div className="lives-left">
-      <div className="lives-name">{useText("hud.lives_box.label")}</div>
+      <Name />
       {Array.from({ length: slots }, (_, at) => (
-        <div key={at} className="life-slot">
-          <div className={`life ${isFull(at) ? "" : "empty"}`}>
-            <PackIcon icon={PICTURE} rect={isFull(at) ? FULL : EMPTY} size={LIFE} />
-          </div>
-        </div>
+        <Life key={at} full={isFull(at)} />
       ))}
     </div>
   );

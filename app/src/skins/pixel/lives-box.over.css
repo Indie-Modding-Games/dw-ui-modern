@@ -1,0 +1,23 @@
+.lives-box {
+  background-color: #181f2c;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.lives-box.outline {
+  border-image: none;
+}
+.lives-name {
+  border: 3px solid #8cc6ec;
+  line-height: 66px;
+  text-align: center;
+  color: $focus;
+  background-color: #20242b;
+}
+.life-slot {
+  padding: 0;
+  border-image: url("./art/life.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.life-slot.empty {
+  border-image: url("./art/life_empty.png") 0 fill / 0;
+}

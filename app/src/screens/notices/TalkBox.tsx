@@ -15,7 +15,7 @@ export function TalkBox({ look = "", onAccept, children }: TalkBoxProps) {
     if (step === "confirm") onAccept();
   });
   return (
-    <div className={`story-box ${look}`}>
+    <div className={`story-box of-notice ${look}`}>
       {children}
       <div className="story-prompt">
         <Key action="confirm" />

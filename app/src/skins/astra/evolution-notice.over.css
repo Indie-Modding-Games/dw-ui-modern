@@ -1,0 +1,20 @@
+.evolution-stage .stage-badge {
+  border-width: 2px;
+}
+.evolution-life,
+.evolution-cancel {
+  width: 732px;
+  margin-left: -366px;
+  padding: 12px 21px;
+  border-image: url("./art/window.png") 30 fill / 15px;
+  line-height: 34px;
+}
+.evolution-cancel .bar {
+  height: 15px;
+  border: 3px solid $edge;
+  background-color: #0a2035;
+}
+.evolution-cancel .fill {
+  height: 9px;
+  background-color: #32c8c8;
+}

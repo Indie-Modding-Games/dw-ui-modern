@@ -8,7 +8,7 @@
   border-image: url("./art/plate.png") 2 fill / 2px;
 }
 .story-row.found {
-  color: #4a8cff;
+  color: $blue;
 }
 .story-row .key {
   font-size: 26px;
@@ -41,4 +41,10 @@
   border-radius: 4px;
   line-height: 30px;
   background-color: #102a40cc;
+}
+.story-box.of-notice {
+  width: 690px;
+}
+.of-notice .story-row {
+  height: 36px;
 }

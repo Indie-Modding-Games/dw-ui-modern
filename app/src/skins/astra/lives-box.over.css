@@ -1,0 +1,13 @@
+.lives-box {
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.lives-box.outline {
+  border-image: none;
+}
+.life-slot {
+  padding: 0;
+}
+.life-slot.empty {
+  border: 2px solid $blue;
+  background-color: #0a2035;
+}

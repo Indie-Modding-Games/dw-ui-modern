@@ -7,10 +7,10 @@
   justify-content: center;
 }
 .evolution-stage .stage-badge {
-  padding: 6px 20px;
-  border-radius: 12px;
-  font-size: 22px;
-  line-height: 26px;
+  padding: 2px 18px;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 34px;
 }
 .evolution-life,
 .evolution-cancel {
@@ -19,16 +19,12 @@
   width: 564px;
   margin-left: -282px;
   padding: 12px 20px;
-  border: 1px solid $edge;
-  border-radius: 12px;
   text-align: center;
   color: $text;
-  background-color: $panel;
 }
 .evolution-life {
   top: 96px;
-  border-left: 3px solid $focus;
-  color: $focus;
+  color: $bad;
 }
 .evolution-cancel {
   bottom: 48px;
@@ -40,11 +36,5 @@
 }
 .evolution-cancel .bar {
   flex: none;
-  height: 6px;
   margin-top: 8px;
-  background-color: $well;
-}
-.evolution-cancel .fill {
-  height: 6px;
-  background-color: $focus;
 }
