@@ -12,15 +12,13 @@
 #include "Bridge.hpp"
 #include "Bundle.hpp"
 #include "Contract.hpp"
+#include "Fit.hpp"
 #include "GameFonts.hpp"
 #include "Painter.hpp"
 #include "Runtime.hpp"
 #include "Screens.hpp"
 
 namespace dw_ui_modern {
-
-// The pixels of a logical one: a 960x720 design that fits the window, smaller on a narrow one.
-[[nodiscard]] float unitOf(int width, int height, float scale);
 
 // The UI the game runs: Orion with the bundle of a UI pack, over the game's tables.
 class Backend {
@@ -29,6 +27,8 @@ public:
   create(const dwe_ui_host& host, const dwe_ui_create& config);
 
   void setLook(const dwe_ui_look& look);
+  // False for a skin that the screens do not know.
+  [[nodiscard]] bool setSkin(std::string_view id);
   [[nodiscard]] bool event(const dwe_ui_event& event);
   void tick(std::span<const std::uint8_t> steps, std::uint32_t device);
   void update(double seconds);
@@ -53,6 +53,10 @@ public:
 private:
   Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime);
   void step(std::uint8_t step);
+  void publishLook();
+  void applySize();
+  // Takes the size that the open screens are drawn for.
+  void fitScreens();
   // Whether the UI keeps the pointer: all of it in a window, what reacts in the field.
   [[nodiscard]] bool takes(bool over) const;
   // The window lost the input: nothing stays pressed, and the next movement only says where the
@@ -68,6 +72,8 @@ private:
   Screens screens_;
   Bridge bridge_;
   Painter painter_;
+  dwe_ui_look look_{};
+  Fit fit_ = menuFit();
   float unit_ = 1.0F;
   Point pointer_;
   bool pressed_ = false;

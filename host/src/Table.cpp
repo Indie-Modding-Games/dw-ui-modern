@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "Backend.hpp"
+#include "Skins.hpp"
 
 namespace dw_ui_modern {
 namespace {
@@ -87,6 +88,13 @@ int give(const std::optional<dwe_ui_rect>& rect, dwe_ui_rect* out) {
   return rect ? 1 : 0;
 }
 
+std::uint32_t give(std::string_view text, char* out, std::uint32_t capacity) {
+  if (text.size() <= capacity) {
+    std::ranges::copy(text, out);
+  }
+  return static_cast<std::uint32_t>(text.size());
+}
+
 int editingField(const dwe_ui_backend* backend, dwe_ui_rect* out) {
   return give(self(backend).editingField(), out);
 }
@@ -117,6 +125,14 @@ void setLook(dwe_ui_backend* backend, const dwe_ui_look* look) {
   self(backend).setLook(*look);
 }
 
+std::uint32_t skins(const dwe_ui_backend* /*backend*/, char* out, std::uint32_t capacity) {
+  return give(OfferedSkins, out, capacity);
+}
+
+int setSkin(dwe_ui_backend* backend, const char* id, std::uint32_t length) {
+  return self(backend).setSkin({id, length}) ? 1 : 0;
+}
+
 void minimap(dwe_ui_backend* backend, const dwe_ui_minimap_grid* grid, std::uint32_t mapName) {
   self(backend).setMinimap(*grid, mapName);
 }
@@ -143,11 +159,7 @@ int elementRect(const dwe_ui_backend* backend, const char* /*screen*/, const cha
 
 std::uint32_t text(const dwe_ui_backend* backend, const char* /*screen*/, const char* id, char* out,
                    std::uint32_t capacity) {
-  const std::string_view found = self(backend).textOf(id);
-  if (found.size() <= capacity) {
-    std::ranges::copy(found, out);
-  }
-  return static_cast<std::uint32_t>(found.size());
+  return give(self(backend).textOf(id), out, capacity);
 }
 
 constexpr dwe_ui_frame_api Frame{.size = sizeof(dwe_ui_frame_api),
@@ -171,13 +183,14 @@ constexpr dwe_ui_screen_api ScreensTable{.size = sizeof(dwe_ui_screen_api),
                                          .set_menu_shut = setMenuShut};
 
 constexpr dwe_ui_look_api Look{
-    .size = sizeof(dwe_ui_look_api), .set_look = setLook, .skins = nullptr, .set_skin = nullptr};
+    .size = sizeof(dwe_ui_look_api), .set_look = setLook, .skins = skins, .set_skin = setSkin};
 
 constexpr dwe_ui_hud_api Hud{.size = sizeof(dwe_ui_hud_api),
                              .minimap = minimap,
                              .markers = markers,
                              .set_image = setImage,
-                             .set_split = setSplit};
+                             .set_split = setSplit,
+                             .minimap_marks = nullptr};
 
 constexpr dwe_ui_dev_api Dev{.size = sizeof(dwe_ui_dev_api),
                              .reload_changed = nullptr,
@@ -198,7 +211,7 @@ constexpr dwe_ui_backend_api Table{
              .contract_hash = 0,
              .requires_caps = DWE_UI_CAP_FILES,
              .uses_caps = DWE_UI_CAP_GPU_DRAW,
-             .provides = DWE_UI_PROVIDES_INSPECT},
+             .provides = DWE_UI_PROVIDES_INSPECT | DWE_UI_PROVIDES_SKINS},
     .create = create,
     .destroy = destroy,
     .frame = &Frame,

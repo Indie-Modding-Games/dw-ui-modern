@@ -59,6 +59,11 @@ bool Screens::isOpen(std::uint32_t screen) const {
   return std::ranges::contains(open_, screen, &Open::screen);
 }
 
+bool Screens::anyOpen(bool (*is)(std::string_view screen)) const {
+  return std::ranges::any_of(
+      open_, [this, is](const Open& open) { return is(contract_->screen(open.screen)); });
+}
+
 std::optional<std::uint32_t> Screens::topModal() const {
   const auto newestFirst = open_ | std::views::reverse;
   const auto found = std::ranges::find_if(newestFirst, &Open::modal);

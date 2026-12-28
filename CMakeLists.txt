@@ -15,6 +15,7 @@ add_library(ui_backend_orion STATIC
     host/src/Bundle.cpp
     host/src/GameFonts.cpp
     host/src/Contract.cpp
+    host/src/Fit.cpp
     host/src/Json.cpp
     host/src/Mesh.cpp
     host/src/Minimap.cpp

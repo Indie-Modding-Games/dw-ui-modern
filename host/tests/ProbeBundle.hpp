@@ -32,6 +32,8 @@ globalThis.__orionHostDeliver = (json) => {
   if (page) call("command.bird_action", { value: page });
   const controls = batch.s["host.controls"];
   if (controls && !controls.endsWith("/0")) call("command.bird_action", { value: controls });
+  const skin = batch.s["host.look"]?.skin;
+  if (skin) call("command.bird_action", { value: skin });
   for (const [event, fields] of batch.e) {
     if (event === "host.step") call("command.bird_action", { value: fields.step });
   }

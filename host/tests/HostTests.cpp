@@ -60,6 +60,22 @@ TEST_CASE("the steps of the player reach the UI while a window is open") {
   CHECK(made->takeCues() == std::vector<ui::UiCue>{ui::UiCue::Cancel});
 }
 
+TEST_CASE("the player chooses a skin, and one of the classic UI is taken") {
+  const ProbePacks probe;
+  const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());
+  made->update();
+  static_cast<void>(made->takeCommands());
+  CHECK(made->offeredSkins() == std::vector<std::string>{"pixel", "devvago"});
+
+  REQUIRE(made->setSkin("devvago"));
+  made->update();
+  CHECK(saidBy(made->takeCommands()) == std::vector<std::string>{"devvago"});
+  REQUIRE(made->setSkin("original"));
+  made->update();
+  CHECK(saidBy(made->takeCommands()) == std::vector<std::string>{"original"});
+  CHECK_FALSE(made->setSkin("nothing"));
+}
+
 TEST_CASE("the keys of the card duel and of the map reach the UI by their names") {
   const ProbePacks probe;
   const std::unique_ptr<ui::Ui> made = openOrion(probe.packs());

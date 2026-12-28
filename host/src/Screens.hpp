@@ -22,6 +22,7 @@ public:
   void open(std::uint32_t screen, bool modal, std::span<const dwe_ui_field> arguments);
   void close(std::uint32_t screen);
   [[nodiscard]] bool isOpen(std::uint32_t screen) const;
+  [[nodiscard]] bool anyOpen(bool (*is)(std::string_view screen)) const;
   [[nodiscard]] std::optional<std::uint32_t> topModal() const;
   // The screens the UI says it has, once it starts.
   void setKnown(std::set<std::string, std::less<>> names);

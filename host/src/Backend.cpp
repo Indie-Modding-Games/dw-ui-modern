@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "Schema.hpp"
+#include "Skins.hpp"
 
 namespace dw_ui_modern {
 namespace {
@@ -110,18 +111,6 @@ std::string controlsInUse(const dwe_ui_host& host) {
 
 } // namespace
 
-float unitOf(int width, int height, float scale) {
-  constexpr float Width = 960.0F;
-  constexpr float Height = 720.0F;
-  constexpr float Narrowest = 0.75F;
-  const float across = static_cast<float>(width);
-  const float down = static_cast<float>(std::max(height, 1));
-  const float fullness = std::clamp(
-      Narrowest + ((across / down - 1.0F) * (1.0F - Narrowest) / (Width / Height - 1.0F)),
-      Narrowest, 1.0F);
-  return std::clamp(std::min(down / Height, across / Width) * fullness, 0.5F, 8.0F) * scale;
-}
-
 std::expected<std::unique_ptr<Backend>, std::string> Backend::create(const dwe_ui_host& host,
                                                                      const dwe_ui_create& config) {
   std::expected<Bundle, std::string> bundle =
@@ -158,19 +147,45 @@ Backend::Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime)
 }
 
 void Backend::setLook(const dwe_ui_look& look) {
-  unit_ = unitOf(look.width, look.height, look.scale);
-  const float width = static_cast<float>(look.width) / unit_;
-  const float height = static_cast<float>(look.height) / unit_;
-  runtime_.check(orion_set_viewport(runtime_.get(), width, height, unit_), "viewport");
+  look_ = look;
+  applySize();
   runtime_.check(orion_set_reduced_motion(runtime_.get(), look.reduced_motion != 0), "motion");
   fonts_.lend(*host_, runtime_, look.language);
+  publishLook();
+}
+
+void Backend::applySize() {
+  unit_ = unitOf(look_.width, look_.height, look_.scale, fit_);
+  runtime_.check(orion_set_viewport(runtime_.get(), static_cast<float>(look_.width) / unit_,
+                                    static_cast<float>(look_.height) / unit_, unit_),
+                 "viewport");
+}
+
+void Backend::fitScreens() {
+  const Fit fit = screens_.anyOpen(fillsWindow) ? Fit::Window : menuFit();
+  if (std::exchange(fit_, fit) != fit) {
+    applySize();
+    publishLook();
+  }
+}
+
+bool Backend::setSkin(std::string_view id) {
+  if (!std::ranges::contains(KnownSkins, id)) {
+    return false;
+  }
+  *std::ranges::copy(id, std::ranges::begin(look_.skin)).out = '\0';
+  publishLook();
+  return true;
+}
+
+void Backend::publishLook() {
   Json state = Json::object();
-  state.set("width", Json{static_cast<double>(width)})
-      .set("height", Json{static_cast<double>(height)})
+  state.set("width", Json{static_cast<double>(static_cast<float>(look_.width) / unit_)})
+      .set("height", Json{static_cast<double>(static_cast<float>(look_.height) / unit_)})
       .set("unit", Json{static_cast<double>(unit_)})
-      .set("language", Json{std::string_view{look.language}})
-      .set("skin", Json{std::string_view{look.skin}})
-      .set("textFont", Json{static_cast<double>(look.text_font)});
+      .set("language", Json{std::string_view{look_.language}})
+      .set("skin", Json{std::string_view{look_.skin}})
+      .set("textFont", Json{static_cast<double>(look_.text_font)});
   runtime_.setState("host.look", state);
   repaint_ = true;
 }
@@ -289,6 +304,7 @@ void Backend::step(std::uint8_t step) {
 }
 
 void Backend::update(double seconds) {
+  fitScreens();
   bridge_.publishSettings();
   bridge_.loadWaiting();
   for (int round = 0; round < Rounds; ++round) {
