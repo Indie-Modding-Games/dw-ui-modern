@@ -30,7 +30,7 @@ function Tile({
   );
 }
 
-/** The buttons of the lower screen, on a computer with two. */
+/** The settings of the lower half of a phone folded in half. Nothing opens them until that half has its home. */
 export function SecondScreen() {
   const rows = useRows(TILES[0].id);
   useStep((step) => {

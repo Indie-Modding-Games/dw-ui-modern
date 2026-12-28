@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-73 of 74 are done, and this UI does without the last one.
+73 of 74 are done. The last one, the second screen, is drawn, but nothing opens it yet.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -78,12 +78,15 @@ nothing yet and says so once in the log.
 | `stream_notice` | A new game with a stream | done |
 | `screenshot_notice` | A picture taken | done |
 | `bug_report` | Reporting a problem | done |
-| `ds_settings` | The second screen | done |
+| `ds_settings` | The second screen | drawn, but nothing opens it |
 | `touch_layout_editor` | Moving the touch buttons | done |
 | `dev_menu` | The developer's menu | done |
 
 ## Not moved yet inside a screen that is done
 
+- **The second screen.** On a phone folded in half the classic UI fills the lower half with a home of its own, and
+  that home opens `ds_settings`. Ours has no such home yet and the host does nothing with `set_split`. No player gets
+  there: that format needs Android, where this interface does not build.
 - **Long words.** The classic UI makes a text smaller until it fits; ours ends in an ellipsis.
 
 A screen without a document of its own (`story`, `clock`, `partner`…) is a group of names, not something to draw.

@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 73 de 74, y esta UI no necesita la que falta.
+Van 73 de 74. La que falta, la segunda pantalla, está dibujada, pero nada la abre todavía.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -78,12 +78,15 @@ Van 73 de 74, y esta UI no necesita la que falta.
 | `stream_notice` | Aviso de emisión | hecha |
 | `screenshot_notice` | Una captura hecha | hecha |
 | `bug_report` | Informar de un problema | hecha |
-| `ds_settings` | La segunda pantalla | hecha |
+| `ds_settings` | La segunda pantalla | dibujada, pero nada la abre |
 | `touch_layout_editor` | Mover los botones táctiles | hecha |
 | `dev_menu` | El menú de desarrollo | hecha |
 
 ## Lo que falta dentro de una pantalla hecha
 
+- **La segunda pantalla.** En un teléfono doblado por la mitad, la interfaz clásica llena la mitad de abajo con un inicio
+  propio, y ese inicio abre `ds_settings`. La nuestra aún no tiene ese inicio y el host no hace nada con `set_split`.
+  Ningún jugador llega ahí: ese formato pide Android, donde esta interfaz no se compila.
 - **Palabras largas.** La UI clásica achica el texto hasta que cabe; la nuestra termina en puntos suspensivos.
 
 Una pantalla sin documento propio (`story`, `clock`, `partner`…) es un grupo de nombres, no algo que dibujar.
