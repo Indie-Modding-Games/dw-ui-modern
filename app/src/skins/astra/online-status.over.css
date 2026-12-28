@@ -1,0 +1,51 @@
+.room-status {
+  width: 780px;
+  height: 400px;
+  padding: 18px 28px;
+}
+.room-status .online-title {
+  margin-bottom: 8px;
+}
+.dots {
+  gap: 18px;
+  height: 18px;
+  margin: 16px 0 22px 0;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background-color: $line;
+}
+.status-text {
+  padding: 0;
+  font-size: 30px;
+  line-height: 40px;
+}
+.status-text.why {
+  margin-top: 8px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: #ffb070;
+}
+.status-detail {
+  margin-top: 10px;
+  padding: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.status-buttons {
+  bottom: 80px;
+  gap: 20px;
+}
+.status-buttons .online-button {
+  width: 260px;
+  height: 52px;
+  border-color: $line;
+  line-height: 48px;
+}
+.status-buttons .online-button.at {
+  border-color: $focus;
+}

@@ -3,12 +3,17 @@ import { useState } from "react";
 import { act, closeScreen, cue, openScreen, useStep } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { FitText } from "../../parts/FitText";
+import { OnlineBack } from "../../parts/OnlineBack";
 import { Prompts } from "../../parts/Prompt";
 import { TextFieldPrompts } from "../../parts/TextFieldPrompts";
+import type { Letters } from "../../parts/FitLabel";
 import { OnlineButton } from "./OnlineButton";
 import { OnlineIcon } from "./OnlineIcon";
 import { IconRow, NameRow, type Profile, RecordRow, RelayRow } from "./ProfileRows";
+import { SMALL, TITLE } from "./letters";
 import { useTyping, withoutLastLetter } from "./use-typing";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/online.css";
 import "../../styles/online-profile.css";
@@ -16,13 +21,24 @@ import "../../styles/online-profile.css";
 const ROWS = ["name", "icon", "relay", "back"] as const;
 type Row = (typeof ROWS)[number];
 
+/** The head: the side of the icon, the letters of the name and the record and their room. */
+const HEAD: PerSkin<{ icon: number; name: Letters; nameRoom: number; recordRoom: number }> = {
+  pixel: { icon: 66, name: { face: "body", size: 36 }, nameRoom: 440, recordRoom: 240 },
+  astra: { icon: 76, name: TITLE, nameRoom: 440, recordRoom: 220 },
+};
+
 function ProfileHead({ profile }: { profile: Profile }) {
   const record = useText("online.hub.record", { wins: profile.wins, losses: profile.losses });
+  const { icon, name, nameRoom, recordRoom } = useSkin(HEAD);
   return (
     <div className="online-head">
-      <OnlineIcon name={profile.icon} size={68} />
-      <span className="profile-name">{profile.name}</span>
-      <span className="online-record">{record}</span>
+      <OnlineIcon name={profile.icon} size={icon} />
+      <div className="profile-name">
+        <FitText text={profile.name} room={nameRoom} {...name} />
+      </div>
+      <div className="online-record">
+        <FitText text={record} room={recordRoom} {...SMALL} held="right" />
+      </div>
     </div>
   );
 }
@@ -104,7 +120,7 @@ function ProfilePanel({ profile }: { profile: Profile }) {
   useStep((step) => (editing ? type(step) : steps[step]?.()));
 
   return (
-    <Scrim look="scrim online">
+    <Scrim look="scrim online" back={<OnlineBack />}>
       <div className="online-panel online-profile">
         <span className="online-title">{useText("online.profile_title")}</span>
         <ProfileHead profile={profile} />
@@ -122,12 +138,7 @@ function ProfilePanel({ profile }: { profile: Profile }) {
         <RelayRow on={profile.relay_only} at={at === "relay"} onPress={click("relay")} />
         <RecordRow wins={profile.wins} losses={profile.losses} />
         <p className="saved-note">{savedNote}</p>
-        <OnlineButton
-          text="online.back"
-          look="profile-back"
-          at={at === "back"}
-          onPress={click("back")}
-        />
+        <OnlineButton text="online.back" place="back" at={at === "back"} onPress={click("back")} />
         <ProfileNotice />
         <Prompts>
           <TextFieldPrompts

@@ -4,6 +4,7 @@ import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { Prompt } from "../../parts/Prompt";
 import { ModeCard, ModeList } from "./GameModes";
+import { Icon } from "./OnlineIcon";
 import { OnlineButton } from "./OnlineButton";
 import { RoomInfo } from "./RoomInfo";
 import { RoomMembers } from "./RoomMembers";
@@ -14,6 +15,9 @@ import "../../styles/online-room.css";
 
 const NO_CODE = "----";
 const NOT_ON = -1;
+const COPY = 18;
+const START = 20;
+const READY = 22;
 
 type Place = "mode" | "start" | "leave";
 
@@ -28,6 +32,7 @@ function CodeChip({ code }: { code: string }) {
           </span>
         ))}
       </div>
+      <Icon name="copy" size={COPY} />
     </div>
   );
 }
@@ -138,13 +143,16 @@ export function OnlineRoom() {
       <RoomMembers room={room} />
       <OnlineButton
         text={startTextOf(room)}
-        look="start"
+        place="start"
         at={at === "start"}
         off={startOff}
+        icon={
+          <Icon {...(room.host ? { name: "play", size: START } : { name: "check", size: READY })} />
+        }
         onPress={start}
       />
       <CodeChip code={code} />
-      <OnlineButton text="online.leave_room" look="leave" at={at === "leave"} onPress={leave} />
+      <OnlineButton text="online.leave_room" place="leave" at={at === "leave"} onPress={leave} />
       <StageNotice of="room" {...noticeOf(room, state)} />
       <RoomPrompts room={room} />
     </Stage>

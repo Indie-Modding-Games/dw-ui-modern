@@ -2,11 +2,22 @@ import type { Answer } from "../../contract/names";
 import { useText } from "../../contract/text";
 import type { Cursor } from "../../parts/use-cursor";
 import { ArrowLines } from "../../parts/ValueArrow";
-import { ModeIcon } from "./OnlineIcon";
+import { FitText } from "../../parts/FitText";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
+import { NAMES, SMALL } from "./letters";
+import { Icon, type IconName } from "./OnlineIcon";
 
 export const SHOWN_ROOMS = 5;
 const COLUMNS = ["room", "mode", "players", "ping"] as const;
 const PING_BARS = [1, 2, 3, 4];
+
+/** The icon of a room to play together, its side and the room of a name. */
+const LISTED: PerSkin<{ icon: IconName; side: number; name: number }> = {
+  pixel: { icon: "egg", side: 34, name: 380 },
+  astra: { icon: "partner", side: 42, name: 284 },
+};
+
+const MODE_ROOM = 128;
 
 type List = NonNullable<Answer<"online.list">>;
 type RoomRow = List["rooms"][number];
@@ -31,11 +42,17 @@ function RoomEntry({ room, at, onPress }: RoomEntryProps) {
   const mode = useText(room.in_progress ? "online.mode_in_progress" : room.mode_key);
   const players = useText("online.players", { players: room.players, capacity: room.capacity });
   const look = `${at ? "at" : ""} ${room.joinable ? "" : "full"}`;
+  const { icon, side, name } = useSkin(LISTED);
   return (
     <div className={`room-entry ${look}`} onClick={onPress}>
-      <ModeIcon mode={room.mode === "versus" ? "versus" : "campaign"} size={38} />
-      <span className="room-column col-room">{room.name}</span>
-      <span className="room-column col-mode">{mode}</span>
+      <span className="entry-cursor" />
+      <Icon name={room.mode === "versus" ? "swords" : icon} size={side} />
+      <div className="room-column col-room">
+        <FitText text={room.name} room={name} {...useSkin(NAMES)} />
+      </div>
+      <div className="room-column col-mode">
+        <FitText text={mode} room={MODE_ROOM} {...SMALL} />
+      </div>
       <span className="room-column col-players">{players}</span>
       <Ping level={room.ping_level} />
     </div>

@@ -1,0 +1,158 @@
+.online-profile {
+  transform: none;
+  width: 860px;
+  height: 696px;
+}
+.online-head {
+  align-items: flex-start;
+  height: 85px;
+  margin-bottom: 9px;
+  padding: 3px 0 0 6px;
+  border-bottom: 2px solid $edge;
+  border-radius: 0;
+  background-color: transparent;
+}
+.profile-name {
+  width: 440px;
+  margin: 12px 0 0 18px;
+  font-weight: normal;
+  font-size: 36px;
+  line-height: 42px;
+  color: $focus;
+}
+.online-head .online-record {
+  margin-top: 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 42px;
+}
+.profile-row {
+  width: 792px;
+  height: 52px;
+  margin-left: -12px;
+  padding: 0 12px 0 36px;
+  border-left: 0 solid transparent;
+  font-size: 30px;
+}
+.profile-label {
+  flex-shrink: 0;
+  width: 207px;
+  color: $label;
+}
+.profile-hint {
+  max-width: 570px;
+  margin: 0 0 0 216px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.profile-hint.of-name {
+  max-width: 570px;
+  margin: 3px 0 6px 216px;
+}
+.typed-name {
+  height: 39px;
+  margin-top: 6px;
+  padding: 0 9px;
+  border: 0 solid transparent;
+  border-bottom: 3px solid $blue;
+  border-radius: 0;
+  font-weight: normal;
+  line-height: 36px;
+  color: $text;
+  background-color: transparent;
+}
+.typed-name.editing {
+  border-color: $focus;
+}
+.icon-choice {
+  width: 56px;
+  height: 56px;
+  margin-right: 16.5px;
+  padding: 7px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  transition: background-color 0ms;
+}
+.icon-choice:hover {
+  background-color: transparent;
+}
+.icon-choice.selected {
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  image-rendering: pixelated;
+}
+.icon-choice.at {
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+}
+.profile-row.icons {
+  height: 57px;
+  margin-bottom: 28px;
+  padding-left: 39px;
+}
+.icon-name {
+  left: 219px;
+  top: 57px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+  color: $soft;
+}
+.relay-value {
+  min-width: 240px;
+  height: 44px;
+  margin-top: 0;
+  padding: 0 12px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  image-rendering: pixelated;
+  font-weight: normal;
+  text-align: left;
+  line-height: 41px;
+  color: $label;
+  background-color: transparent;
+}
+.tally-name {
+  margin-right: 16px;
+  font-family: $small-font;
+  font-size: 26px;
+}
+.tally {
+  width: 88px;
+  font-weight: normal;
+}
+.saved-note {
+  margin: 2px 0 0 36px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+}
+.online-button.of-back {
+  left: 56px;
+  bottom: 56px;
+  width: 260px;
+  height: 52px;
+  justify-content: flex-start;
+  padding: 0 12px;
+  line-height: 49px;
+}
+.profile-notice {
+  left: 330px;
+  right: 34px;
+  bottom: 56px;
+  height: auto;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 0;
+  border-image: url("./art/box.png") 32 fill / 16px;
+  white-space: normal;
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 27px;
+  color: #ffb070;
+}
+.online-profile .prompts {
+  bottom: 15px;
+}

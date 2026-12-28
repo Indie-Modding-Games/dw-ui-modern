@@ -149,7 +149,7 @@
   line-height: 24px;
   color: $soft;
 }
-.profile-back {
+.online-button.of-back {
   position: absolute;
   left: 24px;
   bottom: 66px;

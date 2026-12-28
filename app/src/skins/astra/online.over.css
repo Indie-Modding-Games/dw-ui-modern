@@ -1,0 +1,225 @@
+.scrim.online {
+  background-color: #061321;
+}
+
+.online-panel {
+  padding: 18px 28px;
+  border: 2px solid $blue;
+  border-radius: 0;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+  background-color: transparent;
+}
+.online-title {
+  height: 56px;
+  margin-bottom: 12px;
+  padding: 0 6px 6px 6px;
+  border-bottom: 2px solid $edge;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 48px;
+}
+.online-panel .prompts {
+  justify-content: flex-start;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0 solid transparent;
+}
+.online .prompt {
+  margin-right: 24px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 36px;
+  color: $soft;
+}
+.online .prompt .key {
+  height: 38px;
+  font-size: 26px;
+  line-height: 34px;
+}
+
+.online-record {
+  font-family: $small-font;
+  font-weight: normal;
+  font-size: 26px;
+  line-height: 36px;
+  color: $text;
+}
+
+.online .choice {
+  border: 2px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.online .choice:hover {
+  border-color: $blue;
+  background-color: $raised;
+}
+.online .choice.at {
+  border-color: $focus;
+  background-color: $raised;
+  color: $bright;
+}
+
+.online-button {
+  height: 52px;
+  border: 2px solid #5c91bd;
+  border-radius: 0;
+  background-color: #0a2035;
+  font-family: $small-font;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 48px;
+  color: $text;
+}
+.online-button:hover {
+  border-color: $blue;
+  background-color: $raised;
+}
+.online-button.off {
+  color: #6c8396;
+}
+.online-button.at {
+  border-color: $focus;
+  background-color: $raised;
+  color: $bright;
+}
+
+.online-toast {
+  border: 2px solid $edge;
+  border-radius: 0;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+  background-color: transparent;
+}
+
+.hub {
+  width: 780px;
+  height: 498px;
+}
+.hub-player {
+  align-items: flex-start;
+  height: 90px;
+  margin-bottom: 14px;
+  padding: 6px 0 0 6px;
+  border-bottom: 2px solid $edge;
+  border-radius: 0;
+  background-color: transparent;
+}
+.hub-player-name {
+  margin: -4px 0 0 20px;
+  padding-bottom: 0;
+}
+.playing-as {
+  margin-bottom: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+}
+.online-name {
+  max-width: 420px;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 44px;
+  color: #fff371;
+}
+.hub-player .online-record {
+  width: 200px;
+  margin-top: 30px;
+}
+.entry.way {
+  height: 74px;
+  margin: 0 0 8px 0;
+  padding: 0 14px;
+  border: 2px solid $line;
+}
+.way-text {
+  margin-left: 18px;
+}
+.way-name {
+  padding-top: 2px;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 40px;
+}
+.way-hint {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.way:hover,
+.entry.hub-back:hover {
+  border-color: $blue;
+}
+.way:focus,
+.entry.hub-back:focus {
+  border-color: $focus;
+}
+.way:focus .way-hint {
+  color: $text;
+}
+.entry.hub-back {
+  height: 52px;
+  margin: 0;
+  padding-left: 80px;
+  border: 2px solid $line;
+  font-size: 30px;
+}
+
+.stage-title {
+  left: 0;
+  top: 0;
+  width: 480px;
+  height: 64px;
+  padding: 0 24px 0 28px;
+  border: 2px solid $blue;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 60px;
+}
+.stage-title-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 64px;
+  background-color: $focus;
+}
+.stage-device {
+  right: 0;
+  top: 0;
+}
+.sample-badge {
+  left: 500px;
+  top: 12px;
+  padding: 0 14px;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 40px;
+  color: $on-focus;
+  background-color: $focus;
+}
+.online-box {
+  border: 2px solid $blue;
+  border-radius: 0;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+  background-color: transparent;
+}
+.stage-prompts {
+  border: 2px solid $blue;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.stage-prompts .prompt {
+  margin-right: 21px;
+}
+.notice-ring {
+  left: 12px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid $blue;
+  border-radius: 15px;
+}

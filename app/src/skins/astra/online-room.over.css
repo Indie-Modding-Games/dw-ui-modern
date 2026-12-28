@@ -1,0 +1,310 @@
+.info-box {
+  width: 380px;
+  height: 524px;
+  padding: 14px 16px;
+}
+.mode-scene {
+  border: 2px solid $edge;
+  border-radius: 0;
+  background-color: #061321;
+}
+.info-box .mode-scene {
+  height: 72px;
+}
+.info-row {
+  position: relative;
+  height: 38px;
+  padding-top: 1px;
+  line-height: 35px;
+  font-family: $small-font;
+}
+.info-label {
+  width: 160px;
+  font-size: 26px;
+}
+.info-value {
+  width: 180px;
+  font-weight: normal;
+  font-size: 26px;
+}
+.info-value.accent {
+  color: #fff371;
+}
+.info-row.wide {
+  flex-direction: column;
+  height: 58px;
+  padding-top: 1px;
+  line-height: 27px;
+}
+.info-row.wide .info-label,
+.info-row.wide .info-value {
+  width: 344px;
+}
+
+.modes-box,
+.mode-card {
+  left: 396px;
+  width: 480px;
+  height: 384px;
+  padding: 60px 16px 12px 16px;
+}
+.box-title {
+  left: 16px;
+  top: 12px;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 0 solid transparent;
+  font-family: $small-font;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 37px;
+  color: $on-focus;
+  background-color: $focus;
+}
+.mode-row {
+  height: 72px;
+  padding: 0 12px;
+  border: 2px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.mode-row:hover {
+  border-color: $blue;
+  background-color: $raised;
+}
+.mode-row.selected {
+  border-color: $blue;
+  background-color: $raised;
+}
+.mode-row.at {
+  border-color: $focus;
+  background-color: $raised;
+  color: $bright;
+}
+.mode-row.off {
+  color: #6c8396;
+}
+.mode-row.off .online-icon {
+  opacity: 0.35;
+}
+.mode-words {
+  margin-left: 16px;
+}
+.mode-name {
+  width: 356px;
+  font-family: $small-font;
+  font-weight: normal;
+  font-size: 26px;
+  line-height: 30px;
+}
+.mode-row.selected .mode-name {
+  color: #fff371;
+}
+.mode-about {
+  width: 356px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.mode-row.at .mode-about {
+  color: $text;
+}
+.mode-row.off .mode-about {
+  color: #6c8396;
+}
+.mode-card {
+  padding: 16px;
+}
+.mode-card .mode-scene {
+  height: 204px;
+  margin-bottom: 12px;
+}
+.mode-card-name {
+  margin: 10px 0 6px 0;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 40px;
+  color: #fff371;
+}
+.mode-card-about {
+  margin: 0 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $text;
+}
+
+.members-box {
+  left: 892px;
+  width: 340px;
+  height: 384px;
+  padding: 60px 12px 12px 12px;
+}
+.seat {
+  height: 72px;
+  padding-left: 66px;
+  border: 2px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.seat.own {
+  border-color: $blue;
+  background-color: $raised;
+}
+.seat.empty {
+  color: #6c8396;
+  background-color: #0a2035;
+}
+.seat.arriving {
+  color: #a9c3d8;
+}
+.seat-face {
+  left: 10px;
+  top: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 0;
+  background-color: transparent;
+}
+.seat.own .seat-face,
+.seat.empty .seat-face {
+  background-color: transparent;
+}
+.seat.empty .seat-face {
+  opacity: 0.3;
+}
+.seat-name {
+  width: 196px;
+  font-family: $small-font;
+  font-weight: normal;
+  font-size: 26px;
+}
+.seat.empty .seat-name {
+  width: 236px;
+  height: 66px;
+  padding-top: 6px;
+  white-space: normal;
+  font-size: 26px;
+  line-height: 28px;
+}
+.seat-mark {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+  color: #fff371;
+}
+.seat.arriving .seat-mark {
+  color: $blue;
+}
+.seat-crown {
+  right: 10px;
+  top: 8px;
+  width: 30px;
+  height: 30px;
+}
+.seat-ready {
+  left: 66px;
+  right: auto;
+  top: 40px;
+  bottom: auto;
+  font-family: $small-font;
+  font-weight: normal;
+  font-size: 26px;
+  line-height: 26px;
+}
+.seat-ready .online-icon {
+  display: none;
+}
+
+.online-button.of-start,
+.online-button.of-leave,
+.code-chip {
+  top: 496px;
+  height: 52px;
+  line-height: 48px;
+}
+.online-button.of-start,
+.online-button.of-leave {
+  background-color: #0a2035;
+}
+.online-button.of-start .online-icon,
+.code-chip .online-icon {
+  display: none;
+}
+.online-button.of-start {
+  left: 396px;
+  width: 232px;
+  border-color: $focus;
+  color: $on-focus;
+  background-color: $focus;
+}
+.online-button.of-start:hover {
+  background-color: $bright;
+}
+.online-button.of-start.at {
+  border-color: #ffffff;
+  background-color: $bright;
+}
+.online-button.of-start.off {
+  border-color: $line;
+  color: #6c8396;
+  background-color: #0a2035;
+}
+.online-button.of-start.off.at {
+  border-color: $focus;
+}
+.online-button.of-leave {
+  left: 892px;
+  width: 340px;
+}
+.online-button.of-leave.at {
+  background-color: $raised;
+}
+.code-chip {
+  left: 640px;
+  width: 236px;
+  padding: 0 12px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  background-color: #061321;
+}
+.chip-code {
+  font-weight: normal;
+  font-size: 26px;
+  color: #fff371;
+}
+.stage-notice.of-room {
+  left: 396px;
+  top: 560px;
+  width: 836px;
+  height: 60px;
+  padding: 3px 14px 3px 52px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+}
+.stage-notice.warning {
+  border-color: $focus;
+}
+.stage-notice.of-room .notice-ring {
+  top: 6px;
+  border-color: $blue;
+  font-family: $small-font;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 24px;
+  color: #90d9fa;
+}
+.stage-notice.of-room.warning .notice-ring {
+  border-color: $focus;
+  color: $focus;
+}
+.stage-prompts.of-room {
+  top: 632px;
+  width: auto;
+  min-width: 640px;
+  height: 48px;
+  padding: 3px 16px 0 16px;
+}

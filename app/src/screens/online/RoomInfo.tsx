@@ -1,10 +1,23 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
-import { ModeIcon } from "./OnlineIcon";
+import type { Letters } from "../../parts/FitLabel";
+import { textWidth } from "../../parts/text-width";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
+import { FINE, SMALL } from "./letters";
+import { RoomScene } from "./RoomScene";
 import type { Room } from "./room-screen";
 
-const VALUE = { room: 172, size: 22 };
+const SCENE = 64;
+/** With nine rows under it. */
+const LOW_SCENE = 50;
+/** The room of a label and its value, which share a line in Retro. */
+const LINE = 346;
+const GAP = 10;
+/** The room of a value under its label and beside it. */
+const UNDER = 344;
+const BESIDE = 168;
+
 /** A longer room name would be squeezed past reading, so it is cut. */
 const SQUEEZED_LETTERS = 24;
 
@@ -13,15 +26,31 @@ interface InfoRowProps {
   value: string;
   look?: string;
   cut?: boolean;
+  /** Takes two lines in Astra. */
+  wide?: boolean;
+  /** Has smaller letters in Retro. */
+  long?: boolean;
 }
 
-function InfoRow({ name, value, look = "", cut = false }: InfoRowProps) {
+function useValue(label: string, { wide, long }: InfoRowProps) {
+  const beside = LINE - GAP - textWidth(label, "small") * FINE.size;
+  const values: PerSkin<{ letters: Letters; room: number; held: "left" | "right" }> = {
+    pixel: { letters: long ? FINE : SMALL, room: beside, held: "right" },
+    astra: { letters: SMALL, room: wide ? UNDER : BESIDE, held: "left" },
+  };
+  return useSkin(values);
+}
+
+function InfoRow(props: InfoRowProps) {
+  const { name, value, look = "", cut = false, wide = false, long = false } = props;
+  const label = useText(`online.info.${name}`);
+  const { letters, room, held } = useValue(label, props);
   return (
-    <div className="info-row">
-      <span className="info-label">{useText(`online.info.${name}`)}</span>
-      <span className={`info-value ${look}`}>
-        {cut ? value : <FitText text={value} {...VALUE} />}
-      </span>
+    <div className={`info-row ${wide ? "wide" : ""} ${long ? "long" : ""}`}>
+      <span className="info-label">{label}</span>
+      <div className={`info-value ${look}`}>
+        {cut ? value : <FitText text={value} room={room} {...letters} held={held} />}
+      </div>
     </div>
   );
 }
@@ -33,11 +62,11 @@ function DifficultyRow({ room, textKey }: { room: Room; textKey: string }) {
   const ownText = useText(own ? `pause_menu.coop_difficulty.${own}` : "");
   const both = useText("online.info.difficulty_own", { host, own: ownText });
   const differs = !room.host && own && own !== room.coop_difficulty;
-  return <InfoRow name="difficulty" value={differs ? both : host} />;
+  return <InfoRow name="difficulty" value={differs ? both : host} wide />;
 }
 
 function RoamRow({ textKey }: { textKey: string }) {
-  return <InfoRow name="roam" value={useText(textKey)} />;
+  return <InfoRow name="roam" value={useText(textKey)} wide />;
 }
 
 /** The card of the room. */
@@ -55,16 +84,20 @@ export function RoomInfo({ room, code }: { room: Room; code: string }) {
   const roam = campaign ? room.coop_roam_key : null;
   return (
     <div className="online-box info-box">
-      <div className={`mode-scene ${roam ? "low" : ""}`}>
-        <ModeIcon mode={room.mode} size={roam ? 40 : 60} />
-      </div>
-      <InfoRow name="room" value={room.name} cut={[...room.name].length > SQUEEZED_LETTERS} />
+      <RoomScene mode={room.mode} height={roam ? LOW_SCENE : SCENE} />
+      <InfoRow
+        name="room"
+        value={room.name}
+        cut={[...room.name].length > SQUEEZED_LETTERS}
+        wide
+        long
+      />
       <InfoRow name="code" value={code} />
-      <InfoRow name="host" value={host} />
+      <InfoRow name="host" value={host} wide />
       <InfoRow name="mode" value={mode} look="accent" />
       <InfoRow name="state" value={phase} />
       <InfoRow name="players" value={count} />
-      <InfoRow name="visibility" value={access} />
+      <InfoRow name="visibility" value={access} long />
       {campaign && room.coop_difficulty_key !== null && (
         <DifficultyRow room={room} textKey={room.coop_difficulty_key} />
       )}

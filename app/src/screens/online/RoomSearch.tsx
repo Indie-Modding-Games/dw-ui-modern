@@ -1,4 +1,5 @@
 import { useText } from "../../contract/text";
+import { Icon } from "./OnlineIcon";
 import { OnlineButton } from "./OnlineButton";
 import type { SideItem, State } from "./room-side";
 
@@ -8,6 +9,8 @@ interface FieldProps {
   at: boolean;
   onPress: () => void;
 }
+
+const LENS = 28;
 
 const lookOf = (at: boolean, editing: boolean) =>
   `online-field ${at ? "at" : ""} ${editing ? "editing" : ""}`;
@@ -19,7 +22,9 @@ export function FilterField({ state, editing, at, onPress }: FieldProps) {
     <div className="online-box search-box">
       <p className="side-title">{title}</p>
       <div className={lookOf(at, editing)} onClick={onPress}>
-        <div className="lens" />
+        <div className="lens">
+          <Icon name="search" size={LENS} />
+        </div>
         <span className={state.filter === "" ? "placeholder" : ""}>{state.filter || empty}</span>
         {editing && <span className="caret">_</span>}
       </div>
@@ -58,7 +63,7 @@ export function CodeField(props: CodeFieldProps) {
       <p className="side-hint">{editing ? hint : ""}</p>
       <OnlineButton
         text="online.enter"
-        look="enter"
+        place="enter"
         at={onItem === "enter"}
         off={typed.length < letters}
         onPress={onEnter}

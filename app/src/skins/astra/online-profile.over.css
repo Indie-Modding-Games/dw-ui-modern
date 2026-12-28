@@ -1,0 +1,150 @@
+.online-profile {
+  transform: scale(0.94);
+  width: 840px;
+  height: 750px;
+}
+.online-profile .online-title {
+  margin-bottom: 10px;
+}
+.online-head {
+  align-items: flex-start;
+  height: 84px;
+  margin-bottom: 8px;
+  padding: 4px 0 0 6px;
+  border-bottom: 2px solid $edge;
+  border-radius: 0;
+  background-color: transparent;
+}
+.profile-name {
+  width: 440px;
+  margin: 14px 0 0 18px;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 44px;
+  color: #fff371;
+}
+.online-head .online-record {
+  margin-top: 18px;
+  line-height: 40px;
+}
+.profile-row {
+  height: 58px;
+  padding: 0 12px;
+  border-left: 0 solid transparent;
+  font-family: $small-font;
+  font-size: 26px;
+}
+.profile-label {
+  flex-shrink: 0;
+  width: 190px;
+}
+.profile-row.at .profile-label {
+  color: $bright;
+}
+.profile-hint {
+  max-width: 566px;
+  margin: 6px 0 4px 214px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.profile-hint.of-name {
+  max-width: 566px;
+  margin-bottom: 4px;
+}
+.typed-name {
+  width: 560px;
+  height: 42px;
+  margin-top: 0;
+  padding: 0 10px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  font-weight: normal;
+  line-height: 38px;
+  color: $text;
+  background-color: #061321;
+}
+.typed-name.editing,
+.profile-row.at .typed-name {
+  border-color: $focus;
+}
+.icon-choice {
+  margin: 0 16px 0 0;
+  border: 2px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.icon-choice:hover {
+  background-color: $raised;
+}
+.icon-choice.selected {
+  border-color: #fff371;
+  background-color: $raised;
+}
+.icon-choice.at {
+  border-color: $focus;
+}
+.profile-row.icons {
+  margin-bottom: 34px;
+}
+.icon-name {
+  left: 214px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: #fff371;
+}
+.relay-value {
+  min-width: 220px;
+  margin-top: 0;
+  padding: 0 10px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  font-weight: normal;
+  line-height: 38px;
+  color: $text;
+  background-color: #061321;
+}
+.relay-value.on {
+  border-color: #fff371;
+  color: #fff371;
+}
+.profile-row.at .relay-value {
+  border-color: $focus;
+}
+.tally-name {
+  margin-right: 18px;
+}
+.tally {
+  width: 96px;
+  font-weight: normal;
+  color: #fff371;
+}
+.saved-note {
+  margin: 4px 0 0 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.online-button.of-back {
+  left: 28px;
+  bottom: 70px;
+  width: 240px;
+  height: 52px;
+  line-height: 48px;
+}
+.profile-notice {
+  left: 290px;
+  right: 28px;
+  bottom: 70px;
+  height: 56px;
+  padding: 0;
+  border: 0 solid transparent;
+  border-image: none;
+  border-radius: 0;
+  white-space: normal;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: #ffb070;
+}

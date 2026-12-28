@@ -90,14 +90,6 @@ def menu_icons(ui):
     save(icons, MENU)
 
 
-def day_parts(ui):
-    """The part of the day beside the time, the same in both skins."""
-    names = ("morning", "day", "late", "night")
-    sources = ui / "skins/pixel/assets/icon_sources"
-    pictures = {name: opened(sources / f"icon_{name}.png") for name in names}
-    save({name: fitted(picture, DAY_PART) for name, picture in pictures.items()}, DAY)
-
-
 def fitted(picture, side):
     """The whole picture in the middle of a square."""
     picture.thumbnail((side, side), Image.Resampling.LANCZOS)
@@ -127,6 +119,20 @@ def stretched(box, size):
             part = cut(box, x, y, width, height)
             out.paste(part.resize((to_width, to_height), Image.Resampling.NEAREST), (to_x, to_y))
     return out
+
+
+RAISED = (368, 128, 24, 24)
+
+
+def drawn(ui):
+    """Retro's small pictures of the game, with the cells of assets/drawn at half their size, its
+    print of the cups' board and its medals."""
+    assets = ui / "skins/pixel/assets"
+    icons = opened(assets / "icons.png")
+    pictures = {name: opened(assets / f"{name}.png") for name in ("items", "pictures", "bracket_board")}
+    pictures["raised"] = tinted(cut(opened(assets / "frames.png"), *RAISED), "#69c2ff")
+    pictures |= {"medal": cut(icons, 57, 144, 30, 48), "medal_locked": cut(icons, 105, 144, 30, 48)}
+    save(pictures, RETRO)
 
 
 def retro(ui):
@@ -300,7 +306,9 @@ def astra(ui):
     glyphs = opened(ui / "skins/devvago/assets/glyphs.png")
     pictures = {name: cut(glyphs, *rect) for name, rect in STATS.items()}
     arrow = cut(glyphs, *ASTRA_ARROW).transpose(Image.Transpose.ROTATE_270)
+    pictures["arrow_up"] = cut(glyphs, *ASTRA_ARROW)
     pictures["arrow"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, CYAN))
+    pictures["arrow_on"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, "#ffe64a"))
     pictures["arrow_end"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, "#4a5a64"))
     pictures["tab_on"] = tab(*ASTRA_TAB)
     pictures["tab"] = tab(*map(dimmed, ASTRA_TAB))
@@ -403,7 +411,7 @@ def online(ui):
 
 PARTS = {
     "menu": menu_icons,
-    "day": day_parts,
+    "drawn": drawn,
     "retro": retro,
     "astra": astra,
     "cards": card_table,

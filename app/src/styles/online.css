@@ -68,16 +68,21 @@
 }
 
 .online-button {
+  display: flex;
+  justify-content: center;
   height: 42px;
   border: 1px solid $line;
   border-radius: 8px;
   font-weight: bold;
-  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   font-size: 22px;
   line-height: 40px;
   color: $body;
+}
+.button-words {
+  flex-shrink: 0;
+  text-align: left;
 }
 .online-button:hover {
   background-color: $sheen;
@@ -194,6 +199,9 @@
   white-space: nowrap;
   font-size: 30px;
   line-height: 64px;
+}
+.stage-device {
+  position: absolute;
 }
 .sample-badge {
   position: absolute;

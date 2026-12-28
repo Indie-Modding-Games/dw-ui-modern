@@ -1,0 +1,314 @@
+.list-box {
+  padding: 12px 56px 12px 16px;
+}
+.list-head {
+  height: 46px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid $edge;
+  font-family: $small-font;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 44px;
+}
+.col-room {
+  left: 58px;
+  width: 284px;
+}
+.col-mode {
+  left: 356px;
+  width: 130px;
+}
+.col-players {
+  left: 492px;
+  width: 150px;
+}
+.col-ping {
+  left: 652px;
+  width: 66px;
+}
+.room-entry {
+  height: 78px;
+  border: 2px solid $line;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 74px;
+  background-color: #0a2035;
+}
+.room-entry:hover {
+  border-color: $blue;
+  background-color: $raised;
+}
+.room-entry.full {
+  color: #6c8396;
+}
+.room-entry.at {
+  border-color: $focus;
+  background-color: $raised;
+  color: $bright;
+}
+.room-entry .online-icon {
+  left: 10px;
+  top: 16px;
+}
+.room-entry.full .online-icon {
+  opacity: 0.5;
+}
+.room-entry .col-mode {
+  color: $soft;
+}
+.room-entry.full .col-mode {
+  color: $soft;
+}
+.room-entry.at .col-mode {
+  color: $bright;
+}
+.room-entry.full .col-players {
+  color: #ff6b5e;
+}
+.room-ping {
+  left: 652px;
+  width: 66px;
+  height: 74px;
+}
+.ping-bar {
+  bottom: 24px;
+  width: 8px;
+  border-radius: 0;
+  background-color: $line;
+}
+.ping-bar.step-1 {
+  left: 12px;
+  height: 8px;
+}
+.ping-bar.step-2 {
+  left: 23px;
+  height: 14px;
+}
+.ping-bar.step-3 {
+  left: 34px;
+  height: 20px;
+}
+.ping-bar.step-4 {
+  left: 45px;
+  height: 26px;
+}
+.ping-bar.on {
+  background-color: $good;
+}
+.level-2 .ping-bar.on {
+  background-color: $focus;
+}
+.level-1 .ping-bar.on {
+  background-color: #ff6b5e;
+}
+.list-message {
+  top: 122px;
+}
+.list-message-text {
+  font-size: 30px;
+  line-height: 40px;
+}
+.list-message-hint {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.list-scroll {
+  right: 8px;
+  top: 68px;
+  width: 36px;
+  height: 404px;
+}
+.scroll-arrow {
+  height: 36px;
+  border: 2px solid $line;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.scroll-arrow:hover {
+  border-color: $blue;
+  background-color: $raised;
+}
+.scroll-arrow.ended {
+  background-color: #0a2035;
+}
+.scroll-arrow.up {
+  top: 0;
+  transform: rotate(-90deg);
+}
+.scroll-arrow.down {
+  top: 0;
+  transform: rotate(90deg);
+}
+.scroll-arrow .arrow-lines {
+  margin: -2px;
+  transform: none;
+}
+.scroll-arrow.ended .arrow-lines {
+  border-image-source: url("./art/arrow_end.png");
+}
+.scroll-track {
+  width: 16px;
+  height: 316px;
+  margin: 8px 10px;
+  border-radius: 0;
+  background-color: #061321;
+}
+.scroll-thumb {
+  width: 16px;
+  border-radius: 0;
+  background-color: $blue;
+}
+.search-box,
+.code-box,
+.own-box {
+  padding: 12px 20px;
+}
+.code-box {
+  top: 224px;
+  height: 234px;
+}
+.own-box {
+  top: 462px;
+  height: 110px;
+  padding-top: 10px;
+}
+.own-box .online-button {
+  height: 40px;
+  line-height: 36px;
+}
+.own-box .online-button.of-create {
+  border-color: $focus;
+  color: $on-focus;
+  background-color: $focus;
+}
+.own-box .online-button.of-create.at {
+  border-color: #ffffff;
+  background-color: $bright;
+}
+.side-title {
+  margin-bottom: 10px;
+  font-family: $small-font;
+  font-weight: normal;
+  font-size: 26px;
+  line-height: 30px;
+}
+.online-field {
+  height: 56px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 52px;
+  background-color: #061321;
+}
+.online-field:hover {
+  border-color: $blue;
+}
+.online-field.at {
+  border-color: $focus;
+  background-color: #0a2035;
+}
+.online-field.editing {
+  border-color: $focus;
+  background-color: #061321;
+}
+.lens {
+  width: 28px;
+  height: 28px;
+  border: 3px solid $blue;
+  border-radius: 14px;
+}
+.online-field.at .lens {
+  border-color: $blue;
+}
+.lens .online-icon {
+  display: none;
+}
+.placeholder {
+  color: #6c8396;
+}
+.code-cell {
+  width: 44px;
+  height: 45px;
+  margin: 0 6px;
+  border-bottom: 3px solid $blue;
+  font-family: $font;
+  font-weight: normal;
+  line-height: 42px;
+}
+.code-cell.current {
+  color: $bright;
+}
+.side-hint {
+  height: 52px;
+  margin: 6px 0 0 0;
+  white-space: normal;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+}
+.online-button.of-enter {
+  width: 220px;
+  height: 44px;
+  line-height: 40px;
+}
+.stage-prompts.of-rooms {
+  width: 852px;
+  min-height: 56px;
+  padding: 7px 12px;
+}
+.stage-notice.of-rooms {
+  left: 864px;
+  width: 368px;
+  min-height: 56px;
+  padding: 8px 12px 8px 50px;
+  border-color: $focus;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.room-dialog {
+  left: 296px;
+  top: 150px;
+  width: 640px;
+  padding: 18px 24px;
+  border: 2px solid $focus;
+  border-radius: 0;
+  border-image: url("./art/plate_focus.png") 2 fill / 2px;
+  background-color: transparent;
+}
+.room-dialog-title {
+  padding-bottom: 6px;
+  border-bottom: 2px solid $edge;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 40px;
+  color: #fff371;
+}
+.room-dialog-text {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $text;
+}
+.dialog-option {
+  margin: 0 0 8px 0;
+  padding: 6px 14px;
+  color: $text;
+}
+.option-name {
+  font-family: $small-font;
+  font-weight: normal;
+  font-size: 26px;
+  line-height: 30px;
+}
+.option-hint {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.dialog-option.at .option-hint {
+  color: $text;
+}

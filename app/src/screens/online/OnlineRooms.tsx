@@ -186,8 +186,18 @@ export function OnlineRooms() {
         onEnter={click("enter")}
       />
       <div className="online-box own-box">
-        <OnlineButton text="online.create" at={onItem === "create"} onPress={click("create")} />
-        <OnlineButton text="online.quick" at={onItem === "quick"} onPress={click("quick")} />
+        <OnlineButton
+          text="online.create"
+          place="create"
+          at={onItem === "create"}
+          onPress={click("create")}
+        />
+        <OnlineButton
+          place="quick"
+          text="online.quick"
+          at={onItem === "quick"}
+          onPress={click("quick")}
+        />
       </div>
       <div className="stage-prompts of-rooms">
         <TextFieldPrompts editing={field !== ""} confirm="online.accept" cancel="online.back" />

@@ -231,31 +231,31 @@
   color: $good;
 }
 
-.online-button.start,
-.online-button.leave,
+.online-button.of-start,
+.online-button.of-leave,
 .code-chip {
   position: absolute;
   top: 480px;
   height: 56px;
   line-height: 54px;
 }
-.online-button.start,
-.online-button.leave {
+.online-button.of-start,
+.online-button.of-leave {
   background-color: $well;
 }
-.online-button.start:hover,
-.online-button.leave:hover {
+.online-button.of-start:hover,
+.online-button.of-leave:hover {
   background-color: #222d3c;
 }
-.online-button.start.at,
-.online-button.leave.at {
+.online-button.of-start.at,
+.online-button.of-leave.at {
   background-color: $focus;
 }
-.online-button.start {
+.online-button.of-start {
   left: 360px;
   width: 290px;
 }
-.online-button.leave {
+.online-button.of-leave {
   left: 900px;
   width: 332px;
 }

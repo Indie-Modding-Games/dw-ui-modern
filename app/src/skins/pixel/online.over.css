@@ -1,0 +1,226 @@
+.scrim.online {
+  background-color: #08141c;
+  color: #f2f0e1;
+}
+
+.online-panel {
+  padding: 20px 34px;
+  border: 3px solid transparent;
+  border-radius: 0;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.online-title {
+  height: 50px;
+  margin-bottom: 6px;
+  padding: 0;
+  border-bottom: 0 solid transparent;
+  font-size: 36px;
+  font-weight: normal;
+  line-height: 50px;
+}
+.online-panel .prompts {
+  justify-content: flex-start;
+  left: 34px;
+  right: 12px;
+  bottom: 12px;
+  height: 56px;
+  margin-top: 0;
+  padding: 9px 18px 0 18px;
+  border-top: 3px solid #33c1e2;
+}
+.online .prompt {
+  margin-right: 14px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: #e8f3f8;
+}
+.online .prompt .key {
+  font-size: 26px;
+  line-height: 26px;
+}
+
+.online .at .entry-cursor {
+  display: block;
+  left: -34px;
+}
+.online-record {
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 39px;
+  color: $label;
+}
+
+.online .choice {
+  border-left: 0 solid transparent;
+  border-radius: 0;
+  transition: background-color 0ms;
+}
+.online .choice:hover {
+  background-color: transparent;
+}
+.online .choice.at {
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+
+.online-button {
+  height: 52px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  image-rendering: pixelated;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 49px;
+  color: #e8f3f8;
+}
+.online-button:hover {
+  background-color: transparent;
+}
+.online-button.off {
+  color: $faint;
+}
+.online-button.at {
+  border-image: url("./art/row.png") 12 fill / 6px;
+  background-color: transparent;
+  color: $focus;
+}
+
+.online-toast {
+  border: 3px solid transparent;
+  border-radius: 0;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+
+.hub {
+  width: 800px;
+  height: 512px;
+}
+.hub .prompts {
+  padding: 9px 12px 0 12px;
+}
+.hub-player {
+  align-items: flex-start;
+  height: 94px;
+  margin-bottom: 9px;
+  padding: 3px 0 0 3px;
+  border-bottom: 2px solid $edge;
+  border-radius: 0;
+  background-color: transparent;
+}
+.hub-player-name {
+  margin: -3px 0 0 17px;
+  padding-bottom: 0;
+}
+.playing-as {
+  margin-bottom: 5px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 27px;
+}
+.online-name {
+  max-width: 420px;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 39px;
+  color: $focus;
+}
+.hub-player .online-record {
+  width: 200px;
+  margin-top: 29px;
+}
+.entry.way {
+  width: 687px;
+  height: 76px;
+  margin: 3px 0 9px 0;
+  padding: 0 9px 0 12px;
+}
+.way .entry-cursor,
+.hub-back .entry-cursor {
+  left: -34px;
+}
+.way-name {
+  padding-top: 4px;
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 40px;
+}
+.way-hint {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+}
+.way:hover,
+.entry.hub-back:hover,
+.way:focus,
+.entry.hub-back:focus {
+  background-color: transparent;
+}
+.way:focus .way-name,
+.entry.hub-back:focus {
+  color: $focus;
+}
+.way:focus .way-hint {
+  color: $soft;
+}
+.entry.hub-back {
+  width: 687px;
+  height: 50px;
+  margin-top: 3px;
+  padding-left: 72px;
+  font-size: 30px;
+}
+
+.stage-title {
+  left: 0;
+  top: 0;
+  width: 480px;
+  height: 60px;
+  padding: 0 30px;
+  border: 3px solid transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  font-weight: normal;
+  font-size: 36px;
+  line-height: 54px;
+}
+.stage-device {
+  right: 8px;
+  top: -6px;
+}
+.sample-badge {
+  left: 500px;
+  top: 14px;
+  padding: 0 14px;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 36px;
+  color: #050c1a;
+  background-color: $focus;
+}
+.online-box {
+  border: 3px solid transparent;
+  border-radius: 0;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.stage-prompts {
+  border: 3px solid transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.stage-prompts .prompt {
+  margin-right: 21px;
+}
+.notice-ring {
+  display: none;
+}

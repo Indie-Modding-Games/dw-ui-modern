@@ -34,6 +34,7 @@ function OptionRow({ of, at, onPress }: { of: Option; at: boolean; onPress: () =
   const hint = useText(of.hint ?? "");
   return (
     <div className={`dialog-option choice ${at ? "at" : ""}`} onClick={onPress}>
+      <span className="entry-cursor" />
       <span className="option-name">{name}</span>
       {of.hint && <span className="option-hint">{hint}</span>}
     </div>

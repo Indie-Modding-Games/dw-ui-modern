@@ -2,6 +2,7 @@ import { useState } from "react";
 import { act, cue, useStep } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { useText } from "../../contract/text";
+import { OnlineBack } from "../../parts/OnlineBack";
 import { Prompt, Prompts } from "../../parts/Prompt";
 import { useTicks } from "../../parts/use-ticks";
 import { OnlineButton } from "./OnlineButton";
@@ -72,14 +73,24 @@ export function OnlineStatus() {
 
   if (!room) return null;
   return (
-    <Scrim look="scrim online">
+    <Scrim look="scrim online" back={<OnlineBack />}>
       <div className="online-panel room-status">
         {closed ? <Closed room={room} /> : <Waiting room={room} />}
         <div className="status-buttons">
           {canRetry && (
-            <OnlineButton text="online.retry" at={at === "retry"} onPress={() => press("retry")} />
+            <OnlineButton
+              place="status"
+              text="online.retry"
+              at={at === "retry"}
+              onPress={() => press("retry")}
+            />
           )}
-          <OnlineButton text={backText} at={at === "back"} onPress={() => press("back")} />
+          <OnlineButton
+            place="status"
+            text={backText}
+            at={at === "back"}
+            onPress={() => press("back")}
+          />
         </div>
         <Prompts>
           <Prompt action="confirm" text="online.accept" />

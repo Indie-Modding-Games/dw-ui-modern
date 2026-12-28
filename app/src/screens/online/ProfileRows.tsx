@@ -1,5 +1,8 @@
 import type { Answer, Row } from "../../contract/names";
 import { useText } from "../../contract/text";
+import { FitText } from "../../parts/FitText";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
+import { NAMES } from "./letters";
 import { OnlineIcon } from "./OnlineIcon";
 
 export type Profile = NonNullable<Answer<"online.profile">>;
@@ -7,6 +10,17 @@ export type Profile = NonNullable<Answer<"online.profile">>;
 interface RowProps {
   at: boolean;
   onPress: () => void;
+}
+
+const LABEL_ROOM = 190;
+const CHOICE: PerSkin<number> = { pixel: 42, astra: 40 };
+
+function Label({ text }: { text: string }) {
+  return (
+    <div className="profile-label">
+      <FitText text={text} room={LABEL_ROOM} {...useSkin(NAMES)} />
+    </div>
+  );
 }
 
 const lookOf = (at: boolean) => `profile-row choice ${at ? "at" : ""}`;
@@ -23,7 +37,7 @@ export function NameRow({
   return (
     <>
       <div className={lookOf(at)} onClick={onPress}>
-        <span className="profile-label">{label}</span>
+        <Label text={label} />
         <div className={`typed-name ${editing ? "editing" : ""} ${byDefault ? "by-default" : ""}`}>
           <span>{editing ? profile.draft : profile.name}</span>
           {editing && <span className="caret">_</span>}
@@ -43,14 +57,15 @@ interface IconRowProps {
 
 export function IconRow({ icons, picked, at, onPick }: IconRowProps) {
   const label = useText("online.profile.icon");
+  const side = useSkin(CHOICE);
   const name = useText(icons.find(({ id }) => id === picked)?.label_key ?? "");
   const lookOfIcon = (id: string) => (id === picked ? `selected ${at ? "at" : ""}` : "");
   return (
     <div className="profile-row icons">
-      <span className="profile-label">{label}</span>
+      <Label text={label} />
       {icons.map(({ id }, index) => (
         <div key={id} className={`icon-choice ${lookOfIcon(id)}`} onClick={() => onPick(index)}>
-          <OnlineIcon name={id} size={40} />
+          <OnlineIcon name={id} size={side} />
         </div>
       ))}
       <span className="icon-name">{name}</span>
@@ -65,7 +80,7 @@ export function RelayRow({ on, at, onPress }: RowProps & { on: boolean }) {
   return (
     <>
       <div className={lookOf(at)} onClick={onPress}>
-        <span className="profile-label">{label}</span>
+        <Label text={label} />
         <span className={`relay-value ${on ? "on" : ""}`}>{value}</span>
       </div>
       <p className="profile-hint">{hint}</p>
@@ -79,7 +94,7 @@ export function RecordRow({ wins, losses }: { wins: number; losses: number }) {
   const lost = useText("online.profile.losses");
   return (
     <div className="profile-row">
-      <span className="profile-label">{label}</span>
+      <Label text={label} />
       <span className="tally-name">{won}</span>
       <span className="tally">{wins}</span>
       <span className="tally-name">{lost}</span>

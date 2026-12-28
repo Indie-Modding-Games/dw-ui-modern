@@ -3,7 +3,7 @@ import { type PerSkin, useSkin } from "../skins/use-skin";
 import { FitText } from "./FitText";
 import { type Face, textWidth } from "./text-width";
 
-interface Letters {
+export interface Letters {
   face: Face;
   /** In dp. */
   size: number;

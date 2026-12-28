@@ -1,10 +1,14 @@
 import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
-import { OnlineIcon } from "./OnlineIcon";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
+import { NAMES } from "./letters";
+import { Icon } from "./OnlineIcon";
 import type { Room } from "./room-screen";
 
 const SEATS = 4;
-const CROWN = 22;
+const CROWN = 30;
+const FACE = 46;
+const CHECK = 27;
 
 type Member = Room["members"][number];
 
@@ -13,28 +17,37 @@ function markOf(member: Member | undefined): string {
   return member?.arriving ? "online.arriving_mark" : "";
 }
 
-const NAME = { room: 178, size: 22 };
+const NAME_ROOM: PerSkin<number> = { pixel: 246, astra: 196 };
 
 function Seat({ member }: { member: Member | undefined }) {
   const waiting = useText("online.waiting_player");
   const ready = useText("online.ready_mark");
   const mark = useText(markOf(member));
+  const room = useSkin(NAME_ROOM);
+  const letters = useSkin(NAMES);
   const look = member
     ? [member.local && "own", member.arriving && !member.host && "arriving"]
     : ["empty"];
   return (
     <div className={`seat ${look.filter(Boolean).join(" ")}`}>
-      <div className="seat-face" />
-      <span className="seat-name">
-        {member ? <FitText text={member.name} {...NAME} /> : waiting}
-      </span>
+      <div className="seat-face">
+        <Icon name="player" size={FACE} />
+      </div>
+      <div className="seat-name">
+        {member ? <FitText text={member.name} room={room} {...letters} /> : waiting}
+      </div>
       <span className="seat-mark">{mark}</span>
       {member?.host && (
         <div className="seat-crown">
-          <OnlineIcon name="crown" size={CROWN} />
+          <Icon name="crown" size={CROWN} />
         </div>
       )}
-      {member?.ready && !member.host && <span className="seat-ready">{ready}</span>}
+      {member?.ready && !member.host && (
+        <div className="seat-ready">
+          <Icon name="check" size={CHECK} />
+          <span>{ready}</span>
+        </div>
+      )}
     </div>
   );
 }
