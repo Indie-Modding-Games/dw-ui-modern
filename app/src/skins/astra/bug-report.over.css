@@ -1,0 +1,8 @@
+.bug-report {
+  padding: 6px 12px;
+  border: 2px solid $blue;
+  border-radius: 0;
+  background-color: #0b1c2df2;
+  font-family: $small-font;
+  font-size: 16px;
+}

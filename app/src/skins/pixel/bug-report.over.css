@@ -1,0 +1,11 @@
+.bug-report {
+  padding: 12px 21px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/box.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+}

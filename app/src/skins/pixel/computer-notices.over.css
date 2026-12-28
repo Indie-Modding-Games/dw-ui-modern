@@ -1,0 +1,40 @@
+.computer-notice {
+  padding: 12px 21px 15px 21px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  font-family: $small-font;
+}
+.computer-notice-title {
+  font-family: $font;
+  font-weight: normal;
+  color: $focus;
+}
+.software {
+  padding: 15px 27px 18px 27px;
+  font-size: 26px;
+  line-height: 28px;
+}
+.software .computer-notice-title {
+  font-size: 30px;
+  line-height: 34px;
+}
+.screenshot .computer-notice-title {
+  font-size: 24px;
+  line-height: 28px;
+}
+.computer-notice-file {
+  font-size: 22px;
+  line-height: 24px;
+}
+.stream .computer-notice-title {
+  font-size: 22px;
+  line-height: 26px;
+}
+.vote,
+.vote-fired {
+  font-size: 22px;
+  line-height: 24px;
+}

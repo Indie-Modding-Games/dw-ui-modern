@@ -1,0 +1,26 @@
+.touch-layout {
+  padding: 12px 21px 15px 21px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.layout-title {
+  font-weight: normal;
+  font-size: 24px;
+  line-height: 28px;
+  color: $focus;
+}
+.layout-help {
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 24px;
+}
+.layout-tool {
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 0;
+  line-height: 40px;
+  color: $text;
+}
