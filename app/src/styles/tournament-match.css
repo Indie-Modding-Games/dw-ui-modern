@@ -16,23 +16,29 @@
   position: absolute;
   left: 0;
   width: 960px;
-  font-size: 48px;
-  font-weight: bold;
+}
+.match-shout {
+  position: relative;
+  font-size: 60px;
+  line-height: 72px;
   text-align: center;
+  color: #fff371;
 }
 .match-label {
   position: absolute;
   width: 144px;
   height: 36px;
-  font-size: 22px;
-  font-weight: bold;
+}
+.match-stat {
+  position: relative;
+  font-family: $small-font;
+  font-size: 26px;
   line-height: 36px;
 }
 .match-bar {
   position: absolute;
   height: 24px;
-  border-radius: 3px;
-  background-color: $focus;
+  background-color: $blue;
 }
 .match-value {
   position: absolute;
@@ -40,22 +46,18 @@
   justify-content: flex-end;
 }
 .match-digit {
+  position: relative;
   width: 36px;
   font-size: 30px;
-  font-weight: bold;
   line-height: 36px;
   text-align: center;
+  color: #ffffff;
 }
 .match-time-up {
   position: absolute;
   left: 264px;
   top: 324px;
   width: 432px;
-  font-size: 48px;
-  font-weight: bold;
-  line-height: 72px;
-  text-align: center;
-  color: $focus;
 }
 .match-damage {
   position: absolute;
@@ -63,16 +65,13 @@
   top: 279px;
   width: 792px;
   height: 162px;
-  border: 1px solid $edge;
-  border-radius: 12px;
-  background-color: $panel;
+  font-size: 30px;
 }
 .match-fighter {
   position: absolute;
   left: 18px;
   top: 18px;
   width: 360px;
-  font-weight: bold;
   line-height: 36px;
   text-align: center;
 }
@@ -84,8 +83,6 @@
   left: 284px;
   top: 72px;
   width: 224px;
-  font-size: 22px;
-  font-weight: bold;
   line-height: 36px;
   text-align: center;
 }

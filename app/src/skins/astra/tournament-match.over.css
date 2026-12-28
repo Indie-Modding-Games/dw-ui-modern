@@ -1,0 +1,18 @@
+.match-wipe {
+  background-color: #0a1929b8;
+}
+.match-name {
+  display: none;
+}
+.match-bar {
+  border-top: 3px solid $text;
+}
+.match-damage {
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.match-digit {
+  width: 24px;
+}
+.match-value {
+  padding-right: 6px;
+}

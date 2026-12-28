@@ -1,0 +1,50 @@
+.cup-title,
+.cup-grid,
+.cup-info,
+.cup-talk,
+.cup-packs {
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.cup-title {
+  line-height: 58px;
+  color: $bright;
+}
+.cup-day-name {
+  color: $blue;
+}
+.cup-day-line,
+.cup-head-line {
+  background-color: $edge;
+}
+.cup-grade {
+  top: 73px;
+}
+.cup-grade.open {
+  border-color: $blue;
+  color: $text;
+  background-color: #102a40;
+}
+.cup-grade.closed {
+  border-color: $line;
+  color: #7890a2;
+  background-color: #0a2035;
+}
+.cup-grade.overlevel {
+  border-color: $bad;
+  color: $bad;
+  background-color: #102a40;
+}
+.cup-cursor {
+  height: 44px;
+  margin-top: -9px;
+  border: 2px solid $focus;
+  background-color: #ffd51e30;
+}
+.cup-line.at {
+  border-top: 3px solid $focus;
+  color: $bright;
+  background-color: #ffd51e30;
+}
+.cup-line .text-color-1 {
+  color: $text;
+}

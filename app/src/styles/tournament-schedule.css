@@ -5,20 +5,15 @@
 .cup-packs {
   position: absolute;
   left: 50%;
-  border: 1px solid $edge;
-  border-radius: 12px;
-  font-size: 22px;
+  font-size: 30px;
   line-height: 39px;
   color: $text;
-  background-color: $panel;
 }
 .cup-title {
   top: 66px;
   width: 540px;
   height: 60px;
   margin-left: -270px;
-  padding-top: 6px;
-  font-weight: bold;
   text-align: center;
   white-space: pre;
 }
@@ -27,6 +22,7 @@
   width: 780px;
   height: 372px;
   margin-left: -390px;
+  padding-left: 4px;
   display: flex;
 }
 .cup-day {
@@ -37,9 +33,12 @@
 .cup-day-name {
   position: absolute;
   left: 39px;
-  top: 6px;
-  width: 60px;
-  text-align: right;
+  top: 12px;
+  width: 84px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  text-align: center;
 }
 .cup-grade {
   position: relative;
@@ -47,13 +46,13 @@
   top: 72px;
   display: block;
   width: 36px;
-  height: 48px;
-}
-.cup-grade.closed {
-  color: $bad;
-}
-.cup-grade.overlevel {
-  color: $focus;
+  height: 30px;
+  margin-bottom: 18px;
+  border: 2px solid transparent;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 26px;
+  text-align: center;
 }
 .cup-day-line {
   position: absolute;
@@ -61,7 +60,6 @@
   top: 3px;
   width: 3px;
   height: 360px;
-  background-color: $rule;
 }
 .cup-head-line {
   position: absolute;
@@ -69,15 +67,11 @@
   top: 57px;
   width: 762px;
   height: 3px;
-  background-color: $rule;
 }
 .cup-cursor {
   position: absolute;
   width: 126px;
   height: 39px;
-  border: 0 solid $focus;
-  border-left-width: 3px;
-  background-color: $tint;
 }
 .cup-info {
   top: 213px;
@@ -97,12 +91,10 @@
   padding: 6px 15px;
 }
 .cup-line {
+  position: relative;
   display: flex;
   height: 39px;
   white-space: pre;
-}
-.cup-line .chosen {
-  background-color: $tint;
 }
 .cup-packs {
   top: 564px;

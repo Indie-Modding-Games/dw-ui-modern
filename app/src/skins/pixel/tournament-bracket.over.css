@@ -1,0 +1,28 @@
+.bracket-shade {
+  background-color: #03081280;
+}
+.bracket-board {
+  left: 45px;
+  top: 42px;
+  width: 870px;
+  height: 495px;
+  padding: 27px 51px;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.bracket-print {
+  width: 768px;
+  height: 405px;
+  border-image: url("./art/bracket_board.png") 0 fill / 0;
+}
+.bracket-print .sprite,
+.bracket-name,
+.bracket-label {
+  display: none;
+}
+.bracket-slot {
+  margin: -6px 0 0 -6px;
+  border: 3px solid $blue;
+  padding: 3px;
+  background-color: #0b1322;
+}

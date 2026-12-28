@@ -1,0 +1,7 @@
+.bracket-shade {
+  background-color: #071321a0;
+}
+.bracket-name,
+.bracket-label {
+  display: none;
+}

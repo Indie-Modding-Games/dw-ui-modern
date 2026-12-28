@@ -28,11 +28,12 @@ interface PieceProps {
   y: number;
   size: number;
   flip?: boolean;
+  look?: string;
 }
 
-function Piece({ src, rect, x, y, size, flip = false }: PieceProps) {
+function Piece({ src, rect, x, y, size, flip = false, look = "" }: PieceProps) {
   return (
-    <div className={`bracket-piece ${flip ? "flipped" : ""}`} style={placeOf(x, y)}>
+    <div className={`bracket-piece ${look} ${flip ? "flipped" : ""}`} style={placeOf(x, y)}>
       <PackIcon icon={src} rect={rect} size={size} />
     </div>
   );
@@ -58,6 +59,7 @@ function Fighters() {
           y={down.number(slot)}
           size={SLOT_SIZE}
           flip={flips.on(slot)}
+          look="bracket-slot"
         />
       ))}
       {slots.map((slot) => (
@@ -147,7 +149,9 @@ export function TournamentBracket() {
       <div className="bracket-frame">
         <div className="bracket-lit" style={{ opacity: lit }}>
           <div className="bracket-board">
-            <PackIcon icon={board} rect={WHOLE} size={BOARD_WIDTH} />
+            <div className="bracket-print">
+              <PackIcon icon={board} rect={WHOLE} size={BOARD_WIDTH} />
+            </div>
           </div>
           <Fighters />
         </div>

@@ -1,5 +1,6 @@
 import type { Answer } from "../../contract/names";
 import { useQuery } from "../../contract/query";
+import { DropText } from "../../parts/DropText";
 import "../../styles/tournament-match.css";
 import { PIXEL, placeOf } from "./original-screen";
 
@@ -13,23 +14,24 @@ const LABEL = { x: -100, y: -28 } as const;
 const BAR = { x: -50, y: -26 } as const;
 const VALUE = { x: 52, y: -28 } as const;
 const COLUMN_WIDTH = 30;
+/** How far the shade of the letters falls. */
+const SMALL_DROP = 2;
+const BIG_DROP = 4;
 /** The first and last columns of the wipe also cover the sides of a wide screen. */
 const WIDE_BLEED = 1200;
 
 function Digits({ value }: { value: number }) {
   return [...`${Math.max(0, Math.floor(value))}`].map((digit, at) => (
-    <span key={at} className="match-digit">
-      {digit}
-    </span>
+    <DropText key={at} text={digit} drop={SMALL_DROP} look="match-digit" />
   ));
 }
 
 function Stats({ stat, counted }: Match) {
   return stat.map(({ label, value, width }, row) => (
     <div key={label}>
-      <span className="match-label" style={placeOf(LABEL.x, LABEL.y + row * STAT_ROW)}>
-        {label}
-      </span>
+      <div className="match-label" style={placeOf(LABEL.x, LABEL.y + row * STAT_ROW)}>
+        <DropText text={label} drop={SMALL_DROP} look="match-stat" />
+      </div>
       <div
         className="match-bar"
         style={{ ...placeOf(BAR.x, BAR.y + row * STAT_ROW), width: Math.floor(width * PIXEL) }}
@@ -85,11 +87,13 @@ export function TournamentMatch() {
     <>
       <Wipe columns={match.wipe} />
       <div className="match-frame">
-        <span className="match-name" style={{ top: placeOf(0, match.name_y).top }}>
-          {match.name}
-        </span>
+        <div className="match-name" style={{ top: placeOf(0, match.name_y).top }}>
+          <DropText text={match.name} drop={BIG_DROP} look="match-shout" />
+        </div>
         {match.stats && <Stats {...match} />}
-        {match.time_up && <span className="match-time-up">{match.time_up_label}</span>}
+        {match.time_up && (
+          <DropText text={match.time_up_label} drop={BIG_DROP} look="match-shout match-time-up" />
+        )}
         {match.box && <DamageBox {...match} />}
       </div>
     </>

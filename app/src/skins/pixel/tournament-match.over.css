@@ -1,0 +1,27 @@
+.match-wipe {
+  background-color: #050c1ab8;
+}
+.match-stat {
+  font-size: 20px;
+}
+.match-bar {
+  border-top: 3px solid #8ae88a;
+  background-color: #50c850;
+}
+.match-value {
+  padding-right: 9px;
+}
+.match-value .match-digit {
+  width: 18px;
+}
+.match-time-up .drop-shade {
+  color: #a33a12;
+}
+.match-damage {
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.match-damage-label {
+  line-height: 72px;
+  color: $focus;
+}

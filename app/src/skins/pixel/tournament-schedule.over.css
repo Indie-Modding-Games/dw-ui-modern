@@ -1,0 +1,86 @@
+.cup-title,
+.cup-grid,
+.cup-info,
+.cup-talk,
+.cup-packs {
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.cup-title {
+  line-height: 60px;
+  color: $focus;
+}
+.cup-day-name {
+  color: $label;
+}
+.cup-day-line,
+.cup-head-line {
+  background-color: $blue;
+}
+.cup-grade {
+  top: 76px;
+}
+.cup-grade.open {
+  border-color: $on-focus;
+  color: $on-focus;
+  background-color: $focus;
+}
+.cup-grade.closed {
+  border-color: #2c3d55;
+  color: $soft;
+  background-color: #1b2638;
+}
+.cup-grade.overlevel {
+  border-color: #a04050;
+  color: #ff9a8a;
+  background-color: #3a1c22;
+}
+.cup-cursor {
+  width: 58px;
+  height: 52px;
+  margin: -9px 0 0 31px;
+  border-image: url("./art/corners.png") 52 fill / 26px;
+  image-rendering: pixelated;
+}
+.cup-info,
+.cup-talk {
+  padding: 15px 33px;
+}
+.cup-talk {
+  line-height: 36px;
+}
+.cup-talk .cup-line {
+  height: 36px;
+  padding: 0 12px;
+}
+.cup-line.at {
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+.cup-line .entry-cursor {
+  left: -24px;
+}
+.cup-line.at .entry-cursor {
+  display: block;
+}
+.cup-packs {
+  color: $focus;
+}
+.cup-line .text-color-1 {
+  color: $text;
+}
+.cup-line .text-color-3 {
+  color: $bad;
+}
+.cup-line .text-color-5 {
+  color: $good;
+}
+.cup-line .text-color-6 {
+  color: $blue;
+}
+.cup-line .text-color-7 {
+  color: $focus;
+}
+.cup-line .text-color-9 {
+  color: $soft;
+}
