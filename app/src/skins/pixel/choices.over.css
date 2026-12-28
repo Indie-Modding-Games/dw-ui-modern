@@ -17,7 +17,7 @@
 .panel.places {
   width: 580px;
   margin-left: -290px;
-  padding: 12px 24px 10px 24px;
+  padding: 15px 24px 11px 27px;
 }
 .places .title {
   margin: 0 0 3px -6px;
@@ -25,13 +25,15 @@
   border-bottom-width: 0;
 }
 .choice-note {
+  margin: 0 -8px 9px 0;
   padding: 0;
   font-size: 24px;
   line-height: 30px;
 }
 .places .entry {
   height: 33px;
-  margin: 0 -12px;
+  margin: 0 -7px 0 -9px;
+  padding: 0 9px;
   font-family: $small-font;
   font-size: 26px;
 }
@@ -48,9 +50,10 @@
   color: $text;
 }
 .places .prompts {
+  gap: 34px;
   justify-content: flex-start;
-  margin: 10px 0 0 0;
-  padding: 6px 0 0 0;
+  margin: 11px 0 0 0;
+  padding: 8px 0 3px 0;
 }
 .story-mark {
   color: $focus;
