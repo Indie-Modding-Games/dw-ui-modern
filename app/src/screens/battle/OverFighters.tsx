@@ -6,7 +6,7 @@ import { FloatingNumber } from "../../parts/FloatingNumber";
 import { type Box, boxOf, clearSpot, type Room } from "./clear-spot";
 import { useInsets, useWindow } from "../../contract/safe-area";
 import { HUD_LOOKS, hudBoxes } from "./hud-boxes";
-import { LIFE_LOOKS, LifeBar, lifeBarBox } from "./LifeBar";
+import { LifeBar, lifeBarBox } from "./LifeBar";
 import { useSkin } from "../../skins/use-skin";
 
 type Number = Answer<"battle.numbers">[number];
@@ -104,16 +104,10 @@ function damage(number: Number, at: number, places: Places) {
   );
 }
 
-function lifeBars(
-  bars: Bars,
-  fighters: readonly Fighter[],
-  led: boolean,
-  places: Places,
-  look: (typeof LIFE_LOOKS)["pixel"],
-) {
+function lifeBars(bars: Bars, fighters: readonly Fighter[], led: boolean, places: Places) {
   return bars.map((bar) => {
     const fighter = led ? fighters.find(({ id }) => id === bar.enemy) : undefined;
-    const box = lifeBarBox(bar, fighter?.tag !== undefined && fighter.tag !== "", look);
+    const box = lifeBarBox(bar, fighter?.tag !== undefined && fighter.tag !== "");
     const x = places.across(bar.x);
     const y = places.down(bar.y);
     const [left, top] = places.take(x + box.left, y + box.top, box.width, box.height);
@@ -137,12 +131,11 @@ export function OverFighters() {
   const led = useQuery("battle.folder")?.active === true;
   const life = useQuery("battle.hp_bars", OVERLAYS);
   const numbers = useQuery("battle.numbers") ?? [];
-  const look = useSkin(LIFE_LOOKS);
   const places = new Places(room, signs);
   const always = life?.always === true || led;
   return (
     <>
-      {always && life && lifeBars(life.bars, fighters, led, places, look)}
+      {always && life && lifeBars(life.bars, fighters, led, places)}
       {numbers.map((number, at) => damage(number, at, places))}
     </>
   );

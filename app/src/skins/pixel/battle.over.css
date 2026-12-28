@@ -311,6 +311,7 @@
   display: none;
 }
 .life-value {
+  top: -35px;
   height: 28px;
 }
 .life-digit {

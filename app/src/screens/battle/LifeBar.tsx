@@ -12,25 +12,20 @@ const FULL = 50;
 const VALUE = { top: -9, digits: 4 };
 const BAR_HEIGHT = 7;
 
-/** A bar as each skin draws it: how long it is and its filling, where its number starts, and its size on screen. */
+/** How a skin draws a bar: where its number starts and how wide a digit is, and its size on screen. */
 interface LifeLook {
-  frame: number;
-  fill: number;
-  /** How wide a digit is where the number stands in the middle; 0 where it stands at the right. */
+  value: number;
   digit: number;
   scale: number;
 }
-export const LIFE_LOOKS: PerSkin<LifeLook> = {
-  pixel: { frame: 50, fill: 45, digit: 14 / 3, scale: 1 },
-  astra: { frame: 55, fill: 50, digit: 0, scale: 0.7 },
+const LIFE_LOOKS: PerSkin<LifeLook> = {
+  pixel: { value: 109 / 3, digit: 14 / 3, scale: 1 },
+  astra: { value: 33, digit: 7, scale: 0.7 },
 };
-const WIDE_DIGIT = 7;
-const VALUE_LEFT = 33;
+const FRAME = 55;
 
-function valueLeft(look: LifeLook, digits: string): number {
-  if (look.digit === 0) return VALUE_LEFT + WIDE_DIGIT * (VALUE.digits - digits.length);
-  return (look.frame - look.digit * digits.length) / 2;
-}
+const valueLeft = ({ value, digit }: LifeLook, digits: string): number =>
+  value + digit * (VALUE.digits - digits.length);
 const TAG = { left: -12 };
 const STRIPS = Array.from({ length: 25 }, (_, at) => at);
 const STRIP = (FULL * PIXEL) / STRIPS.length;
@@ -49,12 +44,12 @@ const LOOKS = [
 const lookOf = (fill: number): string => LOOKS.find(([least]) => fill >= least)?.[1] ?? "last";
 
 /** The room of a bar from the place of its rival, in dp; a smaller one keeps the room of a whole one. */
-export function lifeBarBox({ left, top }: Bar, tagged: boolean, look: LifeLook) {
+export function lifeBarBox({ left, top }: Bar, tagged: boolean) {
   const from = tagged ? TAG.left : 0;
   return {
     left: (left + from) * PIXEL,
     top: (top + VALUE.top) * PIXEL,
-    width: (look.frame - from) * PIXEL,
+    width: (FRAME - from) * PIXEL,
     height: (BAR_HEIGHT - VALUE.top) * PIXEL,
   };
 }
@@ -80,7 +75,7 @@ interface LifeBarProps {
 export function LifeBar({ bar, fighter, left, top }: LifeBarProps) {
   const look = useSkin(LIFE_LOOKS);
   const part = Math.max(0, Math.min(FULL, bar.fill)) / FULL;
-  const fill = Math.max(bar.hp > 0 ? 1 : 0, part * look.fill) * PIXEL;
+  const fill = Math.max(bar.hp > 0 ? 1 : 0, part * FULL) * PIXEL;
   const marks = `${fighter?.targeted ? "targeted" : ""} ${fighter?.queued ? "queued" : ""}`;
   const digits = `${Math.floor(bar.hp)}`.slice(-VALUE.digits);
   return (
@@ -90,7 +85,7 @@ export function LifeBar({ bar, fighter, left, top }: LifeBarProps) {
     >
       <Line left={bar.left} top={bar.top} />
       <div className="life-bar" style={{ left: bar.left * PIXEL, top: bar.top * PIXEL }}>
-        <div className="life-frame" style={{ width: look.frame * PIXEL }} />
+        <div className="life-frame" style={{ width: FRAME * PIXEL }} />
         <div className="life-fill" style={{ width: fill }}>
           {STRIPS.map((at) => (
             <div
