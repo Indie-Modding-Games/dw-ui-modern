@@ -1,0 +1,24 @@
+.line-gauge {
+  right: 24px;
+  bottom: 120px;
+  width: 268px;
+  padding: 10px 14px;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+  border-radius: 0;
+  font-size: 30px;
+  line-height: 36px;
+  background-color: transparent;
+}
+.bar.tension {
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 0;
+  background-color: $line;
+}
+.bar.tension .fill {
+  border-radius: 0;
+  background-color: #36bce8;
+}
+.bar.tension.taut .fill {
+  background-color: #ff7775;
+}

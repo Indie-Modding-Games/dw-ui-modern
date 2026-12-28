@@ -1,0 +1,62 @@
+.line-gauge {
+  right: 50%;
+  bottom: 152px;
+  width: 270px;
+  margin-right: -456px;
+  padding: 11px 15px;
+  border-image: url("./art/thin.png") 16 fill / 8px;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  color: $label;
+  background-color: transparent;
+  image-rendering: pixelated;
+}
+.bar.tension {
+  height: 12px;
+  margin-top: 4px;
+  border: 2px solid $edge;
+  border-radius: 0;
+  background-color: #0b1424;
+}
+.bar.tension .fill {
+  height: 8px;
+  border-radius: 0;
+  border-image: url("./art/fill_gd.png") 0 fill / 0;
+}
+.bar.tension.taut .fill {
+  border-image-source: url("./art/fill_rd.png");
+}
+.panel.catch {
+  position: absolute;
+  left: 50%;
+  bottom: 57px;
+  width: 792px;
+  max-width: 792px;
+  height: 183px;
+  margin-left: -393px;
+  padding: 15px 33px;
+}
+.caught {
+  height: 108px;
+  margin: 0;
+  line-height: 36px;
+  white-space: pre-wrap;
+}
+.panel.catch .entry {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+.panel.catch .prompts {
+  position: absolute;
+  right: 21px;
+  bottom: 17px;
+  margin: 0;
+  padding: 0;
+  border-width: 0;
+}

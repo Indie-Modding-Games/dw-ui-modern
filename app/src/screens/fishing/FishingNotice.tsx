@@ -37,7 +37,7 @@ export function FishingNotice() {
   });
   return (
     <Scrim>
-      <div className="panel">
+      <div className="panel catch">
         <span className="caught">{text}</span>
         <Entry id="ok" text="common.accept" focus={rows.row("ok")} onChoose={close} />
         <Prompts>
