@@ -5,6 +5,8 @@ import type { Box } from "./clear-spot";
 /** Where the panels of the battle stand in each skin, in dp; the marks over the fighters keep off them. */
 interface HudLook {
   side: number;
+  /** How high the bars of the player's partner are. */
+  partner: number;
   folder: { left: number; top: number; width: number; height: number };
   enemy: { left: number; top: number; width: number; height: number };
   ally: number;
@@ -13,20 +15,22 @@ interface HudLook {
 export const HUD_LOOKS: PerSkin<HudLook> = {
   pixel: {
     side: 30,
-    folder: { left: 30, top: 72, width: 580, height: 94 },
-    enemy: { left: 30, top: 172, width: 300, height: 66 },
+    partner: 100,
+    folder: { left: 30, top: 72, width: 580, height: 104 },
+    enemy: { left: 30, top: 172, width: 356, height: 88 },
     ally: 92,
     orders: { height: 240, bottom: 36 },
   },
   astra: {
-    side: 12,
-    folder: { left: 12, top: 72, width: 560, height: 82 },
-    enemy: { left: 12, top: 168, width: 320, height: 56 },
+    side: 30,
+    partner: 110,
+    folder: { left: 30, top: 72, width: 560, height: 82 },
+    enemy: { left: 30, top: 168, width: 320, height: 56 },
     ally: 114,
     orders: { height: 196, bottom: 40 },
   },
 };
-const PARTNER = { top: 42, width: 312, height: 110 };
+const PARTNER = { top: 42, width: 312 };
 const ALLIES_TOP = 192;
 const STRIP = { left: 51, top: 42, height: 141 };
 const PROMPTS = { side: 16, bottom: 12, width: 420, height: 34 };
@@ -54,7 +58,7 @@ const box = (left: number, top: number, width: number, height: number): Box => (
 export function hudBoxes({ width, height, enemies, allies, led, orders, look }: Shown): Box[] {
   const right = width - look.side - PARTNER.width;
   const boxes = [
-    box(right, PARTNER.top, PARTNER.width, PARTNER.height),
+    box(right, PARTNER.top, PARTNER.width, look.partner),
     box(
       width - PROMPTS.side - PROMPTS.width,
       height - PROMPTS.bottom - PROMPTS.height,

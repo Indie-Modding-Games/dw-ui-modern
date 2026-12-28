@@ -48,15 +48,14 @@ const LOOKS = [
 
 const lookOf = (fill: number): string => LOOKS.find(([least]) => fill >= least)?.[1] ?? "last";
 
-/** What a bar covers from the place of its rival, in dp. */
+/** The room of a bar from the place of its rival, in dp; a smaller one keeps the room of a whole one. */
 export function lifeBarBox({ left, top }: Bar, tagged: boolean, look: LifeLook) {
   const from = tagged ? TAG.left : 0;
-  const size = PIXEL * look.scale;
   return {
-    left: (left + from) * size,
-    top: (top + VALUE.top) * size,
-    width: (look.frame - from) * size,
-    height: (BAR_HEIGHT - VALUE.top) * size,
+    left: (left + from) * PIXEL,
+    top: (top + VALUE.top) * PIXEL,
+    width: (look.frame - from) * PIXEL,
+    height: (BAR_HEIGHT - VALUE.top) * PIXEL,
   };
 }
 

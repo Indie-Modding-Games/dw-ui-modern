@@ -40,7 +40,7 @@
 }
 
 .folder-notice {
-  left: 12px;
+  left: 30px;
   border-left: 3px solid $focus;
   font-family: $small-font;
   font-size: 22px;
@@ -55,7 +55,7 @@
   color: #ff7775;
 }
 .folder-panel {
-  left: 12px;
+  left: 30px;
   width: 560px;
   padding: 3px 12px;
   border: 2px solid $blue;

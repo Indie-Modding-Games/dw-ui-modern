@@ -162,11 +162,11 @@
 .fight-enemies {
   left: 30px;
   top: 172px;
-  width: 300px;
+  width: 356px;
 }
 .enemy-card {
   margin-bottom: 6px;
-  padding: 4px 10px;
+  padding: 14px 13px 10px;
   font-size: 22px;
   line-height: 26px;
   color: #e8e8e8;
@@ -174,7 +174,7 @@
 }
 .enemy-card.targeted {
   border: 3px solid $blue;
-  padding: 1px 7px;
+  padding: 11px 10px 7px;
   background-color: #1d3f6cf0;
 }
 .fighter-tag {
@@ -182,14 +182,16 @@
   color: $on-focus;
   background-color: $focus;
 }
+.enemy-head {
+  margin-bottom: 6px;
+}
 .enemy-status {
   margin-left: auto;
   font-size: 18px;
   color: $soft;
 }
 .enemy-label {
-  width: 36px;
-  font-size: 20px;
+  width: 48px;
 }
 .enemy-bar {
   height: 10px;
@@ -198,11 +200,11 @@
 }
 .enemy-bar .fill {
   height: 10px;
-  border-radius: 0;
+  border-radius: 2px;
   background-color: $good;
 }
 .enemy-value {
-  width: 60px;
+  width: 67px;
 }
 
 .charge {

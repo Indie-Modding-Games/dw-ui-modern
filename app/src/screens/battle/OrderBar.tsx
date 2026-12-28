@@ -24,12 +24,14 @@ interface Look {
   fleeInWords: boolean;
   /** The letters of an order's name and of its notes, and its sides, in dp. */
   letters: number;
+  /** How high the plate of the name is. */
+  line: number;
   notes: number;
   sides: number;
 }
 const LOOKS: PerSkin<Look> = {
-  pixel: { icon: 48, fleeInWords: false, letters: 30, notes: 26, sides: 45 },
-  astra: { icon: 32, fleeInWords: true, letters: 22, notes: 22, sides: 45 },
+  pixel: { icon: 48, fleeInWords: false, letters: 30, line: 36, notes: 26, sides: 45 },
+  astra: { icon: 32, fleeInWords: true, letters: 22, line: 38, notes: 22, sides: 45 },
 };
 
 function QuickKey({ of: command }: { of: Command }) {
@@ -69,21 +71,20 @@ function Order({ of: command, at, orders }: OrderProps) {
   return (
     <button className={`order ${marks.join(" ")}`} style={at} {...orders.button(command)}>
       <OrderPicture of={command} />
-      {!touch && <QuickKey of={command} />}
       <div className="order-ring" />
+      {!touch && <QuickKey of={command} />}
     </button>
   );
 }
 
 /** The name of the order with the focus after the bar, or under it when it does not fit there. */
 function BarName({ of: command, room }: { of: Command; room: BarRoom }) {
-  const { letters, notes, sides } = useSkin(LOOKS);
+  const { letters, line, notes, sides } = useSkin(LOOKS);
   const { name, cost, problem, reach } = useOrderWords(command);
   const small = (text: string) => (text === "" ? 0 : textWidth(text, "small") * notes + AFTER / 2);
   const first = textWidth(name) * letters + small(cost) + small(problem);
   const width = Math.max(first, small(reach)) + sides;
   const fits = room.end + AFTER + width <= room.limit;
-  const line = letters * 1.2;
   const left = fits ? room.end + AFTER : Math.max(0, room.limit - width);
   const top = room.middle - line / 2;
   const under = (room.look.side + line) / 2 + UNDER;
