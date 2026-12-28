@@ -99,3 +99,10 @@
   flex-shrink: 0;
   height: 38px;
 }
+.look-panel .prompts {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.look-panel .prompt {
+  flex-shrink: 0;
+}

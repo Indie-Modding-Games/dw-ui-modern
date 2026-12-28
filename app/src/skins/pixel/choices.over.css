@@ -58,13 +58,25 @@
 .panel.look-panel {
   left: 48px;
   top: 96px;
-  width: 628px;
+  width: 560px;
   margin-left: 0;
+  padding: 14px 26px 14px 38px;
+}
+.look-panel .title {
+  margin: 0 -10px 10px -24px;
+  padding-left: 22px;
 }
 .look-panel .entry.hinted {
-  height: auto;
-  padding: 4px 12px;
-  line-height: 36px;
+  height: 68px;
+  padding: 3px 12px;
+  line-height: 30px;
+}
+.look-panel .entry.look-done {
+  height: 38px;
+  padding: 3px 12px;
+}
+.look-panel .prompts {
+  display: none;
 }
 .entry .hint,
 .entry:focus .hint {
