@@ -2,9 +2,18 @@
 .panel.language-box {
   border-image: url("./art/plate.png") 2 fill / 2px;
 }
+.title-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+}
 .title-menu .panel {
   width: 520px;
-  padding: 14px 18px;
+  padding: 14px 18px 17px 18px;
+}
+.title-menu .entry {
+  margin: 3px 0 0 0;
 }
 .title-menu .prompts {
   display: none;

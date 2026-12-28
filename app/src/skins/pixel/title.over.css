@@ -1,7 +1,19 @@
-/* Under the logo, in the same place over the blurred island whatever the rows are. */
+/* The logo and the box start at the same place over the blurred island whatever the rows are. */
+.title-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+}
 .title-menu .panel {
+  position: relative;
+  left: 2px;
   width: 604px;
   padding: 14px 33px 14px 43px;
+}
+.title-menu .entry {
+  height: 36px;
+  margin: 0;
 }
 .title-menu .prompts {
   display: none;
