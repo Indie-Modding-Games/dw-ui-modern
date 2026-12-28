@@ -122,15 +122,23 @@ def stretched(box, size):
 
 
 RAISED = (368, 128, 24, 24)
+RARITIES = (216, 84, 180, 36)
 
 
 def drawn(ui):
     """Retro's small pictures of the game, with the cells of assets/drawn at half their size, its
-    print of the cups' board and its medals."""
+    print of the cups' board and its medals; and the little cards that show a rarity, in both skins."""
     assets = ui / "skins/pixel/assets"
     icons = opened(assets / "icons.png")
+    frames = opened(assets / "frames.png")
     pictures = {name: opened(assets / f"{name}.png") for name in ("items", "pictures", "bracket_board")}
-    pictures["raised"] = tinted(cut(opened(assets / "frames.png"), *RAISED), "#69c2ff")
+    pictures["brackets"] = Image.new("RGBA", (2 * BRACKET + 8,) * 2, CLEAR)
+    pictures["brackets"].paste(cut(frames, 128, 96, BRACKET, BRACKET), (0, 0))
+    pictures["brackets"].paste(cut(frames, 200, 96, BRACKET, BRACKET), (BRACKET + 8, BRACKET + 8))
+    pictures["raised"] = tinted(cut(frames, *RAISED), "#69c2ff")
+    pictures["rarities"] = cut(opened(assets / "glyphs.png"), *RARITIES)
+    sharp = opened(ui / "skins/devvago/assets/glyphs.png")
+    save({"rarities": cut(sharp, *(2 * side for side in RARITIES))}, ASTRA)
     pictures |= {"medal": cut(icons, 57, 144, 30, 48), "medal_locked": cut(icons, 105, 144, 30, 48)}
     save(pictures, RETRO)
 

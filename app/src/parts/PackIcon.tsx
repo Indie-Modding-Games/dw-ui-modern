@@ -1,5 +1,6 @@
 import { useSetting } from "../contract/game";
-import { drawnIcon } from "./drawn-icons";
+import { useSkin } from "../skins/use-skin";
+import { DRAWINGS, drawnIcon } from "./drawn-icons";
 import { type Rect, Sprite, usePicture } from "./Sprite";
 
 /** The style the player can give the small pictures: the game's own or ours. */
@@ -17,7 +18,8 @@ interface PackIconProps {
 /** An icon of the packs that fits a square of `size` dp. */
 export function PackIcon({ icon, rect, size, style }: PackIconProps) {
   const chosen = useSetting("item_art");
-  const drawn = (style ?? chosen) === "classic" ? null : drawnIcon(icon, rect);
+  const drawings = useSkin(DRAWINGS);
+  const drawn = (style ?? chosen) === "classic" ? null : drawnIcon(drawings, icon, rect);
   const picture = usePicture(drawn ? "" : icon);
   if (drawn) {
     const { picture: sheet, rect: piece } = drawn;

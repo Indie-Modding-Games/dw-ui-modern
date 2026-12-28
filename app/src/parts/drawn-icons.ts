@@ -2,6 +2,11 @@ import items from "../assets/drawn/items.png";
 import medal from "../assets/drawn/medal.png";
 import lockedMedal from "../assets/drawn/medal_locked.png";
 import pictures from "../assets/drawn/pictures.png";
+import retroItems from "../skins/pixel/art/items.png";
+import retroMedal from "../skins/pixel/art/medal.png";
+import retroLockedMedal from "../skins/pixel/art/medal_locked.png";
+import retroPictures from "../skins/pixel/art/pictures.png";
+import type { PerSkin } from "../skins/use-skin";
 import { type Picture, type Rect } from "./Sprite";
 
 /** A picture and the piece of it to draw. */
@@ -24,10 +29,32 @@ const SYMBOL_COUNT = 7;
 const FACE_COUNT = 5;
 
 // Both sheets keep the cells of the game's own pictures, in its pixels: these many times larger as files.
-const ITEM_SHEET: Picture = { src: items, width: 256, height: 128 };
-const PICTURE_SHEET: Picture = { src: pictures, width: 224, height: 112 };
-const MEDAL: Picture = { src: medal, width: 80, height: 128 };
-const LOCKED_MEDAL: Picture = { src: lockedMedal, width: 80, height: 128 };
+const ITEM_SHEET = { width: 256, height: 128 };
+const PICTURE_SHEET = { width: 224, height: 112 };
+
+/** The drawings of one skin. */
+export interface Drawings {
+  items: Picture;
+  pictures: Picture;
+  medal: Picture;
+  lockedMedal: Picture;
+}
+
+const SMOOTH: Drawings = {
+  items: { ...ITEM_SHEET, src: items },
+  pictures: { ...PICTURE_SHEET, src: pictures },
+  medal: { src: medal, width: 80, height: 128 },
+  lockedMedal: { src: lockedMedal, width: 80, height: 128 },
+};
+
+const PIXELS: Drawings = {
+  items: { ...ITEM_SHEET, src: retroItems, pixelArt: true },
+  pictures: { ...PICTURE_SHEET, src: retroPictures, pixelArt: true },
+  medal: { src: retroMedal, width: 30, height: 48, pixelArt: true },
+  lockedMedal: { src: retroLockedMedal, width: 30, height: 48, pixelArt: true },
+};
+
+export const DRAWINGS: PerSkin<Drawings> = { pixel: PIXELS, astra: SMOOTH };
 
 const whole = (picture: Picture): Piece => ({
   picture,
@@ -55,20 +82,23 @@ const CELLS: ReadonlyMap<string, Cell> = new Map<string, Cell>([
   ]),
 ]);
 
-const MEDAL_PIECES: ReadonlyMap<string, Piece> = new Map([
-  ["240 176 15 24", whole(MEDAL)],
-  ["240 200 15 24", whole(LOCKED_MEDAL)],
+const MEDAL_PIECES: ReadonlyMap<string, "medal" | "lockedMedal"> = new Map([
+  ["240 176 15 24", "medal"],
+  ["240 200 15 24", "lockedMedal"],
 ]);
 
 /** Our drawing of one of the game's small pictures, or null when it has none. */
-export function drawnIcon(source: string, rect: string): Piece | null {
+export function drawnIcon(drawings: Drawings, source: string, rect: string): Piece | null {
   if (source.startsWith(ITEMS)) {
     const [left = 0, top = 0] = rect.split(" ").map(Number);
-    return { picture: ITEM_SHEET, rect: [left, top, 16, 16] };
+    return { picture: drawings.items, rect: [left, top, 16, 16] };
   }
-  if (source === MEDALS) return MEDAL_PIECES.get(rect) ?? null;
+  if (source === MEDALS) {
+    const medal = MEDAL_PIECES.get(rect);
+    return medal ? whole(drawings[medal]) : null;
+  }
   const cell = CELLS.get(`${source} ${rect}`);
   if (!cell) return null;
   const [left, top, side] = cell;
-  return { picture: PICTURE_SHEET, rect: [left, top, side, side] };
+  return { picture: drawings.pictures, rect: [left, top, side, side] };
 }
