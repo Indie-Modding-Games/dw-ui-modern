@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { closeScreen, send, useSetting, useStep } from "../../contract/game";
-import { CityPage } from "./CityPage";
 import { MainPage } from "./MainPage";
 import { MinimapPage } from "./MinimapPage";
 import { OptionsPage } from "./OptionsPage";
-import { PerksPage } from "./PerksPage";
-import { PlayerPage } from "./PlayerPage";
+import { PlayerPages } from "./player/PlayerPages";
 import type { Page } from "./pages";
 import { MENU } from "../../contract/needs";
 import type { Room } from "../../contract/safe-area";
@@ -14,7 +12,6 @@ import { Fitted } from "../../parts/Fitted";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/options.css";
 import "../../styles/pause.css";
-import "../../styles/player.css";
 
 /** With the options open the list has fewer rows in a low window. */
 const OPTIONS: Room = { width: 960, height: 500 };
@@ -49,6 +46,7 @@ export function PauseMenu() {
   };
 
   useStep((step) => {
+    if (page === "player") return;
     if (step === "menu") leave();
     else if (step === "cancel" && asking) setAsking(false);
     else if (step === "cancel") back();
@@ -59,9 +57,7 @@ export function PauseMenu() {
     <Fitted need={page === "options" && !touch ? OPTIONS : MENU}>
       <Scrim look={`scrim pause-pages ${page === "main" ? "bare" : ""}`}>
         {page === "main" && <MainPage {...props} />}
-        {page === "player" && <PlayerPage {...props} />}
-        {page === "city" && <CityPage />}
-        {page === "perks" && <PerksPage />}
+        {page === "player" && <PlayerPages {...props} />}
         {page === "minimap" && <MinimapPage onBack={back} />}
         {page === "options" && (
           <OptionsPage asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />

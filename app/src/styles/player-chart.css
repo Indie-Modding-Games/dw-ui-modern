@@ -1,0 +1,195 @@
+/* Six boxes, one for each stage, that slide from page to page. */
+.chart-clip {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 100%;
+  height: 552px;
+  overflow: hidden;
+}
+.chart-pages {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.chart-stage {
+  position: absolute;
+  width: 105px;
+  height: 480px;
+}
+.chart-stage.of-0 {
+  left: 30px;
+}
+.chart-stage.of-1 {
+  left: 141px;
+}
+.chart-stage.of-2 {
+  left: 252px;
+  height: 531px;
+}
+.chart-stage.of-3 {
+  left: 363px;
+  width: 297px;
+}
+.chart-stage.of-4 {
+  left: 666px;
+  width: 165px;
+}
+.chart-stage.of-5 {
+  left: 837px;
+  width: 93px;
+}
+.chart-cell,
+.tree-cell {
+  position: absolute;
+  width: 57px;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tree-cell.dim {
+  opacity: 0.4;
+}
+.chart-turn,
+.chart-page {
+  position: absolute;
+  top: 510px;
+  height: 36px;
+}
+.chart-turn {
+  width: 30px;
+  image-rendering: pixelated;
+}
+.chart-turn.less {
+  left: 66px;
+}
+.chart-turn.more {
+  left: 180px;
+}
+.chart-page {
+  left: 99px;
+  width: 78px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 36px;
+  text-align: center;
+}
+.chart-outside {
+  position: absolute;
+  left: 270px;
+  right: 12px;
+  top: 510px;
+}
+.chart-opening {
+  position: absolute;
+}
+
+.tree-line {
+  position: absolute;
+  height: 3px;
+  transform-origin: 0% 0%;
+}
+.tree-level,
+.tree-name {
+  position: absolute;
+}
+.tree-level {
+  left: 81px;
+  width: 324px;
+}
+.tree-name {
+  left: 45px;
+  width: 396px;
+}
+
+.requirements {
+  position: absolute;
+  left: 51px;
+  width: 294px;
+}
+.req-row {
+  position: relative;
+}
+.req-label,
+.req-value,
+.req-mark,
+.req-mark > div,
+.req-foot {
+  position: absolute;
+}
+.req-value {
+  right: 0;
+  text-align: right;
+}
+.req-mark {
+  left: 0;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+}
+.req-mark > div {
+  height: 3px;
+  transform-origin: 0% 0%;
+}
+.req-mark.met > div {
+  background-color: #84f084;
+}
+.req-mark.met .mark-a {
+  left: 1px;
+  top: 8px;
+  width: 9px;
+  transform: rotate(45deg);
+}
+.req-mark.met .mark-b {
+  left: 6px;
+  top: 15px;
+  width: 16px;
+  transform: rotate(-60deg);
+}
+.req-mark.unmet > div {
+  background-color: #f06464;
+}
+.req-mark.unmet .mark-a {
+  left: 2px;
+  top: 2px;
+  width: 20px;
+  transform: rotate(45deg);
+}
+.req-mark.unmet .mark-b {
+  left: 2px;
+  top: 16px;
+  width: 20px;
+  transform: rotate(-45deg);
+}
+.req-foot {
+  left: 9px;
+  right: 9px;
+}
+.req-foot.score {
+  top: 337px;
+}
+.req-foot.next {
+  top: 360px;
+}
+.req-foot.next,
+.req-value.met,
+.req-foot.met {
+  color: #84f084;
+}
+.req-value.unmet,
+.req-foot.unmet {
+  color: #f06464;
+}
+.tree-line.ready {
+  background-color: #2c9a40;
+}
+.tree-line.ready.middle {
+  background-color: #84f084;
+}
+.tree-line.far {
+  background-color: #3a3a3a;
+}
+.tree-line.far.middle {
+  background-color: #5a5a5a;
+}

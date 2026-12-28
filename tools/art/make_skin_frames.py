@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the frames and the icons of the two skins in app/src/skins/<skin>/art, from the sheets of the classic UI
 (2 pixels per dp) and with Astra's windows drawn here:
-    tools/art/make_skin_frames.py <dw-ui-classic>/packs/ui_classic/ui [menu|day|retro|astra]...
+    tools/art/make_skin_frames.py <dw-ui-classic>/packs/ui_classic/ui [menu|day|retro|astra|cards|market|online]...
 """
 
 import sys
@@ -150,6 +150,7 @@ def retro(ui):
         glyphs.paste(cut(icons, 96 + 36 * column, 257, 36, 33), (396 + 36 * column, 84))
     pictures["plate"] = shaded((0x4C, 0x6A, 0x8C, 255), (0x2B, 0x3E, 0x5A, 255), (0x1C, 0x2A, 0x3E, 255), height=40)
     pictures["carer"] = cut(icons, *RETRO_CARER)
+    pictures["online_back"] = opened(assets / "online_back.png")
     pictures["heart"] = cut(icons, *RETRO_HEART)
     save({"heart": pictures["heart"]}, ASTRA)
     for name, left in RETRO_NEEDS.items():
@@ -274,6 +275,19 @@ def vital():
     return out
 
 
+def notched(colour, size=12, line=2):
+    """The outline of a cell without its four corners, in pixels of three dp."""
+    out = Image.new("RGBA", (size, size), colour)
+    out.paste(CLEAR, (line, line, size - line, size - line))
+    for x in (0, size - 1):
+        for y in (0, size - 1):
+            out.putpixel((x, y), CLEAR)
+    for x in (line, size - line - 1):
+        for y in (line, size - line - 1):
+            out.putpixel((x, y), colour)
+    return out
+
+
 def dimmed(colour, share=0.39):
     return (*(round(part * share) for part in colour[:3]), 255)
 
@@ -301,6 +315,8 @@ def astra(ui):
     pictures["danger"] = opened(ui / "skins/devvago/assets/danger.png")
     pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 255), (0x0A, 0x19, 0x29, 255))
     pictures["glyphs"], pictures["marks"] = glyphs, opened(ui / "skins/devvago/assets/marks.png")
+    pictures["online_back"] = opened(ui / "skins/devvago/assets/main_menu_background.png")
+    pictures["cursor"] = notched((0xFF, 0xFF, 0x61, 255))
     pictures["map_box"] = shaded((0x7C, 0xC4, 0xFF, 255), (0x17, 0x4A, 0x7E, 0xF5), (0x0B, 0x24, 0x44, 0xF5), 4)
     pictures["vital"] = vital()
     pictures["fill_pink"] = ramp((0xE7, 0x42, 0x84), (0xF7, 0xC6, 0xEF))
@@ -308,6 +324,91 @@ def astra(ui):
     save(pictures, ASTRA)
 
 
-PARTS = {"menu": menu_icons, "day": day_parts, "retro": retro, "astra": astra}
+CARD_ROWS = 1950
+CARD_LIGHTS = [(150 + 342 * at, 1959, 330, 330) for at in range(4)]
+CARD_GLOWS = {"glow_play": (1746, 1818), "glow_chosen": (1884, 1818), "glow_shadow": (12, 1959)}
+
+
+def card_table(ui):
+    """The frames, backs and pieces of the card table, with its lights in a row of their own."""
+    for skin, out in (("pixel", RETRO), ("devvago", ASTRA)):
+        art = opened(ui / f"skins/{skin}/card_duel/art.png")
+        lights = Image.new("RGBA", (1368, 330), CLEAR)
+        for at, rect in enumerate(CARD_LIGHTS):
+            lights.paste(cut(art, *rect), (342 * at, 0))
+        glows = {name: cut(art, *corner, 126, 126) for name, corner in CARD_GLOWS.items()}
+        save({"cards": cut(art, 0, 0, art.width, CARD_ROWS), "card_lights": lights, **glows}, out)
+
+
+BOARD = (1232, 211)
+SHELF = (4, 35)
+
+
+def shelf(line, top, bottom, foot=None):
+    """The lit edge the packs stand on, at twice its size."""
+    picture = shaded(line, top, bottom, 4, SHELF[1] + 8).crop((4, 4, 8, SHELF[1] + 4))
+    picture.paste(line, (0, 0, SHELF[0], 5 if foot else 4))
+    if foot:
+        picture.paste(foot, (0, SHELF[1] - 4, *SHELF))
+    return picture
+
+
+def market(ui):
+    """The peg board and the shelf of the pack shop, and the windows Astra has there."""
+    shelves = {
+        "pixel": shelf((0xB6, 0xE4, 0xF7, 255), (0x5F, 0x93, 0xC4, 255), (0x1D, 0x33, 0x50, 255), (0x0B, 0x10, 0x1C, 255)),
+        "devvago": shelf((0xBF, 0xE8, 0xFF, 255), (0x39, 0x7C, 0xA4, 255), (0x12, 0x39, 0x5C, 255)),
+    }
+    for skin, out in (("pixel", RETRO), ("devvago", ASTRA)):
+        peg, board = opened(ui / f"skins/{skin}/card_market/board.png"), Image.new("RGBA", BOARD)
+        for left in range(0, BOARD[0], peg.width):
+            for top in range(0, BOARD[1], peg.height):
+                board.paste(peg, (left, top))
+        save({"board": board, "shelf": shelves[skin]}, out)
+    box = shaded((0x6C, 0xC0, 0xF0, 255), (0x17, 0x40, 0x6A, 0xF2), (0x0A, 0x1A, 0x2E, 0xF5))
+    save({"market_box": box}, ASTRA)
+
+
+ONLINE_CELL = 48
+ONLINE_ICONS = [
+    (4, 0, 40, 48),
+    (48, 3, 48, 42),
+    (96, 1, 48, 46),
+    (144, 2, 48, 44),
+    (192, 1, 48, 46),
+    (241, 0, 46, 48),
+    (288, 0, 48, 48),
+    (336, 0, 48, 48),
+    (2, 48, 44, 48),
+    (48, 52, 48, 40),
+    (101, 48, 38, 48),
+]
+WOOD = (377, 0, 196, 160)
+UP_ARROW = (432, 136, 36, 32)
+
+
+def online(ui):
+    """Retro's icons of the online screens, in the order of assets/online/icons.png, the wood of a campaign and a scroll arrow,
+    and the plate of Astra's questions."""
+    icons = opened(ui / "skins/pixel/assets/icons.png")
+    sheet = Image.new("RGBA", (ONLINE_CELL * len(ONLINE_ICONS), ONLINE_CELL), CLEAR)
+    for at, rect in enumerate(ONLINE_ICONS):
+        sheet.paste(fitted(cut(icons, *rect), ONLINE_CELL), (ONLINE_CELL * at, 0))
+    wood = cut(opened(ui / "skins/pixel/assets/online_art.png"), *WOOD)
+    up = cut(opened(ui / "skins/pixel/assets/frames.png"), *UP_ARROW)
+    save({"online": sheet, "online_wood": wood, "up": up}, RETRO)
+    plate = shaded((0xFF, 0xD5, 0x1E, 255), (0x15, 0x36, 0x53, 255), (0x0A, 0x19, 0x29, 255))
+    save({"plate_focus": plate}, ASTRA)
+
+
+PARTS = {
+    "menu": menu_icons,
+    "day": day_parts,
+    "retro": retro,
+    "astra": astra,
+    "cards": card_table,
+    "market": market,
+    "online": online,
+}
 for part in sys.argv[2:] or PARTS:
     PARTS[part](Path(sys.argv[1]))

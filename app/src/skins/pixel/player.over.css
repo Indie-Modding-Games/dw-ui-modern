@@ -1,0 +1,520 @@
+.player-pages {
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+
+.player-tabs {
+  width: 1041px;
+  gap: 3px;
+}
+
+.player-tab {
+  max-width: 171px;
+  flex-shrink: 1;
+  flex-grow: 1;
+  flex-basis: 0;
+  height: 48px;
+  padding: 0 12px 5px 12px;
+  border-radius: 0;
+  border-image: url("./art/tab.png") 32 fill / 16px;
+  image-rendering: pixelated;
+  font-size: 30px;
+  line-height: 43px;
+  color: #6f9cc4;
+  background-color: transparent;
+}
+
+.player-tab:hover {
+  color: $bright;
+  background-color: transparent;
+}
+
+.player-tab.selected {
+  border-image-source: url("./art/tab_on.png");
+  color: $focus;
+}
+
+.player-rule .rule-dark {
+  background-color: $on-focus;
+}
+.player-rule .rule-light {
+  background-color: $blue;
+}
+.player-rule > div {
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.player-rule .rule-light {
+  top: 3px;
+}
+.player-rule .last {
+  top: 6px;
+}
+.beside-portrait > div,
+.medals-side > div {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  width: 3px;
+  height: auto;
+}
+.beside-portrait .rule-light,
+.medals-side .rule-light {
+  left: 3px;
+  top: 0;
+}
+.beside-portrait .last,
+.medals-side .last {
+  left: 6px;
+  top: 0;
+}
+
+.player-rule.under-head {
+  left: 6px;
+  top: 69px;
+  width: 885px;
+  height: 9px;
+}
+.player-rule.beside-portrait {
+  left: 306px;
+  top: 72px;
+  width: 9px;
+  height: 495px;
+}
+.player-rule.over-items {
+  left: 309px;
+  top: 396px;
+  width: 582px;
+  height: 9px;
+}
+
+.player-rule.medals-head {
+  left: 6px;
+  top: 63px;
+  width: 885px;
+  height: 9px;
+}
+.player-rule.medals-middle {
+  left: 6px;
+  top: 306px;
+  width: 885px;
+  height: 9px;
+}
+.player-rule.medals-foot {
+  left: 6px;
+  top: 501px;
+  width: 885px;
+  height: 9px;
+}
+.player-rule.medals-side {
+  left: 654px;
+  top: 72px;
+  width: 9px;
+  height: 234px;
+}
+.player-rule.under-counts {
+  left: 6px;
+  top: 69px;
+  width: 885px;
+  height: 9px;
+}
+
+.player-portrait {
+  left: 0px;
+  top: 75px;
+  width: 306px;
+  height: 492px;
+}
+
+.player-label,
+.count-label,
+.city-residents,
+.tab-title {
+  font-size: 30px;
+  line-height: 36px;
+  color: $focus;
+}
+
+.player-label.name {
+  left: 0px;
+  top: 21px;
+  width: 183px;
+}
+
+.player-label.level {
+  left: 336px;
+  top: 105px;
+  width: 258px;
+}
+
+.player-label.raised {
+  left: 336px;
+  top: 216px;
+  width: 258px;
+}
+
+.player-label.bits {
+  left: 336px;
+  top: 273px;
+  width: 222px;
+}
+
+.player-label.time {
+  left: 336px;
+  top: 333px;
+  width: 222px;
+}
+
+.player-label.items {
+  left: 336px;
+  top: 438px;
+  width: 258px;
+}
+
+.player-label.medals {
+  left: 336px;
+  top: 498px;
+  width: 258px;
+}
+
+.player-value,
+.player-inset {
+  border: 3px solid #050a14;
+  border-right-color: $line;
+  border-bottom-color: $line;
+  background-color: $deepest;
+}
+
+.player-value {
+  height: 45px;
+  padding: 0 6px;
+  font-size: 30px;
+  line-height: 39px;
+}
+
+.player-value.name {
+  left: 189px;
+  top: 18px;
+  width: 228px;
+}
+
+.player-value.level {
+  left: 600px;
+  top: 96px;
+  width: 84px;
+}
+
+.player-value.rank {
+  left: 561px;
+  top: 150px;
+  width: 300px;
+}
+
+.player-value.raised {
+  left: 600px;
+  top: 207px;
+  width: 84px;
+}
+
+.player-value.bits {
+  left: 564px;
+  top: 264px;
+  width: 228px;
+}
+
+.player-value.time {
+  left: 564px;
+  top: 324px;
+  width: 228px;
+}
+
+.player-value.medals {
+  left: 600px;
+  top: 489px;
+  width: 84px;
+}
+
+.player-value.level,
+.player-value.raised,
+.player-value.medals {
+  padding-right: 27px;
+}
+.player-value.bits {
+  padding-right: 75px;
+}
+.player-value.time {
+  justify-content: flex-start;
+  padding-left: 30px;
+}
+.player-value.long {
+  width: 444px;
+}
+
+.tool-slot {
+  border: 3px solid #aab4be;
+  border-right-color: #2a3038;
+  border-bottom-color: #2a3038;
+  background-color: #4a5866;
+  top: 426px;
+  width: 57px;
+  height: 57px;
+}
+.tool-gauge {
+  top: 486px;
+  width: 57px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $label;
+}
+.tool-gauge.full {
+  color: #ff8a6a;
+}
+
+.tool-slot.at-0,
+.tool-gauge.at-0 {
+  left: 600px;
+}
+
+.tool-slot.at-1,
+.tool-gauge.at-1 {
+  left: 660px;
+}
+
+.tool-slot.at-2,
+.tool-gauge.at-2 {
+  left: 720px;
+}
+
+.tool-slot.at-3,
+.tool-gauge.at-3 {
+  left: 780px;
+}
+
+.tools-turn {
+  top: 436px;
+  width: 26px;
+  height: 36px;
+  border-image: url("./art/arrow.png") 0 fill / 0;
+}
+.tools-turn.less {
+  left: 567px;
+  transform: scale(-1, 1);
+}
+.tools-turn.more {
+  left: 850px;
+}
+.tools-turn.end {
+  border-image-source: url("./art/arrow_end.png");
+}
+
+.tools-page {
+  left: 790px;
+  top: 489px;
+  width: 86px;
+  font-family: $small-font;
+  font-size: 26px;
+  color: $label;
+}
+
+.tab-cursor {
+  width: 72px;
+  height: 60px;
+  border-image: url("./art/corners.png") 52 fill / 26px;
+  image-rendering: pixelated;
+}
+.tab-cursor.medal {
+  height: 72px;
+}
+
+.tab-prompts {
+  top: 513px;
+}
+.tab-prompts.medals {
+  top: 519px;
+}
+.tab-prompts.chart {
+  top: 516px;
+}
+
+.tab-title.medals {
+  left: 285px;
+  top: 21px;
+  width: 324px;
+}
+.tab-title.cards {
+  left: 339px;
+  top: 24px;
+  width: 216px;
+}
+.tab-title.tree {
+  justify-content: flex-start;
+  left: 387px;
+  top: 21px;
+  width: 400px;
+}
+
+.medal-slot {
+  width: 51px;
+  height: 72px;
+}
+.medal-name-box {
+  left: 153px;
+  top: 327px;
+  width: 531px;
+  height: 45px;
+}
+.medal-text {
+  left: 69px;
+  font-size: 30px;
+  line-height: 36px;
+}
+.medal-text.name {
+  left: 168px;
+  top: 333px;
+}
+.medal-text.line-0 {
+  top: 381px;
+}
+.medal-text.line-1 {
+  top: 420px;
+}
+.medal-text.line-2 {
+  top: 459px;
+}
+
+.card-cell {
+  width: 57px;
+  height: 57px;
+  border: 3px solid #8a96a2;
+  border-right-color: #1c2228;
+  border-bottom-color: #1c2228;
+  background-color: #3a4450;
+}
+.copies-box {
+  font-size: 36px;
+  color: #d6d6d6;
+  line-height: 36px;
+  border-image: url("./art/over.png") 32 fill / 16px;
+  image-rendering: pixelated;
+}
+
+.count-label {
+  left: 24px;
+  top: 21px;
+  width: 276px;
+}
+.count-box {
+  left: 306px;
+  top: 12px;
+  width: 108px;
+  height: 45px;
+  font-size: 30px;
+  line-height: 39px;
+  text-align: center;
+}
+.city-residents {
+  left: 450px;
+  top: 21px;
+  width: 276px;
+}
+.city-count {
+  left: 738px;
+  top: 21px;
+  width: 132px;
+  font-size: 30px;
+  line-height: 36px;
+}
+
+.city-cell {
+  width: 70px;
+  height: 70px;
+  border: 3px solid #bebebe;
+  border-right-color: #3c3c3c;
+  border-bottom-color: #3c3c3c;
+  background-color: #878787;
+}
+.city-cell.level-3 {
+  border-color: #5082c8;
+  border-right-color: #0a375f;
+  border-bottom-color: #0a375f;
+  background-color: #0f5082;
+}
+.city-cell.level-4 {
+  border-color: #5aaf6e;
+  border-right-color: #005a28;
+  border-bottom-color: #005a28;
+  background-color: #008741;
+}
+.city-cell.level-5 {
+  border-color: #d29669;
+  border-right-color: #78411e;
+  border-bottom-color: #78411e;
+  background-color: #af642d;
+}
+.city-cursor {
+  width: 82px;
+  height: 82px;
+  margin: -6px 0 0 -6px;
+  border-image: url("./art/corners.png") 52 fill / 26px;
+}
+
+.city-name-box {
+  left: 12px;
+  top: 456px;
+  width: 870px;
+  height: 45px;
+}
+.city-name {
+  left: 30px;
+  top: 462px;
+  font-size: 30px;
+  line-height: 36px;
+}
+.city-name.idle {
+  color: #b2b2b2;
+}
+.city-points {
+  left: 708px;
+  top: 462px;
+  width: 156px;
+  font-size: 30px;
+  line-height: 36px;
+  color: #3cff3c;
+}
+
+.perk-rows {
+  top: 87px;
+}
+.perk-row {
+  height: 45px;
+  margin-bottom: 2px;
+  border: 3px solid #050a14;
+  border-right-color: $line;
+  border-bottom-color: $line;
+  font-size: 30px;
+  line-height: 39px;
+  color: #6f86a6;
+  background-color: $deepest;
+}
+.perk-row.reached {
+  color: $text;
+}
+.perk-row.reached .perk-level {
+  color: $focus;
+}
+.perk-row.current {
+  border-color: $focus;
+}
+.perk-level {
+  left: 12px;
+  width: 120px;
+}
+.perk-text {
+  left: 138px;
+  width: 714px;
+}
+.at-chart .player-tabs {
+  width: 1041px;
+}

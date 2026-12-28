@@ -1,206 +1,170 @@
-.player-card {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 8px;
-  padding: 4px 0;
-  border-radius: 8px;
-  background-color: $well;
-}
-.profile-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 33.6px;
-  padding: 0 12px;
-  color: $soft;
-}
-.profile-line.tools {
-  height: 46px;
-}
-.profile-value {
-  font-weight: bold;
-  color: $text;
-}
-.tool-cells {
-  display: flex;
-  align-items: center;
-}
-.tool-cell {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  margin-left: 6px;
-  border: 1px solid $line-soft;
-  border-radius: 6px;
-  background-color: $deepest;
-}
-.tool-cell.missing {
-  opacity: 0.45;
-}
-.tool-gauge {
+/* The pages of the player: one window with its tabs above, and places for all in it. */
+.player-pages {
   position: absolute;
-  right: -6px;
-  bottom: -6px;
-  height: 16px;
-  padding: 0 3px;
-  border-radius: 4px;
-  background-color: #1d4f7a;
-  color: #ffffff;
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: bold;
+  left: 50%;
+  top: 93px;
+  width: 900px;
+  height: 570px;
+  margin-left: -450px;
 }
-.tool-turn {
+.player-pages.at-chart {
+  width: 960px;
+  margin-left: -480px;
+}
+.player-tabs {
+  position: absolute;
+  left: 15px;
+  top: -45px;
+  width: 870px;
+  height: 48px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+}
+.at-chart .player-tabs {
+  width: 930px;
+}
+.player-tab {
+  flex-shrink: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.player-tab .fit-text {
+  display: flex;
   justify-content: center;
-  width: 32px;
-  height: 30px;
-  font-size: 18px;
-  font-weight: bold;
-  color: $body;
 }
-.tool-turn.less {
-  margin-right: 6px;
-}
-.tool-turn.more {
-  margin-left: 6px;
-}
-.tool-turn:hover {
-  color: $focus;
-}
-.tool-turn:disabled {
-  color: $faint;
-}
-.tool-page {
-  margin-left: 14px;
-  font-size: 14px;
-  color: $soft;
+.player-tab.leave {
+  margin-left: auto;
 }
 
-.city-page {
-  width: 768px;
+.player-profile,
+.medals-tab,
+.cards-tab,
+.city-tab,
+.perks-tab,
+.chart-tab,
+.chart-tree {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
 }
-.city-strip {
-  height: 8px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  background-color: $well;
+
+.player-rule,
+.player-rule > div {
+  position: absolute;
 }
-.city-head {
-  position: relative;
+.player-label,
+.player-value,
+.tool-slot,
+.tool-gauge,
+.tools-turn,
+.tools-page,
+.player-inset,
+.tab-title,
+.tab-cursor,
+.tab-prompts,
+.count-label,
+.city-residents,
+.city-count,
+.city-cell,
+.city-cursor,
+.city-name,
+.city-points,
+.medal-slot,
+.medal-text,
+.medal-large,
+.medal-shelf,
+.shelf-medal,
+.shelf-name,
+.card-cell,
+.card-large,
+.copies-box {
+  position: absolute;
+}
+.tool-slot,
+.card-cell,
+.city-cell,
+.medal-slot {
   display: flex;
-  height: 32px;
-  line-height: 26px;
+  align-items: center;
+  justify-content: center;
 }
-.city-label {
-  color: $soft;
+.tools-turn,
+.city-cursor {
+  image-rendering: pixelated;
 }
-.city-label.residents {
-  position: absolute;
-  right: 70px;
-}
-.city-prosperity {
-  position: absolute;
-  left: 130px;
-  width: 56px;
-  height: 26px;
-  padding-right: 8px;
-  border-radius: 4px;
-  background-color: $deepest;
-  color: $focus;
-  font-weight: bold;
-  line-height: 26px;
+.tools-page {
   text-align: right;
 }
-.city-prosperity.perks {
-  left: 150px;
-}
-.city-count {
+
+.player-portrait {
   position: absolute;
-  right: 0;
-  font-weight: bold;
+  overflow: hidden;
 }
-.city-grid {
-  display: flex;
-  flex-wrap: wrap;
-  padding-top: 6px;
-  border-top: 1px solid $line-soft;
-}
-.city-cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  margin: 0 4px 4px 0;
-  border: 2px solid #121922;
-  border-radius: 6px;
-  background-color: #2a3442;
-}
-.city-level-3 {
-  background-color: #1d4f7a;
-}
-.city-level-4 {
-  background-color: #1f6b3e;
-}
-.city-level-5 {
-  background-color: #7a4a26;
-}
-.city-cell:focus {
-  border-color: $focus;
-}
-.city-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 30px;
-}
-.city-points {
-  font-weight: bold;
-  color: $good;
+.player-picture {
+  position: absolute;
+  left: -33px;
+  top: -171px;
+  width: 960px;
+  height: 720px;
 }
 
-.perk-list {
+.tab-prompts {
+  right: 30px;
+  height: 36px;
   display: flex;
-  flex-direction: column;
-  padding-top: 6px;
-  border-top: 1px solid $line-soft;
+  align-items: center;
+  gap: 15px;
+}
+.tab-prompts.chart {
+  right: 21px;
+}
+.tab-prompts {
+  font-family: $small-font;
+  font-size: 26px;
+}
+.tab-prompt {
+  display: flex;
+  align-items: center;
+}
+
+.medal-large {
+  left: -33px;
+  top: -96px;
+  width: 960px;
+  height: 720px;
+  pointer-events: none;
+}
+.card-large {
+  left: 222px;
+  top: 15px;
+  width: 450px;
+  height: 540px;
+}
+.card-picture {
+  width: 450px;
+  height: 540px;
+  image-rendering: pixelated;
+}
+.copies-box {
+  left: 669px;
+  top: 471px;
+  width: 162px;
+  height: 72px;
+  padding: 15px 0 0 42px;
+}
+
+.perk-rows {
+  position: absolute;
+  left: 12px;
+  width: 870px;
 }
 .perk-row {
   position: relative;
-  display: flex;
-  align-items: center;
-  height: 32px;
-  margin-bottom: 4px;
-  padding-left: 77px;
-  border-left: 3px solid transparent;
-  border-radius: 4px;
-  background-color: #161e29;
-  font-size: 14px;
-  color: #5f6b7a;
 }
-.perk-row.reached {
-  background-color: #1f2a38;
-  color: #e6edf5;
-}
-.perk-row.current {
-  border-left-color: $focus;
-}
-.perk-level {
+.perk-level,
+.perk-text {
   position: absolute;
-  left: 9px;
-  font-weight: bold;
-}
-.perk-row.reached .perk-level {
-  color: $focus;
-}
-.perk {
-  display: flex;
-}
-.perk-gap {
-  margin: 0 8px;
+  top: 0;
 }
