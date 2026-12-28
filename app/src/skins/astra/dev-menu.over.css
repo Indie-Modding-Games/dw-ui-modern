@@ -1,0 +1,150 @@
+.dev-window {
+  border: 0 solid transparent;
+  background-color: transparent;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+  font-family: $font;
+  color: $text;
+}
+.dev-window .map-icon {
+  -orion-tint: $blue;
+}
+.dev-head,
+.dev-keys {
+  border-color: $edge;
+}
+.dev-title,
+.dev-caption.big,
+.dev-last .dev-caption,
+.dev-who .dev-caption.big {
+  color: $bright;
+}
+.dev-now,
+.dev-caption {
+  color: #9fd8ff;
+}
+.dev-choice .dev-caption,
+.dev-row .dev-caption {
+  color: $text;
+}
+
+.dev-nav-rule {
+  background-color: $edge;
+}
+.dev-nav-entry {
+  color: $soft;
+}
+.dev-nav-entry.open {
+  border-color: $edge;
+  background-color: #0a2035;
+  color: #ffffff;
+}
+
+.dev-card {
+  border-color: $edge;
+  background-color: #0a203599;
+}
+.dev-choice {
+  border-color: $edge;
+  background-color: $raised;
+}
+.dev-row,
+.dev-day,
+.dev-cell {
+  border-color: #2b5f80;
+  background-color: #0a2035;
+}
+.dev-choice.on,
+.dev-choice.dev-search.on,
+.dev-day.today {
+  border-color: $blue;
+  color: #ffffff;
+  background-color: #1f6aa8;
+}
+.dev-choice.off {
+  color: #6d8798;
+  opacity: 1;
+}
+.dev-choice.dev-search {
+  color: #8aa6b8;
+  background-color: #0a1929;
+}
+.dev-nav-entry:focus,
+.dev-choice:focus,
+.dev-choice.on:focus,
+.dev-choice.dev-search:focus,
+.dev-row:focus,
+.dev-day:focus,
+.dev-cell:focus {
+  border-color: $focus;
+  color: $bright;
+  background-color: #1d4a70;
+}
+.dev-row:focus .dev-caption,
+.dev-choice:focus .dev-caption {
+  color: $bright;
+}
+
+.dev-stepped,
+.dev-amount,
+.dev-count,
+.dev-setting-value {
+  color: $bright;
+}
+.dev-setting.toggle .dev-setting-value,
+.dev-ages .dev-caption.center {
+  height: 30px;
+  align-items: center;
+  border: 2px solid $edge;
+  color: #8aa6b8;
+  background-color: #0b1c2d;
+}
+.dev-row.on .dev-caption.center,
+.dev-row.on .dev-setting-value {
+  border-color: $blue;
+  color: $bright;
+}
+
+.dev-cell.now {
+  border-color: $blue;
+}
+.dev-face {
+  font-size: 30px;
+  line-height: 36px;
+  color: $blue;
+}
+.dev-nothing {
+  color: $soft;
+}
+
+.dev-track {
+  background-color: #0a2035;
+}
+.dev-thumb {
+  background-color: $blue;
+}
+
+.dev-part {
+  border-color: #0a2035;
+  background-color: #1b3a54;
+}
+.dev-part.on {
+  background-color: #38c0e8;
+}
+.of-happiness .dev-part.on,
+.of-discipline .dev-part.on {
+  background-color: #f0609a;
+}
+.of-tiredness .dev-part.on,
+.of-care .dev-part.on {
+  background-color: #e2603d;
+}
+
+.dev-said {
+  color: #6fe07a;
+}
+.dev-window .dev-said .map-icon {
+  -orion-tint: #6fe07a;
+}
+.dev-keys {
+  color: $soft;
+}

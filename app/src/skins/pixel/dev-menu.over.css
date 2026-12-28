@@ -1,0 +1,164 @@
+.dev-window {
+  border: 0 solid transparent;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+  font-family: $font;
+  color: $text;
+}
+.dev-window .map-icon {
+  -orion-tint: $blue;
+}
+.dev-head,
+.dev-keys {
+  border-color: $blue;
+}
+.dev-title,
+.dev-caption.big,
+.dev-last .dev-caption,
+.dev-who .dev-caption.big {
+  color: $focus;
+}
+.dev-now,
+.dev-caption {
+  color: $label;
+}
+.dev-choice .dev-caption,
+.dev-row .dev-caption {
+  color: $text;
+}
+
+.dev-nav-rule {
+  background-color: $edge;
+}
+.dev-nav-entry {
+  color: #cfd8e2;
+}
+.dev-nav-entry.open {
+  background-color: #1d3350;
+  color: $text;
+}
+
+.dev-card {
+  border-color: $edge;
+  background-color: #101a29;
+}
+.dev-choice {
+  border-color: $edge;
+  border-image: url("./art/plate.png") 2 fill / 2px;
+}
+.dev-row,
+.dev-day,
+.dev-cell {
+  border-color: #35557a;
+  background-color: #101a29;
+}
+.dev-choice.on,
+.dev-choice.dev-search.on {
+  border-color: $focus;
+  border-image: none;
+  color: $focus;
+  background-color: #3a3320;
+}
+.dev-choice.off {
+  color: #7488a0;
+  opacity: 1;
+}
+.dev-choice.dev-search {
+  border-image: none;
+  color: $soft;
+  background-color: $on-focus;
+}
+.dev-nav-entry:focus,
+.dev-choice:focus,
+.dev-choice.on:focus,
+.dev-choice.dev-search:focus,
+.dev-row:focus,
+.dev-day:focus,
+.dev-cell:focus {
+  border-image: url("./art/corners.png") 52 fill / 20px;
+  color: $bright;
+  background-color: #3a3320;
+}
+.dev-row:focus .dev-caption,
+.dev-choice:focus .dev-caption {
+  color: $bright;
+}
+
+.dev-stepped,
+.dev-amount,
+.dev-count,
+.dev-setting-value {
+  color: $focus;
+}
+.dev-setting.toggle .dev-setting-value,
+.dev-ages .dev-caption.center {
+  height: 30px;
+  align-items: center;
+  border: 2px solid $edge;
+  color: $soft;
+  background-color: $on-focus;
+}
+.dev-row.on .dev-caption.center,
+.dev-row.on .dev-setting-value {
+  border-color: $good;
+  color: $good;
+}
+
+.dev-day.today {
+  border-color: $focus;
+  background-color: #3a3320;
+}
+.dev-cell.now {
+  border-color: $focus;
+}
+.dev-face {
+  font-size: 30px;
+  line-height: 36px;
+  color: $blue;
+}
+.dev-nothing {
+  color: $soft;
+}
+
+.dev-track {
+  border-left: 2px solid $edge;
+  border-right: 2px solid $edge;
+  background-color: $on-focus;
+}
+.dev-thumb {
+  left: -2px;
+  background-color: $focus;
+}
+
+.dev-part {
+  border-width: 2px;
+  border-color: #101a29;
+  background-color: #243348;
+}
+.dev-part.on {
+  background-color: $good;
+}
+.of-mp .dev-part.on {
+  background-color: #4aa6ff;
+}
+.of-tiredness .dev-part.on,
+.of-care .dev-part.on {
+  background-color: $bad;
+}
+.of-offense .dev-part.on,
+.of-defense .dev-part.on,
+.of-speed .dev-part.on,
+.of-brains .dev-part.on {
+  background-color: $focus;
+}
+
+.dev-said {
+  color: $good;
+}
+.dev-window .dev-said .map-icon {
+  -orion-tint: $good;
+}
+.dev-keys {
+  color: $body;
+}

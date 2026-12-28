@@ -34,7 +34,7 @@ function Slider({ of, rows, asks }: SliderProps) {
   const lit = Math.round((value / top) * PARTS.length);
   return (
     <button
-      className="dev-row dev-slider"
+      className={`dev-row dev-slider of-${id}`}
       {...rows.row(id)}
       onClick={() => setValue(asks, of, best)}
     >
