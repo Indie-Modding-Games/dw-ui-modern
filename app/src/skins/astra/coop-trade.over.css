@@ -1,0 +1,42 @@
+.swap-window {
+  right: 4.72%;
+  bottom: 5.28%;
+}
+.swap-column {
+  border-color: #338bb4;
+  border-radius: 0;
+  background-color: #0a2035;
+}
+.swap-heading {
+  border-bottom-color: #338bb4;
+  color: $body;
+}
+.swap-row {
+  height: 32px;
+  border-radius: 0;
+}
+.swap-row.at {
+  border-color: $focus;
+  background-color: #153653;
+}
+.swap-count {
+  color: $soft;
+}
+.swap-row.offered .swap-count,
+.swap-state.ready {
+  color: $focus;
+}
+.swap-none {
+  color: #7890a2;
+}
+.swap-help {
+  font-size: 26px;
+  line-height: 30px;
+  color: $soft;
+}
+.swap-actions .coop-button.ready.at {
+  background-color: #2f5a35;
+}
+.swap-row.pickable {
+  margin: 2px 0;
+}

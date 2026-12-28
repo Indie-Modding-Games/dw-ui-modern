@@ -1,16 +1,16 @@
-/** What a tag needs: the middle of its bottom edge and its words, in dp. */
+/** What a tag needs: the middle of its bottom edge and the letters of its longest line. */
 export interface Tag {
   x: number;
   y: number;
-  name: string;
+  letters: number;
   lines: number;
 }
 
 const GAP = 4;
-const LETTER_WIDTH = 11;
-const SIDES = 24;
-const NAME_HEIGHT = 28;
-const LINE_HEIGHT = 21;
+const LETTER_WIDTH = 13;
+const SIDES = 30;
+const NAME_HEIGHT = 38;
+const LINE_HEIGHT = 30;
 
 interface Box {
   left: number;
@@ -25,8 +25,8 @@ const over = (one: Box, other: Box) =>
   one.top < other.bottom &&
   other.top < one.bottom;
 
-function boxOf({ x, name, lines }: Tag, bottom: number): Box {
-  const half = (name.length * LETTER_WIDTH + SIDES) / 2;
+function boxOf({ x, letters, lines }: Tag, bottom: number): Box {
+  const half = (letters * LETTER_WIDTH + SIDES) / 2;
   const height = NAME_HEIGHT + lines * LINE_HEIGHT;
   return { left: x - half, right: x + half, top: bottom - height, bottom };
 }

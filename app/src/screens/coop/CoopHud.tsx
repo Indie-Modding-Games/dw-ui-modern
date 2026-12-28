@@ -11,7 +11,13 @@ import "../../styles/coop-hud.css";
 const OTHER_TAGS = ["2", "3"];
 const AWAY_ROWS = ["1", "2", "3"];
 
+/** What the key of the trade takes, in letters. */
+const KEY_LETTERS = 4;
+
+type SeenTag = Omit<PlayerTag, "letters">;
+
 interface PlayerTag extends Tag {
+  name: string;
   training: boolean;
   trade: boolean;
 }
@@ -71,10 +77,19 @@ function NameTag({ tag, bottom }: { tag: PlayerTag; bottom: number }) {
 
 function NameTags() {
   const { width = 0, height = 0 } = useHostState("host.look") ?? {};
+  const training = useText("online.coop.training").length;
+  const trade = useText("coop_trade.hint", { key: "" }).length + KEY_LETTERS;
+  const lettersOf = (tag: SeenTag) =>
+    Math.max(tag.name.length, tag.training ? training : 0, tag.trade ? trade : 0);
   const own = useOwnTag();
   const tags = [own, ...useOtherTags()]
     .filter(({ visible }) => visible)
-    .map((tag) => ({ ...tag, x: (tag.x / 100) * width, y: (tag.y / 100) * height }));
+    .map((tag) => ({
+      ...tag,
+      x: (tag.x / 100) * width,
+      y: (tag.y / 100) * height,
+      letters: lettersOf(tag),
+    }));
   const bottoms = stacked(tags);
   return tags.map((tag, at) => <NameTag key={at} tag={tag} bottom={bottoms[at] ?? tag.y} />);
 }

@@ -1,0 +1,62 @@
+.swap-window {
+  right: 4.72%;
+  bottom: 5.28%;
+}
+.swap-column {
+  padding: 8px 10px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: #050c1a80;
+}
+.swap-heading {
+  border-bottom: 3px solid $blue;
+  color: $label;
+}
+.swap-row {
+  height: 34px;
+  padding: 0 8px;
+  border: 0 solid transparent;
+  border-radius: 0;
+  font-size: 26px;
+}
+.swap-row.at {
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+  image-rendering: pixelated;
+}
+.swap-count {
+  color: $label;
+}
+.swap-row.offered .swap-count,
+.swap-state.ready {
+  color: $good;
+}
+.swap-none {
+  color: #828282;
+}
+.swap-help {
+  font-size: 26px;
+  color: #b6c4d6;
+}
+.swap-actions .coop-button.ready.at {
+  background-color: #2f5a35;
+}
+.swap-row.pickable {
+  margin: 1px 0;
+}
+.swap-more .arrow-line {
+  display: none;
+}
+.swap-more .arrow-lines {
+  left: 10px;
+  top: 1px;
+  width: 10px;
+  height: 14px;
+  margin: 0;
+  transform: rotate(-90deg);
+  border-image: url("./art/arrow_on.png") 0 fill / 0;
+  image-rendering: pixelated;
+}
+.swap-more.down .arrow-lines {
+  transform: rotate(90deg);
+}

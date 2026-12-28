@@ -1,0 +1,72 @@
+.coop-box {
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 28px;
+  line-height: 28px;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
+.coop-title {
+  color: $label;
+}
+.coop-button {
+  margin: 0;
+  padding: 4px 16px;
+  border: 2px solid $blue;
+  border-radius: 0;
+  color: $text;
+  background-color: #0d1a33;
+}
+.coop-button.at {
+  border-color: #f2c94c;
+  color: $text;
+  background-color: #0d1a33;
+}
+.coop-help,
+.duel-banner-text,
+.battle-box-phase {
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: #b6c4d6;
+}
+.duel-ask {
+  right: 28.72%;
+}
+.duel-banner {
+  right: 26.72%;
+}
+.trade-ask {
+  right: 26.72%;
+}
+.duel-seconds {
+  color: #f2c94c;
+}
+.battle-box {
+  right: 27.03%;
+}
+.battle-box-title {
+  font-size: 30px;
+  line-height: 32px;
+  color: $focus;
+}
+.battle-box-phase {
+  line-height: 28px;
+  color: $label;
+}
+.coop-button.low {
+  margin: 2px;
+  padding: 0 10px;
+  border: 3px solid transparent;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  background-color: transparent;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+}
+.coop-button.low.at {
+  color: $focus;
+  background-color: transparent;
+  border-image: url("./art/row.png") 12 fill / 6px;
+}

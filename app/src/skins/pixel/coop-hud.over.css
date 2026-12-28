@@ -1,0 +1,30 @@
+.name-tag,
+.away-row {
+  padding: 2px 12px;
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 28px;
+  background-color: transparent;
+  border-image: url("./art/thin.png") 16 fill / 8px;
+  image-rendering: pixelated;
+}
+.tag-training,
+.tag-trade {
+  font-size: 26px;
+  color: $focus;
+}
+.tag-training,
+.away-zone {
+  color: $label;
+}
+.coop-notice {
+  padding: 14px 24px;
+  border: 3px solid transparent;
+  border-radius: 0;
+  font-size: 26px;
+  background-color: transparent;
+  border-image: url("./art/window.png") 68 fill / 34px;
+  image-rendering: pixelated;
+}
