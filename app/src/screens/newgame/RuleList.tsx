@@ -7,6 +7,7 @@ import { useRows } from "../../parts/use-rows";
 import { SwitchEntry } from "./RuleEntry";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/new-game.css";
+import { Scenery } from "../title/Scenery";
 
 function rulesOf(all: boolean, hidden: boolean, mega: boolean): string {
   const base = hidden ? (mega ? "oculto_mega" : "oculto") : "";
@@ -14,7 +15,7 @@ function rulesOf(all: boolean, hidden: boolean, mega: boolean): string {
   return base ? `todas_${base}` : "todas";
 }
 
-const About = ({ text }: { text: string }) => <span className="rule-about">{useText(text)}</span>;
+const About = ({ text }: { text: string }) => <div className="rule-about">{useText(text)}</div>;
 
 /** What a new game changes of the original. */
 export function RuleList() {
@@ -31,8 +32,8 @@ export function RuleList() {
   const start = () =>
     send("new_game_rules", rulesOf(all && allOffered, hidden, hidden && mega && megaOffered));
   return (
-    <Scrim>
-      <div className="panel new-game" data-focus-wrap="vertical">
+    <Scrim look="scrim title-back" back={<Scenery soft />}>
+      <div className="panel new-game rules" data-focus-wrap="vertical">
         <span className="title ruled">{useText("new_game_rules.title")}</span>
         {allOffered && (
           <>
@@ -69,13 +70,21 @@ export function RuleList() {
             <About text="new_game_rules.mega_about" />
           </>
         )}
-        <Entry
-          id="rules-start"
-          text="new_game_rules.start"
-          focus={rows.row("rules-start")}
-          onChoose={start}
-        />
-        <Entry id="rules-back" text="common.back" focus={rows.row("rules-back")} onChoose={back} />
+        <div className="new-game-ends">
+          <Entry
+            id="rules-start"
+            look="go"
+            text="new_game_rules.start"
+            focus={rows.row("rules-start")}
+            onChoose={start}
+          />
+          <Entry
+            id="rules-back"
+            text="common.back"
+            focus={rows.row("rules-back")}
+            onChoose={back}
+          />
+        </div>
         <AcceptPrompts />
       </div>
     </Scrim>

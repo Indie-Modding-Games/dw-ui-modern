@@ -1,0 +1,90 @@
+.new-game {
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  width: 760px;
+  margin-left: -440px;
+  padding: 15px 21px 15px 39px;
+}
+.new-game .title {
+  margin: 0 -10px 10px -24px;
+  padding: 0 12px 6px 24px;
+}
+.new-game .entry {
+  height: 36px;
+  margin: 0;
+  line-height: 30px;
+}
+.new-game .rule-value {
+  color: $focus;
+}
+.new-game .prompts {
+  display: none;
+}
+.modes {
+  min-height: 282px;
+}
+.rule-about {
+  margin: 0 0 12px 18px;
+  padding: 0 12px 14px 12px;
+  line-height: 34px;
+  color: $body;
+}
+.modes .rule-about {
+  padding: 4px 12px 8px 12px;
+}
+.rules .new-game-ends {
+  margin-top: 20px;
+}
+.rules .rules-back {
+  margin-top: 6px;
+}
+
+.randomizer {
+  width: 800px;
+  margin: 0 0 0 -400px;
+}
+.randomizer .entry {
+  height: 34px;
+}
+.randomizer .presets {
+  margin: 0 0 2px 18px;
+}
+.presets .entry {
+  height: 38px;
+  margin-right: 14px;
+  padding: 0 18px;
+  color: $body;
+}
+.presets .entry.selected {
+  height: 38px;
+  border-bottom: 0 solid transparent;
+  color: $focus;
+}
+.presets .entry:focus {
+  border-image: none;
+}
+.presets .entry-cursor {
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-image: url("./art/corners.png") 52 fill / 26px;
+}
+.run-code {
+  margin: 4px 0 0 18px;
+  padding: 6px 12px 0 12px;
+  font-family: $small-font;
+  font-size: 26px;
+  line-height: 30px;
+  color: $focus;
+}
+.randomizer .rule-about {
+  min-height: 60px;
+  margin-bottom: 8px;
+  padding: 0 0 0 12px;
+  line-height: 30px;
+}

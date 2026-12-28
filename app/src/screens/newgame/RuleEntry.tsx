@@ -12,9 +12,15 @@ interface RuleEntryProps {
 }
 
 export function RuleEntry({ id, text, value, focus, onChoose }: RuleEntryProps) {
+  const whole = useText(text, { value });
+  const at = value === "" ? whole.length : whole.lastIndexOf(value);
   return (
     <Entry id={id} focus={focus} onChoose={onChoose}>
-      <span className="entry-text">{useText(text, { value })}</span>
+      <div className="rule-line">
+        <span>{whole.slice(0, at)}</span>
+        <span className="rule-value">{value}</span>
+        <span>{whole.slice(at + value.length)}</span>
+      </div>
     </Entry>
   );
 }

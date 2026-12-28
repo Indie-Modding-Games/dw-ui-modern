@@ -6,6 +6,7 @@ import { AcceptPrompts } from "../../parts/Prompt";
 import { useRows } from "../../parts/use-rows";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/new-game.css";
+import { Scenery } from "../title/Scenery";
 
 const MOST = 6;
 const BACK = "mode-back";
@@ -23,8 +24,8 @@ export function ModeList() {
     if (step === "cancel" || step === "menu") back();
   });
   return (
-    <Scrim>
-      <div className="panel new-game" data-focus-wrap="vertical">
+    <Scrim look="scrim title-back" back={<Scenery soft />}>
+      <div className="panel new-game modes" data-focus-wrap="vertical">
         <span className="title ruled">{useText("modes.title")}</span>
         {Array.from({ length: count }, (_, at) => `${at}`).map((at) => (
           <Entry
@@ -35,7 +36,7 @@ export function ModeList() {
             onChoose={() => send("new_game_mode", ids.text(at))}
           />
         ))}
-        <span className="rule-about mode">{about}</span>
+        <div className="rule-about">{about}</div>
         <Entry id={BACK} text="common.back" focus={rows.row(BACK)} onChoose={back} />
         <AcceptPrompts />
       </div>

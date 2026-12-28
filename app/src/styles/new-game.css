@@ -1,9 +1,9 @@
 .rule-about {
-  line-height: 21.6px;
   margin: 0 0 12px 18px;
+  line-height: 21.6px;
   color: $text;
 }
-.rule-about.mode {
+.modes .rule-about {
   margin-top: 6px;
 }
 
@@ -16,17 +16,13 @@
 .randomizer .entry {
   height: 36px;
 }
-.randomizer .entry.back {
-  margin-top: 0;
-  color: $body;
-}
 .presets {
   display: flex;
   margin: 1px 0 8px 0;
 }
 .presets .entry.selected {
   height: 39px;
-  border-bottom: 3px solid #efc63c;
+  border-bottom: 3px solid $focus;
 }
 .randomizer .prompts {
   margin-top: 10px;
@@ -39,4 +35,8 @@
   min-height: 54px;
   margin-bottom: 8px;
   line-height: 18px;
+}
+.rule-line {
+  display: flex;
+  white-space: pre;
 }

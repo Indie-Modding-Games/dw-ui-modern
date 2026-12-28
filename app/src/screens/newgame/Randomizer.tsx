@@ -8,6 +8,7 @@ import { useRows } from "../../parts/use-rows";
 import { RuleEntry, SwitchEntry } from "./RuleEntry";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/new-game.css";
+import { Scenery } from "../title/Scenery";
 
 const TEXTS = "new_game_randomizer";
 const EVERY_TECHNIQUE = "100";
@@ -63,8 +64,8 @@ export function Randomizer() {
     else if (back && !editing) ask("back");
   });
 
-  const plain = (id: string, text: string, what = id) => (
-    <Entry id={id} text={text} focus={rows.row(id)} onChoose={() => ask(what)} />
+  const plain = (id: string, text: string, look = "") => (
+    <Entry id={id} look={look} text={text} focus={rows.row(id)} onChoose={() => ask(id)} />
   );
   const turned = (id: keyof typeof switches) => (
     <SwitchEntry
@@ -76,7 +77,7 @@ export function Randomizer() {
     />
   );
   return (
-    <Scrim look="scrim at-top">
+    <Scrim look="scrim title-back at-top" back={<Scenery soft />}>
       <div className="panel new-game randomizer" data-focus-wrap="vertical">
         <span className="title ruled">{useText(`${TEXTS}.title`)}</span>
         <div className="presets" data-focus-wrap="horizontal">
@@ -118,9 +119,11 @@ export function Randomizer() {
         <span className="run-code">
           {useText(`${TEXTS}.code${active ? "" : "_off"}`, { code })}
         </span>
-        <span className="rule-about">{useText(about === "" ? "" : `${TEXTS}.${about}`)}</span>
-        {plain("start", "new_game_rules.start")}
-        {plain("back", "common.back")}
+        <div className="rule-about">{useText(about === "" ? "" : `${TEXTS}.${about}`)}</div>
+        <div className="new-game-ends">
+          {plain("start", "new_game_rules.start", "go")}
+          {plain("back", "common.back")}
+        </div>
         <Prompts>
           <TextFieldPrompts editing={editing} confirm="common.accept" cancel="common.back" />
         </Prompts>
