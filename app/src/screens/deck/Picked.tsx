@@ -8,10 +8,10 @@ import { press, useDeckPlaces, useDeckText, useFlag, useNameOf, useNumber } from
 import { type DeckCard, useDeckCards, usePickedCard } from "./deck-cards";
 import { CHOSEN, pairId } from "./motion/builder";
 import { PlacedCard } from "./PlacedCard";
+import { BODY, SMALL } from "../market/letters";
 
 const CARD = { left: 14, top: 11, width: 100 };
 const ROOM = { name: 260, kind: 250, facts: 250, cross: 284 };
-const SMALL = 15;
 
 /** The cards that go well with it stand to the right, and the text takes what they leave. */
 const PAIRS = { most: 3, left: 424, top: 28, width: 72, across: 86, title: 246 };
@@ -35,8 +35,11 @@ function Facts({ card }: { card: DeckCard }) {
     { name: useText("card_duel.fact.worth"), value: points },
   ];
   const gaps = facts.length * (FACT_GAPS.value + FACT_GAPS.fact) - FACT_GAPS.fact;
-  const letters = facts.reduce((sum, { name, value }) => sum + textWidth(name + value), 0);
-  const squeeze = Math.min(1, ROOM.facts / (letters * SMALL + gaps));
+  const letters = facts.reduce(
+    (sum, { name, value }) => sum + textWidth(name + value, SMALL.face),
+    0,
+  );
+  const squeeze = Math.min(1, ROOM.facts / (letters * SMALL.size + gaps));
   return (
     <div
       className="picked-facts"
@@ -81,7 +84,7 @@ function PickedText({ card, crossed, pairs }: { card: DeckCard; crossed: boolean
   const creature = card.known && card.kind === "creature";
   const top = creature ? (crossed ? TEXT_TOP.crossed : TEXT_TOP.creature) : TEXT_TOP.words;
   const width = pairs > 0 ? TEXT.width + pairsShift(pairs) : TEXT.alone;
-  const size = sizeFor(text, { width, height: TEXT.foot - top, size: SMALL, line: TEXT.line });
+  const size = sizeFor(text, { width, height: TEXT.foot - top, line: TEXT.line, ...SMALL });
   return (
     <div className="picked-text soft" style={{ top, width, fontSize: size }}>
       {text}
@@ -103,16 +106,16 @@ function PickedFacts({ card, pairs }: { card: DeckCard; pairs: number }) {
   return (
     <>
       <div className="picked-name market-title">
-        <FitText text={useNameOf(card.id)} room={ROOM.name} size={20} />
+        <FitText text={useNameOf(card.id)} room={ROOM.name} {...BODY} />
       </div>
       <div className={`picked-kind ${creature ? `type-${card.specialty}` : ""}`}>
-        <FitText text={kind} room={ROOM.kind} size={SMALL} />
+        <FitText text={kind} room={ROOM.kind} {...SMALL} />
       </div>
       {creature && <Facts card={card} />}
       {creature && <Attacks card={card} />}
       {cross !== "" && (
         <div className="picked-cross lab">
-          <FitText text={cross} room={ROOM.cross} size={SMALL} />
+          <FitText text={cross} room={ROOM.cross} {...SMALL} />
         </div>
       )}
       <PickedText card={card} crossed={cross !== ""} pairs={pairs} />
@@ -137,7 +140,7 @@ function Pair({ card, left }: { card: DeckCard; left: number }) {
         className="pair-reason"
         style={{ left: left + REASON.left, top: PAIRS.top + REASON.top, width: REASON.room }}
       >
-        <FitText text={text} room={REASON.room} size={SMALL} held="center" />
+        <FitText text={text} room={REASON.room} {...SMALL} held="center" />
       </div>
     </>
   );
@@ -150,7 +153,7 @@ function Pairs({ count }: { count: number }) {
   return (
     <>
       <div className="pairs-title gold" style={{ left: PAIRS.left + shift }}>
-        <FitText text={title} room={PAIRS.title - shift} size={SMALL} />
+        <FitText text={title} room={PAIRS.title - shift} {...SMALL} />
       </div>
       {cards.map((card) => (
         <Pair key={card.slot} card={card} left={PAIRS.left + shift + card.slot * PAIRS.across} />

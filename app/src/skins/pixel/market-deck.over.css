@@ -1,0 +1,126 @@
+.deck-scrim {
+  color: #f2f0e1;
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 20px;
+}
+.deck-choice {
+  border: 2.7px solid #4a79a8;
+  border-radius: 3px;
+  background-color: #101a29;
+}
+.deck-choice.off {
+  color: #7488a0;
+}
+.deck-choice.chosen {
+  border-color: #efc63c;
+  background-color: #3a3320;
+  color: #efc63c;
+}
+.deck-choice.chosen.off {
+  background-color: #3a3320;
+  color: #7488a0;
+}
+.type-dot {
+  border-radius: 0;
+}
+.deck-title {
+  font-family: $font;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 36px;
+  color: #efc63c;
+}
+.deck-tabs .market-key {
+  height: 25px;
+  margin: 0 4px;
+}
+.deck-tab {
+  padding: 3.3px 6px 0 6px;
+}
+.deck-tab.used {
+  border-bottom: 4px solid #efc63c;
+}
+.deck-filter,
+.deck-filter.at-cursor {
+  margin: 0;
+  padding: 0 2.3px;
+  border-width: 2.7px;
+}
+.deck-filter.at-cursor {
+  border-color: #ffffff;
+}
+.page-track {
+  border: 1.3px solid #4a79a8;
+  border-radius: 0;
+  background-color: #050c1a;
+}
+.page-thumb {
+  border-radius: 0;
+  background-color: #efc63c;
+}
+.card-behind {
+  border-color: #557ea8;
+  border-radius: 0;
+  background-color: #1d3350;
+}
+.lost-card {
+  border: 2px solid #557ea8;
+  border-radius: 0;
+  background-color: #101a29;
+  color: #93a6bc;
+}
+.lost-card.chosen {
+  border-color: #efc63c;
+}
+.card-pill {
+  border: 1.3px solid #557ea8;
+  border-radius: 0;
+  font-family: $small-font;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 18px;
+  background-color: #101a29;
+  color: #f2f0e1;
+}
+.card-pill.lit {
+  border-color: #efc63c;
+  background-color: #3a3320;
+  color: #efc63c;
+}
+.deck-in-use {
+  border: 1.3px solid #efc63c;
+  border-radius: 3px;
+  color: #efc63c;
+}
+.deck-bar {
+  border-radius: 0;
+  border: 2px solid #557ea8;
+  background-color: #050c1a;
+}
+.deck-rule {
+  background-color: #4a79a8;
+}
+.sum-tile {
+  border: 1.3px solid #4a79a8;
+  border-radius: 3px;
+  background-color: #101a29;
+}
+.sum-tile.off {
+  color: #7488a0;
+}
+.deck-fault {
+  color: #ffd685;
+}
+.deck-fault.ready {
+  color: #a8ec8a;
+}
+.deck-hints {
+  border: 2.7px solid #557ea8;
+  border-image: none;
+  background-color: #101a29;
+}
+.deck-hint .market-key {
+  height: 25px;
+}

@@ -15,8 +15,8 @@ import {
 } from "./deck";
 import { builder, NOTE, VEIL, WINDOW } from "./motion/builder";
 import { useReadyNames } from "./ready-names";
+import { BODY } from "../market/letters";
 
-const BODY = 18;
 const NOTE_ROOM = 480;
 /** The windows stand with their middle here. */
 const MIDDLE = 340;
@@ -33,7 +33,7 @@ export function DeckNote() {
   if (note === "") return null;
   return (
     <div className="deck-note market-body" ref={builder.poses.ref(NOTE)}>
-      <FitText text={text} room={NOTE_ROOM} size={BODY} held="center" />
+      <FitText text={text} room={NOTE_ROOM} {...BODY} held="center" />
     </div>
   );
 }
@@ -56,7 +56,7 @@ function Dialog({ title, lines, children }: { title: string; lines: number; chil
         style={{ top: MIDDLE - height / 2, height }}
       >
         <div className="dialog-title market-title">
-          <FitText text={title} room={ROOM.title} size={20} />
+          <FitText text={title} room={ROOM.title} {...BODY} />
         </div>
         {children}
       </div>
@@ -82,7 +82,7 @@ function Row({ text, chosen, line, off = false, half, onChoose }: RowProps) {
       style={{ left: ROW.left + (half ?? 0) * ROW.across, top: ROW.first + line * ROW.down }}
       onClick={onChoose}
     >
-      <FitText text={text} room={half === undefined ? ROOM.row : ROOM.half} size={BODY} />
+      <FitText text={text} room={half === undefined ? ROOM.row : ROOM.half} {...BODY} />
     </div>
   );
 }
@@ -130,7 +130,7 @@ function NameWindow({ cursor }: { cursor: number }) {
         style={{ left: ROW.left, top: ROW.first }}
         onClick={chooseRow(0)}
       >
-        <FitText text={typed || without} room={ROOM.name} size={BODY} />
+        <FitText text={typed || without} room={ROOM.name} {...BODY} />
         {typing && <span className="gold">_</span>}
       </div>
       {ready.map((name, at) => (

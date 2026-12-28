@@ -4,6 +4,7 @@ import { FitText } from "../../parts/FitText";
 import { useDrawn } from "../../parts/motion/drawn";
 import type { DeckCard } from "./deck-cards";
 import { builder, drawn } from "./motion/builder";
+import { SMALL } from "../market/letters";
 
 /** How tall a card is, in widths. */
 export const CARD_SHAPE = 1.36;
@@ -11,7 +12,6 @@ export const CARD_SHAPE = 1.36;
 const LETTERS = 10;
 /** The cards seen behind one, for two copies and for more. */
 const SHEETS = { pair: 2, more: 3 };
-const PILL_SIZE = 15;
 
 export interface PillText {
   text: string;
@@ -40,7 +40,7 @@ function Pill({ text, lit, room }: PillText) {
   return (
     <div className="pill-place">
       <div className={`card-pill ${lit ? "lit" : ""}`}>
-        <FitText text={text} room={room} size={PILL_SIZE} held="center" />
+        <FitText text={text} room={room} {...SMALL} held="center" />
       </div>
     </div>
   );

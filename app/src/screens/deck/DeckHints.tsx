@@ -7,6 +7,7 @@ import { RowText, rowShare } from "../../parts/RowText";
 import { textWidth } from "../../parts/text-width";
 import { MarketKey } from "../market/MarketParts";
 import { useWord } from "./deck";
+import { SMALL } from "../market/letters";
 
 export interface DeckHint {
   /** The action whose key it shows. */
@@ -49,17 +50,16 @@ const tools = (area: string, gamepad: boolean): DeckHint[] =>
     { key: "cancel", text: own("hint.leave"), action: "cancel" },
   ].filter((hint) => hint !== false);
 
-const SMALL = 15;
 /** The measures of market-deck.css, in dp. */
 const FOOT = { room: 1214, gap: 16 };
-const KEY = { letters: 14, sides: 18, least: 43, after: 6, face: 35, arrow: 43 };
+const KEY = { sides: 16, least: 25, after: 5, face: 25, arrow: 25 };
 
 function keyRoom(control: Control | undefined): number {
   if (!control) return KEY.least + KEY.after;
   if (isFace(control)) return KEY.face + KEY.after;
   if (control.symbol.startsWith("@")) return KEY.arrow + KEY.after;
   const { text, sign } = isShortened(control) ? capOf(control) : { text: control.label, sign: "" };
-  const inside = textWidth(text) * KEY.letters + (sign === "" ? 0 : KEY.letters);
+  const inside = (textWidth(text, SMALL.face) + (sign === "" ? 0 : 1)) * SMALL.size;
   return Math.max(KEY.least, inside + KEY.sides) + KEY.after;
 }
 
@@ -79,7 +79,7 @@ export function DeckHints({ onPress }: { onPress: (action: string) => void }) {
       {hints.map(({ key, action }, at) => (
         <div key={key} className="deck-hint" onClick={() => onPress(action)}>
           <MarketKey step={key} />
-          <RowText text={words[at] ?? ""} size={SMALL} share={share} />
+          <RowText text={words[at] ?? ""} {...SMALL} share={share} />
         </div>
       ))}
     </div>

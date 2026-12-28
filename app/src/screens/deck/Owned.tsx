@@ -18,8 +18,8 @@ import {
 import { type DeckCard, useDeckCards } from "./deck-cards";
 import { ownedId } from "./motion/builder";
 import { PlacedCard } from "./PlacedCard";
+import { SMALL } from "../market/letters";
 
-const SMALL = 15;
 const RANGE_ROOM = 236;
 /** What the tabs leave the title, and its letters. */
 const TITLE = { room: 224, size: 30 };
@@ -33,7 +33,9 @@ const LEAST_NAME = 76;
 /** The room of each name: an even share, and for the longer ones what the shorter leave. */
 function tabRooms(names: readonly string[], keys: boolean): number[] {
   const even = (TABS_ROOM.width - (keys ? TABS_ROOM.keys : 0)) / names.length - TABS_ROOM.edges;
-  const widths = names.map((name) => Math.max(LEAST_NAME, textWidth(name) * SMALL));
+  const widths = names.map((name) =>
+    Math.max(LEAST_NAME, textWidth(name, SMALL.face) * SMALL.size),
+  );
   const left = widths.reduce((sum, width) => sum + Math.max(0, even - width), 0);
   const longer = widths.filter((width) => width > even).length;
   return widths.map((width) => (width > even ? even + left / longer : even));
@@ -107,7 +109,7 @@ function Filters() {
           onClick={() => press(`filter:${filter}`)}
         >
           {filter < FILTERS.level && <div className={`type-dot dot-${filter}`} />}
-          <RowText text={word} size={SMALL} share={share} />
+          <RowText text={word} {...SMALL} share={share} />
         </div>
       ))}
     </div>
@@ -181,7 +183,7 @@ export function Owned() {
         <FitText text={title} {...TITLE} />
       </div>
       <div className="deck-range soft">
-        <FitText text={total > 0 ? range : ""} room={RANGE_ROOM} size={SMALL} />
+        <FitText text={total > 0 ? range : ""} room={RANGE_ROOM} {...SMALL} />
       </div>
       <Tabs />
       <Filters />

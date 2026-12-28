@@ -17,9 +17,8 @@ import {
 import { type DeckCard, useDeckCards } from "./deck-cards";
 import { stackId } from "./motion/builder";
 import { CARD_SHAPE, PlacedCard } from "./PlacedCard";
+import { BODY, SMALL } from "../market/letters";
 
-const SMALL = 15;
-const BODY = 18;
 const STACKS = 30;
 /** Where the cards stand; a kind's title is over its first row. */
 const AREA = { left: 18, right: 538, top: 58, title: 24, between: 9, under: 14 };
@@ -48,11 +47,11 @@ function Head({ ready }: { ready: boolean }) {
       <div className="deck-name market-title">{name}</div>
       {inUse && (
         <div className="deck-in-use">
-          <FitText text={use} room={ROOM.use} size={SMALL} held="center" />
+          <FitText text={use} room={ROOM.use} {...SMALL} held="center" />
         </div>
       )}
       <div className="deck-total market-body">
-        <FitText text={count} room={ROOM.count} size={BODY} held="right" />
+        <FitText text={count} room={ROOM.count} {...BODY} held="right" />
       </div>
       <div className="deck-bar">
         {share > 0 && (
@@ -69,7 +68,7 @@ function KindTitle({ text, count, top }: { text: string; count: number; top: num
   return (
     <div className="kind-title" style={{ top }}>
       <div className="gold">
-        <FitText text={text} room={ROOM.kind} size={SMALL} />
+        <FitText text={text} room={ROOM.kind} {...SMALL} />
       </div>
       <div className="mut">{count}</div>
     </div>
@@ -146,12 +145,7 @@ function Sums() {
             className={`sum-tile of-level ${levels.number(`${level}`) === 0 ? "off" : ""}`}
           >
             <div className="mut">
-              <FitText
-                text={levelNames[place] ?? ""}
-                room={ROOM.level}
-                size={SMALL}
-                held="center"
-              />
+              <FitText text={levelNames[place] ?? ""} room={ROOM.level} {...SMALL} held="center" />
             </div>
             <div className="market-body">{levels.number(`${level}`)}</div>
           </div>
@@ -164,7 +158,7 @@ function Sums() {
             className={`sum-tile of-type ${types.number(`${type}`) === 0 ? "off" : ""}`}
           >
             <div className={`type-dot dot-${type}`} />
-            <RowText text={word} size={SMALL} share={share} />
+            <RowText text={word} {...SMALL} share={share} />
           </div>
         ))}
       </div>
@@ -184,11 +178,11 @@ function Fault({ fault }: { fault: string }) {
   return (
     <>
       <div className={`deck-fault market-body ${fault === "" ? "ready" : ""}`}>
-        <FitText text={text} room={WIDE} size={BODY} />
+        <FitText text={text} room={WIDE} {...BODY} />
       </div>
       {fault !== "" && inUse && (
         <div className="deck-old soft">
-          <FitText text={old} room={WIDE} size={SMALL} />
+          <FitText text={old} room={WIDE} {...SMALL} />
         </div>
       )}
     </>

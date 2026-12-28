@@ -1,0 +1,16 @@
+.deck-row.typed {
+  color: #d8f1ff;
+  background-color: #0a2238;
+}
+.deck-row.typed.being-named {
+  border-color: #ffe14a;
+}
+.deck-row.typed.bare {
+  color: #7fa3b8;
+}
+.deck-note {
+  border: 2px solid #ffe14a;
+  border-radius: 0;
+  color: #ffe14a;
+  background-color: #0a2238;
+}
