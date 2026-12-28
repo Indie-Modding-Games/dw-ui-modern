@@ -6,13 +6,15 @@
   position: absolute;
   left: 50%;
   top: 48px;
+  bottom: 45px;
+  min-height: 627px;
   width: 912px;
   margin-left: -456px;
   padding: 0;
   border-image: none;
 }
 .at-items .page {
-  height: 627px;
+  height: 100%;
 }
 .at-items .prompts,
 .scrim.partner .bag-foot {
@@ -130,7 +132,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 543px;
+  bottom: 0;
   min-height: 84px;
   margin: 0;
   padding: 27px 75px 21px 78px;
