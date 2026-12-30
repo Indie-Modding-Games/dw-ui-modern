@@ -32,7 +32,7 @@ def flat(prefix, node):
 
 def words_of(file):
     """A text file as it is written: its "yes" is a key, not a truth."""
-    return yaml.load(file.read_text(), yaml.BaseLoader) or {}
+    return yaml.load(file.read_text(encoding="utf-8"), yaml.BaseLoader) or {}
 
 
 def texts(packs, language):
@@ -77,9 +77,7 @@ def pictures(packs, ui):
         for folder in SCREEN_PICTURES:
             for file in (file for kind in PICTURES for file in (pack / folder).rglob(kind)):
                 target = out / file.relative_to(pack)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.unlink(missing_ok=True)
-                target.symlink_to(file.resolve())
+                place(file, target)
     users = [*(BUILD / "states").glob("*.json"), *APP.rglob("*.ts*")]
     named = {match for user in users for match in RECOLOURED.findall(user.read_text())}
     for reference, number in sorted(named):
@@ -92,13 +90,21 @@ def pictures(packs, ui):
             print(f"no picture {reference}")
 
 
+def place(file, target):
+    """Link the file there; Windows lets only some users make links, so copy it for the others."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.unlink(missing_ok=True)
+    try:
+        target.symlink_to(file.resolve())
+    except OSError:
+        shutil.copyfile(file, target)
+
+
 def fonts(packs):
     for font in json.loads((ROOT / "app/game-fonts.json").read_text()):
         for file in (file for pack in packs for file in pack.glob(f"{font['id']}.*")):
             target = BUILD / file.relative_to(next(pack for pack in packs if file.is_relative_to(pack)))
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.unlink(missing_ok=True)
-            target.symlink_to(file.resolve())
+            place(file, target)
 
 
 def main():
