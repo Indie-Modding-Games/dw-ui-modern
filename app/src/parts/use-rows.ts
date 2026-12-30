@@ -4,6 +4,7 @@ import { useActive } from "../contract/active";
 export interface RowFocus {
   ref: (element: HTMLElement | null) => void;
   onFocus: () => void;
+  onBlur: () => void;
   onPointerEnter: () => void;
   tabIndex: number;
 }
@@ -25,8 +26,10 @@ export function useRows(first: string, here = true): Rows {
   const active = useActive() && here;
   const elements = useRef(new Map<string, HTMLElement>());
   const [focused, setFocused] = useState("");
+  const held = useRef("");
   const focus = useCallback((id: string) => elements.current.get(id)?.focus(), []);
-  const leave = () => elements.current.get(focused)?.blur();
+  // Orion takes the focus from any element, also when the one that leaves no longer has it.
+  const leave = () => elements.current.get(held.current)?.blur();
 
   useEffect(() => {
     if (active) focus(elements.current.has(focused) ? focused : first);
@@ -38,7 +41,13 @@ export function useRows(first: string, here = true): Rows {
       if (element) elements.current.set(id, element);
       else elements.current.delete(id);
     },
-    onFocus: () => setFocused(id),
+    onFocus: () => {
+      held.current = id;
+      setFocused(id);
+    },
+    onBlur: () => {
+      if (held.current === id) held.current = "";
+    },
     onPointerEnter: () => {
       if (active) focus(id);
     },

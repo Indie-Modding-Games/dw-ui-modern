@@ -4,6 +4,7 @@ import moon from "../../assets/minimap/moon.png";
 import northAstra from "../../assets/minimap/north_astra.png";
 import northRetro from "../../assets/minimap/north_retro.png";
 import sun from "../../assets/minimap/sun.png";
+import { useMinimapCovered } from "../../contract/covered";
 import { useQuery, useQueryPart } from "../../contract/query";
 import { useText } from "../../contract/text";
 import { useTouch } from "../../contract/touch";
@@ -57,11 +58,12 @@ export function Minimap() {
   const name = useText(useHostState("host.map") ?? "");
   const north = useSkin(NORTH);
   const touch = useTouch();
+  const covered = useMinimapCovered();
   if (!minimap?.shown) return null;
   return (
     <div
       className={`minimap ${minimap.size} ${touch ? "touched" : ""}`}
-      style={{ opacity: minimap.covered ? 0 : 1 }}
+      style={{ opacity: minimap.covered || covered ? 0 : 1 }}
     >
       <div className="minimap-disc">
         <img className="minimap-picture" src={PICTURE} />

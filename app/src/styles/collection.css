@@ -74,6 +74,13 @@
   height: 96px;
   flex-shrink: 0;
 }
+.card-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
 .shown-name {
   flex-shrink: 0;
   overflow: hidden;
@@ -91,6 +98,7 @@
   top: 0;
 }
 .collection-sheet .prompts {
+  gap: 34px;
   position: absolute;
   right: 32px;
   top: 510px;

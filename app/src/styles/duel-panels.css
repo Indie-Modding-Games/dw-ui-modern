@@ -135,7 +135,10 @@
   line-height: 38px;
 }
 .known-attack .attack-name.tight {
+  top: 0;
   font-size: 12px;
+  line-height: 38px;
+  white-space: nowrap;
 }
 .known-attack .attack-name.long {
   font-size: 11px;

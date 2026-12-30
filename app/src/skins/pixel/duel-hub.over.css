@@ -65,15 +65,16 @@
   color: $soft;
 }
 .duel-hub-keys {
-  left: 37px;
+  left: 55px;
   right: 37px;
-  bottom: 21px;
+  bottom: 25px;
   padding-top: 0;
   border-top: 0 solid transparent;
 }
 .duel-hub-keys .prompts {
   justify-content: flex-start;
   gap: 14px;
+  color: $text;
   font-size: 26px;
 }
 .duel-hub-keys .key {

@@ -66,7 +66,7 @@ interface Measures {
 }
 const MEASURES: PerSkin<Measures> = {
   pixel: { least: 196, sides: 52, size: 30, room: 972 },
-  astra: { least: 178, sides: 32, size: 26, small: true, room: 860 },
+  astra: { least: 206, sides: 28, size: 26, small: true, room: 860 },
 };
 const APART = 12;
 

@@ -40,7 +40,8 @@ function AchievementCard({ of: achievement }: { of: Achievement }) {
   const entry = {
     ...rowOf(achievement, useText(achievement.name_key)),
     tag: useText(held ? "poop_care.screen.held" : "poop_care.screen.locked"),
-    lines: goal === null ? [about] : [about, counted],
+    count: goal === null ? "" : counted,
+    lines: [about],
     origin: reward ? gives : "",
   };
   return <CareCard entry={entry} />;

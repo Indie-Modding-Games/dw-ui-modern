@@ -89,6 +89,8 @@ interface CollectionCardProps {
   art?: ReactNode;
   name: string;
   tag: string;
+  /** How far it is, at the right of the tag. */
+  count?: string;
   dimmed: boolean;
   lines: readonly string[];
   origin: string;
@@ -109,7 +111,10 @@ export function CollectionCard(props: CollectionCardProps) {
       <div className="shown-name">
         <FitText text={props.name} room={NAME_ROOM} {...useSkin(NAME_LETTERS)} />
       </div>
-      <span className={`card-tag ${props.dimmed ? "dimmed" : ""}`}>{props.tag}</span>
+      <div className="card-state">
+        <span className={`card-tag ${props.dimmed ? "dimmed" : ""}`}>{props.tag}</span>
+        {props.count && <span className="card-line">{props.count}</span>}
+      </div>
       {props.lines.map((line, at) => (
         <span key={at} className="card-line">
           {line}

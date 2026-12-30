@@ -22,6 +22,7 @@ export function CareCard({ entry }: { entry: CareEntry }) {
       }
       name={entry.name}
       tag={entry.tag}
+      {...(entry.count ? { count: entry.count } : {})}
       dimmed={!entry.held && !entry.news}
       lines={entry.lines}
       origin={entry.origin}

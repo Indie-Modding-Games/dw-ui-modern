@@ -4,6 +4,7 @@ import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompts } from "../../parts/Prompt";
 import { TextFieldPrompts } from "../../parts/TextFieldPrompts";
+import { useRing } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
 import { RuleEntry, SwitchEntry } from "./RuleEntry";
 import { Scrim } from "../../parts/Scrim";
@@ -55,6 +56,7 @@ export function Randomizer() {
   const code = useSetting("new_game_randomizer.code") ?? "";
   const gamepad = useHostState("host.device") === "gamepad";
   const rows = useRows("preset-off", !editing);
+  useRing(rows, { down: { reseed: "start" } });
   const about = aboutOf(rows.focused, { active, chaos, editing, invalid });
 
   useStep((step) => {

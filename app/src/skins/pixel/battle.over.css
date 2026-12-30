@@ -5,6 +5,9 @@
   line-height: 36px;
   color: $focus;
 }
+.fight-orders.by-bag .order-name {
+  display: none;
+}
 .order-name.short {
   color: #a89a70;
 }

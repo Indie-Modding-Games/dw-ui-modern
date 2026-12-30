@@ -51,7 +51,7 @@ export function CareAchievements() {
   });
 
   return (
-    <Scrim>
+    <Scrim look="scrim sheet-scrim">
       <div className="panel collection-sheet care-sheet">
         <CollectionHead
           tabs={TABS}
