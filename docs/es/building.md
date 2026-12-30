@@ -34,8 +34,8 @@ carpeta del sistema para el que compila; `ORION_TARGET` nombra otra.
 | Android | `aarch64-linux-android` | el NDK, en `ANDROID_NDK_HOME`; el nivel de API es `ANDROID_API` |
 | macOS | `aarch64-apple-darwin`, `x86_64-apple-darwin` | Xcode |
 
-Rust debe tener antes el sistema: `rustup target add <nombre>`. Solo Linux se ha compilado y corrido entero. El C++ del host
-compila para Windows con las opciones del motor. Android espera las definiciones de
+Rust debe tener antes el sistema: `rustup target add <nombre>`. Solo Linux se ha compilado y corrido entero. La biblioteca
+compila para Windows desde Linux. Android espera las definiciones de
 [lo que pediríamos a Orion](orion-requests.md).
 
 ## En un paquete del juego
@@ -45,6 +45,11 @@ Un juego compilado con `DWE_UI_BACKEND_DIRS` instala con `cmake --install` lo qu
 de sus crates y de React en `licenses/orion`. Antes hay que correr los dos scripts; sin las pantallas o la biblioteca, la
 configuración o la instalación se detiene. `tools/stage-orion.sh` también se detiene cuando la biblioteca nombra una
 carpeta de la computadora que la compiló, igual que los paquetes del juego.
+
+Los paquetes que reciben los jugadores no corren esos scripts. `tools/bundle.sh <sistema>...` empaqueta esta carpeta, ya
+compilada, en un archivo por sistema, y cada push a main los publica como la versión `bundles-<commit>`
+(`.github/workflows/bundles.yml`). El motor fija una de esas versiones en `packages/tooling/package/ui_modern.sha256`: para
+dar a sus jugadores una interfaz más nueva, se copia el `SHA256SUMS` de la versión sobre ese archivo.
 
 ## Comprobaciones
 
