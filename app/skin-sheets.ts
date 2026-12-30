@@ -2,10 +2,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RewriteCss } from "@adoriona/orion-vite";
-import type { Plugin } from "vite";
+import { normalizePath, type Plugin } from "vite";
 import { SKIN_IDS, type SkinId } from "./src/skins/ids.ts";
 
-const SOURCES = fileURLToPath(new URL("src", import.meta.url));
+/** With `/` on Windows too, as Vite writes the files that import a sheet. */
+const SOURCES = normalizePath(fileURLToPath(new URL("src", import.meta.url)));
 const SKINS = `${SOURCES}/skins`;
 const PREFIX = "\0skin-sheet:";
 /** Vite's own CSS plugins would take an id that ends in .css. */
@@ -110,7 +111,7 @@ export const skinSheets: Plugin = {
   enforce: "pre",
   resolveId(source, importer) {
     if (!source.endsWith(".css") || !importer?.startsWith(SOURCES)) return undefined;
-    return PREFIX + resolve(dirname(importer), source) + SUFFIX;
+    return PREFIX + normalizePath(resolve(dirname(importer), source)) + SUFFIX;
   },
   async load(id) {
     if (!id.startsWith(PREFIX)) return undefined;
