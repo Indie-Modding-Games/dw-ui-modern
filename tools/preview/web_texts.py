@@ -50,7 +50,7 @@ def main():
             translated = content.texts([packs / f"{language}-translation"], language)
             game = {key: text for key, text in {**english, **translated}.items() if key in named or key.rpartition(".")[0] in families}
             found = dict(sorted({**game, **own}.items()))
-            text = json.dumps(found, ensure_ascii=False, indent=0)
+            text = json.dumps(found, ensure_ascii=False, indent=2)
             (OUT / f"{language}.json").write_text(text + "\n", encoding="utf-8", newline="\n")
             print(language, len(found), "texts,", len(game), "of the game")
 

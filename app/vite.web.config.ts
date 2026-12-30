@@ -136,7 +136,8 @@ export default defineConfig(({ command, mode }) => {
   const own = existsSync(here(OWN)) && (command === "serve" || mode === "own");
   return {
     base: "./",
-    cacheDir: "../build/vite-cache-web",
+    // Vite locks it, and a skin is built and tested while its page and others are open.
+    cacheDir: `../build/vite-cache-web/${SKIN?.id ?? "own"}-${command}`,
     publicDir: own ? OWN : "web/public",
     server: { fs: { allow: ["..", process.env.ORION_DIR ?? ".."] } },
     build: {

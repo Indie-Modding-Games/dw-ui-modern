@@ -31,6 +31,17 @@ const TYPES = {
 const AT_ONCE = 4;
 /** A key of the texts that shows because it has no text. */
 const RAW = /\b(?:game|main|ui|menu|prompt|hud|language)\.[a-z_]+(?:\.[a-z0-9_]+)*\b/;
+/** Any other key is one only if the texts have it. The screens may show it in capitals. */
+const KEY = /\b[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+\b/g;
+const KEYS = new Set(
+  Object.keys(JSON.parse(readFileSync(join(root, "app/web/public/texts/en.json"), "utf8"))),
+);
+
+/** A key that is shown where its text should be. */
+function rawKey(shown) {
+  const text = shown.toLowerCase();
+  return RAW.exec(text)?.[0] ?? text.match(KEY)?.find((word) => KEYS.has(word));
+}
 
 /** Fewer elements than this are only the empty layers. */
 const LEAST_DRAWN = 12;
@@ -202,8 +213,8 @@ async function check(tab, view, number) {
   if (seen.error) tab.problems.add(seen.error.slice(0, 300));
   if (seen.drawn < LEAST_DRAWN) tab.problems.add("nothing is drawn");
   for (const picture of seen.broken) tab.problems.add(`broken picture ${picture.slice(0, 80)}`);
-  const raw = RAW.exec(seen.text);
-  if (raw) tab.problems.add(`no text for ${raw[0]}`);
+  const raw = rawKey(seen.text);
+  if (raw) tab.problems.add(`no text for ${raw}`);
   const problems = [...tab.problems];
   console.log(
     `${String(number).padStart(3, "0")} ${problems.length ? "BAD" : "ok "} ${view} | ${seen.address} | ${seen.focus} ${problems.join("\n      ")}`,
