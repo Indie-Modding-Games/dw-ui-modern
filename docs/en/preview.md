@@ -55,15 +55,18 @@ npm run simulator:build:own # the same with the player's own pictures, in build/
 npm run simulator:check     # opens every scene in both skins and languages, and tells what went wrong
 ```
 
-A scene is what the game published in a moment (`app/simulator/scenes/data`), its screens and what stands behind them
-(`app/simulator/scenes/index.ts`). To add one, record it in each language, name its state in `app/simulator/scenes/list.yaml`, add
-its entry to `index.ts` and write the data and the texts again:
+A scene is a moment of the game: a file that says what it is (`app/simulator/scenes/<group>/<scene>.ts`) and what the
+game published then (`app/simulator/scenes/data`). To add one:
+
+1. Record it in each language, and name its state in `app/simulator/scenes/list.yaml`.
+2. Write its file in the folder of its group, and name it in that folder's `index.ts`.
+3. Write the data and the texts again:
 
 ```sh
 tools/simulator/scenes.py app/simulator/scenes/list.yaml <states in English> <states in Spanish>
 tools/simulator/texts.py --engine <dw-engine> --content <extracted content>
 ```
 
-It plays no rules: only the commands of `app/simulator/simulation/moves.ts` lead somewhere. The browser places the texts, so it is not
+It plays no rules: only the commands of `simulation/moves.ts` lead somewhere. The browser places the texts, so it is not
 exact to the pixel; `shots.mjs` is for that. What the game draws itself, and the world, are drawings of ours.
 `vite.simulator.config.ts` changes a few lines of Orion's DOM mode, and stops the build when they are no longer there.

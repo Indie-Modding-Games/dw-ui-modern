@@ -9,12 +9,13 @@ It is on its way. The screens follow the base look of the classic interface, and
 
 - `host/`: the backend, in C++. It starts Orion, carries the settings, events, commands and queries, and turns Orion's
   display list into the engine's draws.
-- `app/`: the screens.
+- `app/`: the screens, in `src`. `mocks` and `simulator` show them without the game.
 - `skins/`: an example of a skin of its own, a folder that anyone can make.
 - `packs/ui_modern/`: the pack the engine mounts. The player picks it in the options as another interface.
 
 Read next:
 
+- [How the project is laid out](docs/en/architecture.md) ([español](docs/es/architecture.md))
 - [Building and running](docs/en/building.md) ([español](docs/es/building.md))
 - [Writing screens](docs/en/writing-screens.md) ([español](docs/es/writing-screens.md))
 - [The screens, done and to do](docs/en/screens.md) ([español](docs/es/screens.md))

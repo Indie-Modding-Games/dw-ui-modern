@@ -1,5 +1,8 @@
 # Plan: simulador web de la UI (`dw-ui-modern`)
 
+> Plan con el que se hizo el simulador. Se conserva por sus decisiones; las carpetas de hoy están en
+> [Cómo está organizado el proyecto](es/architecture.md).
+
 ## Objetivo
 
 Una **página web estática** que enseñe las pantallas del juego en su contexto, sin ejecutar `dw-engine`, con un panel
@@ -19,7 +22,7 @@ Fases 0, 1, 2 y 3 hechas, con 44 escenarios. Falta la 4, la publicación. En est
   cambia esas líneas, el build se detiene.
 - **Los textos** incluyen los del juego que nombra algún escenario o pantalla (295 por idioma), no solo los del motor.
 - `simulator/public/texts` y `tools/simulator/texts.py` ocupan el lugar de `web/demo` y `demo_texts.py`.
-- La comprobación es `npm run simulator:check` (`tools/simulator/check.mjs`).
+- La comprobación es `npm run simulator:check` (`tools/simulator/check/check.mjs`).
 
 Sin la copia del jugador faltan algunas imágenes: los retratos, las lápidas del calendario y el cuadro del torneo en Astra.
 El calendario tampoco las tiene con ella, porque el motor de `engine.ref` no las trae.
@@ -141,26 +144,7 @@ convierte el id con el campo `saved` de `SKINS`.
 
 ## Estructura
 
-```text
-app/
-  web.html                la página; sale como index.html
-  vite.shared.ts          fuentes y plugins comunes
-  vite.simulator.config.ts      build web
-  mocks/recorded/state.ts la grabación actual pasa a poder cambiarse
-  web/
-    main.ts               arranca Orion, los mocks y el panel
-    address.ts            URL <-> opciones
-    simulation.ts         aplica escenario, skin, idioma y tamaño
-    stage.ts              tamaño y escala
-    panel/                panel.ts, panel.css
-    scenes/               un archivo por escenario, e index.ts
-    demo/texts/           en.json, es.json
-tools/preview/demo_texts.py
-```
-
-También cambian `mocks/host.mock.ts` (textos y `look` dejan de ser constantes; rutas sin `/` inicial), `package.json`
-(`dev:web`, `build:web`), `tsconfig.json` (incluir `web`) y `docs/{en,es}/preview.md`. **`app/src` no cambia**: si algo lo
-pide, se discute antes.
+La que hay hoy está en [Cómo está organizado el proyecto](es/architecture.md).
 
 ## Fases
 

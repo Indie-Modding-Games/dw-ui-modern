@@ -56,9 +56,12 @@ npm run simulator:build:own # la misma con las imágenes del jugador, en build/s
 npm run simulator:check     # abre cada escenario en las dos skins y los dos idiomas y dice qué ha fallado
 ```
 
-Un escenario es lo que publicaba el juego en un momento (`app/simulator/scenes/data`), sus pantallas y lo que hay detrás
-(`app/simulator/scenes/index.ts`). Para añadir uno, se graba en cada idioma, se pone el nombre de su estado en
-`app/simulator/scenes/list.yaml`, se añade su entrada a `index.ts` y se vuelven a escribir los datos y los textos:
+Una escena es un momento del juego: un archivo que dice qué es (`app/simulator/scenes/<grupo>/<escena>.ts`) y lo que
+publicaba el juego entonces (`app/simulator/scenes/data`). Para añadir una:
+
+1. Se graba en cada idioma y se pone el nombre de su estado en `app/simulator/scenes/list.yaml`.
+2. Se escribe su archivo en la carpeta de su grupo y se nombra en el `index.ts` de esa carpeta.
+3. Se vuelven a escribir los datos y los textos:
 
 ```sh
 tools/simulator/scenes.py app/simulator/scenes/list.yaml <estados en inglés> <estados en español>
