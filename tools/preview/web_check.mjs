@@ -3,7 +3,7 @@
 //   node tools/preview/web_check.mjs                          every scene in both skins and all the languages
 //   node tools/preview/web_check.mjs "scene=bag" "scene=bag Down Enter"   these addresses, then these keys
 //
-// WEB is the folder to serve (build/web) or the address of a page that is already served, OUT where the pictures go (build/web-check), CHROME the browser.
+// SKINS are those to open (pixel,astra). WEB is the folder to serve (build/web) or the address of a page that is already served, OUT where the pictures go (build/web-check), CHROME the browser.
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -216,11 +216,13 @@ const languages = JSON.parse(readFileSync(join(root, "app/web/languages.json"), 
 const given = process.argv.slice(2);
 const views = given.length
   ? given
-  : ["pixel", "astra"].flatMap((skin) =>
-      languages.flatMap((language) =>
-        scenes.map((scene) => `scene=${scene}&skin=${skin}&language=${language}`),
-      ),
-    );
+  : (process.env.SKINS ?? "pixel,astra")
+      .split(",")
+      .flatMap((skin) =>
+        languages.flatMap((language) =>
+          scenes.map((scene) => `scene=${scene}&skin=${skin}&language=${language}`),
+        ),
+      );
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 let next = 0;
