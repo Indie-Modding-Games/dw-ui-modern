@@ -43,7 +43,7 @@ export function screens() {
   return new Map(
     [...list.matchAll(/\["(\w+)", (\w+)\]/g)].map(([, name, component]) => [
       name,
-      join(SOURCES, `${files.get(component)}.tsx`),
+      join(SOURCES, `${files.get(component)?.replace(/\.tsx$/, "")}.tsx`),
     ]),
   );
 }
