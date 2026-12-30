@@ -8,6 +8,7 @@
     "simulator": "node node_modules/vite/bin/vite.js --config vite.simulator.config.ts --configLoader native",
     "simulator:build": "node node_modules/vite/bin/vite.js build --config vite.simulator.config.ts --configLoader native",
     "simulator:build:own": "node node_modules/vite/bin/vite.js build --config vite.simulator.config.ts --configLoader native --mode own",
-    "simulator:check": "node ../tools/simulator/check.mjs"
+    "simulator:check": "node ../tools/simulator/check/check.mjs",
+    "architecture": "node ../tools/architecture/check.mjs"
   }
 }
