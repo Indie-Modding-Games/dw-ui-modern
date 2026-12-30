@@ -36,7 +36,7 @@ const vite = (folder, ...args) =>
 async function skinIn(path) {
   if (!path) throw new Error(USAGE);
   if (!existsSync(VITE)) throw new Error("Run this first: node tools/skin.mjs setup");
-  const { readSkin } = await import("../app/skin-package/skin-package.ts");
+  const { readSkin } = await import("../app/skin-package/manifest.ts");
   return readSkin(path);
 }
 
@@ -131,7 +131,7 @@ const COMMANDS = {
   async test(path) {
     const { folder, id, base } = await check(path);
     vite(folder, "build", "--config", "vite.simulator.config.ts", "--logLevel", "warn");
-    run([join(ROOT, "tools/simulator/check.mjs")], {
+    run([join(ROOT, "tools/simulator/check/check.mjs")], {
       SITE: join(BUILD, `simulator-${id}`),
       OUT: join(BUILD, `simulator-${id}-check`),
       SKINS: base,

@@ -13,5 +13,6 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "paths": { "@adoriona/orion-preview": ["./simulator/types/orion-preview.d.ts"] }
   },
-  "include": ["src", "mocks", "simulator"]
+  "include": ["src", "mocks", "simulator"],
+  "exclude": ["simulator/vite"]
 }

@@ -1,4 +1,4 @@
-import { fontFile } from "./skin-package/skin-package.ts";
+import { fontFile } from "./skin-package/active.ts";
 import gameFonts from "./game-fonts.json" with { type: "json" };
 
 /** The fonts of the pack, the default one first. */

@@ -4,7 +4,8 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import gameFonts from "./game-fonts.json" with { type: "json" };
-import { SKIN, skinPackage } from "./skin-package/skin-package.ts";
+import { SKIN } from "./skin-package/active.ts";
+import { skinPackage } from "./skin-package/plugin.ts";
 import { skinSheets, withTokens } from "./skin-sheets.ts";
 import { FONTS } from "./vite.shared.ts";
 

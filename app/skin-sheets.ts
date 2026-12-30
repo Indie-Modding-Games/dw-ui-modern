@@ -3,7 +3,8 @@ import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RewriteCss } from "@adoriona/orion-vite";
 import { normalizePath, type Plugin } from "vite";
-import { BUILT_SKINS, readJson, SKIN } from "./skin-package/skin-package.ts";
+import { BUILT_SKINS, SKIN } from "./skin-package/active.ts";
+import { readJson } from "./skin-package/manifest.ts";
 import type { SkinId } from "./src/skins/ids.ts";
 
 /** With `/` on Windows too, as Vite writes the files that import a sheet. */
