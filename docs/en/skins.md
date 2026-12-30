@@ -1,6 +1,8 @@
 # Making a skin
 
-A skin is a folder that changes how the game's interface looks. It takes Node 24, git and this repository; the game is not
+A skin is a set of interfaces that keep to the game's contract. What is fixed is that contract: what the game says and
+which commands it waits for. The rest is the skin's: where each thing stands, how it moves and what is drawn. It may draw
+the screens that it wants itself and take the others from its base, with its colours, sheets and pictures over them. It takes Node 24, git and this repository; the game is not
 compiled, and is not needed to work on the skin: the simulator shows the screens in a browser.
 
 ```sh
@@ -32,8 +34,12 @@ Only `skin.json` is needed. What the skin does not have is its base's.
 
 [What a skin can change](skin-reference.md) lists every token, sheet, picture and screen.
 
-Start with the tokens, which reach every screen, and go down the table only for what they cannot do. The less a skin
-replaces, the less it has to follow the changes of this repository.
+There are two ways to change a screen, and a skin may mix them:
+
+- **Dress it**: tokens, sheets and pictures over the base's. It reaches every screen and follows the changes of this
+  repository by itself, but each thing stays where the base puts it.
+- **Draw it**: a [screen of your own](#a-screen-of-your-own), with its layout and its animations. What the base adds to
+  that screen later has to be brought to yours.
 
 ### skin.json
 
@@ -92,6 +98,22 @@ export default function FieldItemNotice() {
   the game. Read the base's before, in `app/src/screens`; `SCREENS` in `app/src/App.tsx` says which it is.
 - **What it reads and sends** comes from `dw-ui/contract/`. [Writing screens](writing-screens.md) explains each call, and
   `check` tells a wrong name.
+- **The logic may be there already.** `dw-ui/contract/screens/<name>` knows what a screen does and draws nothing:
+  `care_menu` gives the needs, their texts and how to tend them. It is the only one for now; in the others, the screen
+  uses `useSetting`, `useQuery` and `send`.
+- **Where it stands and the room it takes** are for it to say, beside the component. Left out, they are the base's:
+
+  ```tsx
+  import type { OwnScreen } from "dw-ui/contract/own-screen";
+
+  export const place: OwnScreen["place"] = "picture"; // "middle", "side" or "picture"
+  export const room = { width: 1000, height: 480 }; // the least it needs, in dp
+  ```
+
+- **It moves** with Orion's transitions and `@keyframes`, which move `opacity`, `transform` and the colours, or from code
+  with `requestAnimationFrame`. When it closes, the game takes it away at once: there is no leaving animation.
+- **A whole example** is Astra's care screen, `app/src/skins/astra/screens/care_menu.tsx`, beside the common one,
+  `app/src/screens/care/CareMenu.tsx`: the same logic with another layout.
 - Its sheet stands beside it and takes `$name` too. Give its classes names of your own, for the sheets of every screen
   live together. Its other components have a name in capitals: `screens/MyBox.tsx`.
 - It only uses `react` and `dw-ui/`: a skin has no packages of its own.

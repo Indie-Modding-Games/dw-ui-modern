@@ -1,7 +1,17 @@
 // Holds a skin to the contract (docs/en/skins.md). Errors stop its build; warnings are what may not look as meant.
 import { existsSync } from "node:fs";
 import { basename, join } from "node:path";
-import { APP, filesUnder, json, read, screens, sizeOf, SOURCES } from "./files.mjs";
+import {
+  APP,
+  filesUnder,
+  json,
+  read,
+  screens,
+  sheetsOfOwn,
+  sizeOf,
+  SOURCES,
+  unwornSheets,
+} from "./files.mjs";
 import { ADVANCES, wrongLetters } from "./font.mjs";
 
 const KNOWN = ["skin.json", "tokens.json", "README.md", "LICENSE"];
@@ -42,11 +52,18 @@ function knownClasses(base) {
 }
 
 function checkSheets(folder, base, errors, warnings) {
-  const known = new Set(filesUnder(join(SOURCES, "styles")));
+  const known = new Set([
+    ...filesUnder(join(SOURCES, "styles")),
+    ...sheetsOfOwn(base).map(({ sheet }) => sheet),
+  ]);
   const { properties } = json(join(APP, "skin-package/tokens.schema.json"));
   const classes = knownClasses(base);
+  const unworn = unwornSheets(base);
   for (const sheet of filesUnder(join(folder, "styles"))) {
     const where = `styles/${sheet}`;
+    const by = unworn.get(sheet.replace(/\.over\.css$/, ".css"));
+    if (by)
+      warnings.push(`${where}: ${base} draws ${by.join(", ")} itself, and wears no such sheet`);
     if (!known.has(sheet.replace(/\.over\.css$/, ".css"))) {
       errors.push(`${where}: the screens have no sheet of that name (docs/en/skin-reference.md)`);
       continue;

@@ -55,6 +55,7 @@ know `Viewer` (`simulation/viewer.ts`): the view, and how to change it.
 | Something that the address says | `View` and `FIRST` in `view/view.ts`, and `PARTS` in `view/address.ts`; the types ask for each |
 | A command that leads to a scene | `MOVES` in `simulation/moves.ts` |
 | Something that a skin can change | [The contract of a skin](skins.md#when-this-contract-changes) |
+| A screen with a layout of its own in Retro or Astra | Its file in `app/src/skins/<skin>/screens`, its place in the `index.ts` there, and its logic in `app/src/contract/screens` ([how](writing-screens.md#skins)) |
 | A folder, or a use of another | `tools/architecture/layers.mjs` and this page |
 
 ## What the check looks at

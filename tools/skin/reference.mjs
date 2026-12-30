@@ -1,7 +1,18 @@
 // Writes docs/{en,es}/skin-reference.md: all that a skin can change, out of the code itself.
 import { readFileSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
-import { APP, broughtBy, filesUnder, json, ROOT, screens, sizeOf, SOURCES } from "./files.mjs";
+import { join } from "node:path";
+import {
+  APP,
+  filesUnder,
+  json,
+  ownScreensOf,
+  ROOT,
+  screens,
+  sheetsOf,
+  sheetsOfOwn,
+  sizeOf,
+  SOURCES,
+} from "./files.mjs";
 
 const WORDS = {
   en: {
@@ -14,6 +25,11 @@ const WORDS = {
     art: ["## Pictures of the base: `art/`", "Picture", "Retro", "Astra"],
     assets: ["## Pictures of every skin: `assets/`", "Picture", "Size"],
     screens: ["## Screens", "The names that `screens/<name>.tsx` can take."],
+    own: [
+      "## Screens that a base draws itself",
+      "Over that base the common sheets do not reach them: they wear their own, which `styles/` can change by its name.",
+      ["Screen", "Base", "Its sheets"],
+    ],
   },
   es: {
     title: "Qué puede cambiar una skin",
@@ -25,6 +41,11 @@ const WORDS = {
     art: ["## Imágenes de la base: `art/`", "Imagen", "Retro", "Astra"],
     assets: ["## Imágenes de todas las skins: `assets/`", "Imagen", "Tamaño"],
     screens: ["## Pantallas", "Los nombres que puede tener `screens/<nombre>.tsx`."],
+    own: [
+      "## Pantallas que una base dibuja ella misma",
+      "Sobre esa base no les llegan las hojas comunes: llevan las suyas, que `styles/` puede cambiar por su nombre.",
+      ["Pantalla", "Base", "Sus hojas"],
+    ],
   },
 };
 
@@ -32,19 +53,22 @@ const code = (text) => `\`${text}\``;
 const table = (heads, rows) =>
   [heads, heads.map(() => "---"), ...rows].map((cells) => `| ${cells.join(" | ")} |`).join("\n");
 
-/** Each sheet with the screens that bring it, by themselves or through their parts. */
-function sheetsOf() {
-  const found = new Map(filesUnder(join(SOURCES, "styles")).map((sheet) => [sheet, []]));
-  for (const [name, file] of screens()) {
-    for (const brought of broughtBy(file)) found.get(basename(brought))?.push(name);
-  }
-  return found;
-}
-
 const sizeText = (file) => {
   const size = sizeOf(file);
   return size ? size.join(" x ") : "";
 };
+
+const ownRows = () =>
+  ["pixel", "astra"].flatMap((base) =>
+    [...ownScreensOf(base).keys()].map((name) => [
+      code(name),
+      code(base),
+      sheetsOfOwn(base)
+        .filter(({ screen }) => screen === name)
+        .map(({ sheet }) => code(sheet))
+        .join(", "),
+    ]),
+  );
 
 export function writeReference() {
   const { properties } = json(join(APP, "skin-package/tokens.schema.json"));
@@ -93,6 +117,8 @@ export function writeReference() {
       ),
       ...words.screens,
       [...screens().keys()].map(code).join(", "),
+      ...words.own.slice(0, 2),
+      table(words.own[2], ownRows()),
     ];
     const file = join(ROOT, "docs", language, "skin-reference.md");
     const text = `${parts.join("\n\n")}\n`;

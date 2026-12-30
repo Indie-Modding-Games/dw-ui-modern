@@ -62,3 +62,42 @@ export function broughtBy(file, seen = new Set()) {
   }
   return seen;
 }
+
+/** The screens that a base draws itself, with the file of each one. */
+export function ownScreensOf(base) {
+  const folder = join(SOURCES, "skins", base, "screens");
+  return new Map(
+    filesUnder(folder)
+      .filter((file) => /^[a-z_]+\.tsx$/.test(file))
+      .map((file) => [basename(file, ".tsx"), join(folder, file)]),
+  );
+}
+
+/** Each common sheet with the screens that bring it, by themselves or through their parts. */
+export function sheetsOf() {
+  const found = new Map(filesUnder(join(SOURCES, "styles")).map((sheet) => [sheet, []]));
+  for (const [name, file] of screens()) {
+    for (const brought of broughtBy(file)) found.get(basename(brought))?.push(name);
+  }
+  return found;
+}
+
+/** The sheets of the screens that a base draws itself, with the screen of each one. */
+export const sheetsOfOwn = (base) =>
+  filesUnder(join(SOURCES, "skins", base, "screens"))
+    .filter((file) => file.endsWith(".css"))
+    .map((sheet) => ({ sheet, screen: basename(sheet, ".css") }));
+
+/** The sheets whose every screen a base draws itself without them, with those screens. */
+export function unwornSheets(base) {
+  const own = ownScreensOf(base);
+  const brought = new Set([...own.values()].flatMap((file) => [...broughtBy(file)]));
+  return new Map(
+    [...sheetsOf()].filter(
+      ([sheet, names]) =>
+        names.length > 0 &&
+        names.every((name) => own.has(name)) &&
+        !brought.has(join(SOURCES, "styles", sheet)),
+    ),
+  );
+}

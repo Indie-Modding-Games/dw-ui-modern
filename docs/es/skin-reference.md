@@ -374,3 +374,11 @@ en [Hacer una skin](skins.md).
 Los nombres que puede tener `screens/<nombre>.tsx`.
 
 `hud`, `field_numbers`, `battle`, `versus`, `curling_hud`, `fishing_hud`, `lives_box`, `story_textbox`, `money_box`, `field_item_notice`, `award_notice`, `discard_menu`, `shop_menu`, `shop_haggle`, `shop_job_rules`, `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox`, `destination_choice`, `egg_box`, `fishing_bait`, `fishing_notice`, `gym_stats`, `gym_slots`, `tournament_schedule`, `tournament_bracket`, `tournament_match`, `sleep_menu`, `save_machine`, `naming_box`, `main_menu`, `skin_picker`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `save_slots`, `new_game_mode`, `new_game_rules`, `new_game_randomizer`, `partner_menu`, `pause_menu`, `tamer_look`, `world_map`, `card_market`, `card_duel_hub`, `card_deck`, `card_duel`, `collections`, `dialog`, `ds_settings`, `dev_menu`, `pause_box`, `coop_battle`, `care_hud`, `coop_hud`, `software_notice`, `coop_trade`, `ui_notice`, `coop_duel`, `care_menu`, `calendar`, `notebook`, `controls`, `care_achievements`, `stream_notice`, `evolution_notice`, `save_indicator`, `touch_layout_editor`, `screenshot_notice`, `bug_report`
+
+## Pantallas que una base dibuja ella misma
+
+Sobre esa base no les llegan las hojas comunes: llevan las suyas, que `styles/` puede cambiar por su nombre.
+
+| Pantalla | Base | Sus hojas |
+| --- | --- | --- |
+| `care_menu` | `astra` | `care_menu.css` |

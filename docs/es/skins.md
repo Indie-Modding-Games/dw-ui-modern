@@ -1,6 +1,8 @@
 # Hacer una skin
 
-Una skin es una carpeta que cambia el aspecto de la interfaz del juego. Hacen falta Node 24, git y este repositorio; el
+Una skin es un conjunto de interfaces que cumplen el contrato del juego. Lo fijo es ese contrato: qué dice el juego y qué
+comandos espera. Lo demás es de la skin: dónde va cada cosa, cómo se mueve y qué se dibuja. Puede dibujar ella misma
+las pantallas que quiera y tomar las demás de su base, con sus colores, hojas e imágenes por encima. Hacen falta Node 24, git y este repositorio; el
 juego no se compila, ni hace falta para trabajar en la skin: el simulador enseña las pantallas en un navegador.
 
 ```sh
@@ -32,8 +34,12 @@ Solo es obligatorio `skin.json`. Lo que la skin no tiene es lo de su base.
 
 [Qué puede cambiar una skin](skin-reference.md) tiene la lista de tokens, hojas, imágenes y pantallas.
 
-Empieza por los tokens, que llegan a todas las pantallas, y baja por la tabla solo para lo que ellos no pueden hacer.
-Cuanto menos sustituye una skin, menos tiene que seguir los cambios de este repositorio.
+Hay dos maneras de cambiar una pantalla, y una skin puede mezclarlas:
+
+- **Vestirla**: tokens, hojas e imágenes sobre la de la base. Llega a todas las pantallas y sigue sola los cambios de este
+  repositorio, pero cada cosa se queda donde la pone la base.
+- **Dibujarla**: una [pantalla propia](#una-pantalla-propia), con su distribución y sus animaciones. Lo que la base añada
+  después a esa pantalla hay que llevarlo a la tuya.
 
 ### skin.json
 
@@ -93,6 +99,22 @@ export default function FieldItemNotice() {
   el juego parado. Lee antes la de la base, en `app/src/screens`; `SCREENS`, en `app/src/App.tsx`, dice cuál es.
 - **Lo que lee y envía** sale de `dw-ui/contract/`. [Escribir pantallas](writing-screens.md) explica cada llamada, y
   `check` avisa de un nombre equivocado.
+- **La lógica puede venir hecha.** `dw-ui/contract/screens/<nombre>` sabe lo que hace una pantalla sin dibujar nada:
+  `care_menu` da las necesidades, sus textos y cómo atenderlas. De momento solo está esa; en las demás, la pantalla usa
+  `useSetting`, `useQuery` y `send`.
+- **Dónde va y cuánto ocupa** lo puede decir ella, al lado del componente. Si no lo dice, es lo de la base:
+
+  ```tsx
+  import type { OwnScreen } from "dw-ui/contract/own-screen";
+
+  export const place: OwnScreen["place"] = "picture"; // "middle", "side" o "picture"
+  export const room = { width: 1000, height: 480 }; // lo mínimo que necesita, en dp
+  ```
+
+- **Se anima** con las transiciones y `@keyframes` de Orion, que mueven `opacity`, `transform` y los colores, o desde el
+  código con `requestAnimationFrame`. Al cerrarse, el juego la quita en el acto: no hay animación de salida.
+- **Un ejemplo completo** es la pantalla de cuidados de Astra, `app/src/skins/astra/screens/care_menu.tsx`, frente a la
+  común, `app/src/screens/care/CareMenu.tsx`: la misma lógica con otra distribución.
 - Su hoja va a su lado y también admite `$nombre`. Da a sus clases nombres propios, porque las hojas de todas las
   pantallas conviven. Sus otros componentes llevan mayúscula: `screens/MiCaja.tsx`.
 - Solo usa `react` y `dw-ui/`: una skin no tiene paquetes propios.

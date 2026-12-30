@@ -55,6 +55,7 @@ Cada carpeta se ocupa de una cosa y solo usa las que tiene encima en esta tabla.
 | Algo que dice la dirección | `View` y `FIRST` en `view/view.ts`, y `PARTS` en `view/address.ts`; los tipos piden cada uno |
 | Una orden que lleva a una escena | `MOVES` en `simulation/moves.ts` |
 | Algo que puede cambiar una skin | [El contrato de una skin](skins.md#cuando-cambia-este-contrato) |
+| Una pantalla con distribución propia en Retro o Astra | Su archivo en `app/src/skins/<skin>/screens`, su lugar en el `index.ts` de ahí y su lógica en `app/src/contract/screens` ([cómo](writing-screens.md#skins)) |
 | Una carpeta, o un uso de otra | `tools/architecture/layers.mjs` y esta página |
 
 ## Qué mira la comprobación
