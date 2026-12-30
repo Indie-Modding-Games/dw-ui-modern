@@ -1,4 +1,4 @@
-import type { Changes } from "./read";
+import type { Changes } from "../read";
 
 const DAYS = 30;
 const DAY = 9;
@@ -42,7 +42,7 @@ const daySettings = Array.from({ length: DAYS }, (_, at) => {
 });
 
 /** A year of cups, written by hand: the game that the scenes were recorded with had no calendar. */
-export const CALENDAR: Changes = {
+export const CUP_YEAR: Changes = {
   setting: {
     "calendar.revision": 1,
     "calendar.arena_open": true,

@@ -53,3 +53,13 @@ export function switcher(
   box.ariaLabel = label;
   return make("div", { className: "field" }, make("span", {}, label), box);
 }
+
+/** Its label is for one that shows only a sign. */
+export function button(text: string, onclick: () => void, label?: string): HTMLButtonElement {
+  const made = make("button", { type: "button", onclick }, text);
+  if (label !== undefined) Object.assign(made, { title: label, ariaLabel: label });
+  return made;
+}
+
+export const row = (...children: Node[]): HTMLElement =>
+  make("div", { className: "row" }, ...children);

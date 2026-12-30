@@ -1,3 +1,5 @@
+import { bridge } from "./bridge";
+
 interface Rule {
   selector: string;
 }
@@ -19,8 +21,11 @@ function classOf(rule: Rule): string | null {
 
 /** The rules that an element of these classes may match, in their order. Orion's DOM mode tries every rule on every
  * element of each frame, which takes most of the time of a new scene. */
-function rulesFor(rules: readonly Rule[], { classList, className }: Element): readonly Rule[] {
-  const lists = known.get(rules) ?? new Map<string, readonly Rule[]>();
+function rulesFor<Kind extends Rule>(
+  rules: readonly Kind[],
+  { classList, className }: Element,
+): readonly Kind[] {
+  const lists = (known.get(rules) ?? new Map()) as Map<string, readonly Kind[]>;
   known.set(rules, lists);
   const before = lists.get(className);
   if (before) return before;
@@ -32,7 +37,6 @@ function rulesFor(rules: readonly Rule[], { classList, className }: Element): re
   return found;
 }
 
-/** Called where Orion looks for the rules of an element (DOM_EDITS of vite.simulator.config.ts). */
 export function fewerRules(): void {
-  Object.assign(globalThis, { __simulatorRules: rulesFor });
+  bridge.__simulatorRules = rulesFor;
 }

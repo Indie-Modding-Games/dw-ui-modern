@@ -1,0 +1,29 @@
+import { group } from "../scene";
+import { bag } from "./bag";
+import { calendar } from "./calendar";
+import { care } from "./care";
+import { collections } from "./collections";
+import { collectionsCups } from "./collections-cups";
+import { map } from "./map";
+import { pause } from "./pause";
+import { player } from "./player";
+import { status } from "./status";
+import { techniques } from "./techniques";
+
+/** In the order of the panel. */
+export const menus = group({
+  id: "menus",
+  name: { en: "Menus", es: "Menús" },
+  scenes: [
+    pause,
+    status,
+    techniques,
+    bag,
+    player,
+    care,
+    collections,
+    collectionsCups,
+    calendar,
+    map,
+  ],
+});

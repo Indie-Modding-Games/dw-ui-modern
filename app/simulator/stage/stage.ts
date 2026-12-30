@@ -1,11 +1,8 @@
 import type { ScreenName } from "../../src/contract/names";
 import type { Window } from "../../mocks/recorded/player";
+import { BACKDROPS, type Backdrop } from "./backdrops";
+import type { Size } from "./size";
 import { unitOf } from "./unit";
-
-export interface Size {
-  width: number;
-  height: number;
-}
 
 const MOST_FRAMES = 60;
 
@@ -48,8 +45,9 @@ export class Stage {
     this.refit();
   }
 
-  /** Shows the picture behind the screens, or none of them. */
-  showBackdrop(picture: string): void {
+  /** Shows what is behind the screens. */
+  showBackdrop(backdrop: Backdrop): void {
+    const picture = BACKDROPS[backdrop];
     this.#backdrop.style.backgroundImage = picture && `url("${picture}")`;
   }
 

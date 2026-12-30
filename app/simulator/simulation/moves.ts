@@ -3,9 +3,9 @@ import type { ScreenName, SendName } from "../../src/contract/names";
 import { skinOf } from "../../src/skins/skins";
 import { isLanguage } from "../content/languages";
 import { sceneOf } from "../scenes";
-import type { Simulation } from "./simulation";
+import type { Viewer } from "./viewer";
 
-type Move = (simulation: Simulation, value: unknown) => unknown;
+type Move = (viewer: Viewer, value: unknown) => unknown;
 
 /** The orders of the game that lead somewhere here. The rest go to the console: this plays no rule of the game. */
 const MOVES: Partial<Record<SendName, Move>> = {
@@ -32,12 +32,12 @@ type Handler = (args: { value?: unknown }, host: MockHost) => unknown;
 
 const handlersOf = (mock: AnyMock) => (mock.commands ?? {}) as Record<string, Handler>;
 
-/** The mock of the game's orders, with those that change the scene. `simulation` is there once the mocks are. */
-export function moving(mock: AnyMock, simulation: () => Simulation): AnyMock {
+/** The mock of the game's orders, with those that change the scene. `viewer` is there once the mocks are. */
+export function moving(mock: AnyMock, viewer: () => Viewer): AnyMock {
   const handlers = handlersOf(mock);
   const moves = Object.entries(MOVES).map(([name, move]) => {
     const run: Handler = (args, host) => {
-      void move(simulation(), args.value);
+      void move(viewer(), args.value);
       return handlers[name]!(args, host);
     };
     return [name, run];
@@ -46,12 +46,12 @@ export function moving(mock: AnyMock, simulation: () => Simulation): AnyMock {
 }
 
 /** The host's mock: when the last screen that takes the input closes, the scene it was opened from comes back. */
-export function returning(mock: AnyMock, simulation: () => Simulation): AnyMock {
+export function returning(mock: AnyMock, viewer: () => Viewer): AnyMock {
   const handlers = handlersOf(mock);
   const close = (args: { screen: ScreenName }, host: MockHost) => {
     const answer = handlers.close!(args as never, host);
-    const { back } = sceneOf(simulation().view.scene);
-    if (back && host.get("host.top") === "") void simulation().change({ scene: back });
+    const { back } = sceneOf(viewer().view.scene);
+    if (back && host.get("host.top") === "") void viewer().change({ scene: back });
     return answer;
   };
   return { ...mock, commands: { ...handlers, close } };

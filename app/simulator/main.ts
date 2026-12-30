@@ -1,24 +1,18 @@
+// Puts the pieces together. Each folder has one concern, and docs/en/architecture.md says who may use whom.
 import { startDom } from "@adoriona/orion-preview";
-import { type AnyMock, connectMocks } from "@adoriona/orion-host/mock";
 import { fonts, pictures } from "virtual:simulator-content";
-import schema from "../host.schema.json";
-import action from "../mocks/action.mock";
-import command from "../mocks/command.mock";
-import host from "../mocks/host.mock";
-import query from "../mocks/query.mock";
 import { shelf } from "../mocks/recorded/pictures";
 import { player } from "../mocks/recorded/player";
-import report from "../mocks/report.mock";
-import screen from "../mocks/screen.mock";
-import setting from "../mocks/setting.mock";
-import { viewFrom } from "./view/address";
 import { followFocus } from "./orion/focus";
-import { moving, returning } from "./simulation/moves";
-import { addPanel } from "./panel/panel";
-import { standIns } from "./stage/pictures";
 import { fewerRules } from "./orion/rules";
+import { standIns } from "./orion/stand-ins";
+import { addPanel } from "./panel/panel";
+import { followAddress } from "./simulation/address-bar";
+import { connectHost } from "./simulation/host";
+import { Publisher } from "./simulation/publisher";
 import { Simulation } from "./simulation/simulation";
 import { Stage } from "./stage/stage";
+import { viewFrom } from "./view/address";
 
 const elementOf = (id: string): HTMLElement => document.getElementById(id)!;
 
@@ -30,31 +24,23 @@ function showError(error: unknown): void {
   errors.textContent = error instanceof Error ? error.message : String(error);
 }
 
-async function start(): Promise<void> {
-  shelf.has = (file) => pictures.has(file);
-  const stage = new Stage(elementOf("stage"), elementOf("window"), elementOf("backdrop"));
+async function startOrion(stage: Stage): Promise<void> {
   standIns();
   fewerRules();
-  player.window = () => stage.window();
   const preview = await startDom({ root, errors, fonts });
-  followFocus(
-    root,
-    (node) => preview.idOf(node),
-    () => stage.scale,
-  );
+  followFocus({ element: root, idOf: (node) => preview.idOf(node), scale: () => stage.scale });
+}
 
-  let simulation: Simulation;
-  const now = () => simulation;
-  const mocks: AnyMock[] = [
-    returning(host, now),
-    moving(command, now),
-    action,
-    query,
-    report,
-    screen,
-    setting,
-  ];
-  simulation = new Simulation(connectMocks(schema, mocks), stage, viewFrom(location.search));
+async function start(): Promise<void> {
+  const stage = new Stage(elementOf("stage"), elementOf("window"), elementOf("backdrop"));
+  shelf.has = (file) => pictures.has(file);
+  player.window = () => stage.window();
+  await startOrion(stage);
+
+  const host = connectHost(() => simulation);
+  const simulation = new Simulation(new Publisher(host), stage, viewFrom(location.search));
+  followAddress(simulation);
+  // The screens ask the game as soon as they are there.
   await import("../src/main");
   await simulation.show();
   document.body.dataset.ready = "";
