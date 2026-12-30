@@ -2,12 +2,19 @@ import { useEffect, useState } from "react";
 import { cue, send, tell, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Key, useSameControl } from "../../parts/Prompt";
+import { FitText } from "../../parts/FitText";
 import { FlatKey } from "../../parts/FlatKey";
 import { useCursor } from "../../parts/use-cursor";
+import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { CupCard } from "./CupCard";
 import { CUP_FILTERS, type Cup } from "./cups";
 
 const ROWS = 8;
+
+const NAMES: PerSkin<{ room: number; size: number }> = {
+  pixel: { room: 280, size: 30 },
+  astra: { room: 310, size: 26 },
+};
 
 const askFilter = (filter: string) => tell("report.collections.cup_filter", { value: filter });
 
@@ -17,7 +24,9 @@ function CupRow({ cup, at, onPick }: { cup: Cup; at: boolean; onPick: () => void
     <div className={`cups-row ${at ? "at" : ""} ${cup.added ? "added" : ""}`} onClick={onPick}>
       <div className="entry-cursor" />
       <span className="won-star">{cup.won ? "*" : ""}</span>
-      <span className="cups-name">{useText(cup.name)}</span>
+      <div className="cups-name">
+        <FitText text={useText(cup.name)} {...useSkin(NAMES)} />
+      </div>
       <span className="cups-rank">{cup.grade}</span>
       <span className="cups-rank day">{day}</span>
     </div>

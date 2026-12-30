@@ -37,8 +37,11 @@
 .filter-name {
   font-size: 26px;
 }
+.cups-row {
+  padding-left: 30px;
+}
 .cups-row.at {
-  padding: 0 7px;
+  padding: 0 7px 0 28px;
   border: 2px solid $focus;
   background-color: #24405a;
 }

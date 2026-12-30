@@ -24,6 +24,10 @@
 .modes {
   min-height: 282px;
 }
+.modes .title {
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+}
 .rule-about {
   margin: 0 0 12px 18px;
   padding: 0 12px 14px 12px;
@@ -34,7 +38,7 @@
   padding: 4px 12px 8px 12px;
 }
 .rules .new-game-ends {
-  margin-top: 20px;
+  margin-top: 8px;
 }
 .rules .rules-back {
   margin-top: 6px;
@@ -45,10 +49,16 @@
   margin: 0 0 0 -400px;
 }
 .randomizer .entry {
-  height: 34px;
+  height: 36px;
+}
+.randomizer .new-game-ends {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
 }
 .randomizer .presets {
-  margin: 0 0 2px 18px;
+  margin: 0 0 2px 1px;
 }
 .presets .entry {
   height: 38px;
@@ -58,7 +68,7 @@
 }
 .presets .entry.selected {
   height: 38px;
-  border-bottom: 0 solid transparent;
+  border-bottom: 2px solid $focus;
   color: $focus;
 }
 .presets .entry:focus {

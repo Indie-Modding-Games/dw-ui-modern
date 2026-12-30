@@ -30,7 +30,7 @@ export function Collections() {
   });
 
   return (
-    <Scrim>
+    <Scrim look="scrim sheet-scrim">
       <div className="panel collection-sheet">
         <CollectionHead
           tabs={TABS}

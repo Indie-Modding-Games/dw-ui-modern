@@ -12,7 +12,7 @@ const BAG = "bag";
 
 export interface Orders {
   commands: readonly Command[];
-  bag: { available: boolean };
+  bag: { available: boolean; open: boolean };
   /** The focus and the click of a command's button, and of the bag's. */
   button: (command: Command) => RowFocus & { onClick: () => void };
   bagButton: RowFocus & { onClick: () => void };
@@ -65,8 +65,8 @@ export function useOrders(): Orders {
   const { row, focus, leave, focused } = useRows(walked, here);
   const placed = walk.includes(walked);
   useEffect(() => {
-    if (placed) focus(walked);
-    else setWalked(start);
+    if (!placed) setWalked(start);
+    else if (here) focus(walked);
   }, [placed, walked, here]);
   // An empty bag takes no focus, so the order would keep its own under it.
   useEffect(() => {
@@ -113,7 +113,7 @@ export function useOrders(): Orders {
       if (charging) act("battle.charge");
       else if (finisher) give(finisher);
     },
-    bag: { available: state?.bag.available === true },
+    bag: { available: state?.bag.available === true, open: !here },
     button: (command) => {
       const own = place(String(command.command));
       const reached = !picking || isStance(command);

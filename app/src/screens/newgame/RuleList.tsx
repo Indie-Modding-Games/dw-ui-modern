@@ -3,6 +3,7 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { AcceptPrompts } from "../../parts/Prompt";
+import { useRing } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
 import { SwitchEntry } from "./RuleEntry";
 import { Scrim } from "../../parts/Scrim";
@@ -25,6 +26,8 @@ export function RuleList() {
   const [hidden, setHidden] = useState(false);
   const [mega, setMega] = useState(false);
   const rows = useRows("rules-start");
+  const last = hidden && megaOffered ? "rules-mega" : "rules-hidden";
+  useRing(rows, { down: { [last]: "rules-start" } });
   const back = () => send("new_game_rules_back", true);
   useStep((step) => {
     if (step === "cancel" || step === "menu") back();

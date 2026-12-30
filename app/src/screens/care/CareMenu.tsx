@@ -80,7 +80,7 @@ export function CareMenu() {
   });
   if (!care) return null;
   return (
-    <Scrim>
+    <Scrim look="scrim sheet-scrim">
       <div className="panel care-panel" data-focus-wrap="vertical">
         <span className="title ruled">{title}</span>
         {care.rows.length === 0 && <span className="care-empty">{empty}</span>}

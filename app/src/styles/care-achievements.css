@@ -71,6 +71,9 @@
   flex: none;
   margin: 4px 0;
 }
+.care-art {
+  height: 84px;
+}
 .care-art .ribbon {
   left: 163px;
   top: 6px;

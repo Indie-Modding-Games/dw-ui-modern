@@ -16,10 +16,14 @@
   font-size: 26px;
 }
 .new-game .prompts {
+  gap: 30px;
   margin-top: 15px;
-  padding-top: 9px;
+  padding: 9px 15px 0 0;
   border-top: 1px solid $edge;
   color: $soft;
+}
+.new-game .key {
+  color: $blue;
 }
 .modes .title {
   margin-bottom: 12px;
@@ -33,6 +37,7 @@
 .new-game-ends .entry {
   justify-content: center;
   border-color: $edge;
+  color: $text;
   background-color: #102a40;
 }
 .modes .mode-back {
@@ -64,6 +69,12 @@
 .rules {
   width: 760px;
 }
+.rules .title {
+  margin-bottom: 10px;
+}
+.rules .rule-about {
+  margin-bottom: 4px;
+}
 .rules .entry {
   height: 48px;
   margin: 8px 0 0 0;
@@ -71,11 +82,11 @@
 }
 .new-game-ends {
   display: flex;
-  justify-content: space-between;
+  gap: 8px;
 }
 .rules .new-game-ends .entry {
-  width: 334px;
-  margin-top: 10px;
+  width: 344px;
+  margin-top: 26px;
 }
 .new-game-ends .go {
   border-color: $focus;
@@ -91,6 +102,7 @@
 
 .randomizer {
   width: 760px;
+  margin-top: 24px;
   padding: 16px 32px 14px 32px;
 }
 .randomizer .title {
@@ -101,7 +113,7 @@
   margin: 0 0 4px 0;
 }
 .randomizer .entry {
-  height: 34px;
+  height: 36px;
   margin: 0;
   padding: 0 11px;
   border-color: transparent;
@@ -129,10 +141,10 @@
   min-height: 72px;
   margin: 6px 0 0 0;
   padding: 9px 15px;
-  line-height: 27px;
+  line-height: 30px;
 }
 .randomizer .new-game-ends .entry {
-  width: 334px;
+  width: 344px;
   height: 44px;
   margin-top: 6px;
   border-color: $edge;
@@ -141,8 +153,7 @@
   background-color: #102a40;
 }
 .randomizer .new-game-ends .go {
-  border-color: $focus;
-  background-color: $focus;
+  color: $bright;
 }
 .randomizer .new-game-ends .entry:focus {
   border: 2px solid $focus;

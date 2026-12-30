@@ -28,6 +28,7 @@ export interface CareRow {
 /** A row and what the card beside it says. */
 export interface CareEntry extends CareRow {
   tag: string;
+  count?: string;
   lines: string[];
   origin: string;
 }

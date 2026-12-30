@@ -31,20 +31,21 @@
   font-size: 30px;
 }
 .cups-row {
-  margin-left: 26px;
-  padding-left: 9px;
+  padding-left: 51px;
+  font-size: 30px;
 }
 .cups-row.at {
   border-image: url("./art/row.png") 12 fill / 6px;
   image-rendering: pixelated;
 }
 .cups-row .entry-cursor {
-  left: -24px;
+  left: 0;
 }
 .cups-row.at .entry-cursor {
   display: block;
 }
 .cups-rank {
+  font-size: 26px;
   color: $soft;
 }
 .cups-rank.day {

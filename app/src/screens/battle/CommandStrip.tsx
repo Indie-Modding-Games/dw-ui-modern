@@ -32,7 +32,7 @@ export function CommandStrip({ orders, still }: { orders: Orders; still: boolean
   const foot = strip.top === FOOT.top && strip.bottom === FOOT.bottom;
   const slide = foot ? {} : slideOf(strip);
   return (
-    <div className={`fight-orders ${foot ? "at-foot" : ""}`}>
+    <div className={`fight-orders ${foot ? "at-foot" : ""} ${orders.bag.open ? "by-bag" : ""}`}>
       <OrderFrame count={commands.length} style={slide.frame} />
       {commands.map((command, at) => {
         if (command.icon === "") return null;
