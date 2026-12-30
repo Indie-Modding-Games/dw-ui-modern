@@ -1,2 +1,4 @@
 app/host.schema.json
 app/src/host.d.ts
+app/web/public/texts/
+app/web/scenes/data/
