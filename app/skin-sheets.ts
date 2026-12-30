@@ -36,10 +36,12 @@ export const withTokens: RewriteCss = (source, file, query) => {
 
 /**
  * `<skin>/x.css` takes the place of `styles/x.css`, and `<skin>/x.over.css` goes over it. The package's come after those
- * of its base, by the same rules; a sheet of one of its own screens is as it is.
+ * of its base, by the same rules; a sheet of one of its own screens is as it is. What is under a skin's folder is of
+ * that skin alone.
  */
 function filesOf(sheet: string, skin: SkinId): string[] {
   if (!sheet.startsWith(SOURCES)) return [sheet];
+  if (sheet.startsWith(`${SKINS}/`) && !sheet.startsWith(`${SKINS}/${skin}/`)) return [];
   const folders = [`${SKINS}/${skin}`, ...(SKIN ? [`${SKIN.folder}/styles`] : [])];
   return folders.reduce<string[]>(
     (files, folder) => {
