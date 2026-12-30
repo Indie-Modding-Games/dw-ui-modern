@@ -28,7 +28,7 @@ const TYPES = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
 };
-const AT_ONCE = 6;
+const AT_ONCE = 4;
 /** A key of the texts that shows because it has no text. */
 const RAW = /\b(?:game|main|ui|menu|prompt|hud|language)\.[a-z_]+(?:\.[a-z0-9_]+)*\b/;
 
@@ -156,6 +156,17 @@ const SEEN = `(() => {
   };
 })()`;
 
+/** Chrome may not give the picture of a tab that is behind the others. */
+async function pictureOf(tab) {
+  for (let tries = 0; tries < 5; tries++) {
+    const shot = tab.call("Page.captureScreenshot", { format: "png" });
+    const answer = await Promise.race([shot, sleep(4000)]);
+    if (answer?.data) return answer.data;
+    await tab.call("Page.bringToFront");
+  }
+  throw new Error("Chrome gives no picture of the page");
+}
+
 async function check(tab, view, number) {
   tab.problems.clear();
   const [address, ...keys] = view.split(" ");
@@ -174,7 +185,10 @@ async function check(tab, view, number) {
       break;
   }
   await tab.run(
-    "Promise.all([...document.images].map((picture) => picture.decode().catch(() => {}))).then(() => document.fonts.ready).then(() => true)",
+    `Promise.race([
+      Promise.all([...document.images].map((picture) => picture.decode().catch(() => {}))).then(() => document.fonts.ready),
+      new Promise((done) => setTimeout(done, 4000)),
+    ]).then(() => true)`,
   );
   await sleep(800);
   for (const key of keys) await press(tab, key);
@@ -183,8 +197,7 @@ async function check(tab, view, number) {
     await sleep(100);
     seen = await tab.run(SEEN);
   }
-  if (process.env.ASK) console.log(JSON.stringify(await tab.run(process.env.ASK)));
-  const { data } = await tab.call("Page.captureScreenshot", { format: "png" });
+  const data = await pictureOf(tab);
   writeFileSync(join(out, `${String(number).padStart(3, "0")}.png`), Buffer.from(data, "base64"));
   if (seen.error) tab.problems.add(seen.error.slice(0, 300));
   if (seen.drawn < LEAST_DRAWN) tab.problems.add("nothing is drawn");
@@ -212,6 +225,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 let next = 0;
 let bad = 0;
+process.on("exit", () => browser.kill());
 await Promise.all(
   Array.from({ length: Math.min(AT_ONCE, views.length) }, async () => {
     const tab = await openTab();
