@@ -1,9 +1,9 @@
 // Opens views of the built web page in a Chrome without a window, takes their pictures and tells what went wrong.
 //
-//   node tools/preview/web_check.mjs                          every scene in both skins and all the languages
-//   node tools/preview/web_check.mjs "scene=bag" "scene=bag Down Enter"   these addresses, then these keys
+//   node tools/simulator/check.mjs                          every scene in both skins and all the languages
+//   node tools/simulator/check.mjs "scene=bag" "scene=bag Down Enter"   these addresses, then these keys
 //
-// SKINS are those to open (pixel,astra). WEB is the folder to serve (build/web) or the address of a page that is already served, OUT where the pictures go (build/web-check), CHROME the browser.
+// SKINS are those to open (pixel,astra). SITE is the folder to serve (build/simulator) or the address of a page that is already served, OUT where the pictures go (build/simulator-check), CHROME the browser.
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -12,8 +12,8 @@ import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const site = process.env.WEB ?? join(root, "build/web");
-const out = process.env.OUT ?? join(root, "build/web-check");
+const site = process.env.SITE ?? join(root, "build/simulator");
+const out = process.env.OUT ?? join(root, "build/simulator-check");
 const chrome =
   process.env.CHROME ??
   {
@@ -34,7 +34,7 @@ const RAW = /\b(?:game|main|ui|menu|prompt|hud|language)\.[a-z_]+(?:\.[a-z0-9_]+
 /** Any other key is one only if the texts have it. The screens may show it in capitals. */
 const KEY = /\b[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+\b/g;
 const KEYS = new Set(
-  Object.keys(JSON.parse(readFileSync(join(root, "app/web/public/texts/en.json"), "utf8"))),
+  Object.keys(JSON.parse(readFileSync(join(root, "app/simulator/public/texts/en.json"), "utf8"))),
 );
 
 /** A key that is shown where its text should be. */
@@ -64,7 +64,7 @@ await new Promise((done) => server.listen(0, "127.0.0.1", done));
 // Under a folder, as GitHub Pages serves a project's page.
 const page = site.startsWith("http") ? site : `http://127.0.0.1:${server.address().port}/sub/`;
 
-const profile = mkdtempSync(join(tmpdir(), "web-check-"));
+const profile = mkdtempSync(join(tmpdir(), "simulator-check-"));
 const browser = spawn(
   chrome,
   [
@@ -222,8 +222,8 @@ async function check(tab, view, number) {
   return problems.length === 0;
 }
 
-const scenes = readFileSync(join(root, "app/web/scenes/list.yaml"), "utf8").match(/^[\w-]+(?=:)/gm);
-const languages = JSON.parse(readFileSync(join(root, "app/web/languages.json"), "utf8"));
+const scenes = readFileSync(join(root, "app/simulator/scenes/list.yaml"), "utf8").match(/^[\w-]+(?=:)/gm);
+const languages = JSON.parse(readFileSync(join(root, "app/simulator/content/languages.json"), "utf8"));
 const given = process.argv.slice(2);
 const views = given.length
   ? given

@@ -1,8 +1,8 @@
 import type { Recording } from "../../mocks/recorded/state";
 import type { ScreenName } from "../../src/contract/names";
 import type { SkinId } from "../../src/skins/ids";
-import type { Language } from "../languages";
-import type { Backdrop } from "../pictures";
+import type { Language } from "../content/languages";
+import type { Backdrop } from "../stage/pictures";
 import { CALENDAR } from "./calendar";
 import { type Changes, readScene } from "./read";
 

@@ -1,10 +1,10 @@
-import type { ScreenName } from "../src/contract/names";
-import type { SkinId } from "../src/skins/ids";
-import { SKINS } from "../src/skins/skins";
-import { isLanguage, type Language } from "./languages";
-import { FIRST_SCENE, SCENES, type SceneId } from "./scenes";
-import { isScreen } from "./screens";
-import type { Size } from "./stage";
+import type { ScreenName } from "../../src/contract/names";
+import type { SkinId } from "../../src/skins/ids";
+import { SKINS } from "../../src/skins/skins";
+import { isLanguage, type Language } from "../content/languages";
+import { FIRST_SCENE, SCENES, type SceneId } from "../scenes";
+import { isScreen } from "../content/screens";
+import type { Size } from "../stage/stage";
 
 export const PADS = ["letters", "shapes", "positions", "touch"] as const;
 export type Pad = (typeof PADS)[number] | "";

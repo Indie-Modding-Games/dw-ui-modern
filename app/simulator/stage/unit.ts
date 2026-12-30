@@ -1,4 +1,4 @@
-import type { ScreenName } from "../src/contract/names";
+import type { ScreenName } from "../../src/contract/names";
 
 /** The screens that fill the window; the others keep to a size for a monitor. As in the host's Fit.cpp. */
 const WHOLE: ReadonlySet<ScreenName> = new Set([

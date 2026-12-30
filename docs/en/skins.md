@@ -39,7 +39,7 @@ replaces, the less it has to follow the changes of this repository.
 
 ```json
 {
-  "$schema": "../dw-ui-modern/app/skin.schema.json",
+  "$schema": "../dw-ui-modern/app/skin-package/skin.schema.json",
   "contract": 1,
   "id": "my_skin",
   "name": "My skin",
@@ -129,5 +129,5 @@ the pictures, so there may be small differences. Before sharing a skin that repl
 ## When this contract changes
 
 For whoever keeps this repository: `CONTRACT` is in `app/skin-package.ts`. Raise it, there and in
-`app/skin.schema.json`, when something of the first row above is taken away or changes, and say here what a skin must
+`app/skin-package/skin.schema.json`, when something of the first row above is taken away or changes, and say here what a skin must
 do. After changing tokens, sheets, pictures or screens, run `node tools/skin.mjs reference`.

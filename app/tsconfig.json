@@ -11,7 +11,7 @@
     "types": [],
     "resolveJsonModule": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "paths": { "@adoriona/orion-preview": ["./web/types/orion-preview.d.ts"] }
+    "paths": { "@adoriona/orion-preview": ["./simulator/types/orion-preview.d.ts"] }
   },
-  "include": ["src", "mocks", "web"]
+  "include": ["src", "mocks", "simulator"]
 }

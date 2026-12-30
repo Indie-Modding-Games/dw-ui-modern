@@ -17,7 +17,7 @@ interface Score {
 }
 
 interface Bridge {
-  __webFocus?: (node: Node | undefined) => void;
+  __simulatorFocus?: (node: Node | undefined) => void;
   __orionDispatch?: (id: number, type: string, x: number, y: number, value?: string) => void;
 }
 
@@ -154,7 +154,7 @@ export function followFocus(
   };
 
   // The element may have no style yet: it takes the focus after the frame that brought it.
-  bridge.__webFocus = (node) =>
+  bridge.__simulatorFocus = (node) =>
     queueMicrotask(() => {
       if (node instanceof HTMLElement) give(takesFocus(node) ? node : undefined);
       else focused()?.blur();

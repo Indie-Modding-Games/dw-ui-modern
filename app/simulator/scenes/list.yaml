@@ -1,4 +1,4 @@
-# The recorded state of each scene (tools/preview/scenes.py). What the page says of them is in index.ts.
+# The recorded state of each scene (tools/simulator/scenes.py). What the page says of them is in index.ts.
 title: title-menu
 saves: x-new-slots
 field: t-field-field

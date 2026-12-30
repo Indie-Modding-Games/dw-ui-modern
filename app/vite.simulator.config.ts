@@ -1,19 +1,19 @@
-// The web simulator: the same screens on a static page, with app/web in the game's place.
+// The web simulator: the same screens on a static page, with app/simulator in the game's place.
 import react from "@vitejs/plugin-react";
 import orion from "@adoriona/orion-vite";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
-import { SKIN, skinPackage } from "./skin-package.ts";
+import { SKIN, skinPackage } from "./skin-package/skin-package.ts";
 import { skinSheets, withTokens } from "./skin-sheets.ts";
 import { FONTS } from "./vite.shared.ts";
 
 /** Not index.html, which would take the place of the page of Orion's preview. */
-const PAGE = "web.html";
+const PAGE = "simulator.html";
 const INDEX = "index.html";
 /** The player's own pictures, which tools/preview/content.py gathers. They are never in the page that is published. */
 const OWN = "../build/preview";
-const CONTENT = "virtual:web-content";
+const CONTENT = "virtual:simulator-content";
 
 const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
 
@@ -93,12 +93,12 @@ const DOM_EDITS: readonly (readonly [file: string, before: string, after: string
   [
     "/dom/op-handlers.ts",
     "new Map<string, Handler>([",
-    '$&["f", ({ tree }, op) => (globalThis as any).__webFocus((tree as any).nodeOf(op[1]))],',
+    '$&["f", ({ tree }, op) => (globalThis as any).__simulatorFocus((tree as any).nodeOf(op[1]))],',
   ],
   [
     "/dom/restyle.ts",
     "matchingRules(input.rules,",
-    "matchingRules((globalThis as any).__webRules(input.rules, element) as typeof input.rules,",
+    "matchingRules((globalThis as any).__simulatorRules(input.rules, element) as typeof input.rules,",
   ],
   // A button of the browser is only as wide as what it has; Orion's is a box like any other.
   [
@@ -115,7 +115,7 @@ const DOM_EDITS: readonly (readonly [file: string, before: string, after: string
   [
     "/dom/mirror-tree.ts",
     "else node.setAttribute(name, value);",
-    'else node.setAttribute(name, name === "src" ? (globalThis as any).__webPicture(value) : value);',
+    'else node.setAttribute(name, name === "src" ? (globalThis as any).__simulatorPicture(value) : value);',
   ],
 ];
 
@@ -137,11 +137,11 @@ export default defineConfig(({ command, mode }) => {
   return {
     base: "./",
     // Vite locks it, and a skin is built and tested while its page and others are open.
-    cacheDir: `../build/vite-cache-web/${SKIN?.id ?? "own"}-${command}`,
-    publicDir: own ? OWN : "web/public",
+    cacheDir: `../build/vite-cache-simulator/${SKIN?.id ?? "own"}-${command}`,
+    publicDir: own ? OWN : "simulator/public",
     server: { fs: { allow: ["..", process.env.ORION_DIR ?? ".."] } },
     build: {
-      outDir: `../build/web${SKIN ? `-${SKIN.id}` : ""}${own ? "-own" : ""}`,
+      outDir: `../build/simulator${SKIN ? `-${SKIN.id}` : ""}${own ? "-own" : ""}`,
       emptyOutDir: true,
       assetsInlineLimit: 0,
       chunkSizeWarningLimit: 4096,

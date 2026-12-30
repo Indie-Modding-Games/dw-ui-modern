@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "dev:web": "node node_modules/vite/bin/vite.js --config vite.web.config.ts --configLoader native",
-    "build:web": "node node_modules/vite/bin/vite.js build --config vite.web.config.ts --configLoader native",
-    "build:web:own": "node node_modules/vite/bin/vite.js build --config vite.web.config.ts --configLoader native --mode own",
-    "check:web": "node ../tools/preview/web_check.mjs"
+    "simulator": "node node_modules/vite/bin/vite.js --config vite.simulator.config.ts --configLoader native",
+    "simulator:build": "node node_modules/vite/bin/vite.js build --config vite.simulator.config.ts --configLoader native",
+    "simulator:build:own": "node node_modules/vite/bin/vite.js build --config vite.simulator.config.ts --configLoader native --mode own",
+    "simulator:check": "node ../tools/simulator/check.mjs"
   }
 }

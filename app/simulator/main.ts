@@ -1,6 +1,6 @@
 import { startDom } from "@adoriona/orion-preview";
 import { type AnyMock, connectMocks } from "@adoriona/orion-host/mock";
-import { fonts, pictures } from "virtual:web-content";
+import { fonts, pictures } from "virtual:simulator-content";
 import schema from "../host.schema.json";
 import action from "../mocks/action.mock";
 import command from "../mocks/command.mock";
@@ -11,14 +11,14 @@ import { player } from "../mocks/recorded/player";
 import report from "../mocks/report.mock";
 import screen from "../mocks/screen.mock";
 import setting from "../mocks/setting.mock";
-import { viewFrom } from "./address";
-import { followFocus } from "./focus";
-import { moving, returning } from "./moves";
+import { viewFrom } from "./view/address";
+import { followFocus } from "./orion/focus";
+import { moving, returning } from "./simulation/moves";
 import { addPanel } from "./panel/panel";
-import { standIns } from "./pictures";
-import { fewerRules } from "./rules";
-import { Simulation } from "./simulation";
-import { Stage } from "./stage";
+import { standIns } from "./stage/pictures";
+import { fewerRules } from "./orion/rules";
+import { Simulation } from "./simulation/simulation";
+import { Stage } from "./stage/stage";
 
 const elementOf = (id: string): HTMLElement => document.getElementById(id)!;
 

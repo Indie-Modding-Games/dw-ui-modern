@@ -1,11 +1,11 @@
 import type { ScreenName } from "../../src/contract/names";
 import { SKINS } from "../../src/skins/skins";
 import type { SkinId } from "../../src/skins/ids";
-import { cutFrom, type Pad, PADS, sizeFrom, sizeText, type View } from "../address";
-import type { Language } from "../languages";
+import { cutFrom, type Pad, PADS, sizeFrom, sizeText, type View } from "../view/address";
+import type { Language } from "../content/languages";
 import { GROUPS, sceneOf, type SceneId, SCENES } from "../scenes";
-import { SCREEN_NAMES } from "../screens";
-import type { Simulation } from "../simulation";
+import { SCREEN_NAMES } from "../content/screens";
+import type { Simulation } from "../simulation/simulation";
 import sheet from "./panel.css?raw";
 import { type Choice, type Group, make, select, switcher } from "./parts";
 import { type Words, WORDS } from "./words";

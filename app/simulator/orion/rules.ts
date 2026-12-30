@@ -32,7 +32,7 @@ function rulesFor(rules: readonly Rule[], { classList, className }: Element): re
   return found;
 }
 
-/** Called where Orion looks for the rules of an element (DOM_EDITS of vite.web.config.ts). */
+/** Called where Orion looks for the rules of an element (DOM_EDITS of vite.simulator.config.ts). */
 export function fewerRules(): void {
-  Object.assign(globalThis, { __webRules: rulesFor });
+  Object.assign(globalThis, { __simulatorRules: rulesFor });
 }

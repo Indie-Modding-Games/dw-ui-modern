@@ -1,17 +1,17 @@
 import type { MockHost } from "@adoriona/orion-host/mock";
-import { pictures } from "virtual:web-content";
-import { device, look, player } from "../mocks/recorded/player";
-import { play, type Recording } from "../mocks/recorded/state";
-import { readTexts } from "../mocks/recorded/texts";
-import { isModal, setOpen } from "../mocks/recorded/windows";
-import { settings } from "../mocks/setting.mock";
-import type { ScreenName } from "../src/contract/names";
-import { SKINS } from "../src/skins/skins";
-import { addressOf, type View } from "./address";
-import { BACKDROPS } from "./pictures";
-import { type Scene, sceneOf } from "./scenes";
-import { SCREEN_NAMES } from "./screens";
-import type { Stage } from "./stage";
+import { pictures } from "virtual:simulator-content";
+import { device, look, player } from "../../mocks/recorded/player";
+import { play, type Recording } from "../../mocks/recorded/state";
+import { readTexts } from "../../mocks/recorded/texts";
+import { isModal, setOpen } from "../../mocks/recorded/windows";
+import { settings } from "../../mocks/setting.mock";
+import type { ScreenName } from "../../src/contract/names";
+import { SKINS } from "../../src/skins/skins";
+import { addressOf, type View } from "../view/address";
+import { BACKDROPS } from "../stage/pictures";
+import { type Scene, sceneOf } from "../scenes";
+import { SCREEN_NAMES } from "../content/screens";
+import type { Stage } from "../stage/stage";
 
 const SIDES = ["left", "top", "right", "bottom"] as const;
 /** Enough for the closed screens to leave the page, so that the next ones ask for all that they show. */

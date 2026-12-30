@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import gameFonts from "./game-fonts.json" with { type: "json" };
-import { SKIN, skinPackage } from "./skin-package.ts";
+import { SKIN, skinPackage } from "./skin-package/skin-package.ts";
 import { skinSheets, withTokens } from "./skin-sheets.ts";
 import { FONTS } from "./vite.shared.ts";
 
@@ -77,7 +77,7 @@ export default defineConfig(({ command }) => ({
   // The preview starts from what tools/preview keeps of the running game.
   publicDir: command === "serve" && "../build/preview",
   server: { fs: { allow: ["..", process.env.ORION_DIR ?? ".."] } },
-  // web.html is of the web page, which has its own configuration.
+  // simulator.html is of the simulator, which has its own configuration.
   optimizeDeps: { entries: [] },
   build: { outDir: OUT, emptyOutDir: true },
   plugins: [

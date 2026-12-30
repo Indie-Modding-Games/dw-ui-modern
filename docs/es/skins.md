@@ -39,7 +39,7 @@ Cuanto menos sustituye una skin, menos tiene que seguir los cambios de este repo
 
 ```json
 {
-  "$schema": "../dw-ui-modern/app/skin.schema.json",
+  "$schema": "../dw-ui-modern/app/skin-package/skin.schema.json",
   "contract": 1,
   "id": "mi_skin",
   "name": "Mi skin",
@@ -130,6 +130,6 @@ pruébalas en el juego.
 
 ## Cuando cambia este contrato
 
-Para quien mantiene este repositorio: `CONTRACT` está en `app/skin-package.ts`. Súbelo, ahí y en `app/skin.schema.json`,
+Para quien mantiene este repositorio: `CONTRACT` está en `app/skin-package.ts`. Súbelo, ahí y en `app/skin-package/skin.schema.json`,
 cuando se quite o cambie algo de la primera fila de arriba, y explica aquí qué tiene que hacer una skin. Después de
 cambiar tokens, hojas, imágenes o pantallas, ejecuta `node tools/skin.mjs reference`.

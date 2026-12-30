@@ -23,7 +23,7 @@ const DRAWN: Readonly<Record<string, string>> = {
   "host:runtime/save-figure": saving,
 };
 
-/** Called where Orion gives an element its picture (DOM_EDITS of vite.web.config.ts). */
+/** Called where Orion gives an element its picture (DOM_EDITS of vite.simulator.config.ts). */
 export function standIns(): void {
-  Object.assign(globalThis, { __webPicture: (source: string) => DRAWN[source] ?? source });
+  Object.assign(globalThis, { __simulatorPicture: (source: string) => DRAWN[source] ?? source });
 }

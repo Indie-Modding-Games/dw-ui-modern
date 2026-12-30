@@ -1,8 +1,8 @@
 import type { AnyMock, MockHost } from "@adoriona/orion-host/mock";
-import type { ScreenName, SendName } from "../src/contract/names";
-import { skinOf } from "../src/skins/skins";
-import { isLanguage } from "./languages";
-import { sceneOf } from "./scenes";
+import type { ScreenName, SendName } from "../../src/contract/names";
+import { skinOf } from "../../src/skins/skins";
+import { isLanguage } from "../content/languages";
+import { sceneOf } from "../scenes";
 import type { Simulation } from "./simulation";
 
 type Move = (simulation: Simulation, value: unknown) => unknown;

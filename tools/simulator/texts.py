@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Writes the texts of the web simulator (app/web/public/texts): all those of the engine's own packs, which its
+"""Writes the texts of the simulator (app/simulator/public/texts): all those of the engine's own packs, which its
 repository has, and of the game's content only the ones that a scene or a screen names.
 
-  web_texts.py --engine <dw-engine> --content <extracted content>
+  texts.py --engine <dw-engine> --content <extracted content>
 
 The engine's are read at the commit of engine.ref. Run it after scenes.py.
 """
-import argparse, io, json, re, subprocess, tarfile, tempfile
+import argparse, io, json, re, subprocess, sys, tarfile, tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "preview"))
 import content
 
 ROOT = content.ROOT
-OUT = ROOT / "app/web/public/texts"
-SCENES = ROOT / "app/web/scenes/data"
+OUT = ROOT / "app/simulator/public/texts"
+SCENES = ROOT / "app/simulator/scenes/data"
 PACKS = "packages/content/packs"
 SCREENS = ROOT / "app/src"
 FAMILY = re.compile(r"\bmain\.[a-z_]+")
@@ -35,7 +36,7 @@ def main():
     parser.add_argument("--engine", type=Path, required=True)
     parser.add_argument("--content", type=Path, required=True)
     options = parser.parse_args()
-    languages = json.loads((ROOT / "app/web/languages.json").read_text())
+    languages = json.loads((ROOT / "app/simulator/content/languages.json").read_text())
     named = {key for file in SCENES.glob("*.json") for key in KEY.findall(file.read_text(encoding="utf-8"))}
     screens = [file.read_text(encoding="utf-8") for file in SCREENS.rglob("*.ts*")]
     named |= {key for text in screens for key in KEY.findall(text)}

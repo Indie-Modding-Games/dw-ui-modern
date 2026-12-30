@@ -1,5 +1,5 @@
 import type { Recording } from "../../mocks/recorded/state";
-import type { Language } from "../languages";
+import type { Language } from "../content/languages";
 
 type Values = Record<string, unknown>;
 export type Changes = Partial<Record<"setting" | "query", Values>>;

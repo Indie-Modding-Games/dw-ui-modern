@@ -3,13 +3,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizePath, type Plugin } from "vite";
-import { SKIN_IDS, type SkinId } from "./src/skins/ids.ts";
+import { SKIN_IDS, type SkinId } from "../src/skins/ids.ts";
 
 /** What a skin may rely on. It goes up when a skin that was right may stop being so. */
 export const CONTRACT = 1;
 
 /** With `/` on Windows too, as Vite writes the files that import another. */
-const SOURCES = normalizePath(fileURLToPath(new URL("src", import.meta.url)));
+const SOURCES = normalizePath(fileURLToPath(new URL("../src", import.meta.url)));
 const ID = /^[a-z][a-z0-9_]{1,31}$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
 /** How a file of a skin names what this repository offers it: `dw-ui/contract/game`. */

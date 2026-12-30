@@ -14,7 +14,7 @@ const PICTURE = /url\("?([^")]+)"?\)/g;
 function checkTokens(folder, errors) {
   const file = join(folder, "tokens.json");
   if (!existsSync(file)) return;
-  const { properties, $defs } = json(join(APP, "skin-tokens.schema.json"));
+  const { properties, $defs } = json(join(APP, "skin-package/tokens.schema.json"));
   const colour = new RegExp($defs.colour.pattern);
   for (const [name, value] of Object.entries(json(file))) {
     if (name === "$schema") continue;
@@ -43,7 +43,7 @@ function knownClasses(base) {
 
 function checkSheets(folder, base, errors, warnings) {
   const known = new Set(filesUnder(join(SOURCES, "styles")));
-  const { properties } = json(join(APP, "skin-tokens.schema.json"));
+  const { properties } = json(join(APP, "skin-package/tokens.schema.json"));
   const classes = knownClasses(base);
   for (const sheet of filesUnder(join(folder, "styles"))) {
     const where = `styles/${sheet}`;

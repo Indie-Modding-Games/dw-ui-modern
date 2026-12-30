@@ -36,7 +36,7 @@ const vite = (folder, ...args) =>
 async function skinIn(path) {
   if (!path) throw new Error(USAGE);
   if (!existsSync(VITE)) throw new Error("Run this first: node tools/skin.mjs setup");
-  const { readSkin } = await import("../app/skin-package.ts");
+  const { readSkin } = await import("../app/skin-package/skin-package.ts");
   return readSkin(path);
 }
 
@@ -104,7 +104,7 @@ const COMMANDS = {
       .replace(/^[^a-z]+|_$/g, "");
     const schema = (file) => relative(folder, join(APP, file)).replaceAll("\\", "/");
     const skin = {
-      $schema: schema("skin.schema.json"),
+      $schema: schema("skin-package/skin.schema.json"),
       contract: 1,
       id,
       name: basename(folder),
@@ -118,7 +118,7 @@ const COMMANDS = {
     const write = (file, content) =>
       writeFileSync(join(folder, file), `${JSON.stringify(content, null, 2)}\n`);
     write("skin.json", skin);
-    write("tokens.json", { $schema: schema("skin-tokens.schema.json"), ...tokens });
+    write("tokens.json", { $schema: schema("skin-package/tokens.schema.json"), ...tokens });
     await skinIn(folder);
     console.log(
       `Change its colours in ${join(folder, "tokens.json")}\nSee it: node tools/skin.mjs dev "${path}"`,
@@ -126,14 +126,14 @@ const COMMANDS = {
   },
   async dev(path) {
     const { folder } = await skinIn(path);
-    vite(folder, "--config", "vite.web.config.ts", "--open");
+    vite(folder, "--config", "vite.simulator.config.ts", "--open");
   },
   async test(path) {
     const { folder, id, base } = await check(path);
-    vite(folder, "build", "--config", "vite.web.config.ts", "--logLevel", "warn");
-    run([join(ROOT, "tools/preview/web_check.mjs")], {
-      WEB: join(BUILD, `web-${id}`),
-      OUT: join(BUILD, `web-${id}-check`),
+    vite(folder, "build", "--config", "vite.simulator.config.ts", "--logLevel", "warn");
+    run([join(ROOT, "tools/simulator/check.mjs")], {
+      SITE: join(BUILD, `simulator-${id}`),
+      OUT: join(BUILD, `simulator-${id}-check`),
       SKINS: base,
     });
   },

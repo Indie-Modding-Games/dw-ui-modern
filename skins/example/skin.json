@@ -1,5 +1,5 @@
 {
-  "$schema": "../../app/skin.schema.json",
+  "$schema": "../../app/skin-package/skin.schema.json",
   "contract": 1,
   "id": "example",
   "name": "Example",

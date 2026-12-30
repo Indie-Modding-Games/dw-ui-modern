@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the scenes of the web simulator (app/web/scenes/data) from recorded states.
+"""Makes the scenes of the simulator (app/simulator/scenes/data) from recorded states.
 
   scenes.py <list.yaml> <states folder>...     the folders in the order of LANGUAGES
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-OUT = Path(__file__).resolve().parents[2] / "app/web/scenes/data"
+OUT = Path(__file__).resolve().parents[2] / "app/simulator/scenes/data"
 LANGUAGES = ("en", "es")
 KINDS = ("setting", "query")
 # What says something of the player or the computer, or is the page's to say.

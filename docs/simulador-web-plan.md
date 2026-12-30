@@ -11,15 +11,15 @@ Las pantallas son las mismas de `app/src`: el simulador no las copia ni las modi
 
 Fases 0, 1, 2 y 3 hechas, con 44 escenarios. Falta la 4, la publicación. En esto se aparta de lo planeado:
 
-- **Los estados no están escritos a mano.** Son grabaciones del juego real (`tools/preview/scenes.py`), en inglés y en
+- **Los estados no están escritos a mano.** Son grabaciones del juego real (`tools/simulator/scenes.py`), en inglés y en
   español, sin los ajustes ni los datos personales de quien grabó. Solo el calendario es inventado: el juego con el que se
   grabó no lo publicaba.
-- **El foco sí funciona.** `web/focus.ts` copia la navegación de Orion, con teclado incluido.
+- **El foco sí funciona.** `simulator/orion/focus.ts` copia la navegación de Orion, con teclado incluido.
 - **El modo DOM de Orion se ajusta al compilar** (`DOM_EDITS`): foco, botones, dibujos del juego y velocidad. Si Orion
   cambia esas líneas, el build se detiene.
 - **Los textos** incluyen los del juego que nombra algún escenario o pantalla (295 por idioma), no solo los del motor.
-- `web/public/texts` y `tools/preview/web_texts.py` ocupan el lugar de `web/demo` y `demo_texts.py`.
-- La comprobación es `npm run check:web` (`tools/preview/web_check.mjs`).
+- `simulator/public/texts` y `tools/simulator/texts.py` ocupan el lugar de `web/demo` y `demo_texts.py`.
+- La comprobación es `npm run simulator:check` (`tools/simulator/check.mjs`).
 
 Sin la copia del jugador faltan algunas imágenes: los retratos, las lápidas del calendario y el cuadro del torneo en Astra.
 El calendario tampoco las tiene con ella, porque el motor de `engine.ref` no las trae.
@@ -59,19 +59,19 @@ La web usa solo el modo `dom` de `orion-preview`. El WASM exige compilar Rust y 
 El modo DOM tiene dos límites, que el README debe decir:
 
 - El navegador coloca los textos, así que **no es exacto al píxel**. Para comparar con el juego sigue estando `shots.mjs`.
-- No conoce el foco de Orion, así que `web/focus.ts` lo pone. El mando no se lee.
+- No conoce el foco de Orion, así que `simulator/orion/focus.ts` lo pone. El mando no se lee.
 
 ### 2. Una configuración de Vite aparte
 
-`vite.config.ts` sigue siendo la del juego. `vite.web.config.ts` es la de la web, y lo común pasa a `vite.shared.ts`. Así
+`vite.config.ts` sigue siendo la del juego. `vite.simulator.config.ts` es la de la web, y lo común pasa a `vite.shared.ts`. Así
 no hay condiciones por modo en el build que se distribuye con el juego. La configuración web:
 
-- quita el `build.lib` que impone `orion-vite` y usa `app/web.html` como entrada;
+- quita el `build.lib` que impone `orion-vite` y usa `app/simulator.html` como entrada;
 - usa `base: "./"`, porque GitHub Pages sirve desde una subcarpeta;
 - omite `keptPictures` y `lentFonts`, que son del pack;
 - declara **todas** las fuentes, también las CJK: si falta una, el lint de CSS detiene el build;
-- escribe en `build/web/`, que ya está ignorado;
-- en desarrollo sirve `app/web.html` antes que la página propia de `orion-vite`.
+- escribe en `build/simulator/`, que ya está ignorado;
+- en desarrollo sirve `app/simulator.html` antes que la página propia de `orion-vite`.
 
 `index.html` tiene que quedar en la raíz de la salida: las rutas de las imágenes son relativas a la página.
 
@@ -137,7 +137,7 @@ convierte el id con el campo `saved` de `SKINS`.
   `conform` rellena en silencio lo que falta, así que sin tipos una errata pasaría inadvertida.
 - **Imágenes:** las de `app/src/assets` y las skins ya están en el build. Las que se piden con `host.image` vienen del
   contenido del jugador: **no se publican**. En su lugar va una imagen neutra.
-- Las grabaciones de `build/preview` siguen en local y nunca entran en `build/web`.
+- Las grabaciones de `build/preview` siguen en local y nunca entran en `build/simulator`.
 
 ## Estructura
 
@@ -145,7 +145,7 @@ convierte el id con el campo `saved` de `SKINS`.
 app/
   web.html                la página; sale como index.html
   vite.shared.ts          fuentes y plugins comunes
-  vite.web.config.ts      build web
+  vite.simulator.config.ts      build web
   mocks/recorded/state.ts la grabación actual pasa a poder cambiarse
   web/
     main.ts               arranca Orion, los mocks y el panel
@@ -174,11 +174,11 @@ Arreglar `skin-sheets.ts`.
 
 ### Fase 1: página estática
 
-`vite.shared.ts`, `vite.web.config.ts`, `index.html`, `web/main.ts` y los textos `en`/`es`.
+`vite.shared.ts`, `vite.simulator.config.ts`, `index.html`, `web/main.ts` y los textos `en`/`es`.
 
 **Hecho cuando:**
 
-- `build/web`, servida desde una subcarpeta, muestra el título con textos reales en las dos skins;
+- `build/simulator`, servida desde una subcarpeta, muestra el título con textos reales en las dos skins;
 - no hay errores en la consola ni peticiones 404;
 - `app.js` del juego no cambia.
 
@@ -219,7 +219,7 @@ Un flujo de GitHub Actions que descarga Orion en `orion.ref`, construye y public
 
 | Riesgo | Respuesta |
 | --- | --- |
-| Orion cambia y rompe los ajustes de su plugin | Versión fijada en `orion.ref`; los ajustes, juntos en `vite.web.config.ts`, y la prueba de humo |
+| Orion cambia y rompe los ajustes de su plugin | Versión fijada en `orion.ref`; los ajustes, juntos en `vite.simulator.config.ts`, y la prueba de humo |
 | El contrato cambia y los escenarios quedan viejos | Los tipos y la prueba de datos lo detectan |
 | El simulador crece hasta imitar el juego | Decisión 4: escenarios nuevos en vez de reglas |
 | Se publica contenido del jugador | Sus imágenes solo entran con `--mode own`, que escribe en otra carpeta |
@@ -233,6 +233,6 @@ otros idiomas además de `en` y `es`.
 
 Ninguna bloquea las fases 0 a 2.
 
-1. **¿Se pueden publicar los 295 textos del juego original?** Si no, `web_texts.py` puede dejarlos fuera.
+1. **¿Se pueden publicar los 295 textos del juego original?** Si no, `texts.py` puede dejarlos fuera.
 2. **¿Dónde se publica?** Se propone GitHub Pages de este repo. Hace falta el visto bueno de quien lo mantiene, también
    para mostrar en público el arte que ya contiene.

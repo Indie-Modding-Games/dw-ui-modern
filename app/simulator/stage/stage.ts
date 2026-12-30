@@ -1,5 +1,5 @@
-import type { ScreenName } from "../src/contract/names";
-import type { Window } from "../mocks/recorded/player";
+import type { ScreenName } from "../../src/contract/names";
+import type { Window } from "../../mocks/recorded/player";
 import { unitOf } from "./unit";
 
 export interface Size {

@@ -47,7 +47,7 @@ const sizeText = (file) => {
 };
 
 export function writeReference() {
-  const { properties } = json(join(APP, "skin-tokens.schema.json"));
+  const { properties } = json(join(APP, "skin-package/tokens.schema.json"));
   const bases = ["pixel", "astra"].map((base) => join(SOURCES, "skins", base));
   const values = bases.map((base) => json(join(base, "tokens.json")));
   const sheets = sheetsOf();
