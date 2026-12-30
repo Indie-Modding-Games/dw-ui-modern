@@ -1,5 +1,6 @@
 import type { ScreenName } from "../src/contract/names";
-import { SKIN_IDS, type SkinId } from "../src/skins/ids";
+import type { SkinId } from "../src/skins/ids";
+import { SKINS } from "../src/skins/skins";
 import { isLanguage, type Language } from "./languages";
 import { FIRST_SCENE, SCENES, type SceneId } from "./scenes";
 import { isScreen } from "./screens";
@@ -27,7 +28,7 @@ const NO_CUT: Cut = [0, 0, 0, 0];
 const FIRST: View = {
   scene: FIRST_SCENE,
   open: undefined,
-  skin: "pixel",
+  skin: SKINS[0]!.id,
   language: "en",
   pad: "",
   size: undefined,
@@ -64,7 +65,11 @@ export function viewFrom(search: string): View {
   return {
     scene: SCENES.find(({ id }) => id === given.get("scene"))?.id ?? FIRST.scene,
     open: open?.length ? open : undefined,
-    skin: oneOf(SKIN_IDS, given.get("skin")) ?? FIRST.skin,
+    skin:
+      oneOf(
+        SKINS.map(({ id }) => id),
+        given.get("skin"),
+      ) ?? FIRST.skin,
     language: isLanguage(language) ? language : FIRST.language,
     pad: oneOf(PADS, given.get("pad")) ?? FIRST.pad,
     size: sizeFrom(given.get("size")),

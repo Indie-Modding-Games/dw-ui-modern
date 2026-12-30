@@ -85,6 +85,7 @@ import { SleepMenu } from "./screens/sleep/SleepMenu";
 import { StoryBox } from "./screens/talk/StoryBox";
 import { SkinPicker } from "./screens/title/SkinPicker";
 import { TitleScreen } from "./screens/title/TitleScreen";
+import { OWN_SCREENS } from "./skins/own-screens";
 
 const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["hud", Hud],
@@ -254,7 +255,7 @@ export function App() {
   return (
     <>
       {SCREENS.map(([name, screen]) => (
-        <Screen key={name} name={name} of={screen} />
+        <Screen key={name} name={name} of={OWN_SCREENS[name] ?? screen} />
       ))}
       <EarlyPictures />
     </>

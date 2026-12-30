@@ -4,6 +4,7 @@ import orion from "@adoriona/orion-vite";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
+import { SKIN, skinPackage } from "./skin-package.ts";
 import { skinSheets, withTokens } from "./skin-sheets.ts";
 import { FONTS } from "./vite.shared.ts";
 
@@ -139,7 +140,7 @@ export default defineConfig(({ command, mode }) => {
     publicDir: own ? OWN : "web/public",
     server: { fs: { allow: ["..", process.env.ORION_DIR ?? ".."] } },
     build: {
-      outDir: own ? "../build/web-own" : "../build/web",
+      outDir: `../build/web${SKIN ? `-${SKIN.id}` : ""}${own ? "-own" : ""}`,
       emptyOutDir: true,
       assetsInlineLimit: 0,
       chunkSizeWarningLimit: 4096,
@@ -150,6 +151,7 @@ export default defineConfig(({ command, mode }) => {
       withoutWasm,
       domEdits,
       react(),
+      ...skinPackage,
       skinSheets,
       orion({
         entry: "src/main.tsx",

@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import gameFonts from "./game-fonts.json" with { type: "json" };
+import { SKIN, skinPackage } from "./skin-package.ts";
 import { skinSheets, withTokens } from "./skin-sheets.ts";
 import { FONTS } from "./vite.shared.ts";
 
@@ -67,6 +68,9 @@ const previewFonts = gameFonts
   .map(({ id, family, weight }) => ({ file: `../build/preview/${id}.otf`, family, weight }))
   .filter(({ file }) => existsSync(fileURLToPath(new URL(file, import.meta.url))));
 
+/** A skin of its own is a pack of its own (tools/skin.mjs). */
+const OUT = SKIN ? `../build/skins/${SKIN.id}/app` : "../packs/ui_modern/ui/addons/modern/app";
+
 export default defineConfig(({ command }) => ({
   cacheDir: "../build/vite-cache",
   resolve: { preserveSymlinks: false },
@@ -75,11 +79,12 @@ export default defineConfig(({ command }) => ({
   server: { fs: { allow: ["..", process.env.ORION_DIR ?? ".."] } },
   // web.html is of the web page, which has its own configuration.
   optimizeDeps: { entries: [] },
-  build: { outDir: "../packs/ui_modern/ui/addons/modern/app", emptyOutDir: true },
+  build: { outDir: OUT, emptyOutDir: true },
   plugins: [
     domWithoutFocus,
     smallerPictures,
     react(),
+    ...skinPackage,
     skinSheets,
     orion({
       entry: "src/main.tsx",
