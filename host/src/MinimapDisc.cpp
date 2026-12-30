@@ -33,8 +33,9 @@ Point around(const Disc& disc, float degrees, float radius) {
 }
 
 Colour skyAt(float hour) {
-  const auto* next = std::ranges::find_if(Sky.begin() + 1, Sky.end() - 1,
-                                          [hour](const SkyHour& sky) { return sky.hour > hour; });
+  const SkyHour* next =
+      std::ranges::find_if(Sky.data() + 1, Sky.data() + Sky.size() - 1,
+                           [hour](const SkyHour& sky) { return sky.hour > hour; });
   const SkyHour& before = *(next - 1);
   const Colour from = colourOf(before.colour);
   const Colour to = colourOf(next->colour);

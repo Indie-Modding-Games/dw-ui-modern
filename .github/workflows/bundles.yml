@@ -1,0 +1,96 @@
+# What a build of the game links, made once here: the screens and Orion's library for each system (tools/bundle.sh).
+# A push to main publishes them as the release bundles-<commit>; its SHA256SUMS is the file by which dw-engine pins them.
+name: Bundles
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  pull_request:
+    paths-ignore: ['**.md']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUSTUP_TOOLCHAIN: 1.99.1
+  TARGETS: x86_64-unknown-linux-gnu x86_64-pc-windows-msvc
+  XWIN_VERSION: 0.6.5
+  # The same as the game's (dw-engine: packages/tooling/dev.sh windows-sdk).
+  WINDOWS_SDK: 10.0.22621
+
+jobs:
+  bundles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: orion
+        run: echo "ref=$(cat orion.ref)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: adoriona/orion
+          ref: ${{ steps.orion.outputs.ref }}
+          path: build/orion-source
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: build/orion-source/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Orion's Node packages
+        run: pnpm install --frozen-lockfile
+        working-directory: build/orion-source
+
+      - name: Rust and the C compiler for Windows
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          for target in $TARGETS; do rustup target add "$target"; done
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-18 llvm-18
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+
+      - uses: actions/cache@v4
+        id: xwin
+        with:
+          path: ${{ runner.temp }}/xwin/sysroot
+          key: xwin-${{ env.XWIN_VERSION }}-${{ env.WINDOWS_SDK }}
+
+      - name: The C headers of Windows
+        if: steps.xwin.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p xwin
+          name="xwin-$XWIN_VERSION-x86_64-unknown-linux-musl"
+          curl -fsSL --retry 3 "https://github.com/Jake-Shadle/xwin/releases/download/$XWIN_VERSION/$name.tar.gz" | tar -xz
+          "$name/xwin" --accept-license --cache-dir xwin/unpack --sdk-version "$WINDOWS_SDK" \
+            splat --use-winsysroot-style --preserve-ms-arch-notation --output xwin/sysroot
+          ln -sfn include "xwin/sysroot/Windows Kits/10/Include"
+          ln -sfn lib "xwin/sysroot/Windows Kits/10/Lib"
+
+      - name: Bundles
+        env:
+          ORION_DIR: ${{ github.workspace }}/build/orion-source
+          WINSYSROOT: ${{ runner.temp }}/xwin/sysroot
+        run: |
+          read -ra targets <<<"$TARGETS"
+          tools/build-app.sh
+          for target in "${targets[@]}"; do tools/stage-orion.sh "$target"; done
+          tools/bundle.sh "${targets[@]}"
+
+      - name: Publish
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$(sed -n '1s/.*  \(.*\)\/.*/\1/p' build/bundles/SHA256SUMS)"
+          gh release create "$tag" build/bundles/* --target "$GITHUB_SHA" --title "$tag" \
+            --notes "What a build of the game links. To use it, copy SHA256SUMS over ui_modern.sha256 in dw-engine."

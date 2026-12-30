@@ -34,8 +34,8 @@ folder of the system it builds for; `ORION_TARGET` names another one.
 | Android | `aarch64-linux-android` | the NDK, in `ANDROID_NDK_HOME`; the API level is `ANDROID_API` |
 | macOS | `aarch64-apple-darwin`, `x86_64-apple-darwin` | Xcode |
 
-Rust must have the system first: `rustup target add <name>`. Only Linux has been built and run whole. The host's C++ compiles
-for Windows with the engine's options. Android waits for the bindings in [what we would ask of Orion](orion-requests.md).
+Rust must have the system first: `rustup target add <name>`. Only Linux has been built and run whole. The library
+builds for Windows from Linux. Android waits for the bindings in [what we would ask of Orion](orion-requests.md).
 
 ## In a package of the game
 
@@ -44,6 +44,11 @@ at the root (the id `modern`, from which the launcher knows that this game can o
 crates and React in `licenses/orion`. Run both scripts first; without the screens or the library, the configure or the
 install step stops. `tools/stage-orion.sh` also stops when the library names a folder of the computer that built it, as
 the game's packages do.
+
+The packages that players get don't run those scripts. `tools/bundle.sh <target>...` packs this folder, already built, into
+an archive for each system, and every push to main publishes them as the release `bundles-<commit>`
+(`.github/workflows/bundles.yml`). The engine pins one of those releases in `packages/tooling/package/ui_modern.sha256`: to
+give its players a newer interface, copy the release's `SHA256SUMS` over that file.
 
 ## Checks
 

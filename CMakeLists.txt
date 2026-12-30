@@ -51,6 +51,11 @@ target_link_libraries(dw_ui_modern_plugin PRIVATE ui_backend_orion)
 set_target_properties(dw_ui_modern_plugin PROPERTIES PREFIX "" OUTPUT_NAME orion_backend)
 dwe_apply_options(dw_ui_modern_plugin)
 
+# A bundle of tools/bundle.sh ends here: it has neither tools nor tests.
+if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/host/tests)
+    return()
+endif()
+
 add_executable(dw_ui_modern_schema EXCLUDE_FROM_ALL host/tools/schema_main.cpp)
 target_include_directories(dw_ui_modern_schema PRIVATE host/src)
 target_link_libraries(dw_ui_modern_schema PRIVATE ui_backend_orion dwe::ui_contract)
