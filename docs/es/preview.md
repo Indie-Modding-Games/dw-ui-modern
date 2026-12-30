@@ -42,3 +42,29 @@ Enter y Esc hacen lo mismo que en el juego, `q` y `e` cambian de pestaña y `m` 
 
 Los mocks (`app/mocks`) responden con lo grabado y no juegan: una orden solo cambia el ajuste de su nombre. Las imágenes
 que dibuja el propio juego, como el minimapa y la figura del compañero, son cajas lisas.
+
+## Una página web con las pantallas
+
+`app/web` es una página aparte que enseña las mismas pantallas sin el juego: un escenario, una skin, un idioma, un tipo de
+controles y un tamaño de ventana, todo en su dirección, que se puede compartir. El engranaje o `F2` abre su panel.
+
+```sh
+cd app
+npm run dev:web        # la página mientras se trabaja, con las imágenes del jugador si content.py las juntó
+npm run build:web      # la página para publicar, en build/web
+npm run build:web:own  # la misma con las imágenes del jugador, en build/web-own; no se publica nunca
+npm run check:web      # abre cada escenario en las dos skins y los dos idiomas y dice qué ha fallado
+```
+
+Un escenario es lo que publicaba el juego en un momento (`app/web/scenes/data`), sus pantallas y lo que hay detrás
+(`app/web/scenes/index.ts`). Para añadir uno, se graba en cada idioma, se pone el nombre de su estado en
+`app/web/scenes/list.yaml`, se añade su entrada a `index.ts` y se vuelven a escribir los datos y los textos:
+
+```sh
+tools/preview/scenes.py app/web/scenes/list.yaml <estados en inglés> <estados en español>
+tools/preview/web_texts.py --engine <dw-engine> --content <contenido extraído>
+```
+
+No juega: solo llevan a algún sitio las órdenes de `app/web/moves.ts`. El navegador coloca los textos, así que no es exacta
+al píxel; para eso está `shots.mjs`. Lo que dibuja el propio juego, y el mundo, son dibujos nuestros.
+`vite.web.config.ts` cambia unas líneas del modo DOM de Orion y detiene el build si ya no están.

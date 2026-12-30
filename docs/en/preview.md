@@ -41,3 +41,29 @@ do as in the game, `q` and `e` turn the tabs and `m` is the menu key.
 
 The mocks (`app/mocks`) answer with the recording and never play: a command only changes the setting of its name. Pictures
 the game draws itself, such as the minimap and the partner's figure, are flat boxes.
+
+## A web page of the screens
+
+`app/web` is a page of its own that shows the same screens without the game: a scene, a skin, a language, a kind of
+controls and a size of the window, all of them in its address, which can be shared. The gear or `F2` opens its panel.
+
+```sh
+cd app
+npm run dev:web        # the page while working, with the player's own pictures when content.py gathered them
+npm run build:web      # the page to publish, in build/web
+npm run build:web:own  # the same with the player's own pictures, in build/web-own; never publish it
+npm run check:web      # opens every scene in both skins and languages, and tells what went wrong
+```
+
+A scene is what the game published in a moment (`app/web/scenes/data`), its screens and what stands behind them
+(`app/web/scenes/index.ts`). To add one, record it in each language, name its state in `app/web/scenes/list.yaml`, add
+its entry to `index.ts` and write the data and the texts again:
+
+```sh
+tools/preview/scenes.py app/web/scenes/list.yaml <states in English> <states in Spanish>
+tools/preview/web_texts.py --engine <dw-engine> --content <extracted content>
+```
+
+It plays no rules: only the commands of `app/web/moves.ts` lead somewhere. The browser places the texts, so it is not
+exact to the pixel; `shots.mjs` is for that. What the game draws itself, and the world, are drawings of ours.
+`vite.web.config.ts` changes a few lines of Orion's DOM mode, and stops the build when they are no longer there.
