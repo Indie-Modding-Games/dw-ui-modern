@@ -12,7 +12,7 @@ import { useKeptFocus } from "./parts/use-kept-focus";
 import { EarlyPictures } from "./screens/EarlyPictures";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { Calendar } from "./screens/calendar/Calendar";
-import { Notebook } from "./screens/notebook/Notebook";
+import { Notebook } from "./screens/notebook/Notebook.tsx";
 import { CareAchievements } from "./screens/care/CareAchievements";
 import { CareHud } from "./screens/care/CareHud";
 import { CareMenu } from "./screens/care/CareMenu";

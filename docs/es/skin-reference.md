@@ -79,8 +79,8 @@ en [Hacer una skin](skins.md).
 | `early-pictures.css` | todas las pantallas |
 | `evolution-notice.css` | `evolution_notice` |
 | `fishing.css` | `fishing_hud`, `fishing_notice` |
-| `fit-label.css` | `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `pause_menu`, `card_market`, `card_deck`, `collections`, `care_achievements` |
-| `fit-text.css` | `versus`, `jukebox`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `save_slots`, `partner_menu`, `pause_menu`, `card_market`, `card_deck`, `card_duel`, `collections`, `dev_menu`, `calendar`, `controls`, `care_achievements` |
+| `fit-label.css` | `gym_stats`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `pause_menu`, `card_market`, `card_deck`, `collections`, `care_achievements` |
+| `fit-text.css` | `versus`, `shop_job_rules`, `jukebox`, `gym_stats`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `save_slots`, `partner_menu`, `pause_menu`, `card_market`, `card_deck`, `card_duel`, `collections`, `dev_menu`, `calendar`, `notebook`, `controls`, `care_achievements` |
 | `floating-number.css` | `field_numbers`, `battle` |
 | `game-rule.css` | `merit_shop`, `card_shop`, `trade_menu`, `bird_transport` |
 | `gym.css` | `gym_stats`, `gym_slots` |
@@ -89,7 +89,7 @@ en [Hacer una skin](skins.md).
 | `hud.css` | `hud` |
 | `item-keeper.css` | `item_keeper` |
 | `job-rules.css` | `shop_job_rules` |
-| `key-face.css` | `hud`, `battle`, `versus`, `curling_hud`, `story_textbox`, `field_item_notice`, `award_notice`, `discard_menu`, `shop_menu`, `shop_haggle`, `shop_job_rules`, `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox`, `destination_choice`, `fishing_bait`, `fishing_notice`, `gym_stats`, `tournament_schedule`, `sleep_menu`, `save_machine`, `naming_box`, `main_menu`, `skin_picker`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `new_game_mode`, `new_game_rules`, `new_game_randomizer`, `partner_menu`, `pause_menu`, `tamer_look`, `world_map`, `card_market`, `card_duel_hub`, `card_deck`, `card_duel`, `collections`, `dialog`, `dev_menu`, `pause_box`, `care_hud`, `coop_hud`, `coop_trade`, `coop_duel`, `care_menu`, `calendar`, `controls`, `care_achievements`, `evolution_notice` |
+| `key-face.css` | `hud`, `battle`, `versus`, `curling_hud`, `story_textbox`, `field_item_notice`, `award_notice`, `discard_menu`, `shop_menu`, `shop_haggle`, `shop_job_rules`, `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox`, `destination_choice`, `fishing_bait`, `fishing_notice`, `gym_stats`, `tournament_schedule`, `sleep_menu`, `save_machine`, `naming_box`, `main_menu`, `skin_picker`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `new_game_mode`, `new_game_rules`, `new_game_randomizer`, `partner_menu`, `pause_menu`, `tamer_look`, `world_map`, `card_market`, `card_duel_hub`, `card_deck`, `card_duel`, `collections`, `dialog`, `dev_menu`, `pause_box`, `care_hud`, `coop_hud`, `coop_trade`, `coop_duel`, `care_menu`, `calendar`, `notebook`, `controls`, `care_achievements`, `evolution_notice` |
 | `letters.css` | `main_menu` |
 | `list-window.css` | `curling_hud`, `discard_menu`, `shop_haggle`, `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox`, `gym_stats`, `gym_slots`, `tournament_schedule`, `tournament_bracket` |
 | `lives-box.css` | `lives_box` |
@@ -106,6 +106,11 @@ en [Hacer una skin](skins.md).
 | `market.css` | `card_market`, `card_deck` |
 | `naming.css` | `naming_box` |
 | `new-game.css` | `new_game_mode`, `new_game_rules`, `new_game_randomizer` |
+| `notebook-board.css` | `notebook` |
+| `notebook-book.css` | `notebook` |
+| `notebook-chart.css` | `notebook` |
+| `notebook-life.css` | `notebook` |
+| `notebook.css` | `notebook` |
 | `notice-bar.css` | `care_hud`, `ui_notice` |
 | `online-profile.css` | `online_profile` |
 | `online-room.css` | `online_room` |
@@ -116,6 +121,7 @@ en [Hacer una skin](skins.md).
 | `orders.css` | `battle`, `versus` |
 | `outlined-text.css` | `field_numbers`, `battle`, `versus`, `tournament_bracket`, `world_map`, `card_duel`, `calendar` |
 | `over-field.css` | `hud` |
+| `page-keys.css` | `calendar`, `notebook` |
 | `page-turn.css` | `shop_menu`, `destination_choice`, `fishing_bait` |
 | `partner-status.css` | `partner_menu` |
 | `partner-tech.css` | `partner_menu` |
@@ -334,6 +340,7 @@ en [Hacer una skin](skins.md).
 | `menu/carer.png` | 128 x 128 |
 | `menu/fish.png` | 96 x 96 |
 | `menu/items.png` | 128 x 128 |
+| `menu/notebook.png` | 128 x 128 |
 | `menu/partner.png` | 128 x 128 |
 | `menu/player.png` | 128 x 128 |
 | `menu/praise.png` | 128 x 128 |
@@ -345,6 +352,8 @@ en [Hacer una skin](skins.md).
 | `minimap/north_retro.png` | 24 x 24 |
 | `minimap/sun.png` | 40 x 40 |
 | `need_icons.png` | 1280 x 128 |
+| `notebook/cloud.png` | 128 x 96 |
+| `notebook/glow.png` | 128 x 128 |
 | `online/device.png` | 119 x 119 |
 | `online/icons.png` | 1408 x 128 |
 | `title/dawn.png` | 2560 x 1080 |
@@ -364,4 +373,4 @@ en [Hacer una skin](skins.md).
 
 Los nombres que puede tener `screens/<nombre>.tsx`.
 
-`hud`, `field_numbers`, `battle`, `versus`, `curling_hud`, `fishing_hud`, `lives_box`, `story_textbox`, `money_box`, `field_item_notice`, `award_notice`, `discard_menu`, `shop_menu`, `shop_haggle`, `shop_job_rules`, `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox`, `destination_choice`, `egg_box`, `fishing_bait`, `fishing_notice`, `gym_stats`, `gym_slots`, `tournament_schedule`, `tournament_bracket`, `tournament_match`, `sleep_menu`, `save_machine`, `naming_box`, `main_menu`, `skin_picker`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `save_slots`, `new_game_mode`, `new_game_rules`, `new_game_randomizer`, `partner_menu`, `pause_menu`, `tamer_look`, `world_map`, `card_market`, `card_duel_hub`, `card_deck`, `card_duel`, `collections`, `dialog`, `ds_settings`, `dev_menu`, `pause_box`, `coop_battle`, `care_hud`, `coop_hud`, `software_notice`, `coop_trade`, `ui_notice`, `coop_duel`, `care_menu`, `calendar`, `controls`, `care_achievements`, `stream_notice`, `evolution_notice`, `save_indicator`, `touch_layout_editor`, `screenshot_notice`, `bug_report`
+`hud`, `field_numbers`, `battle`, `versus`, `curling_hud`, `fishing_hud`, `lives_box`, `story_textbox`, `money_box`, `field_item_notice`, `award_notice`, `discard_menu`, `shop_menu`, `shop_haggle`, `shop_job_rules`, `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox`, `destination_choice`, `egg_box`, `fishing_bait`, `fishing_notice`, `gym_stats`, `gym_slots`, `tournament_schedule`, `tournament_bracket`, `tournament_match`, `sleep_menu`, `save_machine`, `naming_box`, `main_menu`, `skin_picker`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `save_slots`, `new_game_mode`, `new_game_rules`, `new_game_randomizer`, `partner_menu`, `pause_menu`, `tamer_look`, `world_map`, `card_market`, `card_duel_hub`, `card_deck`, `card_duel`, `collections`, `dialog`, `ds_settings`, `dev_menu`, `pause_box`, `coop_battle`, `care_hud`, `coop_hud`, `software_notice`, `coop_trade`, `ui_notice`, `coop_duel`, `care_menu`, `calendar`, `notebook`, `controls`, `care_achievements`, `stream_notice`, `evolution_notice`, `save_indicator`, `touch_layout_editor`, `screenshot_notice`, `bug_report`
