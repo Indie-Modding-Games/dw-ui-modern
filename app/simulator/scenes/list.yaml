@@ -8,6 +8,7 @@ techniques: t-partner-tech
 bag: t-items-bag
 player: t-player-player
 care: t-shows-care-menu
+care-needs: t-shows-care-menu
 collections: t-shows-collections
 map: map-open
 shop: shop-list
