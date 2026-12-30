@@ -1,0 +1,662 @@
+/* What moves in the notebook. With reduced motion the root is `still` and nothing of this does. */
+
+.notebook-air {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.notebook-glow {
+  position: absolute;
+  left: -900px;
+  top: -900px;
+  width: 2100px;
+  height: 2000px;
+  animation: notebook-flicker 5.3s ease-in-out infinite;
+}
+
+@keyframes notebook-flicker {
+  0% {
+    opacity: 0.55;
+  }
+  18% {
+    opacity: 0.8;
+  }
+  31% {
+    opacity: 0.62;
+  }
+  52% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  84% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.notebook-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  opacity: 0;
+  background-color: #ffe9bd;
+}
+
+.notebook-mote.beat-0 {
+  animation: notebook-mote 11s ease-in-out 0s infinite;
+}
+
+.notebook-mote.beat-1 {
+  animation: notebook-mote 13s ease-in-out 1.7s infinite;
+}
+
+.notebook-mote.beat-2 {
+  animation: notebook-mote 15s ease-in-out 3.4s infinite;
+}
+
+.notebook-mote.beat-3 {
+  animation: notebook-mote 9s ease-in-out 5.1s infinite;
+}
+
+.notebook-mote.beat-4 {
+  animation: notebook-mote 12s ease-in-out 6.8s infinite;
+}
+
+.notebook-mote.beat-5 {
+  animation: notebook-mote 14s ease-in-out 0.8s infinite;
+}
+
+@keyframes notebook-mote {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  25% {
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(100px, -160px);
+  }
+}
+
+/* Drawn or written from left to right: a box that comes in while what is in it stays. */
+
+.notebook-wipe,
+.notebook-wiped {
+  position: absolute;
+  inset: 0;
+}
+
+.notebook-wipe {
+  overflow: hidden;
+  animation: notebook-wipe 0.8s linear 0.35s both;
+}
+
+.notebook-wiped {
+  animation: notebook-wiped 0.8s linear 0.35s both;
+}
+
+@keyframes notebook-wipe {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes notebook-wiped {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.notebook-bloom {
+  animation: notebook-bloom 1.3s ease-out 0.5s both;
+}
+
+@keyframes notebook-bloom {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.notebook-gone {
+  animation: notebook-gone 0.5s ease-in 1.4s both;
+}
+
+@keyframes notebook-gone {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.notebook-stamped.hits {
+  animation: notebook-hits 0.5s ease-in 1.1s both;
+}
+
+@keyframes notebook-hits {
+  0% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  65% {
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.notebook-news {
+  animation: notebook-news 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes notebook-news {
+  from {
+    transform: scale(0.85);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+.notebook-ask {
+  animation: notebook-asks 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes notebook-asks {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* While the notebook opens, what is new waits for it. */
+
+.opens .notebook-wipe,
+.opens .notebook-wiped,
+.opens .notebook-bloom {
+  animation-delay: 1.8s;
+}
+
+.opens .notebook-gone {
+  animation-delay: 2.7s;
+}
+
+.opens .notebook-stamped.hits {
+  animation-delay: 2.4s;
+}
+
+/* The leaf that turns: one side folds on the spine, then the other comes off it. */
+
+.book-leaf.folds {
+  animation: book-folds 0.3s ease-in both;
+}
+
+.book-leaf.unfolds {
+  animation: book-unfolds 0.34s ease-out 0.3s both;
+}
+
+.book-leaf.folds.late {
+  animation: book-folds 0.5s ease-in 0.7s both;
+}
+
+.book-leaf.unfolds.late {
+  animation: book-unfolds 0.5s ease-out 1.2s both;
+}
+
+@keyframes book-folds {
+  0% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.01, 1.04);
+  }
+}
+
+@keyframes book-unfolds {
+  0% {
+    opacity: 0;
+    transform: scale(0.01, 1.04);
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+}
+
+.folds .book-shade {
+  animation: book-shades 0.3s ease-in both;
+}
+
+.unfolds .book-shade {
+  animation: book-shades 0.34s ease-in 0.3s reverse both;
+}
+
+.folds.late .book-shade {
+  animation: book-shades 0.5s ease-in 0.7s both;
+}
+
+.unfolds.late .book-shade {
+  animation: book-shades 0.5s ease-in 1.2s reverse both;
+}
+
+@keyframes book-shades {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* The book comes in shut in the middle of the table and moves over as its cover opens. */
+
+.book.opens {
+  animation: book-opens 1.6s ease-in-out both;
+}
+
+@keyframes book-opens {
+  0% {
+    opacity: 0;
+    transform: translate(-460px, 80px);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-460px, 0);
+  }
+  42% {
+    transform: translate(-460px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.notebook-ribbon.comes {
+  animation: notebook-bloom 0.3s ease-out 1.6s both;
+}
+
+.book.opens .book-left {
+  animation: notebook-bloom 0.01s linear 1.7s both;
+}
+
+/* The photos fall into place one by one and hang loose. */
+
+.board.opens .board-falls {
+  animation: board-falls 0.8s ease-out 0.2s both;
+}
+
+@keyframes board-falls {
+  0% {
+    opacity: 0;
+    transform: translateY(-260px) rotate(14deg) scale(1.15);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) rotate(-7deg) scale(1);
+  }
+  65% {
+    transform: translateY(0) rotate(4deg) scale(1);
+  }
+  82% {
+    transform: translateY(0) rotate(-2deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.board.opens .board-falls.slot-1 {
+  animation-delay: 0.5s;
+}
+
+.board.opens .board-falls.slot-2 {
+  animation-delay: 0.7s;
+}
+
+.board.opens .board-falls.slot-3 {
+  animation-delay: 0.9s;
+}
+
+.board.opens .board-falls.slot-4 {
+  animation-delay: 0.8s;
+}
+
+.board.opens .board-falls.slot-5 {
+  animation-delay: 0.6s;
+}
+
+.board.opens .board-falls.slot-6 {
+  animation-delay: 1s;
+}
+
+.board.opens .board-yarn {
+  animation: notebook-bloom 0.6s ease-out 1.6s both;
+}
+
+.board-swings.pace-0 {
+  animation: board-swings 2.6s ease-in-out infinite alternate;
+}
+
+.board-swings.pace-1 {
+  animation: board-swings 2.9s ease-in-out infinite alternate-reverse;
+}
+
+.board-swings.pace-2 {
+  animation: board-swings 3.3s ease-in-out infinite alternate;
+}
+
+@keyframes board-swings {
+  from {
+    transform: rotate(-0.6deg);
+  }
+  to {
+    transform: rotate(0.6deg);
+  }
+}
+
+.board-knock {
+  animation: board-knock 1s ease-out 0.3s both;
+}
+
+.board.opens .board-knock {
+  animation-delay: 1.8s;
+}
+
+@keyframes board-knock {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-5deg);
+  }
+  45% {
+    transform: rotate(3.4deg);
+  }
+  70% {
+    transform: rotate(-1.6deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.board-flash {
+  animation: board-flash 0.7s ease-out 0.5s both;
+}
+
+.board.opens .board-flash {
+  animation-delay: 1.8s;
+}
+
+@keyframes board-flash {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.board-spark {
+  animation: notebook-gone 0.2s linear 0.65s both;
+}
+
+/* The chart opens to both sides, then its coins land. */
+
+.chart-half.left,
+.chart-half.right .chart-half-in {
+  animation: chart-goes-left 1.1s linear 0.25s both;
+}
+
+.chart-half.right,
+.chart-half.left .chart-half-in {
+  animation: chart-goes-right 1.1s linear 0.25s both;
+}
+
+@keyframes chart-goes-left {
+  from {
+    transform: translateX(660px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes chart-goes-right {
+  from {
+    transform: translateX(-660px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.chart-roll.left {
+  animation: chart-roll-left 1.35s linear both;
+}
+
+@keyframes chart-roll-left {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  18.5% {
+    transform: translateX(0);
+  }
+  92% {
+    opacity: 1;
+    transform: translateX(-594px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-660px);
+  }
+}
+
+.chart-roll.right {
+  animation: chart-roll-right 1.35s linear both;
+}
+
+@keyframes chart-roll-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  18.5% {
+    transform: translateX(0);
+  }
+  92% {
+    opacity: 1;
+    transform: translateX(594px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(660px);
+  }
+}
+
+.chart-table.opens .chart-lands {
+  animation: chart-lands 0.35s ease-out 1.2s both;
+}
+
+.chart-table.opens .chart-lands.slot-1 {
+  animation-delay: 1.3s;
+}
+
+.chart-table.opens .chart-lands.slot-2 {
+  animation-delay: 1.4s;
+}
+
+.chart-table.opens .chart-lands.slot-3 {
+  animation-delay: 1.5s;
+}
+
+.chart-table.opens .chart-lands.slot-4 {
+  animation-delay: 1.6s;
+}
+
+.chart-table.opens .chart-lands.slot-5 {
+  animation-delay: 1.7s;
+}
+
+@keyframes chart-lands {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chart-table.opens .chart-dash,
+.chart-table.opens .chart-spot {
+  animation: notebook-bloom 0.4s ease-out 1.6s both;
+}
+
+.chart-turns {
+  animation: chart-turns 0.5s ease-in-out 0.4s both;
+}
+
+.chart-table.opens .chart-turns {
+  animation-delay: 2s;
+}
+
+@keyframes chart-turns {
+  0% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.02, 1);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+.chart-halo {
+  animation: chart-halo 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes chart-halo {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.chart-ping {
+  animation: chart-ping 2.4s ease-out infinite;
+}
+
+@keyframes chart-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+.chart-table.opens .chart-card {
+  animation: chart-card 0.7s ease-out 0.8s both;
+}
+
+@keyframes chart-card {
+  from {
+    transform: translateX(620px) rotate(5deg);
+  }
+  to {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.chart-cloud.one {
+  animation: chart-cloud 34s linear 0s infinite;
+}
+
+.chart-cloud.two {
+  animation: chart-cloud 47s linear -21s infinite;
+}
+
+.chart-cloud.three {
+  animation: chart-cloud 40s linear -13s infinite;
+}
+
+@keyframes chart-cloud {
+  from {
+    transform: translateX(-560px);
+  }
+  to {
+    transform: translateX(1300px);
+  }
+}
+
+.still .notebook-wipe,
+.still .notebook-wiped,
+.still .notebook-bloom,
+.still .notebook-news,
+.still .notebook-ask,
+.still .board-swings,
+.still .chart-halo,
+.still .chart-ping,
+.still .chart-cloud {
+  animation: none;
+}
+
+.still .chart-cloud {
+  opacity: 0;
+}

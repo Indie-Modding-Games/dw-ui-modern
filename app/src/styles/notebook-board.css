@@ -1,0 +1,235 @@
+/* The notebook as a cork board: a photo for each entry, tied with yarn to the goal's in the middle. */
+.board,
+.board-falls,
+.board-swings,
+.board-in {
+  position: absolute;
+  inset: 0;
+}
+.board-yarn {
+  pointer-events: none;
+}
+.board-goal {
+  position: absolute;
+  left: 745px;
+  top: 100px;
+  width: 430px;
+  height: 470px;
+}
+.board-goal-paper {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 490px;
+  height: 530px;
+}
+.board-goal-picture {
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  width: 378px;
+  height: 326px;
+  background-color: #1b2430;
+}
+.board-goal-name {
+  position: absolute;
+  left: 26px;
+  top: 358px;
+  width: 378px;
+  height: 54px;
+  display: flex;
+  justify-content: center;
+}
+.board-goal-count {
+  position: absolute;
+  left: 26px;
+  top: 412px;
+  width: 378px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.board-checks {
+  left: 26px;
+  top: 384px;
+  flex-direction: column;
+  gap: 0;
+}
+.checked .board-goal-picture {
+  height: 258px;
+}
+.checked .board-goal-name {
+  top: 288px;
+}
+.checked .board-goal-count {
+  top: 342px;
+}
+
+.board-photo {
+  position: absolute;
+  width: 295px;
+  height: 341px;
+}
+.board-photo.place-0 {
+  left: 102px;
+  top: 130px;
+  transform: rotate(-3deg);
+}
+.board-photo.place-1 {
+  left: 418px;
+  top: 190px;
+  transform: rotate(3deg);
+}
+.board-photo.place-2 {
+  left: 118px;
+  top: 600px;
+  transform: rotate(4deg);
+}
+.board-photo.place-3 {
+  left: 1208px;
+  top: 190px;
+  transform: rotate(-4deg);
+}
+.board-photo.place-4 {
+  left: 1522px;
+  top: 130px;
+  transform: rotate(3deg);
+}
+.board-photo.place-5 {
+  left: 1508px;
+  top: 600px;
+  transform: rotate(-3deg);
+}
+.board-falls,
+.board-swings,
+.board-in {
+  transform-origin: 50% 17px;
+}
+.board-paper {
+  position: absolute;
+  left: -30px;
+  top: -34px;
+  width: 355px;
+  height: 410px;
+}
+.board-picture {
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  width: 251px;
+  height: 231px;
+  background-color: #1b2430;
+}
+.board-picture.pencil {
+  background-color: #e6dcc4;
+}
+.board-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-color: #fffbe9;
+}
+.board-frame {
+  position: absolute;
+  display: none;
+  left: 14px;
+  top: 16px;
+  width: 267px;
+  height: 247px;
+  border: 8px solid #f0a928;
+}
+.board-photo.on .board-frame {
+  display: flex;
+}
+.board-ask {
+  left: 22px;
+  top: 56px;
+  width: 251px;
+  font-size: 150px;
+  line-height: 160px;
+  color: #f4efe0;
+}
+.board-blank {
+  left: 57px;
+  top: 296px;
+}
+.board-name {
+  position: absolute;
+  left: 12px;
+  top: 276px;
+  width: 271px;
+  height: 40px;
+  font-size: 32px;
+  line-height: 40px;
+  display: flex;
+  justify-content: center;
+  color: #35271a;
+}
+.board-stamp {
+  left: 108px;
+  top: 226px;
+  transform: rotate(-6deg);
+}
+.board-photo .notebook-news {
+  left: 262px;
+  top: 2px;
+}
+
+.board-spark-across,
+.board-spark-down {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  transition: transform 700ms linear;
+}
+.board-spark-down {
+  transition: transform 700ms ease-in;
+}
+.board-spark {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border: 5px solid #ffb52e80;
+  border-radius: 11px;
+  background-color: #ffe9a8;
+}
+
+.board-card {
+  position: absolute;
+  left: 580px;
+  top: 640px;
+  width: 770px;
+  height: 330px;
+}
+.board-card .notebook-wipe {
+  height: 74px;
+}
+.board-card-name {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  height: 54px;
+}
+.board-card-place {
+  position: absolute;
+  top: 22px;
+  height: 36px;
+}
+.board-notes {
+  position: absolute;
+  left: 2px;
+  top: 82px;
+  width: 756px;
+  height: 232px;
+}
+.board-seal {
+  left: 500px;
+  top: 6px;
+  transform: rotate(-5deg);
+}

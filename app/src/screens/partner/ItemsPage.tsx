@@ -57,30 +57,37 @@ function SlotButton({ slot, look, focus, onPick }: SlotButtonProps) {
   );
 }
 
+interface DescriptionProps {
+  bag: Bag;
+  focused: string;
+  /** Nothing in the bag is of the kind asked for. */
+  none: boolean;
+}
+
 /** What the page says of the item being moved, picked or focused. */
-function Description({ bag, focused }: { bag: Bag; focused: string }) {
-  const { slots, box, picked, moving, filtered } = bag;
+function Description({ bag, focused, none }: DescriptionProps) {
+  const { slots, box, picked, moving } = bag;
   const under = slots.find(({ index }) => slotEntry(index) === focused);
   const slot = box ? picked : under;
   const species = useText(slot?.species ?? "");
   const text = useText(slot?.description ?? "", { species });
   const movingName = useText(moving?.name ?? "");
   const move = useText("partner_menu.bag.move_prompt", { name: movingName });
-  const none = useText("partner_menu.bag.filter_empty");
-  const shown = moving ? move : filtered && slots.length === 0 ? none : text;
+  const noItems = useText("partner_menu.bag.filter_empty");
+  const shown = moving ? move : none ? noItems : text;
   return (
-    <div className="bag-description">
+    <div className={`bag-description ${none ? "none" : ""}`}>
       <span>{shown}</span>
     </div>
   );
 }
 
-function BagFoot() {
+function BagFoot({ none }: { none: boolean }) {
   const item = useText(useSetting("bag.result_item") ?? "");
   const result = useText(useSetting("bag.result") ?? "", { name: item });
   const bits = useText("common.bits");
   return (
-    <div className="bag-foot">
+    <div className={`bag-foot ${none ? "none" : ""}`}>
       <span>{result}</span>
       <span className="money">{`${bits} ${useSetting("bag.money") ?? 0}`}</span>
     </div>
@@ -107,7 +114,8 @@ interface ItemsPageProps {
 }
 
 export function ItemsPage({ bag, rows, inBattle }: ItemsPageProps) {
-  const { slots, box, picked, moving } = bag;
+  const { slots, box, picked, moving, filtered } = bag;
+  const none = filtered && slots.length === 0;
   const { row, rows: most, fightRows } = useSkin(LOOKS);
   const shown = inBattle ? fightRows : most;
   const rowOf = (index: number) => Math.floor(index / COLUMNS);
@@ -119,7 +127,7 @@ export function ItemsPage({ bag, rows, inBattle }: ItemsPageProps) {
     slot === moving ? "moving" : box !== null && slot === picked ? "picked" : "";
   return (
     <>
-      <div className={`slots ${total > SHORT ? "long" : ""}`}>
+      <div className={`slots ${total > SHORT ? "long" : ""} ${none ? "none" : ""}`}>
         <div className="slot-list" style={{ maxHeight: shown * row }}>
           {slots.map((slot) => (
             <SlotButton
@@ -133,8 +141,8 @@ export function ItemsPage({ bag, rows, inBattle }: ItemsPageProps) {
         </div>
         <SideScroll top={top} shown={shown} total={total} />
       </div>
-      <Description bag={bag} focused={rows.focused} />
-      <BagFoot />
+      <Description bag={bag} focused={rows.focused} none={none} />
+      <BagFoot none={none} />
       {inBattle && <ThrowHint />}
       {box !== null && picked && (
         <ItemBox

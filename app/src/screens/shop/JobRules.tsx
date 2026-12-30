@@ -6,6 +6,8 @@ import { Key } from "../../parts/Prompt";
 import { PackIcon } from "../../parts/PackIcon";
 import { useRows } from "../../parts/use-rows";
 import { Scrim } from "../../parts/Scrim";
+import { FitText } from "../../parts/FitText";
+import { useSkin } from "../../skins/use-skin";
 import "../../styles/job-rules.css";
 import { CustomerFace, REACTIONS } from "./CustomerFace";
 
@@ -13,6 +15,8 @@ const TEXTS = "shop_job.rules";
 const CHARACTERS = ["spendthrift", "haggler", "miser", "fickle"];
 const SHOWN_FACE = 40;
 const BONUS_ICON = 28;
+const MOOD_SIZE = 26;
+const MOOD_ROOM = { pixel: 150, astra: 126 };
 
 function Tier({ look, children }: { look: string; children: ReactNode }) {
   return <div className={`rules-tier ${look}`}>{children}</div>;
@@ -59,7 +63,13 @@ const Line = ({ text, needs }: { text: string; needs?: number }) => (
 const Face = ({ face, at }: { face: string; at: number }) => (
   <div className={`rules-face ${face}`}>
     <CustomerFace face={at} size={SHOWN_FACE} />
-    <span>{useText(`shop_job.reaction.${face}`)}</span>
+    <FitText
+      text={useText(`shop_job.reaction.${face}`)}
+      room={useSkin(MOOD_ROOM)}
+      size={MOOD_SIZE}
+      face="small"
+      held="center"
+    />
   </div>
 );
 

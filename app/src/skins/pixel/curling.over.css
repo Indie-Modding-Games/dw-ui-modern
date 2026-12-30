@@ -78,13 +78,13 @@
 .recruit-box {
   top: 637px;
   height: 74px;
-  padding: 7px 33px 7px 21px;
+  padding: 13px 33px 13px 21px;
   font-family: $small-font;
   font-size: 26px;
-  line-height: 30px;
+  line-height: 24px;
 }
 .recruit-line {
-  height: 30px;
+  height: 24px;
 }
 .recruit-good {
   color: $focus;
@@ -99,6 +99,7 @@
 }
 .stones-cup.standings {
   padding: 21px 27px;
-  font-size: 30px;
+  font-family: $small-font;
+  font-size: 26px;
   line-height: 38px;
 }

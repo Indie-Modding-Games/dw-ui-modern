@@ -10,6 +10,8 @@
 .table-key {
   border-bottom: 0 solid transparent;
   border-radius: 0;
+  border-image: url("./art/key.png") 12 12 20 12 fill / 6px 6px 10px 6px;
+  image-rendering: pixelated;
   background-color: transparent;
   color: #f2f0e1;
   font-family: $small-font;

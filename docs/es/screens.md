@@ -3,7 +3,7 @@
 Todas las pantallas de la UI clásica, primero las que más ve un jugador. Una que diga
 *siguiente* aún no muestra nada, y lo dice una vez en el registro.
 
-Van 73 de 74. La que falta, la segunda pantalla, está dibujada, pero nada la abre todavía.
+Van 74 de 75. La que falta, la segunda pantalla, está dibujada, pero nada la abre todavía.
 
 | Pantalla | Qué es | Estado |
 | --- | --- | --- |
@@ -41,6 +41,7 @@ Van 73 de 74. La que falta, la segunda pantalla, está dibujada, pero nada la ab
 | `collections` | La tabla, las medallas y las cartas | hecha |
 | `care_achievements` | Los logros del cuidador | hecha |
 | `calendar` | Las copas de cada día del año, en el suelo de la arena; sus imágenes son las de la UI clásica | hecha |
+| `notebook` | Metas con seis entradas cada una y lo que se sabe de ellas, como libro, tablero o mapa; sus imágenes son las de la UI clásica y las del pack que trae las metas | hecha |
 | `controls` | Cambiar las teclas y los botones del mando, desde las opciones | hecha |
 | `item_keeper` | El banco de objetos | hecha |
 | `fishing_hud` | La línea al pescar | hecha |

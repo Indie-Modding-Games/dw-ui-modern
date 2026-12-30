@@ -1,0 +1,247 @@
+/* The island notebook: a page of 1920 by 1080 units, one px each, which Notebook.tsx fits in the window. Each of its three
+   designs has a sheet of its own; here is what they share. */
+.notebook {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #1c130d;
+}
+.notebook-page {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: left top;
+  font-size: 30px;
+  line-height: 36px;
+  color: #35271a;
+}
+.notebook-picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.notebook-title {
+  font-size: 46px;
+  line-height: 54px;
+  white-space: nowrap;
+  color: #35271a;
+}
+.notebook-line {
+  font-size: 30px;
+  line-height: 36px;
+  white-space: nowrap;
+  color: #5b4632;
+}
+
+/* What is still to be found, and what is new since the last time. */
+.notebook-ask {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  color: #a08a6b;
+}
+.notebook-news {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 4px solid #fff4d8;
+  border-radius: 14px;
+  background-color: #d8482c;
+}
+
+.notebook-meter {
+  position: absolute;
+  padding: 3px;
+  border: 2px solid #8a6a45;
+}
+.notebook-meter-fill {
+  height: 100%;
+  background-color: #cc6a2a;
+}
+
+.notebook-stamp {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+}
+.notebook-stamped {
+  flex-shrink: 0;
+  padding: 0 0.5em;
+  border: 4px solid #1f6b3f;
+  line-height: 1.25em;
+  white-space: nowrap;
+  color: #1f6b3f;
+  background-color: #efe6cde0;
+}
+.notebook-tape {
+  position: absolute;
+  width: 120px;
+  height: 38px;
+  background-color: #e6d28fd0;
+}
+
+/* The hints, written with a pencil. */
+.notebook-notes {
+  position: absolute;
+  line-height: 1.2em;
+}
+.notebook-note {
+  width: 100%;
+}
+.notebook-number {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #b04a16;
+}
+.notebook-words {
+  margin-left: 1.35em;
+}
+.notebook-note.ask .notebook-number {
+  color: #7d6a52;
+}
+.notebook-pencil {
+  position: absolute;
+  z-index: 5;
+  width: 52px;
+  height: 443px;
+  margin-left: -26px;
+  transform-origin: 50% 0;
+  transform: rotate(-32deg);
+}
+.notebook-pencil.leans {
+  transform: rotate(-36deg);
+}
+
+/* The conditions of a goal. */
+.notebook-checks {
+  position: absolute;
+  display: flex;
+  gap: 0.9em;
+  line-height: 1.2em;
+}
+.notebook-check {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.notebook-check.holds {
+  color: #17522f;
+}
+.notebook-box {
+  flex-shrink: 0;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.4em;
+  border: 3px solid #8a6a45;
+}
+.notebook-tick {
+  position: absolute;
+  left: 0.2em;
+  top: 0.18em;
+  width: 0.85em;
+  height: 0.16em;
+  background-color: #1f7a43;
+  transform: rotate(-52deg);
+}
+.notebook-tick.short {
+  left: 0.02em;
+  top: 0.38em;
+  width: 0.4em;
+  transform: rotate(45deg);
+}
+
+/* Where the name of an entry goes, once something is known of it. */
+.notebook-blank {
+  position: absolute;
+  width: 180px;
+  height: 3px;
+  background-color: #a08a6b;
+}
+
+/* A ribbon for each goal at the book's edge. */
+.notebook-ribbon {
+  position: absolute;
+  left: 1838px;
+  width: 62px;
+  height: 92px;
+}
+.notebook-ribbon.open {
+  width: 84px;
+}
+.notebook-ribbon-icon {
+  position: absolute;
+  right: 6px;
+  top: 21px;
+  width: 50px;
+  height: 50px;
+}
+.notebook-ribbon.tint-0 {
+  background-color: #b5472f;
+}
+.notebook-ribbon.tint-1 {
+  background-color: #3f7a86;
+}
+.notebook-ribbon.tint-2 {
+  background-color: #7a8a3a;
+}
+.notebook-ribbon.tint-3 {
+  background-color: #8a5a9a;
+}
+.notebook-ribbon.tint-4 {
+  background-color: #c08a2c;
+}
+.notebook-ribbon.tint-5 {
+  background-color: #46699c;
+}
+.notebook-ribbon.tint-6 {
+  background-color: #9a4a63;
+}
+.notebook-ribbon.tint-7 {
+  background-color: #5c7a5a;
+}
+
+/* The keys at the foot and, under a finger, the way to the next goal and the way out. */
+.notebook-plate {
+  position: absolute;
+  color: #ffffff;
+  background-color: $raised;
+}
+.notebook-keys {
+  left: 490px;
+  top: 1020px;
+  width: 940px;
+  height: 54px;
+}
+.notebook-next {
+  left: 780px;
+  top: 990px;
+  width: 360px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+}
+.notebook-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 92px;
+  height: 92px;
+  background-color: $raised;
+}
+.notebook-stroke {
+  position: absolute;
+  left: 20%;
+  top: 46%;
+  width: 60%;
+  height: 8%;
+  background-color: #ffffff;
+}
+.notebook-stroke.rise {
+  transform: rotate(-45deg);
+}
+.notebook-stroke.fall {
+  transform: rotate(45deg);
+}

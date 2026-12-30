@@ -3,6 +3,7 @@
   background-color: #0e1b28e0;
 }
 .who-name {
+  color: #fff371;
   font-size: 30px;
   font-weight: normal;
 }
@@ -19,6 +20,9 @@
 .points-number {
   font-size: 30px;
   font-weight: normal;
+}
+.fighter-empty {
+  background-color: #0e131880;
 }
 .empty-word {
   color: #f2f0e1;

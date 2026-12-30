@@ -3,7 +3,7 @@
 Every screen of the classic UI, the ones a player sees most first. A screen that is *next* shows
 nothing yet and says so once in the log.
 
-73 of 74 are done. The last one, the second screen, is drawn, but nothing opens it yet.
+74 of 75 are done. The last one, the second screen, is drawn, but nothing opens it yet.
 
 | Screen | What it is | State |
 | --- | --- | --- |
@@ -41,6 +41,7 @@ nothing yet and says so once in the log.
 | `collections` | The chart, medals and cards | done |
 | `care_achievements` | The carer's achievements | done |
 | `calendar` | The cups of each day of the year, on the arena's floor; its pictures are the classic UI's | done |
+| `notebook` | Goals with six entries each and what is known of them, as a book, a board or a map; its pictures are the classic UI's and those of the pack that brings the goals | done |
 | `controls` | Changing the keys and the gamepad's buttons, opened from the options | done |
 | `item_keeper` | The bank of items | done |
 | `fishing_hud` | The line while fishing | done |

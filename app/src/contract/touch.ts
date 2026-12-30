@@ -7,3 +7,5 @@ export function useTouch(): boolean {
   const { touch } = useControl("confirm");
   return touch || device === "touch";
 }
+
+export const usePad = (): boolean => useHostState("host.device") === "gamepad";

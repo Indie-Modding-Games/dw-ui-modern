@@ -1,0 +1,26 @@
+.notebook-plate,
+.notebook-close {
+  border-image: url("./art/thin.png") 16 fill / 11.4px;
+  image-rendering: pixelated;
+  background-color: transparent;
+}
+.notebook-next {
+  color: #f6e25a;
+}
+.notebook-stroke {
+  background-color: #f6e25a;
+}
+.notebook-ring {
+  border: 10px solid #d0572a;
+}
+.notebook-meter {
+  padding: 2px;
+  border: 4px solid #35271a;
+}
+.notebook-stamped {
+  border-width: 6px;
+}
+.notebook-ribbon {
+  border: 4px solid #35271a;
+  border-left: none;
+}

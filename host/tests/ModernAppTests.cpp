@@ -400,6 +400,167 @@ TEST_CASE("the shop job's bar shows while the job runs and its button asks for t
   CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"shop_job_rules"});
 }
 
+TEST_CASE("the story's box holds a name over four lines") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->setSetting("story_textbox.open", true);
+  for (const std::string skin : {"pixel", "devvago"}) {
+    CAPTURE(skin);
+    REQUIRE(on.ui->setSkin(skin));
+    on.ui->setSetting("story_textbox.row_count", 4.0);
+    on.ui->show("story_textbox");
+    on.played.frame();
+    const auto four = on.ui->elementRect("story_textbox", "story-box");
+    on.ui->setSetting("story_textbox.row_count", 5.0);
+    on.ui->setSetting("story_textbox.revision", 1.0);
+    on.played.frame();
+    const auto five = on.ui->elementRect("story_textbox", "story-box");
+    const auto last = on.ui->elementRect("story_textbox", "row-4");
+    REQUIRE(four.has_value());
+    REQUIRE(five.has_value());
+    REQUIRE(last.has_value());
+    CHECK(four->bottom - four->top == doctest::Approx(177.0F));
+    CHECK(five->bottom == doctest::Approx(four->bottom));
+    CHECK(last->bottom + (last->bottom - last->top) / 6.0F <= five->bottom);
+    on.ui->hide("story_textbox");
+    on.ui->setSetting("story_textbox.revision", 2.0);
+  }
+}
+
+// A city of that many residents as the game publishes it.
+void publishCity(ui::Ui& ui, int residents) {
+  std::string species;
+  std::string ones;
+  for (int at = 0; at < residents; ++at) {
+    species += (at == 0 ? "" : ",") + std::to_string(at + 3);
+    ones += at == 0 ? "1" : ",1";
+  }
+  ui.setSetting("player.city.species", species);
+  for (const char* list : {"levels", "points", "recruited"}) {
+    ui.setSetting(std::string{"player.city."} + list, ones);
+  }
+}
+
+void pressTimes(AppUi& on, GamepadButton button, int times) {
+  for (int at = 0; at < times; ++at) {
+    on.played.press(button);
+  }
+}
+
+TEST_CASE("every resident of a large city stands over the name strip") {
+  const std::array skins{std::pair{std::string{"pixel"}, 4}, std::pair{std::string{"devvago"}, 3}};
+  for (const auto& [skin, tabs] : skins) {
+    for (const int residents : {60, 70, 84}) {
+      CAPTURE(skin);
+      CAPTURE(residents);
+      AppUi on;
+      on.ui->resize(1280, 720);
+      REQUIRE(on.ui->setSkin(skin));
+      publishCity(*on.ui, residents);
+      on.ui->show("pause_menu", true);
+      on.played.frame();
+      const auto entry = on.ui->elementRect("pause_menu", "of-player");
+      REQUIRE(entry.has_value());
+      on.played.click((entry->left + entry->right) / 2.0F, (entry->top + entry->bottom) / 2.0F);
+      pressTimes(on, GamepadButton::DpadRight, tabs);
+      on.played.press(GamepadButton::South);
+      pressTimes(on, GamepadButton::DpadDown, 7);
+      pressTimes(on, GamepadButton::DpadRight, 14);
+      const auto last = on.ui->elementRect("pause_menu", "city-cursor");
+      const auto strip = on.ui->elementRect("pause_menu", "city-name-box");
+      REQUIRE(last.has_value());
+      REQUIRE(strip.has_value());
+      CHECK(last->right <= strip->right + 8.0F);
+      CHECK(last->bottom <= strip->top + 6.0F);
+    }
+  }
+}
+
+// A goal of the notebook with six entries, the first with a hint the player has not seen, a
+// count and two conditions of which one holds.
+void publishNotebook(ui::Ui& ui, const std::string& style) {
+  ui.setSetting("notebook_style", style);
+  ui.setSetting("notebook.owned", true);
+  ui.setSetting("notebook.goals", 2.0);
+  ui.setSetting("notebook.goal", 1.0);
+  ui.setSetting("notebook.entries", 6.0);
+  ui.setSetting("notebook.tallies", 3.0);
+  for (int at = 1; at <= 3; ++at) {
+    const std::string tally = "notebook.tally." + std::to_string(at) + ".";
+    ui.setSetting(tally + "label", "a long name of what the goal asks for");
+    ui.setSetting(tally + "count", at == 1 ? 23.0 : at - 2.0);
+    ui.setSetting(tally + "goal", at == 1 ? 50.0 : 1.0);
+  }
+  for (int at = 1; at <= 6; ++at) {
+    const std::string entry = "notebook.entry." + std::to_string(at) + ".";
+    ui.setSetting(entry + "level", at == 1 ? 1.0 : 0.0);
+    ui.setSetting(entry + "seen", 0.0);
+    ui.setSetting(entry + "x", 0.15 * at);
+    ui.setSetting(entry + "y", 0.5);
+  }
+  ui.setSetting("notebook.revision", 1.0);
+}
+
+TEST_CASE("the notebook turns its pages in each of its designs") {
+  for (const std::string skin : {"pixel", "devvago"}) {
+    for (const std::string style : {"book", "board", "map"}) {
+      CAPTURE(skin);
+      CAPTURE(style);
+      AppUi on;
+      on.ui->resize(1280, 720);
+      REQUIRE(on.ui->setSkin(skin));
+      publishNotebook(*on.ui, style);
+      on.ui->show("notebook", true);
+      on.played.frame();
+      const auto answers = [&] {
+        std::vector<std::string> values;
+        for (const ui::UiCommand& command : on.ui->takeCommands()) {
+          values.push_back(command.name + " " + std::get<std::string>(command.value));
+        }
+        return values;
+      };
+      CHECK(answers() == std::vector<std::string>{"notebook_action seen"});
+      on.ui->setSetting("reduced_motion", true);
+      on.played.frame();
+      const auto conditions = on.ui->elementRect("notebook", "notebook-checks");
+      const auto holds = on.ui->elementRect("notebook", "holds");
+      REQUIRE(conditions.has_value());
+      REQUIRE(holds.has_value());
+      CHECK(conditions->left >= 0.0F);
+      CHECK(holds->right <= conditions->right + 1.0F);
+      if (const auto meter = on.ui->elementRect("notebook", "notebook-meter")) {
+        CHECK(conditions->bottom <= meter->top + 1.0F);
+        CHECK(conditions->right <= meter->right + 1.0F);
+      }
+      const auto first = on.ui->elementRect("notebook", "on");
+      REQUIRE(first.has_value());
+      on.played.press(GamepadButton::DpadRight);
+      const auto second = on.ui->elementRect("notebook", "on");
+      REQUIRE(second.has_value());
+      CHECK(second->left > first->left + 20.0F);
+      CHECK(second->right <= 1280.0F);
+      on.played.press(GamepadButton::RightShoulder);
+      CHECK(answers() == std::vector<std::string>{"notebook_action next"});
+      on.played.press(GamepadButton::East);
+      CHECK_FALSE(on.ui->isVisible("notebook"));
+    }
+  }
+}
+
+TEST_CASE("the pause menu opens the notebook of a player who has it") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->show("pause_menu", true);
+  on.played.frame();
+  CHECK_FALSE(on.ui->elementRect("pause_menu", "of-notebook").has_value());
+  publishNotebook(*on.ui, "book");
+  on.played.frame();
+  const auto entry = on.ui->elementRect("pause_menu", "of-notebook");
+  REQUIRE(entry.has_value());
+  on.played.click((entry->left + entry->right) / 2.0F, (entry->top + entry->bottom) / 2.0F);
+  CHECK(on.ui->isVisible("notebook"));
+}
+
 TEST_CASE("the title fits in every shape of window") {
   AppUi on;
   on.ui->show("main_menu", true);

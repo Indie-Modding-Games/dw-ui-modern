@@ -6,5 +6,6 @@ export function useCovered(): boolean {
   const carer = useHostState("screen.care_achievements")?.open ?? false;
   const collections = useHostState("screen.collections")?.open ?? false;
   const controls = useHostState("screen.controls")?.open ?? false;
-  return calendar || carer || collections || controls;
+  const notebook = useHostState("screen.notebook")?.open ?? false;
+  return calendar || carer || collections || controls || notebook;
 }

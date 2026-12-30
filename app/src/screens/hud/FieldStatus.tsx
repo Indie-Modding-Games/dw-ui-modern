@@ -1,4 +1,5 @@
 import { useSetting } from "../../contract/game";
+import { useInsets } from "../../contract/safe-area";
 import type { Answer, Row } from "../../contract/names";
 import { useQuery } from "../../contract/query";
 import { percentOf } from "../../parts/Bar";
@@ -38,13 +39,18 @@ function meterLook({ id, mood }: Status["meters"][number], area: string | null):
   return `of-${id} ${mood} ${felt}`;
 }
 
+/** Far enough to leave the window, in dp, before what a cut-out takes at its right. */
+const SLID_OUT = 495;
+
 /** How the partner is, at the corner of the field; it slides out while the field stops. */
 export function FieldStatus({ shown }: { shown: boolean }) {
   const status = useQuery("partner.status");
   const gauges = useQuery("partner.gauges") ?? [];
   const needs = useSetting("need_meters") !== false;
+  const { right } = useInsets();
+  const at = shown ? 0 : SLID_OUT + right;
   return (
-    <div className={`field-status ${shown ? "shown" : ""}`}>
+    <div className="field-status" style={{ transform: `translate(${at}px, 0)` }}>
       {needs && gauges.map((of) => <Gauge key={of.id} look={needLook(of)} fill={of.fill} />)}
       {status?.meters.map((of) => (
         <Gauge
