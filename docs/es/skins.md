@@ -1,0 +1,135 @@
+# Hacer una skin
+
+Una skin es una carpeta que cambia el aspecto de la interfaz del juego. Hacen falta Node 24, git y este repositorio; el
+juego no se compila, ni hace falta para trabajar en la skin: el simulador enseña las pantallas en un navegador.
+
+```sh
+node tools/skin.mjs setup             # la primera vez
+node tools/skin.mjs new ../mi_skin    # empieza una sobre Retro; con `astra` detrás, sobre Astra
+node tools/skin.mjs dev ../mi_skin    # el simulador, que sigue cada cambio
+node tools/skin.mjs check ../mi_skin  # dice lo que no cumple este contrato
+node tools/skin.mjs test ../mi_skin   # check y todas las escenas del simulador; necesita Chrome
+node tools/skin.mjs build ../mi_skin  # check y la carpeta que instala el jugador
+```
+
+[`skins/example`](../../skins/example) es una skin pequeña que toca cada parte. La carpeta de la tuya puede estar en
+cualquier sitio, en un repositorio propio.
+
+## La carpeta
+
+Solo es obligatorio `skin.json`. Lo que la skin no tiene es lo de su base.
+
+| Archivo | Qué hace |
+| --- | --- |
+| `skin.json` | Quién es y sobre qué va |
+| `tokens.json` | Los colores y las fuentes que cambian |
+| `styles/x.over.css` | Reglas que van encima de las de la hoja `x.css` |
+| `styles/x.css` | Ocupa el lugar de la `x.css` de la base, entera |
+| `art/x.png` | Ocupa el lugar de una imagen de la base |
+| `assets/x.png` | Ocupa el lugar de una imagen que comparten las dos bases |
+| `fonts/body.ttf`, `fonts/small.ttf` | Ocupan el lugar de las dos fuentes |
+| `screens/<nombre>.tsx` | Ocupa el lugar de una pantalla entera |
+
+[Qué puede cambiar una skin](skin-reference.md) tiene la lista de tokens, hojas, imágenes y pantallas.
+
+Empieza por los tokens, que llegan a todas las pantallas, y baja por la tabla solo para lo que ellos no pueden hacer.
+Cuanto menos sustituye una skin, menos tiene que seguir los cambios de este repositorio.
+
+### skin.json
+
+```json
+{
+  "$schema": "../dw-ui-modern/app/skin.schema.json",
+  "contract": 1,
+  "id": "mi_skin",
+  "name": "Mi skin",
+  "version": "0.1.0",
+  "author": "Yo",
+  "description": "Qué aspecto tiene.",
+  "base": "pixel"
+}
+```
+
+- `id`: de 2 a 32 letras minúsculas sin tilde, cifras y `_`, con una letra delante. El juego lo guarda, así que después no
+  cambia.
+- `name`: lo que lee el jugador en las opciones, hasta 64 letras.
+- `base`: `pixel` (Retro) o `astra`.
+- `contract`: el número de este contrato para el que se hizo la skin.
+
+## Las reglas
+
+1. **Los colores** son `#rrggbb` o `#rrggbbaa`. En una hoja, `$nombre` es el valor de un token.
+2. **Una hoja se llama como una de la base.** Si tiene otro nombre, ninguna pantalla la lleva.
+3. **El CSS es la parte que conoce Orion**, que no es todo el del navegador. La compilación se para en lo que no conoce y
+   dice la línea. Un píxel de CSS es un dp: la ventana tiene 720 de alto.
+4. **Una imagen que sustituye a otra tiene su tamaño**, porque las hojas y el código la recortan por píxeles. Una imagen
+   nueva puede tener cualquiera: una hoja de `styles/` la nombra como `url("../art/mia.png")`.
+5. **Todas las letras de una fuente son igual de anchas**: 9/15 del tamaño en `body.ttf` y 7/13 en `small.ttf`. Las
+   pantallas cuentan letras para saber si un texto cabe. Las letras que no tenga la fuente salen de las del juego.
+6. **Lo que la base hace en el código se queda**: cuántas filas se ven a la vez o cuánto puede medir un texto no está en
+   las hojas. Si una skin lo necesita, sustituye la pantalla.
+7. **Las imágenes, fuentes y nombres son tuyos o puedes compartirlos.** No pongas en la skin lo que hayas sacado de un
+   juego.
+
+## Una pantalla propia
+
+`screens/<nombre>.tsx` exporta por defecto un componente sin props. El juego la abre y la cierra, y el simulador también.
+
+```tsx
+import { send, useSetting, useStep } from "dw-ui/contract/game";
+import { useText } from "dw-ui/contract/text";
+import "./field_item_notice.css";
+
+export default function FieldItemNotice() {
+  const item = useText(useSetting("field_item_notice.item") ?? "");
+  useStep((step) => {
+    if (step === "confirm") send("field_item_notice_ok");
+  });
+  return <div className="mi-aviso">{item}</div>;
+}
+```
+
+- **Hace todo lo que hace la de la base.** El juego espera los mismos comandos: un aviso que nunca envía su respuesta deja
+  el juego parado. Lee antes la de la base, en `app/src/screens`; `SCREENS`, en `app/src/App.tsx`, dice cuál es.
+- **Lo que lee y envía** sale de `dw-ui/contract/`. [Escribir pantallas](writing-screens.md) explica cada llamada, y
+  `check` avisa de un nombre equivocado.
+- Su hoja va a su lado y también admite `$nombre`. Da a sus clases nombres propios, porque las hojas de todas las
+  pantallas conviven. Sus otros componentes llevan mayúscula: `screens/MiCaja.tsx`.
+- Solo usa `react` y `dw-ui/`: una skin no tiene paquetes propios.
+
+## Qué se mantiene y qué puede cambiar
+
+| Parte | Entre versiones de este repositorio |
+| --- | --- |
+| `skin.json`, los nombres de tokens, imágenes y pantallas, los tamaños de las imágenes, el ancho de las letras, `dw-ui/contract/` | Se mantiene. Si algo se quita o cambia, sube el número del contrato |
+| Tokens, imágenes, hojas y pantallas nuevas | Pueden llegar en cualquier momento; la skin los toma de su base |
+| Las hojas y sus clases | Pueden cambiar con una pantalla. `check` avisa de una clase que ya no está |
+| `dw-ui/parts/`, `dw-ui/screens/` y el resto del código | Pueden cambiar sin aviso |
+
+Una skin se compila con una versión de este repositorio y lleva dentro todo su código, así que un cambio aquí nunca rompe
+una ya instalada. Para tener las pantallas nuevas, actualiza el repositorio y vuelve a pasar `setup`, `test` y `build`.
+
+## Instalarla
+
+`build` deja la skin en `build/skins/<id>`. El jugador copia esa carpeta, o un `.zip` de ella, en `ui/addons` dentro de los
+datos del juego, y la elige en las opciones como otra interfaz:
+
+| Sistema | Carpeta |
+| --- | --- |
+| Windows | `%APPDATA%\indie-modding-games\dwe\ui\addons` |
+| Linux | `~/.local/share/indie-modding-games/dwe/ui/addons` |
+
+El juego tiene que llevar el backend de esta interfaz y ser tan nuevo como el `orion.ref` del repositorio que compiló la
+skin. Uno anterior puede no conocer algo de sus hojas: escribe `unsupported property` en su registro y no muestra nada.
+
+## Lo que el simulador no enseña
+
+Tiene escenas de los momentos más usados, no de todas las pantallas, y sus comandos no juegan. El texto y las imágenes los
+dibuja el navegador, así que puede haber diferencias pequeñas. Antes de compartir una skin que sustituye pantallas,
+pruébalas en el juego.
+
+## Cuando cambia este contrato
+
+Para quien mantiene este repositorio: `CONTRACT` está en `app/skin-package.ts`. Súbelo, ahí y en `app/skin.schema.json`,
+cuando se quite o cambie algo de la primera fila de arriba, y explica aquí qué tiene que hacer una skin. Después de
+cambiar tokens, hojas, imágenes o pantallas, ejecuta `node tools/skin.mjs reference`.

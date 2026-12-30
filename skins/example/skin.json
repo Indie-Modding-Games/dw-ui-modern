@@ -1,0 +1,10 @@
+{
+  "$schema": "../../app/skin.schema.json",
+  "contract": 1,
+  "id": "example",
+  "name": "Example",
+  "version": "0.1.0",
+  "author": "dw-ui-modern",
+  "description": "A small skin that touches each part of the contract.",
+  "base": "pixel"
+}
