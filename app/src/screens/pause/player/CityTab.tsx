@@ -12,11 +12,12 @@ import { TabPrompts } from "./TabPrompts";
 import type { TabProps } from "./tabs";
 import { useResidents } from "./use-residents";
 
-const COLUMNS = 12;
-const PITCH = 73;
+/** A city with more residents than five rows hold gets smaller cells. */
+const FEW = { columns: 12, pitch: 73, icon: 64 };
+const MANY = { columns: 14, pitch: 62, icon: 48 };
+const ROWS = 5;
 const LEFT = 10;
 const TOP = 84;
-const ICON = 64;
 const PROMPTS_ROOM = 640;
 
 const LETTERS: PerSkin<{ face: Face; size: number }> = {
@@ -25,23 +26,25 @@ const LETTERS: PerSkin<{ face: Face; size: number }> = {
 };
 
 /** Down from a full row onto a shorter last one lands on its last cell. */
-function beside(at: number, count: number, step: string): number {
-  const column = at % COLUMNS;
+function beside(at: number, count: number, columns: number, step: string): number {
+  const column = at % columns;
   if (step === "left") return column > 0 ? at - 1 : at;
-  if (step === "right") return column < COLUMNS - 1 && at + 1 < count ? at + 1 : at;
-  if (step === "up") return at >= COLUMNS ? at - COLUMNS : at;
+  if (step === "right") return column < columns - 1 && at + 1 < count ? at + 1 : at;
+  if (step === "up") return at >= columns ? at - columns : at;
   if (step !== "down") return at;
-  const isLastRow = Math.floor(at / COLUMNS) === Math.floor((count - 1) / COLUMNS);
-  return isLastRow ? at : Math.min(at + COLUMNS, count - 1);
+  const isLastRow = Math.floor(at / columns) === Math.floor((count - 1) / columns);
+  return isLastRow ? at : Math.min(at + columns, count - 1);
 }
 
-const placeOf = (at: number) => ({
-  left: LEFT + (at % COLUMNS) * PITCH,
-  top: TOP + Math.floor(at / COLUMNS) * PITCH,
+const placeOf = (at: number, { columns, pitch }: typeof FEW) => ({
+  left: LEFT + (at % columns) * pitch,
+  top: TOP + Math.floor(at / columns) * pitch,
 });
 
 export function CityTab({ mode, onMode }: TabProps) {
   const residents = useResidents();
+  const many = residents.length > FEW.columns * ROWS;
+  const grid = many ? MANY : FEW;
   const animated = useSetting("animated_icons") === true;
   const tick = useTicks(ICON_RATE, animated);
   const [at, move] = useState(0);
@@ -63,7 +66,7 @@ export function CityTab({ mode, onMode }: TabProps) {
       onMode("tabs");
       return;
     }
-    const to = beside(at, residents.length, step);
+    const to = beside(at, residents.length, grid.columns, step);
     if (to === at) return;
     move(to);
     cue("move");
@@ -76,7 +79,7 @@ export function CityTab({ mode, onMode }: TabProps) {
   };
 
   return (
-    <div className="city-tab">
+    <div className={`city-tab ${many ? "many" : ""}`}>
       <CountedHead text="pause_menu.city_prosperity" count={prosperity} />
       <div className="city-residents held-right">
         <FitText text={useText("pause_menu.city_residents")} room={276} {...letters} held="right" />
@@ -89,20 +92,20 @@ export function CityTab({ mode, onMode }: TabProps) {
         <div
           key={cell}
           className={`city-cell level-${one.level}`}
-          style={placeOf(cell)}
+          style={placeOf(cell, grid)}
           onClick={() => pick(cell)}
         >
           <SmallSpecies
             source={one.source}
             left={one.left}
             top={one.top}
-            size={ICON}
+            size={grid.icon}
             grey={!one.here}
             second={one.here && animated && isSecondIdle(tick, cell)}
           />
         </div>
       ))}
-      {resident && <div className="city-cursor" style={placeOf(at)} />}
+      {resident && <div className="city-cursor" style={placeOf(at, grid)} />}
       <div className="player-inset city-name-box" />
       <div className={`city-name ${resident ? "" : "idle"}`}>
         <FitText text={resident ? name : `${label} ${prosperity}`} room={600} {...letters} />

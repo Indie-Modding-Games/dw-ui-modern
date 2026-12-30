@@ -372,3 +372,8 @@
   height: 44px;
   padding-top: 6px;
 }
+
+/* With nothing to show, the note stands alone. */
+.slots.none {
+  display: none;
+}

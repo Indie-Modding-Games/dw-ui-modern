@@ -91,7 +91,7 @@ export function PartnerMenu() {
     if (!editing) setPage(picked);
   };
   const look = editing ? "at-tech editing" : `at-${page}`;
-  const withTabs = !inBattle && (page !== "items" || bagTabs);
+  const withTabs = page !== "items" || bagTabs;
 
   return (
     <SafeArea centred>

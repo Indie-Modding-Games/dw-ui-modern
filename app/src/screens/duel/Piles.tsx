@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { PILE_CARD } from "../../parts/cards/card-sheet";
 import { CardBack, DuelCard } from "../../parts/cards/DuelCard";
+import { useText } from "../../contract/text";
+import { FitText } from "../../parts/FitText";
+import { textWidth } from "../../parts/text-width";
 import { countTo, SIDE, useDuelPlaces, useNumber, useWord, type Who } from "./duel";
 import { press, pressing } from "./press";
 import { useCards } from "./duel-cards";
@@ -21,6 +24,20 @@ interface PileProps {
   top: (left: number, top: number) => ReactNode;
 }
 
+/** Beside the rival's deck stands the discard pile: a longer name than this would cover its own count. */
+const NAME = { room: 46, size: 13 };
+
+function PileName({ pile }: { pile: PileProps["pile"] }) {
+  const name = useText(`card_duel.pile.${pile}`);
+  const room = pile === "deck" ? NAME.room : Infinity;
+  const width = Math.min(room, textWidth(name, "small") * NAME.size);
+  return (
+    <div style={{ width }}>
+      <FitText text={name} room={room} size={NAME.size} face="small" />
+    </div>
+  );
+}
+
 function Pile({ who, pile, count, onChoose, top }: PileProps) {
   const layers = layersOf(count);
   const { x, y } = LAYER_SHIFT[who];
@@ -35,7 +52,7 @@ function Pile({ who, pile, count, onChoose, top }: PileProps) {
         {count > 0 && top(layers * x, layers * y)}
       </div>
       <div className={`table-tag ${pile}-tag ${who}`}>
-        <Word text={`card_duel.pile.${pile}`} />
+        <PileName pile={pile} />
         <span className="tag-count">
           <Counted mover={table} name={`${who}-${pile}-count`} value={count} />
         </span>

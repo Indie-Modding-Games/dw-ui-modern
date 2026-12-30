@@ -1,8 +1,10 @@
 import { useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
+import { FitLabel } from "../../parts/FitLabel";
 import { rowsOf } from "../../parts/ListWindow";
 import { PromptedText } from "../../parts/PromptedText";
+import { textWidth } from "../../parts/text-width";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/gym.css";
 import { GrowingBox } from "./GrowingBox";
@@ -17,6 +19,10 @@ const LONG_NAMES: PerSkin<boolean> = { pixel: true, astra: false };
 const OPENING = 1;
 const OPEN = 2;
 
+/** What a name and its value share, in dp. */
+const LABEL_ROOM: PerSkin<number> = { pixel: 196, astra: 260 };
+const VALUE_SIZE = 30;
+
 interface StatProps {
   label: string;
   value: number;
@@ -26,10 +32,14 @@ interface StatProps {
 }
 
 function Stat({ label, value, gain, most, raised }: StatProps) {
+  const name = useText(label);
+  const room = useSkin(LABEL_ROOM) - textWidth(String(value), "body") * VALUE_SIZE;
   const steps = Math.min(BAR_STEPS, Math.max(0, Math.floor((value * BAR_STEPS) / most)));
   return (
     <div className="gym-stat">
-      <span className="gym-label">{useText(label)}</span>
+      <div className="gym-label">
+        <FitLabel text={name} room={room} />
+      </div>
       <span className="gym-value">{value}</span>
       <div className="gym-bar">
         <div

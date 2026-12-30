@@ -3,10 +3,14 @@ import { type Face, textWidth } from "./text-width";
 /** The letters of the scripts that break anywhere. */
 const UNSPACED = /[\u3000-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 /** The widths come from a table, so a line is taken as full a little before it is. */
-const SURE = 0.98;
+const SURE = 0.995;
 
-/** How many lines a text takes in a box `room` wide, in sizes of its letters. */
-export function linesOf(text: string, room: number, face: Face = "body"): number {
+/** The line a text ends in, from 1, and how much of it is taken, in a box `room` wide; in sizes of its letters. */
+export function endOf(
+  text: string,
+  room: number,
+  face: Face = "body",
+): { line: number; taken: number } {
   const space = textWidth(" ", face);
   const width = room * SURE;
   let lines = 1;
@@ -24,8 +28,12 @@ export function linesOf(text: string, room: number, face: Face = "body"): number
       }
     });
   }
-  return lines;
+  return { line: lines, taken };
 }
+
+/** How many lines a text takes in a box `room` wide, in sizes of its letters. */
+export const linesOf = (text: string, room: number, face: Face = "body"): number =>
+  endOf(text, room, face).line;
 
 interface TextBox {
   width: number;

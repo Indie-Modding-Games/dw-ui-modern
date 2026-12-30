@@ -27,6 +27,7 @@ function useEntries(onOpen: PageProps["onOpen"]): PageEntry[] {
   const canPraise = useSetting("pause_menu.praise_enabled") !== false;
   const fishing = useSetting("pause_menu.fishing") ?? 0;
   const carer = useQuery("carer.state")?.kit === true;
+  const notebook = useSetting("notebook.owned") === true;
   const entries: PageEntry[] = [
     { id: "items", text: "pause_menu.items", choose: () => send("open_partner_menu", "items") },
     {
@@ -50,6 +51,12 @@ function useEntries(onOpen: PageProps["onOpen"]): PageEntry[] {
       hidden: !carer,
     },
     { id: "calendar", text: "calendar.title", choose: () => openScreen("calendar") },
+    {
+      id: "notebook",
+      text: "notebook.title",
+      choose: () => openScreen("notebook"),
+      hidden: !notebook,
+    },
     {
       id: "fish",
       text: "pause_menu.fish",

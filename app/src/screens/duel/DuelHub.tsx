@@ -65,7 +65,7 @@ interface Measures {
   room: number;
 }
 const MEASURES: PerSkin<Measures> = {
-  pixel: { least: 144, sides: 52, size: 30, room: 972 },
+  pixel: { least: 196, sides: 52, size: 30, room: 972 },
   astra: { least: 178, sides: 32, size: 26, small: true, room: 860 },
 };
 const APART = 12;
@@ -152,6 +152,7 @@ function HubRow({ entries, open, row }: HubRowProps) {
             {...row(entry.id)}
             onClick={entry.choose}
           >
+            <span className="entry-cursor" />
             {names[at]}
           </button>
         </div>

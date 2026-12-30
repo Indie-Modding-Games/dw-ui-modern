@@ -13,15 +13,23 @@ const COLUMN = 36;
 const ROW = 39;
 const PADDING = 30;
 const SMALLEST = 0.05;
-/** The original's box, and its bar: in its own pixels, three dp each. */
+/** The original's box, which holds four rows, and its bar: in its own pixels, three dp each. */
 const BOX_WIDTH = 786;
+const BOX_HEIGHT = 177;
 const PIXEL = 3;
 const BAR = { column: 12, ends: 2, longest: 240 };
 
-/** The size of the letters, what a box keeps at its two sides, whether its bar is as wide as the answer or as the box, and how far it stands out. */
-const LOOKS: PerSkin<{ letter: number; sides: number; hugs: boolean; spare: number }> = {
-  pixel: { letter: 30, sides: 60, hugs: false, spare: 12 },
-  astra: { letter: 33, sides: 34, hugs: true, spare: 0 },
+/** The size of the letters, what a box keeps at its two sides, whether its bar is as wide as the answer or as the box, and how far it stands out, a row's height and the padding over and under the rows. */
+const LOOKS: PerSkin<{
+  letter: number;
+  sides: number;
+  hugs: boolean;
+  spare: number;
+  row: number;
+  ends: number;
+}> = {
+  pixel: { letter: 30, sides: 60, hugs: false, spare: 12, row: 36, ends: 30 },
+  astra: { letter: 33, sides: 34, hugs: true, spare: 0, row: 39, ends: 16 },
 };
 
 type Words = Textbox["rows"][number];
@@ -37,8 +45,8 @@ interface Place {
   top?: number;
 }
 
-function sizeOf({ kind, size }: Textbox): Place {
-  if (kind !== "sized") return {};
+function sizeOf({ kind, size, rows }: Textbox, row: number, ends: number): Place {
+  if (kind !== "sized") return { height: Math.max(BOX_HEIGHT, rows.length * row + ends) };
   const width = size.columns * COLUMN + PADDING;
   const height = size.rows * ROW + PADDING;
   return { width, height, left: -width / 2, top: -height / 2 };
@@ -83,22 +91,23 @@ function Row({ at, row, chosen, columns, width }: RowProps) {
 /** What someone says, and the answers to choose from. The game looks for the mouse in the boxes of the `row-<n>`. */
 export function StoryBox() {
   const box = useQuery("story.textbox");
+  const { row, ends } = useSkin(LOOKS);
   const naming = useQuery("naming.is_open") === true;
   if (!box || naming) return null;
   const place = box.kind === "sized" ? "sized" : box.top ? "top" : "";
   const opened = box.opening >= 1;
-  const size = sizeOf(box);
+  const size = sizeOf(box, row, ends);
   const shown = (
     <div
       className={`story-box ${place}`}
       style={{ ...size, transform: `scale(${Math.max(box.opening, SMALLEST)})` }}
     >
       {opened &&
-        box.rows.map((row, at) => (
+        box.rows.map((words, at) => (
           <Row
             key={at}
             at={at}
-            row={row}
+            row={words}
             chosen={at === box.cursor_row}
             columns={box.cursor_columns}
             width={size.width ?? BOX_WIDTH}

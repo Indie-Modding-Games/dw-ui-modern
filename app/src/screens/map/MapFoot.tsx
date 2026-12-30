@@ -1,6 +1,6 @@
-import { useHostState } from "@adoriona/orion-react";
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
+import { usePad } from "../../contract/touch";
 import { FlatKey } from "../../parts/FlatKey";
 import { type FootHint, useFootLetters } from "./foot-room";
 import { useLevel } from "./MapBars";
@@ -26,8 +26,6 @@ const TOOLS: readonly ToolLook[] = [
   { tool: "legend", icon: "legend", action: "map_legend", opens: "world_map.legend_open" },
 ];
 const MOVE = "nav_up";
-
-const usePad = () => useHostState("host.device") === "gamepad";
 
 function useLevels() {
   const manyLands = useSetting("world_map.world") ?? false;

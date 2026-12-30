@@ -1,0 +1,195 @@
+/* The notebook as a book: the goal's entries on the left page, the chosen one on the right. */
+.book,
+.book-side {
+  position: absolute;
+  inset: 0;
+}
+.book-edge {
+  position: absolute;
+  top: 0;
+}
+.book-left,
+.book-right,
+.book-leaf {
+  position: absolute;
+  top: 0;
+  width: 960px;
+  height: 1080px;
+}
+.book-left,
+.book-leaf.left {
+  left: 0;
+}
+.book-right,
+.book-leaf.right {
+  left: 960px;
+}
+.book-leaf {
+  pointer-events: none;
+}
+.book-leaf.left {
+  transform-origin: right center;
+}
+.book-leaf.right {
+  transform-origin: left center;
+}
+.book-shade {
+  position: absolute;
+  left: 100px;
+  right: 0;
+  top: 72px;
+  bottom: 72px;
+  opacity: 0;
+  background-color: #1c1208;
+}
+.book-leaf.right .book-shade {
+  left: 0;
+  right: 100px;
+}
+
+.book-goal {
+  position: absolute;
+  left: 165px;
+  top: 84px;
+  width: 740px;
+  height: 54px;
+}
+.book-progress {
+  position: absolute;
+  left: 168px;
+  top: 150px;
+  width: 740px;
+  height: 36px;
+}
+.book-meter {
+  left: 168px;
+  top: 196px;
+  width: 740px;
+  height: 20px;
+}
+/* Room for the goal's conditions over the meter. */
+.book-head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 960px;
+  height: 310px;
+}
+.book-checks {
+  left: 168px;
+  top: 194px;
+  flex-direction: column;
+  gap: 2px;
+}
+.checked .book-meter {
+  top: 282px;
+}
+.book-entry {
+  position: absolute;
+  width: 262px;
+  height: 312px;
+}
+.book-entry-picture {
+  position: absolute;
+  left: 27px;
+  top: 12px;
+  width: 208px;
+  height: 208px;
+}
+.notebook-ring {
+  position: absolute;
+  display: none;
+  left: 10px;
+  top: -5px;
+  width: 242px;
+  height: 242px;
+}
+.book-entry.on .notebook-ring {
+  display: flex;
+}
+.book-entry-ask {
+  left: 0;
+  top: 40px;
+  width: 262px;
+  font-size: 140px;
+  line-height: 150px;
+}
+.book-entry-name {
+  position: absolute;
+  left: 0;
+  top: 238px;
+  width: 262px;
+  display: flex;
+  justify-content: center;
+}
+.book-blank {
+  left: 41px;
+  top: 270px;
+}
+.book-entry-stamp {
+  left: 20px;
+  top: 274px;
+  transform: rotate(-3deg);
+}
+.book-entry .notebook-news {
+  left: 214px;
+  top: 12px;
+}
+
+.book-name {
+  position: absolute;
+  left: 70px;
+  top: 84px;
+  width: 740px;
+  height: 54px;
+}
+.book-place {
+  position: absolute;
+  left: 73px;
+  top: 150px;
+  width: 740px;
+  height: 36px;
+}
+.book-scene {
+  position: absolute;
+  left: 50px;
+  top: 208px;
+  width: 770px;
+  height: 430px;
+}
+.book-tape {
+  left: 24px;
+  top: -4px;
+  transform: rotate(-4deg);
+}
+.book-tape.other {
+  left: 612px;
+  top: 0;
+  transform: rotate(7deg);
+}
+.book-drawing {
+  position: absolute;
+  left: 130px;
+  top: 214px;
+  width: 610px;
+  height: 430px;
+}
+.book-nobody {
+  left: 50px;
+  top: 250px;
+  width: 770px;
+  font-size: 300px;
+  line-height: 320px;
+}
+.book-notes {
+  position: absolute;
+  left: 75px;
+  top: 672px;
+  width: 735px;
+  height: 320px;
+}
+.book-seal {
+  left: 490px;
+  top: 570px;
+  transform: rotate(-7deg);
+}

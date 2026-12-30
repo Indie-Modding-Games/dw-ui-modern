@@ -68,6 +68,9 @@
 .command-icon.of-calendar {
   border-image-source: url("../assets/menu/calendar.png");
 }
+.command-icon.of-notebook {
+  border-image-source: url("../assets/menu/notebook.png");
+}
 .command-icon.of-fish {
   border-image-source: url("../assets/menu/fish.png");
 }

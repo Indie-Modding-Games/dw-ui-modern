@@ -38,8 +38,8 @@
   bottom: 73px;
 }
 .duel-hub-button {
-  min-width: 144px;
-  height: 52px;
+  min-width: 196px;
+  height: 58px;
   padding: 0 23px 0 29px;
   border: none;
   border-radius: 0;
@@ -47,13 +47,19 @@
   image-rendering: pixelated;
   color: $soft;
   font-size: 30px;
-  line-height: 49px;
+  line-height: 52px;
 }
 .duel-hub-button:focus,
 .duel-hub-button:hover {
   border-image: url("./art/row.png") 12 fill / 6px;
   background-color: transparent;
   color: $focus;
+}
+.duel-hub-button .entry-cursor {
+  left: 3px;
+}
+.duel-hub-button:focus .entry-cursor {
+  display: block;
 }
 .duel-hub-button:disabled {
   color: $soft;
@@ -66,5 +72,11 @@
   border-top: 0 solid transparent;
 }
 .duel-hub-keys .prompts {
+  justify-content: flex-start;
+  gap: 14px;
   font-size: 26px;
+}
+.duel-hub-keys .key {
+  font-size: 26px;
+  line-height: 26px;
 }

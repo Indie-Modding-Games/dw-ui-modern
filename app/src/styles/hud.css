@@ -199,11 +199,7 @@
 .field-status {
   position: absolute;
   inset: 0;
-  transform: translate(495px, 0);
   transition: transform 170ms linear;
-}
-.field-status.shown {
-  transform: translate(0, 0);
 }
 .gauge,
 .gauge-tube,
