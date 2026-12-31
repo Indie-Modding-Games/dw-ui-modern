@@ -1,8 +1,8 @@
 import { getState, type StateKey } from "@adoriona/orion-host";
-import { act, send } from "../../contract/game";
-import type { Row, SendName, SettingName } from "../../contract/names";
-import type { TextValues } from "../../contract/text";
-import { SKINS, skinOf } from "../../skins/skins";
+import { act, send } from "../../game";
+import type { Row, SendName, SettingName } from "../../names";
+import type { TextValues } from "../../text";
+import { SKINS, skinOf } from "../../../skins/skins";
 
 /** The row that puts several options on one side at once; the game keeps no setting for it. */
 export const STYLE_ROW = "style";

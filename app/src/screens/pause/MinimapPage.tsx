@@ -3,8 +3,8 @@ import { Entry } from "../../parts/Entry";
 import { AcceptPrompts } from "../../parts/Prompt";
 import { useSides } from "../../parts/use-ring";
 import { type Rows, useRows } from "../../parts/use-rows";
-import { change, MINIMAP_OPTIONS, type Option } from "./options";
-import { useOptionValue } from "./use-option-value";
+import { change, MINIMAP_OPTIONS, type Option } from "../../contract/screens/pause_menu/options";
+import { useOptionValue } from "../../contract/screens/pause_menu/use-option-value";
 
 function MinimapRow({ option, rows }: { option: Option; rows: Rows }) {
   const { name, label, textOf } = option;

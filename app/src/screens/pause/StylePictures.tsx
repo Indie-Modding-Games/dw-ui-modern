@@ -1,10 +1,10 @@
 import { useText } from "../../contract/text";
 import { PackIcon } from "../../parts/PackIcon";
 import { Sprite, usePicture } from "../../parts/Sprite";
-import { type Pictured, STYLES } from "./style-group";
+import { type Pictured, STYLES } from "../../contract/screens/pause_menu/style-group";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
-import { useOptionValue } from "./use-option-value";
-import type { Option } from "./options";
+import { useOptionValue } from "../../contract/screens/pause_menu/use-option-value";
+import type { Option } from "../../contract/screens/pause_menu/options";
 
 const WIDTH = 464;
 /** An icon of the bag there, in dp. */
@@ -24,8 +24,7 @@ const ITEMS = [
 
 type Style = (typeof STYLES)[number];
 
-function Items({ style }: { style: Style }) {
-  const size = useSkin(ICON);
+function Items({ style, size }: { style: Style; size: number }) {
   return (
     <div className="style-items">
       {ITEMS.map(([cell, palette]) => {
@@ -45,24 +44,28 @@ function Items({ style }: { style: Style }) {
   );
 }
 
-function MapPicture({ style }: { style: Style }) {
+function MapPicture({ style, width }: { style: Style; width: number }) {
   const picture = usePicture(`/style/map_art/${style}`);
   if (!picture) return null;
   return (
     <Sprite
       of={picture}
       rect={[0, 0, picture.width, picture.height]}
-      scale={WIDTH / picture.width}
+      scale={width / picture.width}
     />
   );
 }
 
-function StylePicture({ of: pictured, style, used }: PictureProps) {
+function StylePicture({ of: pictured, style, used, width, icon }: PictureProps) {
   const name = useText(`pause_menu.style.${style}`);
   const now = useText("pause_menu.style.now", { style: name });
   return (
     <div className={`style-picture ${style} ${used ? "in-use" : ""}`}>
-      {pictured === "map_art" ? <MapPicture style={style} /> : <Items style={style} />}
+      {pictured === "map_art" ? (
+        <MapPicture style={style} width={width} />
+      ) : (
+        <Items style={style} size={icon} />
+      )}
       <span className="style-name">{used ? now : name}</span>
     </div>
   );
@@ -72,15 +75,34 @@ interface PictureProps {
   of: Pictured;
   style: Style;
   used: boolean;
+  /** Of the map, and of an icon of the bag, in dp. */
+  width: number;
+  icon: number;
+}
+
+interface PicturesProps {
+  of: Pictured;
+  option: Option;
+  /** Where they have less room than beside the list. */
+  width?: number;
+  icon?: number;
 }
 
 /** The same thing in both styles, the one in use framed. */
-export function StylePictures({ of: pictured, option }: { of: Pictured; option: Option }) {
+export function StylePictures({ of: pictured, option, width = WIDTH, icon }: PicturesProps) {
   const value = useOptionValue(option);
+  const usual = useSkin(ICON);
   return (
     <div className="option-side">
       {STYLES.map((style) => (
-        <StylePicture key={style} of={pictured} style={style} used={value === style} />
+        <StylePicture
+          key={style}
+          of={pictured}
+          style={style}
+          used={value === style}
+          width={width}
+          icon={icon ?? usual}
+        />
       ))}
     </div>
   );

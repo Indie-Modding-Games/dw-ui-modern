@@ -383,3 +383,4 @@ Over that base the common sheets do not reach them: they wear their own, which `
 | --- | --- | --- |
 | `care_menu` | `astra` | `care_menu.css` |
 | `partner_menu` | `astra` |  |
+| `pause_menu` | `astra` |  |

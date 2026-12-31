@@ -1,6 +1,6 @@
 import type { StateKey } from "@adoriona/orion-host";
 import { useHostState } from "@adoriona/orion-react";
-import { useQueryPart } from "../../contract/query";
+import { useQueryPart } from "../../query";
 import { type Option, STYLE_ROW, valueOf } from "./options";
 
 /** The value of an option as text; the style is what the options of its group add up to. */

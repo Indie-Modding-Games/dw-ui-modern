@@ -1,4 +1,4 @@
-import { useText } from "../../contract/text";
+import { useText } from "../../text";
 import type { Option } from "./options";
 
 /** The words of a value of an option. */

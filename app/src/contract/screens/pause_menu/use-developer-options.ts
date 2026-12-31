@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useQueryWith } from "../../contract/query";
+import { useQueryWith } from "../../query";
 import { type Option, optionOf } from "./options";
 import { useFlagged } from "./use-flagged";
 

@@ -383,3 +383,4 @@ Sobre esa base no les llegan las hojas comunes: llevan las suyas, que `styles/` 
 | --- | --- | --- |
 | `care_menu` | `astra` | `care_menu.css` |
 | `partner_menu` | `astra` |  |
+| `pause_menu` | `astra` |  |

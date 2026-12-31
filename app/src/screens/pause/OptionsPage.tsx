@@ -1,7 +1,4 @@
-import { command } from "@adoriona/orion-host";
-import { useEffect, useMemo, useState } from "react";
-import { useSetting } from "../../contract/game";
-import { useQuery } from "../../contract/query";
+import { useEffect } from "react";
 import { useRoom } from "../../contract/safe-area";
 import { useTouch } from "../../contract/touch";
 import { SideScroll, useTopRow } from "../../parts/SideScroll";
@@ -13,19 +10,19 @@ import {
   FOOT,
   FOOT_HELP,
   GAME_ACTIONS,
-  OptionsFoot,
-  OptionsHead,
   type QuickAction,
   TITLE_ACTIONS,
-} from "./OptionActions";
+} from "../../contract/screens/pause_menu/actions";
+import { OptionsFoot, OptionsHead } from "./OptionActions";
 import { OptionRow } from "./OptionRow";
-import { Tabs, useTab } from "./OptionTabs";
-import { displayOptions, type Option, optionOf, reset } from "./options";
+import { useTab } from "../../contract/screens/pause_menu/use-tab";
+import { Tabs } from "./OptionTabs";
+import { type Option, reset, TABS } from "../../contract/screens/pause_menu/options";
 import { ResetQuestion } from "./ResetQuestion";
-import { picturedBy, styleGroup } from "./style-group";
+import { picturedBy, styleGroup } from "../../contract/screens/pause_menu/style-group";
 import { StylePictures } from "./StylePictures";
-import { useDeveloperOptions } from "./use-developer-options";
-import { useFlagged } from "./use-flagged";
+import { useDeveloperOptions } from "../../contract/screens/pause_menu/use-developer-options";
+import { useOptions } from "../../contract/screens/pause_menu/use-options";
 import { useOptionRoom } from "./option-room";
 import { useValueColumn } from "./use-value-column";
 
@@ -52,26 +49,6 @@ const TOUCH_ROOM: readonly (readonly [number, number])[] = [
 const MOST_TOUCH_ROWS = 7;
 const UNKNOWN = { width: 0, height: 0 };
 
-function useOptions(): Option[] {
-  const list = useQuery("options.list");
-  const addons = useSetting("ui_addons") ?? "";
-  const device = useSetting("graphics.gpu") ?? "";
-  const [languages, setLanguages] = useState<string[]>([]);
-  useEffect(() => {
-    void command("host.languages", {}).then(setLanguages);
-  }, []);
-  return useMemo(
-    () =>
-      list
-        ? [
-            ...displayOptions(languages, addons.split(" ").filter(Boolean), device),
-            ...list.map(optionOf),
-          ]
-        : [],
-    [list, addons, device, languages],
-  );
-}
-
 /** The rows of a tab: the style's, those the player can change, then the locked ones. */
 function rowsOf(tab: string, options: readonly Option[], locked: ReadonlySet<string>): Option[] {
   const listed = options.filter((option) => option.tab === tab);
@@ -95,7 +72,7 @@ function ringOf(rows: readonly Option[], actions: readonly QuickAction[]): Ring 
   };
 }
 
-interface OptionsPageProps {
+export interface OptionsPageProps {
   asking: boolean;
   ask: (asking: boolean) => void;
   atTitle: boolean;
@@ -103,21 +80,14 @@ interface OptionsPageProps {
 }
 
 export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) {
-  const [tab, setTab] = useTab(!asking);
-  const options = useOptions();
+  const [tab, setTab] = useTab(TABS, !asking);
+  const { options, locked, hosted } = useOptions();
   const developer = useDeveloperOptions();
-  const locked = useFlagged("options.locked.<name>", true);
-  const hosted = useFlagged("options.host.<name>", true);
-  const missing = useFlagged("options.available.<name>", false);
   const { width, height } = useRoom(UNKNOWN);
   const touch = useTouch();
   const wideRows = useSkin(WIDE_ROWS);
   const wide = !touch && width >= WIDE.width && height >= WIDE.height;
-  const rowsShown = rowsOf(
-    tab,
-    options.filter((option) => !missing.has(option.name)),
-    locked,
-  );
+  const rowsShown = rowsOf(tab, options, locked);
   const column = useValueColumn();
   const quick = atTitle ? TITLE_ACTIONS : GAME_ACTIONS;
   const first = rowsShown[0]?.name ?? "options-reset";

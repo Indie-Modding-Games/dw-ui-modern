@@ -1,7 +1,7 @@
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { useLetters } from "../../parts/FitLabel";
 import { textWidth } from "../../parts/text-width";
-import type { Option } from "./options";
+import type { Option } from "../../contract/screens/pause_menu/options";
 
 /** What the list and its rows take, in dp. */
 interface ListSizes {

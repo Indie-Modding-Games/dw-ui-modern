@@ -1,4 +1,4 @@
-import { useSetting } from "../../contract/game";
+import { useSetting } from "../../game";
 import type { Option } from "./options";
 
 /** Whether less motion keeps the cards still, whatever this option holds. */

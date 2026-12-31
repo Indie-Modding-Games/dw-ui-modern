@@ -1,0 +1,441 @@
+.astra-settings {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  width: 1180px;
+  margin: -347px 0 0 -590px;
+}
+.astra-settings-body {
+  display: flex;
+  gap: 12px;
+  height: 644px;
+}
+.astra-settings-menu,
+.astra-settings-window,
+.astra-settings-card {
+  border: 2px solid $edge;
+  background-color: $panel;
+}
+.astra-settings-menu {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  padding: 16px 0 12px 0;
+}
+.astra-settings-title {
+  margin: 0 0 12px 20px;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-category {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 0 0 16px;
+  border-left: 4px solid transparent;
+  font-size: 27px;
+  line-height: 34px;
+  color: $soft;
+  background-color: transparent;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+.astra-category:hover {
+  color: $text;
+  background-color: $sheen;
+}
+.astra-category.on {
+  border-left-color: $focus;
+  font-weight: bold;
+  color: $bright;
+  background-color: $tint;
+}
+.astra-settings-actions {
+  display: flex;
+  flex-direction: column;
+  margin: auto 12px 0 12px;
+  padding-top: 8px;
+  border-top: 1px solid $line-soft;
+}
+.astra-settings-action {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 0 0 6px;
+  font-size: 23px;
+  line-height: 30px;
+  color: $soft;
+  background-color: transparent;
+  transition: background-color 110ms ease-out;
+}
+.astra-settings-action:hover {
+  background-color: $tint;
+}
+.astra-settings-action:focus {
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+
+.astra-settings-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.astra-settings-window {
+  display: flex;
+  height: 456px;
+  margin-bottom: 12px;
+  padding: 16px 16px 0 16px;
+}
+.astra-settings-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: astra-settings-turn 150ms ease-out;
+}
+@keyframes astra-settings-turn {
+  from {
+    opacity: 0;
+    transform: translate(14px, 0);
+  }
+}
+.astra-settings .side-scroll {
+  width: 6px;
+  margin: 0 0 16px 8px;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.astra-settings .side-thumb {
+  width: 6px;
+  border-radius: 0;
+  background-color: $edge;
+}
+.astra-settings-section {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 8px 0 0 2px;
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 28px;
+  color: $bright;
+}
+.astra-settings-line {
+  flex: 1;
+  height: 1px;
+  margin-left: 14px;
+  background-color: $line-soft;
+}
+
+.astra-setting {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 4px;
+  padding: 0 6px 0 14px;
+  font-size: 25px;
+  line-height: 32px;
+  color: $text;
+  background-color: #0d1a2466;
+  transition: background-color 110ms ease-out;
+}
+.astra-setting:hover {
+  background-color: $tint;
+}
+.astra-setting:focus {
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-setting.fixed {
+  color: $faint;
+}
+.astra-setting.fixed:focus {
+  color: $on-focus;
+  background-color: #eea35c80;
+}
+.astra-setting-label {
+  flex: 1;
+}
+.astra-turner,
+.astra-switch-place {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  width: 306px;
+}
+.astra-turner-value {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  color: $bright;
+}
+.astra-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 38px;
+  padding-bottom: 4px;
+  font-size: 34px;
+  line-height: 34px;
+  color: $soft;
+}
+.astra-turn:hover {
+  color: $text;
+}
+.astra-setting-info {
+  flex-shrink: 0;
+  width: 306px;
+  text-align: center;
+  color: $bright;
+}
+.astra-setting.fixed .astra-turner-value,
+.astra-setting.fixed .astra-setting-info,
+.astra-setting.fixed .astra-switch-text {
+  color: $faint;
+}
+.astra-setting:focus .astra-turner-value,
+.astra-setting:focus .astra-turn,
+.astra-setting:focus .astra-setting-info,
+.astra-setting:focus .astra-switch-text {
+  color: $on-focus;
+}
+.astra-switch-place {
+  justify-content: center;
+}
+.astra-switch-text {
+  width: 64px;
+  margin-right: 12px;
+  text-align: right;
+  color: $faint;
+}
+.astra-switch-text.on {
+  color: $bright;
+}
+.astra-switch {
+  display: flex;
+  width: 50px;
+  height: 22px;
+  margin-right: 38px;
+  padding: 3px;
+  border: 2px solid $line-soft;
+}
+.astra-switch-knob {
+  width: 16px;
+  height: 12px;
+  background-color: $faint;
+  transition: transform 130ms ease-out;
+}
+.astra-switch.on {
+  border-color: $focus;
+}
+.astra-switch.on .astra-switch-knob {
+  background-color: $focus;
+  transform: translate(24px, 0);
+}
+.astra-setting:focus .astra-switch {
+  border-color: $on-focus;
+}
+.astra-setting:focus .astra-switch-knob {
+  background-color: $on-focus;
+}
+.astra-level {
+  display: flex;
+  align-items: center;
+}
+.astra-level-step {
+  width: 12px;
+  height: 14px;
+  margin-right: 4px;
+  background-color: $line-soft;
+}
+.astra-level-step.on {
+  background-color: $focus;
+}
+.astra-setting:focus .astra-level-step {
+  background-color: #24130a40;
+}
+.astra-setting:focus .astra-level-step.on {
+  background-color: $on-focus;
+}
+.astra-level-number {
+  width: 34px;
+  margin-left: 6px;
+  text-align: right;
+}
+
+.astra-settings-card {
+  display: flex;
+  height: 176px;
+  padding: 12px 20px;
+}
+.astra-setting-about {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: astra-setting-tell 170ms ease-out;
+}
+@keyframes astra-setting-tell {
+  from {
+    opacity: 0;
+    transform: translate(12px, 0);
+  }
+}
+.astra-setting-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.astra-setting-name {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-setting-tag {
+  margin-left: 14px;
+  padding: 0 8px;
+  border: 1px solid $line-soft;
+  font-family: $small-font;
+  font-size: 19px;
+  line-height: 24px;
+  color: $soft;
+}
+.astra-setting-tag.improvement {
+  border-color: $edge;
+  color: $bright;
+}
+.astra-setting-tag.locked {
+  border-color: $bad;
+  color: $bad;
+}
+.astra-setting-help {
+  font-size: 22px;
+  line-height: 27px;
+  color: $body;
+}
+.astra-styled {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.astra-styled-name {
+  margin-right: 18px;
+  font-family: $small-font;
+  font-size: 19px;
+  line-height: 24px;
+  color: $faint;
+}
+.astra-styled-name.on {
+  color: $bright;
+}
+.astra-settings .option-side {
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+  width: 406px;
+  margin: 0 0 0 20px;
+}
+.astra-settings .style-picture,
+.astra-settings .style-picture.retail {
+  width: 198px;
+  height: 148px;
+  margin: 0;
+}
+.astra-settings .style-items {
+  flex-wrap: wrap;
+  align-items: center;
+  height: 144px;
+  padding: 30px 22px 6px 22px;
+}
+.astra-settings .style-name {
+  font-size: 19px;
+  line-height: 26px;
+}
+
+.astra-reset {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.astra-reset-question {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-reset-note {
+  margin-top: 8px;
+  font-size: 23px;
+  line-height: 30px;
+  color: $soft;
+}
+.astra-reset-answers {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+.astra-reset-answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  height: 50px;
+  padding: 0 24px;
+  border: 2px solid $edge;
+  font-size: 26px;
+  line-height: 32px;
+  color: $text;
+  background-color: transparent;
+}
+.astra-reset-answer:focus {
+  border-color: $focus;
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+
+.astra-settings-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  height: 40px;
+  margin-top: 10px;
+  padding: 0 14px;
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: $panel;
+}
+.astra-settings-back {
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: transparent;
+}
+
+.astra-settings.touch .astra-setting {
+  height: 56px;
+}
+.astra-settings.touch .astra-settings-section {
+  height: 60px;
+}
+.astra-settings.touch .astra-turn {
+  width: 56px;
+  height: 56px;
+}
+.astra-settings.touch .astra-category {
+  height: 48px;
+}

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { type ComponentType, useEffect, useState } from "react";
 import { closeScreen, send, useSetting, useStep } from "../../contract/game";
 import { MainPage } from "./MainPage";
 import { MinimapPage } from "./MinimapPage";
-import { OptionsPage } from "./OptionsPage";
+import { OptionsPage, type OptionsPageProps } from "./OptionsPage";
 import { PlayerPages } from "./player/PlayerPages";
 import type { Page } from "./pages";
 import { MENU } from "../../contract/needs";
@@ -16,7 +16,13 @@ import "../../styles/pause.css";
 /** With the options open the list has fewer rows in a low window. */
 const OPTIONS: Room = { width: 960, height: 500 };
 
-export function PauseMenu() {
+/** The page of the options as a skin draws it, and the room it is laid out for. */
+export interface OwnOptions {
+  Page: ComponentType<OptionsPageProps>;
+  room: Room;
+}
+
+export function PauseMenu({ options }: { options?: OwnOptions }) {
   const touch = useTouch();
   const atTitle = useSetting("pause_menu.at_title") === true;
   const start = useSetting("pause_menu.start_page");
@@ -52,15 +58,17 @@ export function PauseMenu() {
     else if (step === "cancel") back();
   });
 
+  const Options = options?.Page ?? OptionsPage;
+  const optionsRoom = options?.room ?? (touch ? MENU : OPTIONS);
   const props = { left, onOpen: open, onBack: back };
   return (
-    <Fitted need={page === "options" && !touch ? OPTIONS : MENU}>
+    <Fitted need={page === "options" ? optionsRoom : MENU}>
       <Scrim look={`scrim pause-pages ${page === "main" ? "bare" : ""}`}>
         {page === "main" && <MainPage {...props} />}
         {page === "player" && <PlayerPages {...props} />}
         {page === "minimap" && <MinimapPage onBack={back} />}
         {page === "options" && (
-          <OptionsPage asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
+          <Options asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
         )}
       </Scrim>
     </Fitted>

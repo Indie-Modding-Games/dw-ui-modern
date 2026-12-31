@@ -1,4 +1,4 @@
-import { act } from "../../contract/game";
+import { act } from "../../game";
 import { type Option, shown, STYLE_ROW } from "./options";
 
 /** The two sides of an option that has a style; a mix of both is neither. */
@@ -10,7 +10,7 @@ function turnStyle(now: string, step: number): void {
   act("options.set_style", now === classic || (now !== retail && step > 0) ? retail : classic);
 }
 
-const STYLE: Option = {
+export const STYLE: Option = {
   ...shown,
   name: STYLE_ROW,
   kind: "list",

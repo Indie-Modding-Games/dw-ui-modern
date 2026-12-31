@@ -102,7 +102,9 @@ export default function FieldItemNotice() {
   `check` avisa de un nombre equivocado.
 - **La lógica puede venir hecha.** `dw-ui/contract/screens/<nombre>` sabe lo que hace una pantalla sin dibujar nada:
   `care_menu` da las necesidades, sus textos y cómo atenderlas, y `partner_menu`, los huecos de la bolsa, lo que se
-  puede hacer con cada uno y el filtro por tipo. En las demás, la pantalla usa `useSetting`, `useQuery` y `send`.
+  puede hacer con cada uno y el filtro por tipo. `pause_menu/` tiene las opciones, lo que hace cada una y
+  `categories.ts`, que las reparte por tema: una opción nueva del juego se apunta ahí. En las demás, la pantalla usa
+  `useSetting`, `useQuery` y `send`.
 - **Dónde va y cuánto ocupa** lo puede decir ella, al lado del componente. Si no lo dice, es lo de la base:
 
   ```tsx

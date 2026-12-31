@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useSetting } from "../../contract/game";
+import { useSetting } from "../../game";
 
 type OptionFlags = "options.locked.<name>" | "options.host.<name>" | "options.available.<name>";
 
