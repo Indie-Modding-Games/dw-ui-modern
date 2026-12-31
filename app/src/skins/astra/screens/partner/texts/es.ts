@@ -3,7 +3,6 @@ export const es: Readonly<Record<string, string>> = {
   lives: "Vidas",
   likes: "Le gusta",
   dislikes: "No le gusta",
-  care: "Crianza",
   mistakes: "Errores de cuidado",
   lifetime: "Vida restante",
   offense: "Ataque",
@@ -13,5 +12,10 @@ export const es: Readonly<Record<string, string>> = {
   range: "Alcance",
   effect: "Efecto",
   none: "Ninguno",
+  training: "Entrenamiento",
+  care: "Cuidado",
+  life: "Su vida",
+  boosted: "Es la que mejor se le da: pega un 25% más y cuesta un 25% menos de MP.",
+  choose: "Elige hasta tres",
   empty: "Vacía",
 };

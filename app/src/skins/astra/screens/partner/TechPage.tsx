@@ -3,7 +3,6 @@ import { useStep } from "../../../../contract/game";
 import { useText } from "../../../../contract/text";
 import { useRows } from "../../../../parts/use-rows";
 import { CHOICES_PER_PAGE, type Techniques } from "../../../../screens/partner/tech/use-techniques";
-import { Equipped } from "./Equipped";
 import { TechCard } from "./TechCard";
 import { COLUMNS, entryOf, type State, STATES, TechGrid } from "./TechGrid";
 
@@ -46,15 +45,7 @@ export function TechPage({ techniques }: { techniques: Techniques }) {
           {pages > 1 && <span className="astra-tech-pages">{`${page + 1} / ${pages}`}</span>}
         </div>
       </div>
-      <div className="astra-tech-side">
-        <div className="astra-partner-box">
-          <div className="astra-partner-title">
-            <span>{useText("partner_menu.tech.set")}</span>
-          </div>
-          <Equipped />
-        </div>
-        <div className="astra-partner-box card">{focused && <TechCard choice={focused} />}</div>
-      </div>
+      <div className="astra-partner-box card">{focused && <TechCard choice={focused} />}</div>
     </div>
   );
 }

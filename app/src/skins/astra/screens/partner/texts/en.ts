@@ -3,7 +3,6 @@ export const en: Readonly<Record<string, string>> = {
   lives: "Lives",
   likes: "Likes",
   dislikes: "Dislikes",
-  care: "Raising",
   mistakes: "Care mistakes",
   lifetime: "Life left",
   offense: "Offense",
@@ -13,5 +12,10 @@ export const en: Readonly<Record<string, string>> = {
   range: "Range",
   effect: "Effect",
   none: "None",
+  training: "Training",
+  care: "Care",
+  life: "Its life",
+  boosted: "Its best technique: it hits 25% harder and costs 25% less MP.",
+  choose: "Choose up to three",
   empty: "Empty",
 };

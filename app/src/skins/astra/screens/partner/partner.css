@@ -3,6 +3,7 @@
   flex-direction: column;
   gap: 8px;
   width: 900px;
+  height: 700px;
 }
 .astra-partner-box {
   border: 2px solid $edge;
@@ -13,6 +14,7 @@
 .astra-partner-box.head {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   height: 48px;
   padding: 0 18px;
 }
@@ -37,33 +39,28 @@
 }
 .astra-partner-body {
   display: flex;
-  gap: 10px;
-  animation: astra-partner-open 170ms ease-out;
+  flex: 1;
+  gap: 8px;
+  animation: astra-partner-open 140ms ease-out;
 }
 @keyframes astra-partner-open {
   from {
     opacity: 0;
-    transform: translate(0, 14px);
   }
 }
 .astra-partner-title {
   display: flex;
   align-items: center;
-  height: 36px;
+  height: 34px;
   font-size: 24px;
   line-height: 30px;
   font-weight: bold;
   color: $bright;
 }
-.astra-pairs {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 26px;
-}
 
 .astra-partner-box.who {
   width: 270px;
-  padding: 14px 16px 10px 16px;
+  padding: 12px 16px 8px 16px;
 }
 .astra-partner-who {
   display: flex;
@@ -72,17 +69,17 @@
 .astra-portrait {
   position: relative;
   width: 234px;
-  height: 206px;
+  height: 178px;
   overflow: hidden;
   background-color: $deepest;
 }
 /* The game draws the partner at the left of a wide picture. */
 .astra-portrait-picture {
   position: absolute;
-  left: -72px;
-  top: -130px;
-  width: 540px;
-  height: 405px;
+  left: -44px;
+  top: -112px;
+  width: 464px;
+  height: 348px;
 }
 .astra-portrait .stage-badge {
   position: absolute;
@@ -93,9 +90,9 @@
   line-height: 26px;
 }
 .astra-partner-name {
-  margin-top: 10px;
-  font-size: 31px;
-  line-height: 38px;
+  margin-top: 6px;
+  font-size: 30px;
+  line-height: 36px;
   font-weight: bold;
   white-space: nowrap;
 }
@@ -108,8 +105,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 36px;
-  font-size: 23px;
+  height: 34px;
+  font-size: 22px;
   line-height: 30px;
 }
 .astra-hearts {
@@ -120,42 +117,121 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 46px;
+  height: 44px;
   border-top: 1px solid $line-soft;
   font-size: 21px;
   line-height: 23px;
+}
+.astra-liking {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 46px;
+  padding-top: 2px;
+  border-top: 1px solid $line-soft;
+  font-size: 21px;
+  line-height: 23px;
+  white-space: nowrap;
+}
+.astra-liking-title {
+  font-size: 18px;
+  line-height: 20px;
+  color: $soft;
 }
 .astra-weather-words {
   display: flex;
   flex-direction: column;
 }
-.astra-weather-title {
-  font-size: 18px;
-  line-height: 21px;
-  color: $soft;
-}
 
-.astra-partner-box.how {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
 .astra-ails {
-  flex: 1;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
-  justify-content: flex-end;
-  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 14px;
+  padding: 3px 8px;
+  background-color: $deep;
 }
 .astra-ail {
-  font-size: 22px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: bold;
   color: $bad;
 }
 .astra-ail.well {
   color: $good;
 }
+.astra-partner-how {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.astra-partner-halves {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+.astra-partner-box.half {
+  width: 307px;
+  padding: 5px 16px;
+}
+.astra-partner-box.training {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px 14px 10px 14px;
+  border-color: $focus;
+}
+.astra-trained {
+  display: flex;
+  gap: 8px;
+}
+.astra-trained-tile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 10px 8px 10px;
+  font-size: 20px;
+  line-height: 24px;
+  white-space: nowrap;
+  color: $soft;
+  background-color: #0d1a2480;
+}
+.astra-pool-words {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  height: 38px;
+}
+.astra-pool-name {
+  flex: 1;
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: bold;
+}
+.astra-pool-name.hp {
+  color: $good;
+}
+.astra-pool-name.mp {
+  color: $blue;
+}
+.astra-pool-now {
+  margin-right: 8px;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-pool-most {
+  font-size: 22px;
+  line-height: 30px;
+}
 .astra-gauge {
-  width: 277px;
   height: 44px;
 }
 .astra-gauge-words {
@@ -177,7 +253,7 @@
 }
 .bar.astra-gauge-bar {
   position: relative;
-  width: 277px;
+  width: 100%;
   height: 7px;
   margin: 0;
   padding: 0;
@@ -191,28 +267,18 @@
   border-image: none;
   background-color: $blue;
 }
+.bar.astra-gauge-bar.tall,
+.bar.astra-gauge-bar.tall .fill {
+  height: 11px;
+}
+.bar.astra-gauge-bar.hp .fill {
+  background-color: $good;
+}
 .bar.astra-gauge-bar.good .fill {
   background-color: $focus;
 }
 .bar.astra-gauge-bar.bad .fill {
   background-color: $bad;
-}
-.astra-stats {
-  display: flex;
-  gap: 8px;
-  margin: 5px 0 2px 0;
-}
-.astra-stat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 4px 10px;
-  font-size: 20px;
-  line-height: 24px;
-  white-space: nowrap;
-  color: $soft;
-  background-color: #0d1a2466;
 }
 .astra-stat-value {
   font-size: 28px;
@@ -224,14 +290,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 277px;
-  height: 33px;
+  height: 30px;
   border-bottom: 1px solid $line-soft;
-  font-size: 23px;
-  line-height: 30px;
-}
-.astra-fact.wide {
-  width: 580px;
+  font-size: 22px;
+  line-height: 28px;
 }
 .astra-fact-value {
   display: flex;
@@ -261,6 +323,12 @@
   font-weight: bold;
   color: $on-focus;
   background-color: $focus;
+}
+.astra-partner-hint {
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: normal;
+  color: $soft;
 }
 .astra-equipped {
   display: flex;
@@ -314,12 +382,12 @@
 
 .astra-partner-box.grid {
   width: 570px;
-  padding: 14px 14px 10px 16px;
+  padding: 10px 14px 6px 16px;
 }
 .astra-tech-line {
   display: flex;
   align-items: center;
-  height: 55px;
+  height: 54px;
 }
 .astra-tech-kind {
   width: 96px;
@@ -375,8 +443,8 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  height: 36px;
-  margin-top: 6px;
+  height: 34px;
+  margin-top: 4px;
   font-size: 19px;
   line-height: 24px;
   color: $soft;
@@ -394,15 +462,6 @@
 .astra-tech-pages {
   margin-left: auto;
   color: $bright;
-}
-.astra-tech-side {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.astra-tech-side .astra-equipped-row {
-  width: 280px;
 }
 .astra-partner-box.card {
   flex: 1;
@@ -429,14 +488,25 @@
 .astra-tech-state.known {
   color: $blue;
 }
+
 .astra-tech-facts .astra-fact {
-  width: 278px;
+  height: 38px;
+}
+.astra-tech-best {
+  margin-top: 14px;
+  font-size: 21px;
+  line-height: 27px;
+  color: $bright;
+}
+.astra-tech-facts {
+  display: flex;
+  flex-direction: column;
 }
 
 .astra-partner-box.traits {
   display: flex;
   flex-direction: column;
-  min-height: 300px;
+  flex: 1;
 }
 .astra-trait {
   padding: 8px 0;
@@ -467,6 +537,7 @@
   display: flex;
   align-items: center;
   gap: 24px;
+  flex-shrink: 0;
   height: 40px;
   padding: 0 14px;
   font-size: 22px;

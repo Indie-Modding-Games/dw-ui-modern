@@ -5,7 +5,7 @@ import { Fact } from "./Fact";
 import { stateOf, STATES } from "./TechGrid";
 import { usePartnerText } from "./texts";
 
-const NAME = { room: 270, size: 28 };
+const NAME = { room: 276, size: 28 };
 
 /** What the focused technique does; of one that the partner has not learnt, only whether it could. */
 export function TechCard({ choice }: { choice: Choice }) {
@@ -23,10 +23,11 @@ export function TechCard({ choice }: { choice: Choice }) {
   );
 }
 
-function Facts({ choice: { power, mp, range, effect } }: { choice: Choice }) {
+function Facts({ choice: { power, mp, range, effect, boosted } }: { choice: Choice }) {
   const reach = useText(range > 0 ? `partner_menu.tech.range.${range}` : "");
   const does = useText(effect > 0 ? `partner_menu.tech.effect.${effect}` : "");
   const none = usePartnerText("none", "");
+  const best = usePartnerText("boosted", "");
   return (
     <div className="astra-tech-facts">
       <Fact label={useText("partner_menu.tech.power")} value={String(power)} />
@@ -36,6 +37,7 @@ function Facts({ choice: { power, mp, range, effect } }: { choice: Choice }) {
         label={usePartnerText("effect", "partner_menu.tech.effect")}
         value={does || none || "–"}
       />
+      {boosted && best !== "" && <span className="astra-tech-best">{best}</span>}
     </div>
   );
 }

@@ -1,42 +1,22 @@
-import { useText } from "../../../../contract/text";
-import type { Rows } from "../../../../parts/use-rows";
-import type { Techniques } from "../../../../screens/partner/tech/use-techniques";
-import { Condition, Stats } from "./Condition";
-import { Equipped } from "./Equipped";
+import { Care } from "./Care";
+import { Life } from "./Life";
 import { Portrait } from "./Portrait";
-import { Raising } from "./Raising";
+import { Training } from "./Training";
 
-export const CHANGE = "tech-change";
-
-interface StatusPageProps {
-  techniques: Techniques;
-  extras: boolean;
-  rows: Rows;
-}
-
-/** The partner at a glance: who it is, how it is, and what it fights with. */
-export function StatusPage({ techniques, extras, rows }: StatusPageProps) {
+/** The partner at a glance: who it is, what is trained of it, what is looked after and how its life goes. */
+export function StatusPage({ extras }: { extras: boolean }) {
   return (
-    <>
-      <div className="astra-partner-body">
-        <div className="astra-partner-box who">
-          <Portrait />
-        </div>
-        <div className="astra-partner-box how">
-          <Condition extras={extras} />
-          <Stats />
-          <Raising extras={extras} />
+    <div className="astra-partner-body">
+      <div className="astra-partner-box who">
+        <Portrait />
+      </div>
+      <div className="astra-partner-how">
+        <Training />
+        <div className="astra-partner-halves">
+          <Care extras={extras} />
+          <Life extras={extras} />
         </div>
       </div>
-      <div className="astra-partner-box fights">
-        <div className="astra-partner-title">
-          <span>{useText("partner_menu.tech.set")}</span>
-          <button className="astra-partner-change" {...rows.row(CHANGE)} onClick={techniques.start}>
-            {useText("partner_menu.tech.change")}
-          </button>
-        </div>
-        <Equipped />
-      </div>
-    </>
+    </div>
   );
 }

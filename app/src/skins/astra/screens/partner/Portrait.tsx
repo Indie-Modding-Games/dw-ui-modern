@@ -5,12 +5,13 @@ import { FitText } from "../../../../parts/FitText";
 import { Glyph } from "../../../../parts/Glyph";
 import { WeatherIcon } from "../../../../parts/WeatherIcon";
 import { StageBadge } from "../../../../screens/partner/status/Marks";
+import { Ails } from "./Care";
 import { usePartnerText } from "./texts";
 
 const ROOM = 234;
 const LIVES = [0, 1, 2];
 
-/** Who the partner is: how it looks, its name, its lives and the weather that suits it. */
+/** Who the partner is: how it looks, its name, its lives and what it likes. */
 export function Portrait() {
   const species = useText(useSetting("partner.name") ?? "");
   const nickname = useSetting("partner.nickname") ?? "";
@@ -20,6 +21,7 @@ export function Portrait() {
       <div className="astra-portrait">
         <img className="astra-portrait-picture" src="host:runtime/partner-portrait" />
         <StageBadge />
+        <Ails />
       </div>
       <div className="astra-partner-name">
         <FitText text={nickname || species} room={ROOM} size={31} />
@@ -33,7 +35,21 @@ export function Portrait() {
           ))}
         </div>
       </div>
+      <Food />
       <Weathers />
+    </div>
+  );
+}
+
+function Food() {
+  const food = useSetting("partner.favorite_food") || "partner_menu.favorite_food.none";
+  const name = useText(food);
+  const title = useText("partner_menu.favorite_food");
+  if (useSetting("favorite_food") === false) return null;
+  return (
+    <div className="astra-liking">
+      <span className="astra-liking-title">{title}</span>
+      <FitText text={name} room={ROOM} size={21} />
     </div>
   );
 }
@@ -62,10 +78,10 @@ function Weather({ kind, look, title }: WeatherProps) {
   const name = useText(kind && `weather.kind.${kind}`);
   return (
     <div className="astra-weather">
-      <WeatherIcon kind={kind} size={34} />
+      <WeatherIcon kind={kind} size={32} />
       <ArrowMark look={look} size={18} />
       <div className="astra-weather-words">
-        {title !== "" && <span className="astra-weather-title">{title}</span>}
+        {title !== "" && <span className="astra-liking-title">{title}</span>}
         <span>{name}</span>
       </div>
     </div>

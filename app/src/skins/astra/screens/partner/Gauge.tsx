@@ -5,8 +5,8 @@ interface GaugeProps {
   value: string;
   /** In percent. */
   fill: number;
-  /** What its colour says: a pool, something good to have, or something bad. */
-  look: "pool" | "good" | "bad";
+  /** What its colour says: something good to have, or something bad. */
+  look: "good" | "bad";
 }
 
 export function Gauge({ label, value, fill, look }: GaugeProps) {
