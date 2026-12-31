@@ -54,7 +54,7 @@ export interface Shop {
   back: () => void;
 }
 
-const CHOICES: readonly string[] = ["buy", "sell"];
+const CHOICES: readonly string[] = ["buy", "sell", "leave"];
 const ALL_CHOICES = 3;
 /** The large step of the amount, until the game says it with the first one picked. */
 const STEP = 10;
@@ -113,66 +113,88 @@ const useDeal = (): Deal => ({
 
 /** Where the player wants to be, past what the seller says on the way. */
 interface Errand {
-  to: Trade | "choice";
-  /** Something was bought or sold: what the seller says of it is worth keeping. */
-  traded: boolean;
+  to: Trade | "leave";
+  /** What the seller says first is worth keeping over the goods, as a welcome. */
+  keeps: boolean;
+}
+
+/** What the player wants when the seller starts to talk without being asked. */
+function errandOf(before: string, phase: string, stocked: boolean): Errand | null {
+  if (phase !== "talk") return null;
+  // The game itself leaves the goods with one of its buttons.
+  if (before === "list") return { to: "leave", keeps: false };
+  return before === "" && stocked ? { to: "buy", keeps: true } : null;
 }
 
 /**
- * The game goes back to its three choices after each trade. An errand goes through them by itself, a step for each
- * answer of the game. A second talk is news, as that nothing is left, so it stops there.
+ * The game greets, offers its three choices, and goes back to them after each trade. An errand goes through all that by
+ * itself, a step for each answer of the game, so a shop is its goods from beginning to end. A second talk is news, as
+ * that nothing is left, so it stops there.
  */
-function useErrand(phase: string, line: string) {
-  const [errand, setErrand] = useState<Errand | null>(null);
-  const passed = useRef("");
+function useErrand(phase: string, line: string, stocked: boolean) {
+  const [asked, setAsked] = useState<Errand | null>(null);
   const [said, setSaid] = useState("");
+  const before = useRef("");
+  const passed = useRef<string | null>(null);
+  const leaves = useRef(false);
+  const errand = asked ?? errandOf(before.current, phase, stocked);
+
+  const go = (wanted: Errand) => {
+    passed.current = null;
+    leaves.current = false;
+    setSaid("");
+    setAsked(wanted);
+  };
   useEffect(() => {
+    before.current = phase;
     if (!errand || phase === "amount") return;
-    if (phase === "talk" && passed.current === "") {
+    if (!asked) go(errand);
+    if (phase === "talk" && (passed.current === null || leaves.current)) {
       passed.current = line;
-      if (errand.traded) setSaid(line);
+      leaves.current = false;
+      if (errand.keeps) setSaid(line);
       send("shop_next", true);
-    } else if (phase === "choice" && errand.to !== "choice") {
+    } else if (phase === "choice") {
+      leaves.current = errand.to === "leave";
       send("shop_choice", CHOICES.indexOf(errand.to));
     } else if (phase !== "talk" || passed.current !== line) {
-      setErrand(null);
+      setAsked(null);
     }
   }, [phase, line]);
-  const go = (to: Errand["to"], traded = false) => {
-    passed.current = "";
-    setSaid("");
-    setErrand({ to, traded });
-  };
-  return { errand, said, go, hush: () => setSaid(""), stop: () => setErrand(null) };
+  return { errand, said, go, hush: () => setSaid(""), stop: () => setAsked(null) };
 }
 
 /** A shop as the screens see it: what is on show, and what the player can do about it. */
 export function useShop(): Shop {
   const found = useSetting("shop.phase") ?? "";
-  const phase = STAGES.includes(found) ? (found as Stage) : "talk";
+  const phase = STAGES.includes(found) ? (found as Stage) : "";
   const line = useSetting("shop.line_key") ?? "";
   const trade: Trade = useSetting("shop.mode") === "sell" ? "sell" : "buy";
   const goods = useGoods();
   const deal = useDeal();
   const count = Math.max(1, Math.min(ALL_CHOICES, useNumber("shop.choice_count")));
-  const { errand, said, go, hush, stop } = useErrand(phase, line);
+  const { errand, said, go, hush, stop } = useErrand(phase, line, goods.length > 0);
 
   const talked = useRef("");
   if (phase === "talk") talked.current = line;
   // A stall shows its goods at once and closes when they are left, so there is no other trade to go to.
   const chose = useRef(false);
   if (phase === "choice") chose.current = true;
+  else if (phase === "") chose.current = false;
   const turns = chose.current && count === ALL_CHOICES;
 
   const pointed = useRef(0);
-  const stage = errand && phase !== "amount" ? "list" : phase;
+  // Before the first word and after the last one there are only the goods, too.
+  const stage = phase === "" || (errand && phase !== "amount") ? "list" : phase;
+  const shelfLine = useRef("");
+  if (phase === "list" || shelfLine.current === "") shelfLine.current = line;
   const idle = errand === null;
 
   const turn = () => {
     if (turns && idle && phase === "list") leaveFor(trade === "buy" ? "sell" : "buy");
   };
   const leaveFor = (to: Errand["to"]) => {
-    go(to);
+    go({ to, keeps: false });
     send("shop_back", true);
   };
   const next = () => {
@@ -181,11 +203,15 @@ export function useShop(): Shop {
   };
   const back = () => {
     if (!idle || phase === "talk") next();
-    else if (phase === "list" && chose.current) leaveFor("choice");
+    else if (phase === "list" && chose.current) leaveFor("leave");
     else send("shop_back", true);
   };
   const change = (delta: number) => send("shop_amount", delta);
 
+  const lineOf: Partial<Record<Stage, string>> = {
+    choice: talked.current,
+    list: said || (errand ? shelfLine.current : line),
+  };
   const amounts: Readonly<Record<string, number>> = {
     up: 1,
     down: -1,
@@ -202,13 +228,13 @@ export function useShop(): Shop {
 
   return {
     stage,
-    trade: errand && errand.to !== "choice" ? errand.to : trade,
+    trade: errand && errand.to !== "leave" ? errand.to : trade,
     money: useNumber("shop.money"),
-    moneyShown: useSetting("shop.bits_shown") === true,
+    moneyShown: useSetting("shop.bits_shown") === true || errand !== null,
     saved: useNumber("shop.saved"),
     goods,
     deal,
-    line: stage === "choice" ? talked.current : stage === "list" && said !== "" ? said : line,
+    line: lineOf[stage] ?? line,
     choices: { count, line },
     turns,
     next,
@@ -227,7 +253,7 @@ export function useShop(): Shop {
     change,
     most: () => send("shop_amount_max", true),
     confirm: () => {
-      go(trade, true);
+      go({ to: trade, keeps: true });
       send("shop_confirm", true);
     },
     back,
