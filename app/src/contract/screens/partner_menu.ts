@@ -196,6 +196,7 @@ export function boxEntries(bag: Bag, box: BoxName, picked: Slot) {
 }
 
 const ALL = "";
+const BATTLE = "battle";
 /** The kinds a bag can be looked through by, with their names. */
 const KIND_NAMES: Readonly<Record<string, string>> = {
   [ALL]: "dev_menu.all",
@@ -203,7 +204,12 @@ const KIND_NAMES: Readonly<Record<string, string>> = {
   mp: "main.stat_labels.0001",
   medicine: "dev_menu.group.medicine",
   food: "dev_menu.group.food",
+  [BATTLE]: "controls.group.battle",
 };
+
+/** What an item is looked for by: its care, or that only a fight has a use for it. */
+const kindsOf = ({ care, kind }: Slot): readonly string[] =>
+  kind === "of-battle" ? [...care, BATTLE] : care;
 
 export interface KindFilter {
   /** Everything first, and then the kinds that the bag has. */
@@ -219,7 +225,7 @@ export interface KindFilter {
 /** Looks for a kind of item without moving any from its slot. A need that opened the bag has chosen its own. */
 export function useKindFilter(slots: readonly Slot[]): KindFilter {
   const [kind, setKind] = useState<string>(useSetting("partner_menu.filter") ?? ALL);
-  const had = new Set(slots.flatMap(({ care }) => care));
+  const had = new Set(slots.flatMap(kindsOf));
   const kinds = Object.keys(KIND_NAMES).filter((each) => each === ALL || had.has(each));
   const on = kind !== ALL;
   const next = () => setKind(kinds[(kinds.indexOf(kind) + 1) % kinds.length] ?? ALL);
@@ -229,7 +235,7 @@ export function useKindFilter(slots: readonly Slot[]): KindFilter {
     kind,
     name: KIND_NAMES[kind] ?? "",
     on,
-    matches: ({ care }) => !on || care.includes(kind),
+    matches: (slot) => !on || kindsOf(slot).includes(kind),
     next,
   };
 }

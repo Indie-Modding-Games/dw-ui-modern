@@ -67,6 +67,7 @@ tools/simulator/scenes.py app/simulator/scenes/list.yaml <states in English> <st
 tools/simulator/texts.py --engine <dw-engine> --content <extracted content>
 ```
 
-It plays no rules: only the commands of `simulation/moves.ts` lead somewhere. The browser places the texts, so it is not
+Only the commands of `simulation/moves.ts` do something. The bag (`simulation/bag.ts`) moves, sorts, uses and drops as the
+game does, until another scene is shown. The browser places the texts, so it is not
 exact to the pixel; `shots.mjs` is for that. What the game draws itself, and the world, are drawings of ours.
 `vite.simulator.config.ts` changes a few lines of Orion's DOM mode, and stops the build when they are no longer there.

@@ -13,20 +13,25 @@ import "./bag.css";
 
 const close = () => closeScreen("partner_menu");
 
-/** Two rows of slots over a card that tells the one chosen. A kind that is looked for lights up where it is. */
+/** Two rows of slots over a card that tells the one chosen. Those of the kind looked for gather at the top. */
 export function BagWindow({ inBattle }: { inBattle: boolean }) {
   const bag = useBag(inBattle, close, true);
   const filter = useKindFilter(bag.slots);
   const { slots, box, moving, picked } = bag;
   // An item may be put down on any slot.
-  const lit = moving ? slots : slots.filter(filter.matches);
-  const first = lit[0] ? slotId(lit[0]) : "";
+  const shown = moving ? slots : slots.filter(filter.matches);
+  const first = shown[0] ? slotId(shown[0]) : "";
   const rows = useRows(first, box === null);
   const chosen = slots.find((slot) => slotId(slot) === rows.focused);
 
+  const seen = chosen !== undefined && shown.includes(chosen);
+
+  // The one chosen may have gone out of sight, or to another row.
   useEffect(() => {
-    if (!box && !(chosen && lit.includes(chosen))) rows.focus(first);
-  }, [filter.kind]);
+    if (box) return;
+    rows.leave();
+    rows.focus(seen ? slotId(chosen) : first);
+  }, [filter.kind, moving, seen]);
 
   const back = () => {
     if (box) bag.back();
@@ -48,9 +53,13 @@ export function BagWindow({ inBattle }: { inBattle: boolean }) {
               {filter.kinds.length > 1 && <FilterButton filter={filter} />}
               {!inBattle && <Money />}
             </div>
-            <SlotGrid bag={bag} lit={lit} chosen={chosen} rows={rows} inBattle={inBattle} />
+            <SlotGrid bag={bag} shown={shown} chosen={chosen} rows={rows} inBattle={inBattle} />
           </div>
-          <ItemCard slot={moving ?? picked ?? chosen} moving={moving !== null} none={!lit[0]} />
+          <ItemCard
+            slot={moving ?? (box ? picked : null) ?? chosen}
+            moving={moving !== null}
+            none={!shown[0]}
+          />
           <div className="astra-bag-foot">
             <Result />
             <Prompt action="confirm" text="common.accept" />

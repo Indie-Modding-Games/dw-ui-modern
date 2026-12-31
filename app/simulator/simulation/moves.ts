@@ -3,16 +3,26 @@ import type { ScreenName, SendName } from "../../src/contract/names";
 import { skinOf } from "../../src/skins/skins";
 import { isLanguage } from "../content/languages";
 import { sceneOf } from "../scenes";
+import { type BagOrder, orderBag } from "./bag";
 import { randomize } from "./new-game";
 import type { Viewer } from "./viewer";
 
 type Move = (viewer: Viewer, value: unknown, host: MockHost) => unknown;
 
-/** The orders of the game that lead somewhere here. The rest go to the console: this plays no rule of the game. */
+const inBag =
+  (order: BagOrder): Move =>
+  (_, value, host) =>
+    orderBag(host, order, value);
+
+/** The orders of the game that lead somewhere or change something here. The rest go to the console. */
 const MOVES: Partial<Record<SendName, Move>> = {
   open_menu: (to) => to.change({ scene: "pause" }),
   open_partner_menu: (to, value) =>
     to.change({ scene: String(value).includes("items") ? "bag" : "status" }),
+  bag_move: inBag("bag_move"),
+  bag_sort: inBag("bag_sort"),
+  bag_use: inBag("bag_use"),
+  bag_drop: inBag("bag_drop"),
   play: (to) => to.change({ scene: "saves" }),
   continue: (to) => to.change({ scene: "saves" }),
   slots_back: (to) => to.change({ scene: "title" }),

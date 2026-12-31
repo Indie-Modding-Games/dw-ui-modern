@@ -94,45 +94,53 @@
 }
 .astra-slot {
   position: relative;
-  display: flex;
-  align-items: center;
   flex-shrink: 0;
   width: 412px;
   height: 36px;
   margin: 0 6px 4px 0;
-  padding: 0 14px 0 8px;
   font-size: 24px;
   line-height: 32px;
   color: $text;
-  background-color: #0d1a2466;
-  transition:
-    background-color 110ms ease-out,
-    color 110ms ease-out,
-    opacity 160ms ease-out;
+  background-color: #0d1a2433;
+  transition: color 110ms ease-out;
+}
+/* It moves over the slots with all that it has. */
+.astra-slot-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 8px;
+  background-color: #0d1a2440;
+  transition: background-color 110ms ease-out;
 }
 .astra-slot.large {
   height: 62px;
   margin-bottom: 6px;
-  padding-left: 12px;
   font-size: 27px;
 }
-.astra-slot.empty {
-  background-color: #0d1a2433;
-}
-.astra-slot.unlit {
-  color: $faint;
-  opacity: 0.5;
+.large .astra-slot-item {
+  padding-left: 12px;
 }
 .astra-slot.dimmed {
   color: $faint;
 }
-.astra-slot:hover {
+.astra-slot-item.flying {
+  background-color: #1d3544;
+}
+.astra-slot:hover .astra-slot-item {
   background-color: $tint;
 }
 .astra-slot:focus,
 .astra-slot.picked {
   font-weight: bold;
   color: $on-focus;
+}
+.astra-slot:focus .astra-slot-item,
+.astra-slot.picked .astra-slot-item {
   background-color: $focus;
 }
 .astra-slot.empty:focus {
@@ -140,6 +148,8 @@
 }
 .astra-slot.moving {
   color: $on-focus;
+}
+.astra-slot.moving .astra-slot-item {
   background-color: $blue;
 }
 .astra-slot-icon {
@@ -167,7 +177,6 @@
   font-weight: bold;
   color: $bright;
 }
-.astra-slot.unlit .astra-slot-count,
 .astra-slot.dimmed .astra-slot-count {
   color: $faint;
 }
