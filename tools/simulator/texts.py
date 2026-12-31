@@ -38,6 +38,7 @@ def main():
     options = parser.parse_args()
     languages = json.loads((ROOT / "app/simulator/content/languages.json").read_text())
     named = {key for file in SCENES.glob("*.json") for key in KEY.findall(file.read_text(encoding="utf-8"))}
+    named |= {key for file in SCENES.parent.rglob("*.ts") for key in KEY.findall(file.read_text(encoding="utf-8"))}
     screens = [file.read_text(encoding="utf-8") for file in SCREENS.rglob("*.ts*")]
     named |= {key for text in screens for key in KEY.findall(text)}
     # A screen may put the number of a text after the name of its family.

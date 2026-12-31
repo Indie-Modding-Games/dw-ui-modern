@@ -5,6 +5,7 @@ import { isLanguage } from "../content/languages";
 import { sceneOf } from "../scenes";
 import { type BagOrder, orderBag } from "./bag";
 import { randomize } from "./new-game";
+import { orderShop, type ShopOrder } from "./shop";
 import type { Viewer } from "./viewer";
 
 type Move = (viewer: Viewer, value: unknown, host: MockHost) => unknown;
@@ -13,6 +14,11 @@ const inBag =
   (order: BagOrder): Move =>
   (_, value, host) =>
     orderBag(host, order, value);
+
+const atShop =
+  (order: ShopOrder): Move =>
+  (to, value, host) =>
+    orderShop(host, order, value) || to.change({ scene: "field" });
 
 /** The orders of the game that lead somewhere or change something here. The rest go to the console. */
 const MOVES: Partial<Record<SendName, Move>> = {
@@ -23,6 +29,14 @@ const MOVES: Partial<Record<SendName, Move>> = {
   bag_sort: inBag("bag_sort"),
   bag_use: inBag("bag_use"),
   bag_drop: inBag("bag_drop"),
+  shop_next: atShop("shop_next"),
+  shop_choice: atShop("shop_choice"),
+  shop_cursor: atShop("shop_cursor"),
+  shop_pick: atShop("shop_pick"),
+  shop_amount: atShop("shop_amount"),
+  shop_amount_max: atShop("shop_amount_max"),
+  shop_confirm: atShop("shop_confirm"),
+  shop_back: atShop("shop_back"),
   play: (to) => to.change({ scene: "saves" }),
   continue: (to) => to.change({ scene: "saves" }),
   slots_back: (to) => to.change({ scene: "title" }),

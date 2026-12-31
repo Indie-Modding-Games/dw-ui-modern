@@ -15,6 +15,7 @@ collections: t-shows-collections
 map: map-open
 shop: shop-list
 shop-description: shop-description
+shop-stall: shop-list
 card-shop: cards-packs-9
 card-packs: cards-summary
 trade: trade-trade-amount-11

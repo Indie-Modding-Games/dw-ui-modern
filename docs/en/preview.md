@@ -71,6 +71,6 @@ tools/simulator/texts.py --engine <dw-engine> --content <extracted content>
 ```
 
 Only the commands of `simulation/moves.ts` do something. The bag (`simulation/bag.ts`) moves, sorts, uses and drops as the
-game does, until another scene is shown. The browser places the texts, so it is not
+game does, and the shop (`simulation/shop.ts`) sells and buys at its prices, until another scene is shown. The browser places the texts, so it is not
 exact to the pixel; `shots.mjs` is for that. What the game draws itself, and the world, are drawings of ours.
 `vite.simulator.config.ts` changes a few lines of Orion's DOM mode, and stops the build when they are no longer there.

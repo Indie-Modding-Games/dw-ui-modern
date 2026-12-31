@@ -14,3 +14,7 @@ What its UI contract could do better, found while moving the screens. No screen 
    `dwe_ui_host.h` about a list's first item and its count, and waits to go into the engine.
 4. **The deck builder's steps in `dwe_ui_host.h`.** The game sends the steps 31 to 38 (`deck_remove` to
    `deck_page_next`), and the header's names stop at `BATTLE_SLOT4`. *Meanwhile:* `Backend.cpp` counts them by hand.
+5. **The pictures of what a shop sells.** The bag comes with `icon` and `icon_rect` for each item, and `shop.row.<n>` without
+   them. *Meanwhile:* Astra takes the picture from the number in the key of the name, and only our own drawings.
+6. **Whether a shop buys.** `shop.choice_count` is 3 also at a stall, which only sells and closes when it is left.
+   *Meanwhile:* Astra offers to change between buying and selling once the choices have been shown.

@@ -7,6 +7,7 @@ import { jobRules } from "./job-rules";
 import { saveMachine } from "./save-machine";
 import { shop } from "./shop";
 import { shopDescription } from "./shop-description";
+import { shopStall } from "./shop-stall";
 import { trade } from "./trade";
 import { tradeAsk } from "./trade-ask";
 
@@ -17,6 +18,7 @@ export const counters = group({
   scenes: [
     shop,
     shopDescription,
+    shopStall,
     cardShop,
     cardPacks,
     trade,

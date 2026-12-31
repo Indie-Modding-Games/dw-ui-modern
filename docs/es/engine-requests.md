@@ -16,3 +16,7 @@ Lo que su contrato de interfaz podría hacer mejor, visto al mover las pantallas
 4. **Los pasos del armador de mazos en `dwe_ui_host.h`.** El juego manda los pasos 31 a 38 (`deck_remove` a
    `deck_page_next`), y los nombres de la cabecera acaban en `BATTLE_SLOT4`. *Mientras tanto:* `Backend.cpp` los cuenta a
    mano.
+5. **Las imágenes de lo que vende una tienda.** La bolsa trae `icon` e `icon_rect` de cada objeto, y `shop.row.<n>` no.
+   *Mientras tanto:* Astra saca la imagen del número que hay en la clave del nombre, y solo con nuestros dibujos.
+6. **Si una tienda compra.** `shop.choice_count` es 3 también en un puesto, que solo vende y se cierra al salir.
+   *Mientras tanto:* Astra ofrece cambiar entre comprar y vender cuando ya se han visto las opciones.
