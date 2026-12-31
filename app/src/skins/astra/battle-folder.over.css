@@ -1,16 +1,16 @@
 .order {
   border: 2px solid $blue;
-  border-radius: 22px;
+  border-radius: 0;
   background-color: $panel;
 }
 .order.technique,
 .order.bag,
 .order.flee {
-  border-radius: 4px;
+  border-radius: 0;
 }
 .order.current {
   border-color: $text;
-  background-color: #2a78ac;
+  background-color: #3f6f8c;
 }
 .order.flee {
   border-color: #e07a5f;
@@ -32,11 +32,11 @@
   border: 2px solid $blue;
   font-size: 22px;
   line-height: 18px;
-  background-color: #0b1c2d;
+  background-color: #0d1a24;
 }
 .order-ring {
   border: 3px solid $focus;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 .folder-notice {
@@ -59,7 +59,7 @@
   width: 560px;
   padding: 3px 12px;
   border: 2px solid $blue;
-  background-color: #10293f;
+  background-color: #182b3a;
   font-family: $small-font;
   font-size: 24px;
 }
@@ -84,7 +84,7 @@
 .folder-guard .fill {
   height: 9px;
   border-radius: 0;
-  background-color: #36bce8;
+  background-color: #7fb6d3;
 }
 .folder-guard.broken .fill {
   background-color: #ff7775;
@@ -109,7 +109,7 @@
   background-color: $deepest;
 }
 .folder-phase.done {
-  background-color: #1d5a80;
+  background-color: #223a4c;
 }
 .folder-phase.now {
   background-color: $bright;
@@ -118,7 +118,7 @@
   background-color: $focus;
 }
 .folder-chip {
-  border: 2px solid #2a5a80;
+  border: 2px solid #a07a5a;
   font-size: 22px;
   line-height: 26px;
   color: $text;

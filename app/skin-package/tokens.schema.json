@@ -149,12 +149,12 @@
       "x-es": "Lo mismo, más oscuro"
     },
     "font": {
-      "enum": ["\"Pixel Body\"", "\"Pixel Small\"", "\"Noto Sans\""],
+      "enum": ["\"Pixel Body\"", "\"Pixel Small\"", "\"Saira\"", "\"Saira Small\"", "\"Noto Sans\""],
       "description": "The font of the text",
       "x-es": "La fuente del texto"
     },
     "small-font": {
-      "enum": ["\"Pixel Body\"", "\"Pixel Small\"", "\"Noto Sans\""],
+      "enum": ["\"Pixel Body\"", "\"Pixel Small\"", "\"Saira\"", "\"Saira Small\"", "\"Noto Sans\""],
       "description": "The font of the small text",
       "x-es": "La fuente del texto pequeño"
     }

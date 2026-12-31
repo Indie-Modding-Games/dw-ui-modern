@@ -48,7 +48,7 @@
 .tech-row.final {
   top: 460px;
   height: 44px;
-  border: 2px solid #527c98;
+  border: 2px solid #a07a5a;
   background-color: $well;
 }
 .tech-name {
@@ -100,7 +100,7 @@
   margin-right: 12px;
   padding: 0;
   border: 0 solid transparent;
-  color: #90d9fa;
+  color: #7fb6d3;
   background-color: transparent;
 }
 .tech-message {
@@ -158,7 +158,7 @@
   font-family: $small-font;
   font-size: 22px;
   line-height: 40px;
-  color: #9cbad0;
+  color: #b4cad6;
 }
 .tech-column-names {
   left: 139px;
@@ -184,12 +184,12 @@
   width: 40px;
   height: 40px;
   margin: 0 4px 4px 0;
-  border: 2px solid #2b4d68;
-  background-color: #0a2035;
+  border: 2px solid #6b5545;
+  background-color: #182b3a;
 }
 .tech-choice:focus {
   border-color: $focus;
-  background-color: #1d4968;
+  background-color: #223a4c;
 }
 .tech-cell {
   left: 0;
@@ -198,7 +198,7 @@
   height: 36px;
 }
 .tech-cell.compatible {
-  background-color: #4e606e;
+  background-color: #3f6f8c;
 }
 .tech-cell.equipped {
   background-color: #c80028;
@@ -218,7 +218,7 @@
   line-height: 32px;
   text-align: center;
   color: $label;
-  background-color: #223b4b;
+  background-color: #223a4c;
 }
 .tech-info {
   left: 514px;
@@ -232,12 +232,12 @@
   height: 38px;
   margin: 8px 10px 0 10px;
   padding: 0 8px;
-  border: 1px solid #527c98;
-  border-radius: 3px;
+  border: 1px solid #a07a5a;
+  border-radius: 0;
   font-family: $small-font;
   font-size: 26px;
   line-height: 34px;
-  color: #e2f3ff;
+  color: #eef3f4;
   background-color: $raised;
 }
 .tech-info-row {
@@ -263,19 +263,19 @@
   left: 0;
   top: 0;
   font-size: 22px;
-  color: #9cbad0;
+  color: #b4cad6;
 }
 .tech-info-value {
   right: 0;
   top: 0;
   font-size: 26px;
-  color: #e2f3ff;
+  color: #eef3f4;
 }
 .tech-info-value .tech-number {
   position: relative;
 }
 .tech-info-value .tech-number.boosted {
-  color: #e2f3ff;
+  color: #eef3f4;
 }
 .tech-info-value .boost {
   right: -15px;

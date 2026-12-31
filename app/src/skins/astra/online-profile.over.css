@@ -21,7 +21,7 @@
   font-weight: normal;
   font-size: 30px;
   line-height: 44px;
-  color: #fff371;
+  color: #f5b272;
 }
 .online-head .online-record {
   margin-top: 18px;
@@ -62,7 +62,7 @@
   font-weight: normal;
   line-height: 38px;
   color: $text;
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .typed-name.editing,
 .profile-row.at .typed-name {
@@ -72,13 +72,13 @@
   margin: 0 16px 0 0;
   border: 2px solid $line;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .icon-choice:hover {
   background-color: $raised;
 }
 .icon-choice.selected {
-  border-color: #fff371;
+  border-color: #eea35c;
   background-color: $raised;
 }
 .icon-choice.at {
@@ -92,7 +92,7 @@
   font-family: $small-font;
   font-size: 26px;
   line-height: 28px;
-  color: #fff371;
+  color: #f5b272;
 }
 .relay-value {
   min-width: 220px;
@@ -103,11 +103,11 @@
   font-weight: normal;
   line-height: 38px;
   color: $text;
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .relay-value.on {
-  border-color: #fff371;
-  color: #fff371;
+  border-color: #eea35c;
+  color: #f5b272;
 }
 .profile-row.at .relay-value {
   border-color: $focus;
@@ -118,7 +118,7 @@
 .tally {
   width: 96px;
   font-weight: normal;
-  color: #fff371;
+  color: #f5b272;
 }
 .saved-note {
   margin: 4px 0 0 12px;

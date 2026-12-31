@@ -4,11 +4,11 @@
   font-weight: normal;
 }
 .guide-title {
-  color: #d8f1ff;
+  color: #eef3f4;
 }
 .guide-heading,
 .guide-arrow {
-  color: #ffe64a;
+  color: #f5b272;
 }
 .guide-tab,
 .guide-text {
@@ -28,24 +28,24 @@
   font-weight: normal;
 }
 .guide-label {
-  color: #a8c7d9;
+  color: #b4cad6;
   font-size: 30px;
 }
 .guide-bar {
-  background-color: #ffd51e;
+  background-color: #eea35c;
 }
 .guide-fact {
-  border-color: #345875;
+  border-color: #a07a5a;
 }
 .guide-plate {
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .guide-attack-name {
   font-weight: normal;
 }
 .guide-keys {
-  border: 2px solid #345875;
+  border: 2px solid #a07a5a;
   border-radius: 0;
-  background-color: #061321e0;
+  background-color: #0d1a24e0;
   font-size: 15px;
 }

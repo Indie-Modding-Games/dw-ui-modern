@@ -1,33 +1,33 @@
 .notebook-plate,
 .notebook-close {
-  border: 4px solid #7cc4ff;
+  border: 4px solid #a07a5a;
   border-image: url("./art/map_box.png") 4 fill / 4px;
   background-color: transparent;
 }
 .notebook-next {
-  color: #ffe64a;
+  color: #f5b272;
 }
 .notebook-stroke {
-  background-color: #f6e25a;
+  background-color: #eea35c;
 }
 .notebook-ring {
-  border: 6px solid #1f7fd0;
+  border: 6px solid #a07a5a;
   border-radius: 121px;
 }
 .board-frame {
-  border-color: #29a3f2;
+  border-color: #a07a5a;
 }
 .chart-halo {
-  border-color: #48c0ff;
+  border-color: #a07a5a;
 }
 .notebook-meter {
-  border-radius: 10px;
-  border-color: #2c5f8f;
+  border-radius: 0;
+  border-color: #a07a5a;
 }
 .notebook-meter-fill {
-  border-radius: 6px;
-  background-color: #2f8fd8;
+  border-radius: 0;
+  background-color: #7fb6d3;
 }
 .notebook-stamped {
-  border-radius: 10px;
+  border-radius: 0;
 }

@@ -6,7 +6,7 @@
 .mode-scene {
   border: 2px solid $edge;
   border-radius: 0;
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .info-box .mode-scene {
   height: 72px;
@@ -28,7 +28,7 @@
   font-size: 26px;
 }
 .info-value.accent {
-  color: #fff371;
+  color: #f5b272;
 }
 .info-row.wide {
   flex-direction: column;
@@ -66,7 +66,7 @@
   padding: 0 12px;
   border: 2px solid $line;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .mode-row:hover {
   border-color: $blue;
@@ -82,7 +82,7 @@
   color: $bright;
 }
 .mode-row.off {
-  color: #6c8396;
+  color: #8299a6;
 }
 .mode-row.off .online-icon {
   opacity: 0.35;
@@ -98,7 +98,7 @@
   line-height: 30px;
 }
 .mode-row.selected .mode-name {
-  color: #fff371;
+  color: #f5b272;
 }
 .mode-about {
   width: 356px;
@@ -110,7 +110,7 @@
   color: $text;
 }
 .mode-row.off .mode-about {
-  color: #6c8396;
+  color: #8299a6;
 }
 .mode-card {
   padding: 16px;
@@ -124,7 +124,7 @@
   font-weight: normal;
   font-size: 30px;
   line-height: 40px;
-  color: #fff371;
+  color: #f5b272;
 }
 .mode-card-about {
   margin: 0 12px;
@@ -145,18 +145,18 @@
   padding-left: 66px;
   border: 2px solid $line;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .seat.own {
   border-color: $blue;
   background-color: $raised;
 }
 .seat.empty {
-  color: #6c8396;
-  background-color: #0a2035;
+  color: #8299a6;
+  background-color: #182b3a;
 }
 .seat.arriving {
-  color: #a9c3d8;
+  color: #b4cad6;
 }
 .seat-face {
   left: 10px;
@@ -191,7 +191,7 @@
   font-family: $small-font;
   font-size: 26px;
   line-height: 26px;
-  color: #fff371;
+  color: #f5b272;
 }
 .seat.arriving .seat-mark {
   color: $blue;
@@ -225,7 +225,7 @@
 }
 .online-button.of-start,
 .online-button.of-leave {
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .online-button.of-start .online-icon,
 .code-chip .online-icon {
@@ -247,8 +247,8 @@
 }
 .online-button.of-start.off {
   border-color: $line;
-  color: #6c8396;
-  background-color: #0a2035;
+  color: #8299a6;
+  background-color: #182b3a;
 }
 .online-button.of-start.off.at {
   border-color: $focus;
@@ -268,12 +268,12 @@
   border-radius: 0;
   font-family: $small-font;
   font-size: 26px;
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .chip-code {
   font-weight: normal;
   font-size: 26px;
-  color: #fff371;
+  color: #f5b272;
 }
 .stage-notice.of-room {
   left: 396px;
@@ -295,7 +295,7 @@
   font-size: 26px;
   font-weight: normal;
   line-height: 24px;
-  color: #90d9fa;
+  color: #7fb6d3;
 }
 .stage-notice.of-room.warning .notice-ring {
   border-color: $focus;

@@ -9,5 +9,5 @@
 }
 .yes-no-answer.selected {
   border: 3px solid $focus;
-  background-color: #153653b8;
+  background-color: #223a4cb8;
 }

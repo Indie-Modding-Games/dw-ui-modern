@@ -10,11 +10,11 @@
   color: $text;
 }
 .goal-mark {
-  border: 2px solid #6f8ea6;
-  border-radius: 2px;
+  border: 2px solid #a07a5a;
+  border-radius: 0;
 }
 .goal-count {
-  color: #6f8ea6;
+  color: #8299a6;
 }
 .medal-goal.done .goal-mark {
   border-color: $bright;
@@ -27,12 +27,12 @@
   color: $bright;
 }
 .goal-bar {
-  border-radius: 2px;
-  background-color: #0d2a40;
+  border-radius: 0;
+  background-color: #182b3a;
 }
 .goal-bar .fill {
-  border-radius: 2px;
-  background-color: #90d9fa;
+  border-radius: 0;
+  background-color: #7fb6d3;
 }
 .filter-name {
   font-size: 26px;
@@ -43,17 +43,17 @@
 .cups-row.at {
   padding: 0 7px 0 28px;
   border: 2px solid $focus;
-  background-color: #24405a;
+  background-color: #223a4c;
 }
 .cups-rank {
-  color: #9cbad0;
+  color: #b4cad6;
 }
 .cups-rank.day {
   color: $blue;
 }
 .cup-empty {
   font-family: $small-font;
-  color: #6f8ea6;
+  color: #8299a6;
 }
 .card-tag.admits {
   margin-top: 8px;

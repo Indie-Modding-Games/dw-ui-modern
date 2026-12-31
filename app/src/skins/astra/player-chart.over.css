@@ -1,7 +1,7 @@
 .chart-cell,
 .tree-cell {
   border: 2px solid $line;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 
 .chart-turn {
@@ -17,7 +17,7 @@
 
 .chart-opening {
   border: 2px solid $blue;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .chart-outside {
   height: 30px;
@@ -46,7 +46,7 @@
   padding: 8px 12px 4px 12px;
   border: 2px solid $line;
   font-size: 16px;
-  background-color: #07182ae6;
+  background-color: #0d1a24e6;
 }
 .req-row {
   height: 20px;

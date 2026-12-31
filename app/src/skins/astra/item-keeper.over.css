@@ -2,11 +2,11 @@
   color: $body;
 }
 .kept-title.active {
-  background-color: #1b4c70;
+  background-color: #223a4c;
 }
 .kept-head {
   border-color: $line;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .kept-row {
   font-size: 30px;

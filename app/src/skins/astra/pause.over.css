@@ -17,7 +17,7 @@
   right: 51px;
   font-size: 26px;
   line-height: 26px;
-  color: #9cbad0;
+  color: #b4cad6;
 }
 .date-part {
   gap: 28px;
@@ -44,7 +44,7 @@
   font-size: 28px;
   line-height: 40px;
   color: #ffffff;
-  background-color: #0b1c2df5;
+  background-color: #0d1a24f5;
 }
 .menu-commands {
   top: 84px;
@@ -72,7 +72,7 @@
   font-family: $small-font;
   font-size: 26px;
   line-height: 27px;
-  color: #9cbad0;
+  color: #b4cad6;
 }
 .menu-command:focus .command-name {
   color: $bright;
@@ -116,12 +116,12 @@
   border-right-color: $edge;
   border-bottom-color: $edge;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .vital .fill {
   height: 9px;
   border-radius: 0;
-  background-color: #32c8c8;
+  background-color: $focus;
 }
 .vital.of-mp .fill {
   background-color: $blue;

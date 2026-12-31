@@ -22,7 +22,7 @@
 .order-reach {
   font-family: $small-font;
   line-height: 26px;
-  color: #9fb4c8;
+  color: #b4cad6;
 }
 
 .fight-partner,
@@ -72,8 +72,8 @@
   background-color: #ef6868;
 }
 .fight-vital.mp .fight-vital-bar .fill {
-  border-top-color: #c8e0f0;
-  background-color: #42bce7;
+  border-top-color: #a07a5a;
+  background-color: #7fb6d3;
 }
 .fight-vital-value {
   left: 217px;
@@ -95,7 +95,7 @@
   line-height: 45px;
 }
 .finisher-lit {
-  color: #f8c800;
+  color: #f5b272;
 }
 .finisher-ready {
   padding: 0 6px;
@@ -106,7 +106,7 @@
   font-family: $small-font;
   font-size: 26px;
   line-height: 27px;
-  color: #f8a800;
+  color: #f5b272;
 }
 
 .ally {
@@ -131,10 +131,10 @@
   margin-left: auto;
   font-family: $font;
   font-size: 18px;
-  color: #9cd8ff;
+  color: #7fb6d3;
 }
 .ally.throw-target {
-  border: 2px solid #ffd23f;
+  border: 2px solid #eea35c;
   background-color: #2a2410f2;
 }
 
@@ -152,7 +152,7 @@
 .enemy-card.targeted {
   border: 2px solid $text;
   padding: 1px 7px;
-  background-color: #1d5c88f0;
+  background-color: #223a4cf0;
 }
 .enemy-head {
   height: 24px;
@@ -163,7 +163,7 @@
 .fighter-tag {
   width: 22px;
   line-height: 24px;
-  color: #0a1929;
+  color: #0d1a24;
   background-color: $bright;
 }
 .enemy-status {
@@ -219,7 +219,7 @@
 .charge-bar .fill {
   height: 9px;
   border-radius: 0;
-  background-color: #e8cf48;
+  background-color: #eea35c;
 }
 .charge-hint {
   margin-top: 8px;
@@ -250,7 +250,7 @@
 .fight-speed {
   padding: 2px 10px;
   border: 1px solid $blue;
-  border-radius: 2px;
+  border-radius: 0;
   font-size: 20px;
   color: #ffffff;
   background-color: $panel;
@@ -258,15 +258,15 @@
 .fight-prompts {
   font-family: $small-font;
   font-size: 26px;
-  color: #9cc2d8;
-  background-color: #0a1420d0;
+  color: #b4cad6;
+  background-color: #0d1a24d0;
 }
 .fight-weather {
-  background-color: #0a1420d0;
+  background-color: #0d1a24d0;
 }
 .fight-weather-names {
   font-size: 15px;
-  color: #9cc2d8;
+  color: #b4cad6;
 }
 
 .owner-mark {
@@ -288,7 +288,7 @@
   background-color: #63c563;
 }
 .life-strip {
-  background-color: #ffffce;
+  background-color: #eea35c;
 }
 .rival-life.full .life-strip {
   background-color: #ceffce;
@@ -329,7 +329,7 @@
   color: #101010;
 }
 .life-tag {
-  color: #0a1929;
+  color: #0d1a24;
   background-color: $bright;
 }
 .rival-life.targeted .life-tag {

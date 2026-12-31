@@ -1,13 +1,13 @@
 /* The chain of cells is one piece: every edge first, and the wells over them. */
 .order-cell {
-  border-radius: 14px;
+  border-radius: 0;
   background-color: #6f951f;
 }
 .order-well {
   width: 50px;
   height: 50px;
   margin: 8px;
-  border-radius: 10px;
+  border-radius: 0;
   background-color: #39461a;
 }
 .order-tile.unavailable .order-face {
@@ -15,5 +15,5 @@
 }
 .order-cursor {
   border: 2px solid $focus;
-  background-color: #ffd51e20;
+  background-color: #eea35c20;
 }

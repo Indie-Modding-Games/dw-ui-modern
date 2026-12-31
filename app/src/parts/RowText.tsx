@@ -1,6 +1,8 @@
 import { memo } from "react";
 import { FitText } from "./FitText";
 import type { Letters } from "./FitLabel";
+import { LETTERS } from "../skins/letters";
+import { useSkin } from "../skins/use-skin";
 import { textWidth } from "./text-width";
 
 /** How much of its width each text of a row keeps, all alike, for the row to fit `room`. */
@@ -16,6 +18,8 @@ interface RowTextProps extends Letters {
 
 /** A text of a row that gives back the width it is squeezed by. */
 export const RowText = memo(function RowText({ text, size, face, share }: RowTextProps) {
+  // Another skin writes with other letters.
+  useSkin(LETTERS);
   if (share >= 1) return <span>{text}</span>;
   const room = textWidth(text, face) * size * share;
   return (

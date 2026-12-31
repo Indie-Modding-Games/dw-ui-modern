@@ -33,14 +33,14 @@
   font-family: $small-font;
   font-size: 26px;
   line-height: 74px;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .room-entry:hover {
   border-color: $blue;
   background-color: $raised;
 }
 .room-entry.full {
-  color: #6c8396;
+  color: #8299a6;
 }
 .room-entry.at {
   border-color: $focus;
@@ -124,14 +124,14 @@
   height: 36px;
   border: 2px solid $line;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .scroll-arrow:hover {
   border-color: $blue;
   background-color: $raised;
 }
 .scroll-arrow.ended {
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .scroll-arrow.up {
   top: 0;
@@ -153,7 +153,7 @@
   height: 316px;
   margin: 8px 10px;
   border-radius: 0;
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .scroll-thumb {
   width: 16px;
@@ -201,24 +201,24 @@
   font-family: $small-font;
   font-size: 26px;
   line-height: 52px;
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .online-field:hover {
   border-color: $blue;
 }
 .online-field.at {
   border-color: $focus;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .online-field.editing {
   border-color: $focus;
-  background-color: #061321;
+  background-color: #0d1a24;
 }
 .lens {
   width: 28px;
   height: 28px;
   border: 3px solid $blue;
-  border-radius: 14px;
+  border-radius: 0;
 }
 .online-field.at .lens {
   border-color: $blue;
@@ -227,7 +227,7 @@
   display: none;
 }
 .placeholder {
-  color: #6c8396;
+  color: #8299a6;
 }
 .code-cell {
   width: 44px;
@@ -285,7 +285,7 @@
   font-weight: normal;
   font-size: 30px;
   line-height: 40px;
-  color: #fff371;
+  color: #f5b272;
 }
 .room-dialog-text {
   font-family: $small-font;

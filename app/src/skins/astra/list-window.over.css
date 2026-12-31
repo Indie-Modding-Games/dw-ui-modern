@@ -20,11 +20,11 @@
 }
 .list-cursor {
   border: 3px solid $focus;
-  background-color: #153653b8;
+  background-color: #223a4cb8;
 }
 .list-track {
   border-color: $line;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .list-thumb {
   background-color: $blue;

@@ -12,9 +12,9 @@
 .evolution-cancel .bar {
   height: 15px;
   border: 3px solid $edge;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .evolution-cancel .fill {
   height: 9px;
-  background-color: #32c8c8;
+  background-color: #3f6f8c;
 }

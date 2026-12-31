@@ -12,8 +12,8 @@
   background-color: #6a3fa8;
 }
 .stage-badge.rookie {
-  border-color: #7cc4ff;
-  background-color: #1f6fc4;
+  border-color: #a07a5a;
+  background-color: #3f6f8c;
 }
 .stage-badge.champion {
   border-color: #7cf0a0;
@@ -46,11 +46,11 @@
   color: #c08ae0;
 }
 .stage-box.rookie {
-  border-color: #7cc4ff;
-  background-color: #1f6fc4;
+  border-color: #a07a5a;
+  background-color: #3f6f8c;
 }
 .stage-text.rookie {
-  color: #72c7ff;
+  color: #7fb6d3;
 }
 .stage-box.champion {
   border-color: #7cf0a0;

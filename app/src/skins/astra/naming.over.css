@@ -44,7 +44,7 @@
   line-height: 46px;
   text-align: left;
   color: $text;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .naming-buttons .naming-button.selected {
   padding: 0 11px;
@@ -70,7 +70,7 @@
   margin: 2px;
   line-height: 38px;
   color: $text;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .letter-cell.second-half {
   margin-left: 68px;
