@@ -42,7 +42,16 @@ export function settings(): Record<string, unknown> {
   );
 }
 
+/** The game counts the presses of this button for the menu of the partner. */
+const PRESSES = "setting.partner_menu.extra_presses";
+const EXTRA = "q";
+
 export default {
   module: "setting",
   state: settings(),
+  start: (host) => {
+    addEventListener("keydown", ({ key }) => {
+      if (key === EXTRA) host.set(PRESSES, Number(host.get(PRESSES) ?? 0) + 1);
+    });
+  },
 } satisfies AnyMock;
