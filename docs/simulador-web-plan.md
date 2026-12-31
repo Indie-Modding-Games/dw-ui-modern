@@ -15,8 +15,8 @@ Las pantallas son las mismas de `app/src`: el simulador no las copia ni las modi
 Fases 0, 1, 2 y 3 hechas, con 44 escenarios. Falta la 4, la publicación. En esto se aparta de lo planeado:
 
 - **Los estados no están escritos a mano.** Son grabaciones del juego real (`tools/simulator/scenes.py`), en inglés y en
-  español, sin los ajustes ni los datos personales de quien grabó. Solo el calendario es inventado: el juego con el que se
-  grabó no lo publicaba.
+  español, sin los ajustes ni los datos personales de quien grabó. Del calendario, los días y las horas de
+  las copas son los del juego; cómo va cada una es inventado, porque el juego con el que se grabó no lo publicaba.
 - **El foco sí funciona.** `simulator/orion/focus.ts` copia la navegación de Orion, con teclado incluido.
 - **El modo DOM de Orion se ajusta al compilar** (`DOM_EDITS`): foco, botones, dibujos del juego y velocidad. Si Orion
   cambia esas líneas, el build se detiene.
@@ -25,7 +25,7 @@ Fases 0, 1, 2 y 3 hechas, con 44 escenarios. Falta la 4, la publicación. En est
 - La comprobación es `npm run simulator:check` (`tools/simulator/check/check.mjs`).
 
 Sin la copia del jugador faltan algunas imágenes: los retratos, las lápidas del calendario y el cuadro del torneo en Astra.
-El calendario tampoco las tiene con ella, porque el motor de `engine.ref` no las trae.
+Las del calendario están en `dw-ui-classic` desde que tiene `ui/calendar/art`: `content.py --ui` las recoge si esa copia está al día.
 
 ## Qué se comprobó antes de empezar
 
