@@ -24,8 +24,8 @@ Fases 0, 1, 2 y 3 hechas, con 44 escenarios. Falta la 4, la publicación. En est
 - `simulator/public/texts` y `tools/simulator/texts.py` ocupan el lugar de `web/demo` y `demo_texts.py`.
 - La comprobación es `npm run simulator:check` (`tools/simulator/check/check.mjs`).
 
-Sin la copia del jugador faltan algunas imágenes: los retratos, las lápidas del calendario y el cuadro del torneo en Astra.
-Las del calendario están en `dw-ui-classic` desde que tiene `ui/calendar/art`: `content.py --ui` las recoge si esa copia está al día.
+Sin la copia del jugador faltan algunas imágenes: los retratos y el cuadro del torneo en Astra. Las del calendario son de
+`dw-ui-classic`, con licencia MIT, y van con el simulador en `simulator/public/pictures`.
 
 ## Qué se comprobó antes de empezar
 
@@ -139,7 +139,7 @@ convierte el id con el campo `saved` de `SKINS`.
 - **Estados:** escritos a mano en TypeScript, con valores inventados y tipados con `SettingName`, `QueryName` y `Answer`.
   `conform` rellena en silencio lo que falta, así que sin tipos una errata pasaría inadvertida.
 - **Imágenes:** las de `app/src/assets` y las skins ya están en el build. Las que se piden con `host.image` vienen del
-  contenido del jugador: **no se publican**. En su lugar va una imagen neutra.
+  contenido del jugador: **no se publican**. Solo van las que tienen licencia para ello, en `simulator/public/pictures`.
 - Las grabaciones de `build/preview` siguen en local y nunca entran en `build/simulator`.
 
 ## Estructura

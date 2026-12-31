@@ -1,5 +1,5 @@
 import type { MockHost } from "@adoriona/orion-host/mock";
-import { pictures } from "virtual:simulator-content";
+import { own } from "virtual:simulator-content";
 import { device, look, player } from "../../mocks/recorded/player";
 import { play, type Recording } from "../../mocks/recorded/state";
 import { readTexts } from "../../mocks/recorded/texts";
@@ -16,7 +16,7 @@ const SIDES = ["left", "top", "right", "bottom"] as const;
 const savedSkin = (skin: SkinId): string => SKINS.find(({ id }) => id === skin)!.saved;
 
 /** The small pictures of the player's own copy may not be there to show; the ones drawn for this interface are. */
-const DRAWN_ITEMS = pictures.size === 0 ? { item_art: "retail" } : {};
+const DRAWN_ITEMS = own ? {} : { item_art: "retail" };
 
 /** Tells the screens what the game would. It knows of no scene: only of what the mocks are to answer. */
 export class Publisher {

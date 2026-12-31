@@ -55,6 +55,9 @@ npm run simulator:build:own # the same with the player's own pictures, in build/
 npm run simulator:check     # opens every scene in both skins and languages, and tells what went wrong
 ```
 
+Pictures that are free to share, as those of the calendar, are in `app/simulator/public/pictures` beside their license, and
+show without the player's copy.
+
 A scene is a moment of the game: a file that says what it is (`app/simulator/scenes/<group>/<scene>.ts`) and what the
 game published then (`app/simulator/scenes/data`). To add one:
 

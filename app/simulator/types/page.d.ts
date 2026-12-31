@@ -1,7 +1,9 @@
 declare module "virtual:simulator-content" {
   export const fonts: { url: string; family: string; weight: number }[];
-  /** The files of the player's own content that the page may ask for; none in the page that is published. */
+  /** The pictures that the page may ask for. */
   export const pictures: ReadonlySet<string>;
+  /** The player's own content is among them: never in the page that is published. */
+  export const own: boolean;
 }
 
 declare module "*.svg" {

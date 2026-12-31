@@ -56,6 +56,9 @@ npm run simulator:build:own # la misma con las imágenes del jugador, en build/s
 npm run simulator:check     # abre cada escenario en las dos skins y los dos idiomas y dice qué ha fallado
 ```
 
+Las imágenes que se pueden compartir, como las del calendario, están en `app/simulator/public/pictures` junto a su licencia,
+y se ven sin la copia del jugador.
+
 Una escena es un momento del juego: un archivo que dice qué es (`app/simulator/scenes/<grupo>/<escena>.ts`) y lo que
 publicaba el juego entonces (`app/simulator/scenes/data`). Para añadir una:
 
