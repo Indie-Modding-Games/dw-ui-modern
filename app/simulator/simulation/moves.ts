@@ -3,9 +3,10 @@ import type { ScreenName, SendName } from "../../src/contract/names";
 import { skinOf } from "../../src/skins/skins";
 import { isLanguage } from "../content/languages";
 import { sceneOf } from "../scenes";
+import { randomize } from "./new-game";
 import type { Viewer } from "./viewer";
 
-type Move = (viewer: Viewer, value: unknown) => unknown;
+type Move = (viewer: Viewer, value: unknown, host: MockHost) => unknown;
 
 /** The orders of the game that lead somewhere here. The rest go to the console: this plays no rule of the game. */
 const MOVES: Partial<Record<SendName, Move>> = {
@@ -18,6 +19,14 @@ const MOVES: Partial<Record<SendName, Move>> = {
   to_title: (to) => to.change({ scene: "title" }),
   play_without_saving: (to) => to.change({ scene: "field" }),
   choose_slot: (to) => to.change({ scene: "field" }),
+  new_game_mode: (to, value) => to.change({ scene: value === "folder" ? "mode-rules" : "field" }),
+  new_game_mode_back: (to) => to.change({ scene: "title" }),
+  new_game_rules: (to) => to.change({ scene: "randomizer" }),
+  new_game_rules_back: (to) => to.change({ scene: "title" }),
+  new_game_randomizer: (to, value, host) => {
+    if (value === "start") return to.change({ scene: "field" });
+    return value === "back" ? to.change({ scene: "title" }) : randomize(host, String(value));
+  },
   title_options: (to) => to.change({ scene: "options" }),
   ui_skin: (to, value) => to.change({ skin: skinOf(String(value)).id }),
   ui_skin_preview: (to, value) => to.change({ skin: skinOf(String(value)).id }),
@@ -37,8 +46,9 @@ export function moving(mock: AnyMock, viewer: () => Viewer): AnyMock {
   const handlers = handlersOf(mock);
   const moves = Object.entries(MOVES).map(([name, move]) => {
     const run: Handler = (args, host) => {
-      void move(viewer(), args.value);
-      return handlers[name]!(args, host);
+      const answer = handlers[name]!(args, host);
+      void move(viewer(), args.value, host);
+      return answer;
     };
     return [name, run];
   });
