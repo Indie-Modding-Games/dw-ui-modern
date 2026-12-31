@@ -139,12 +139,18 @@
   height: 84px;
 }
 .astra-shop-word {
+  display: flex;
+  justify-content: center;
   width: 250px;
   margin-top: 10px;
   font-size: 30px;
   line-height: 38px;
   font-weight: bold;
-  text-align: center;
+}
+/* A word wider than its room keeps to the middle. */
+.astra-shop-word .fit-text,
+.astra-shop-button .fit-text {
+  flex-shrink: 0;
 }
 @keyframes astra-shop-open {
   from {

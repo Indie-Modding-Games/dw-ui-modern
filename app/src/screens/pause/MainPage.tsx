@@ -1,5 +1,6 @@
-import { openScreen, send, useSetting } from "../../contract/game";
+import { useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
+import { type PageEntry, useEntries } from "../../contract/screens/pause_menu/entries";
 import { useText } from "../../contract/text";
 import { useCapitals } from "../../parts/capitals";
 import { FitText } from "../../parts/FitText";
@@ -8,65 +9,10 @@ import { type PerSkin, useSkin } from "../../skins/use-skin";
 import type { PageProps } from "./pages";
 import { Vitals } from "./Vitals";
 
-const FISHING_READY = 2;
 const NAME: PerSkin<{ room: number; size: number }> = {
   pixel: { room: 117, size: 19 },
   astra: { room: 100, size: 26 },
 };
-
-interface PageEntry {
-  id: string;
-  text: string;
-  choose: () => void;
-  disabled?: boolean;
-  hidden?: boolean;
-}
-
-function useEntries(onOpen: PageProps["onOpen"]): PageEntry[] {
-  const canSleep = useSetting("pause_menu.sleep_enabled") === true;
-  const canPraise = useSetting("pause_menu.praise_enabled") !== false;
-  const fishing = useSetting("pause_menu.fishing") ?? 0;
-  const carer = useQuery("carer.state")?.kit === true;
-  const notebook = useSetting("notebook.owned") === true;
-  const entries: PageEntry[] = [
-    { id: "items", text: "pause_menu.items", choose: () => send("open_partner_menu", "items") },
-    {
-      id: "partner",
-      text: "pause_menu.partner",
-      choose: () => send("open_partner_menu", "status"),
-    },
-    { id: "player", text: "pause_menu.player", choose: () => onOpen("player") },
-    {
-      id: "praise",
-      text: "pause_menu.praise",
-      choose: () => send("praise"),
-      disabled: !canPraise,
-    },
-    { id: "scold", text: "pause_menu.scold", choose: () => send("scold"), disabled: !canPraise },
-    { id: "sleep", text: "pause_menu.sleep", choose: () => send("sleep"), disabled: !canSleep },
-    {
-      id: "carer",
-      text: "pause_menu.carer",
-      choose: () => openScreen("care_achievements"),
-      hidden: !carer,
-    },
-    { id: "calendar", text: "calendar.title", choose: () => openScreen("calendar") },
-    {
-      id: "notebook",
-      text: "notebook.title",
-      choose: () => openScreen("notebook"),
-      hidden: !notebook,
-    },
-    {
-      id: "fish",
-      text: "pause_menu.fish",
-      choose: () => send("fish"),
-      disabled: fishing !== FISHING_READY,
-      hidden: fishing === 0,
-    },
-  ];
-  return entries.filter((entry) => !entry.hidden);
-}
 
 function DatePart({ part, value }: { part: "year" | "day"; value: number }) {
   const label = useText(`pause_menu.${part}_label`);
@@ -122,7 +68,7 @@ function Tile({ entry, focus }: TileProps) {
 }
 
 export function MainPage({ left, onOpen }: PageProps) {
-  const entries = useEntries(onOpen);
+  const entries = useEntries(() => onOpen("player"));
   const rows = useRows(left ?? "items");
   return (
     <div className="field-menu">

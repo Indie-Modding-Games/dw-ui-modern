@@ -9,6 +9,7 @@ import { collections } from "./collections";
 import { collectionsCups } from "./collections-cups";
 import { map } from "./map";
 import { pause } from "./pause";
+import { pauseFull } from "./pause-full";
 import { player } from "./player";
 import { status } from "./status";
 import { techniques } from "./techniques";
@@ -19,6 +20,7 @@ export const menus = group({
   name: { en: "Menus", es: "Menús" },
   scenes: [
     pause,
+    pauseFull,
     status,
     techniques,
     bag,

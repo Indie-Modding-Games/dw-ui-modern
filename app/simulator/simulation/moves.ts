@@ -25,6 +25,9 @@ const MOVES: Partial<Record<SendName, Move>> = {
   open_menu: (to) => to.change({ scene: "pause" }),
   open_partner_menu: (to, value) =>
     to.change({ scene: String(value).includes("items") ? "bag" : "status" }),
+  // The game closes the menu to do these.
+  praise: (to) => to.change({ scene: "field" }),
+  scold: (to) => to.change({ scene: "field" }),
   bag_move: inBag("bag_move"),
   bag_sort: inBag("bag_sort"),
   bag_use: inBag("bag_use"),

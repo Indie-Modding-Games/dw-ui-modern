@@ -4,7 +4,7 @@ import { MainPage } from "./MainPage";
 import { MinimapPage } from "./MinimapPage";
 import { OptionsPage, type OptionsPageProps } from "./OptionsPage";
 import { PlayerPages } from "./player/PlayerPages";
-import type { Page } from "./pages";
+import type { Page, PageProps } from "./pages";
 import { MENU } from "../../contract/needs";
 import type { Room } from "../../contract/safe-area";
 import { useTouch } from "../../contract/touch";
@@ -22,7 +22,13 @@ export interface OwnOptions {
   room: Room;
 }
 
-export function PauseMenu({ options }: { options?: OwnOptions }) {
+interface PauseMenuProps {
+  /** The first page as a skin draws it. */
+  Main?: ComponentType<PageProps>;
+  options?: OwnOptions;
+}
+
+export function PauseMenu({ Main = MainPage, options }: PauseMenuProps) {
   const touch = useTouch();
   const atTitle = useSetting("pause_menu.at_title") === true;
   const start = useSetting("pause_menu.start_page");
@@ -64,7 +70,7 @@ export function PauseMenu({ options }: { options?: OwnOptions }) {
   return (
     <Fitted need={page === "options" ? optionsRoom : MENU}>
       <Scrim look={`scrim pause-pages ${page === "main" ? "bare" : ""}`}>
-        {page === "main" && <MainPage {...props} />}
+        {page === "main" && <Main {...props} />}
         {page === "player" && <PlayerPages {...props} />}
         {page === "minimap" && <MinimapPage onBack={back} />}
         {page === "options" && (

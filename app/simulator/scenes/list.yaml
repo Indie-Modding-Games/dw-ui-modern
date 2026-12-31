@@ -3,6 +3,7 @@ title: title-menu
 saves: x-new-slots
 field: t-field-field
 pause: t-field-pause
+pause-full: t-field-pause
 status: t-partner-status
 techniques: t-partner-tech
 bag: t-items-bag
