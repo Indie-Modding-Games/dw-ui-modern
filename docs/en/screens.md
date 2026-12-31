@@ -31,8 +31,8 @@ nothing yet and says so once in the log.
 | `naming_box` | Writing a name | done |
 | `save_machine` | The machine that saves and changes partners | done |
 | `new_game_mode` | A new game: its mode | done |
-| `new_game_rules` | A new game: its rules | done |
-| `new_game_randomizer` | A new game: what is shuffled | done |
+| `new_game_rules` | A new game: all of it in one window | done |
+| `new_game_randomizer` | The same window, when a seed is written | done |
 | `world_map` | The map of the world | done |
 | `card_market` | The shop of card packs | done |
 | `card_deck` | The deck builder; the wheel does not turn its pages | done |

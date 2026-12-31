@@ -19,8 +19,7 @@ import { CareHud } from "./screens/care/CareHud";
 import { CareMenu } from "./screens/care/CareMenu";
 import { Hud } from "./screens/hud/Hud";
 import { ModeList } from "./screens/newgame/ModeList";
-import { Randomizer } from "./screens/newgame/Randomizer";
-import { RuleList } from "./screens/newgame/RuleList";
+import { NewGameRandomizer, NewGameRules } from "./screens/newgame/NewGame";
 import { DevMenu } from "./screens/dev/DevMenu";
 import { DestinationChoice } from "./screens/choices/DestinationChoice";
 import { EggBox } from "./screens/choices/EggBox";
@@ -132,8 +131,8 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["online_room", OnlineRoom],
   ["save_slots", SaveSlots],
   ["new_game_mode", ModeList],
-  ["new_game_rules", RuleList],
-  ["new_game_randomizer", Randomizer],
+  ["new_game_rules", NewGameRules],
+  ["new_game_randomizer", NewGameRandomizer],
   ["partner_menu", PartnerMenu],
   ["pause_menu", PauseMenu],
   ["tamer_look", PlayerLook],

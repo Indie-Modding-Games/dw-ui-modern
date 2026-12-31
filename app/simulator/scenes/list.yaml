@@ -27,8 +27,7 @@ battle-bag: battle-battle-bag
 folder-battle: folder-folder-orders
 slots-ask: x-new-ask
 modes: modes-modes
-mode-rules: modes-modes-folder-rules
-randomizer: randomizer-randomizer-chaos
+new-game: modes-modes-folder-rules
 greeting: x-new-next
 naming: x-new-naming
 options: title-menu

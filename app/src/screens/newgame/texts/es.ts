@@ -2,10 +2,8 @@
 export const es: Readonly<Record<string, string>> = {
   yours: "Tu partida",
   final: "Lo que pongas al azar ya no se puede cambiar después.",
-  next: "Siguiente: la semilla",
   "section.rules": "Qué Digimon puedes criar",
   "section.shuffle": "Qué se decide al azar",
-  "section.seed": "Semilla",
 
   all: "Especies",
   "all.off": "Las del original",
@@ -30,6 +28,8 @@ export const es: Readonly<Record<string, string>> = {
   "mega.on.about":
     "Un Ultra puede evolucionar una vez más: a MetalEtemon o a Machinedramon. Un Mega vive 72 horas de juego.",
   "mega.needs": "Antes pon «Contenido oculto» en «Se puede criar».",
+
+  "rules.fixed": "Ya ha quedado fijado. Para cambiarlo, vuelve al título y empieza otra vez.",
 
   preset: "Cuánto al azar",
   "preset.off": "Nada",
@@ -83,12 +83,11 @@ export const es: Readonly<Record<string, string>> = {
 
   seed: "Semilla",
   "seed.off": "Una nueva",
-  "seed.on": "Escribir una",
   "seed.off.about":
     "La semilla es la que reparte todo lo que has puesto al azar. El juego saca una para ti.",
-  "seed.on.about":
-    "Con la semilla o el código de otra persona te toca su mismo reparto. Los escribes o pegas en el paso siguiente.",
 
+  "seed.fixes":
+    "Al escribir o pegar una quedan fijadas las reglas de arriba: desde ahí solo se cambia lo que va al azar.",
   "write.about":
     "La semilla son 8 letras y números. El código lleva además qué va al azar, así que cambia las filas de arriba.",
   "paste.about": "Pega la semilla o el código que hayas copiado.",

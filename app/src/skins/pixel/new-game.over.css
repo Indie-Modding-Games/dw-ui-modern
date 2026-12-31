@@ -15,9 +15,6 @@
   margin: 0;
   line-height: 30px;
 }
-.new-game .rule-value {
-  color: $focus;
-}
 .new-game .prompts {
   display: none;
 }
@@ -36,62 +33,4 @@
 }
 .modes .rule-about {
   padding: 4px 12px 8px 12px;
-}
-.rules .new-game-ends {
-  margin-top: 8px;
-}
-.rules .rules-back {
-  margin-top: 6px;
-}
-
-.randomizer {
-  width: 800px;
-  margin: 0 0 0 -400px;
-}
-.randomizer .entry {
-  height: 36px;
-}
-.randomizer .new-game-ends {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 6px;
-}
-.randomizer .presets {
-  margin: 0 0 2px 1px;
-}
-.presets .entry {
-  height: 38px;
-  margin-right: 14px;
-  padding: 0 18px;
-  color: $body;
-}
-.presets .entry.selected {
-  height: 38px;
-  border-bottom: 2px solid $focus;
-  color: $focus;
-}
-.presets .entry:focus {
-  border-image: none;
-}
-.presets .entry-cursor {
-  inset: 0;
-  width: auto;
-  height: auto;
-  margin: 0;
-  border-image: url("./art/corners.png") 52 fill / 26px;
-}
-.run-code {
-  margin: 4px 0 0 18px;
-  padding: 6px 12px 0 12px;
-  font-family: $small-font;
-  font-size: 26px;
-  line-height: 30px;
-  color: $focus;
-}
-.randomizer .rule-about {
-  min-height: 60px;
-  margin-bottom: 8px;
-  padding: 0 0 0 12px;
-  line-height: 30px;
 }

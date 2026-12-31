@@ -1,16 +1,16 @@
-/* The rows with a value of the windows of Astra, in sections. */
-.astra-rows .side-scroll {
+/* The rows with a value that the sides change, in sections. */
+.value-rows .side-scroll {
   width: 6px;
   margin: 0 0 16px 8px;
   border-radius: 0;
   background-color: $deepest;
 }
-.astra-rows .side-thumb {
+.value-rows .side-thumb {
   width: 6px;
   border-radius: 0;
   background-color: $edge;
 }
-.astra-section {
+.value-section {
   display: flex;
   align-items: center;
   height: 42px;
@@ -20,14 +20,14 @@
   line-height: 28px;
   color: $bright;
 }
-.astra-section-line {
+.value-section-line {
   flex: 1;
   height: 1px;
   margin-left: 14px;
   background-color: $line-soft;
 }
 
-.astra-setting {
+.value-row {
   display: flex;
   align-items: center;
   width: 100%;
@@ -40,40 +40,43 @@
   background-color: #0d1a2466;
   transition: background-color 110ms ease-out;
 }
-.astra-setting:hover {
+.value-row:hover {
   background-color: $tint;
 }
-.astra-setting:focus {
+.value-row:focus {
   font-weight: bold;
   color: $on-focus;
   background-color: $focus;
 }
-.astra-setting.fixed {
+.value-row.fixed {
   color: $faint;
 }
-.astra-setting.fixed:focus {
+.value-row.fixed:focus {
   color: $on-focus;
   background-color: #eea35c80;
 }
-.astra-setting-label {
+.value-row-label {
   flex: 1;
   min-width: 0;
   white-space: nowrap;
 }
-.astra-turner,
-.astra-switch-place {
+.value-turner,
+.value-switch-place {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   width: 306px;
 }
-.astra-turner-value {
+.value-turner-value {
   flex: 1;
+  min-width: 0;
+  white-space: nowrap;
   display: flex;
   justify-content: center;
   color: $bright;
 }
-.astra-turn {
+.value-turn {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,39 +87,39 @@
   line-height: 34px;
   color: $soft;
 }
-.astra-turn:hover {
+.value-turn:hover {
   color: $text;
 }
-.astra-setting-info {
+.value-row-info {
   flex-shrink: 0;
   width: 306px;
   text-align: center;
   color: $bright;
 }
-.astra-setting.fixed .astra-turner-value,
-.astra-setting.fixed .astra-setting-info,
-.astra-setting.fixed .astra-switch-text {
+.value-row.fixed .value-turner-value,
+.value-row.fixed .value-row-info,
+.value-row.fixed .value-switch-text {
   color: $faint;
 }
-.astra-setting:focus .astra-turner-value,
-.astra-setting:focus .astra-turn,
-.astra-setting:focus .astra-setting-info,
-.astra-setting:focus .astra-switch-text {
+.value-row:focus .value-turner-value,
+.value-row:focus .value-turn,
+.value-row:focus .value-row-info,
+.value-row:focus .value-switch-text {
   color: $on-focus;
 }
-.astra-switch-place {
+.value-switch-place {
   justify-content: center;
 }
-.astra-switch-text {
+.value-switch-text {
   width: 64px;
   margin-right: 12px;
   text-align: right;
   color: $faint;
 }
-.astra-switch-text.on {
+.value-switch-text.on {
   color: $bright;
 }
-.astra-switch {
+.value-switch {
   display: flex;
   width: 50px;
   height: 22px;
@@ -124,57 +127,57 @@
   padding: 3px;
   border: 2px solid $line-soft;
 }
-.astra-switch-knob {
+.value-switch-knob {
   width: 16px;
   height: 12px;
   background-color: $faint;
   transition: transform 130ms ease-out;
 }
-.astra-switch.on {
+.value-switch.on {
   border-color: $focus;
 }
-.astra-switch.on .astra-switch-knob {
+.value-switch.on .value-switch-knob {
   background-color: $focus;
   transform: translate(24px, 0);
 }
-.astra-setting:focus .astra-switch {
+.value-row:focus .value-switch {
   border-color: $on-focus;
 }
-.astra-setting:focus .astra-switch-knob {
+.value-row:focus .value-switch-knob {
   background-color: $on-focus;
 }
-.astra-level {
+.value-level {
   display: flex;
   align-items: center;
 }
-.astra-level-step {
+.value-level-step {
   width: 12px;
   height: 14px;
   margin-right: 4px;
   background-color: $line-soft;
 }
-.astra-level-step.on {
+.value-level-step.on {
   background-color: $focus;
 }
-.astra-setting:focus .astra-level-step {
+.value-row:focus .value-level-step {
   background-color: #24130a40;
 }
-.astra-setting:focus .astra-level-step.on {
+.value-row:focus .value-level-step.on {
   background-color: $on-focus;
 }
-.astra-level-number {
+.value-level-number {
   width: 34px;
   margin-left: 6px;
   text-align: right;
 }
 
-.touch .astra-setting {
+.touch .value-row {
   height: 56px;
 }
-.touch .astra-section {
+.touch .value-section {
   height: 60px;
 }
-.touch .astra-turn {
+.touch .value-turn {
   width: 56px;
   height: 56px;
 }

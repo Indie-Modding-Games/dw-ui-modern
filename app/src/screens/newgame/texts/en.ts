@@ -1,10 +1,8 @@
 export const en: Readonly<Record<string, string>> = {
   yours: "Your game",
   final: "What you leave to chance cannot be changed later.",
-  next: "Next: the seed",
   "section.rules": "Which Digimon you can raise",
   "section.shuffle": "What is left to chance",
-  "section.seed": "Seed",
 
   all: "Species",
   "all.off": "The original's",
@@ -27,6 +25,9 @@ export const en: Readonly<Record<string, string>> = {
   "mega.on.about":
     "An Ultimate can evolve once more: into MetalEtemon or Machinedramon. A Mega lives for 72 game hours.",
   "mega.needs": "First set “Hidden content” to “Can be raised”.",
+
+  "rules.fixed":
+    "Already settled with the game. To change it, go back to the title and start again.",
 
   preset: "How much is random",
   "preset.off": "Nothing",
@@ -77,12 +78,11 @@ export const en: Readonly<Record<string, string>> = {
 
   seed: "Seed",
   "seed.off": "A new one",
-  "seed.on": "Write one",
   "seed.off.about":
     "The seed is what deals out all that you left to chance. The game picks one for you.",
-  "seed.on.about":
-    "With someone else's seed or code you are dealt the same as them. You write or paste it in the next step.",
 
+  "seed.fixes":
+    "Writing or pasting one settles the rules above: from then on, only what is left to chance can change.",
   "write.about":
     "The seed is 8 letters and numbers. A code also says what is random, so it changes the rows above.",
   "paste.about": "Pastes the seed or the code that you copied.",

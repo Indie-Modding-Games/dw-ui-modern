@@ -1,7 +1,7 @@
-import { FitText } from "../../../../parts/FitText";
-import { useSides } from "../../../../parts/use-ring";
-import type { Rows } from "../../../../parts/use-rows";
-import { Turner } from "../parts/Turner";
+import { FitText } from "../../parts/FitText";
+import { useSides } from "../../parts/use-ring";
+import type { Rows } from "../../parts/use-rows";
+import { Turner } from "../../parts/Turner";
 import type { Choice } from "./choices";
 import { useNewGameText } from "./texts";
 
@@ -17,11 +17,11 @@ export function ChoiceRow({ choice, rows }: { choice: Choice; rows: Rows }) {
   useSides(rows, id, change);
   return (
     <button
-      className={`astra-setting ${needs ? "fixed" : ""}`}
+      className={`value-row ${needs ? "fixed" : ""}`}
       {...rows.row(id)}
       onClick={() => change(1)}
     >
-      <div className="astra-setting-label">
+      <div className="value-row-label">
         <FitText text={useNewGameText(label)} room={LABEL_ROOM} size={LETTERS} />
       </div>
       <Turner onTurn={change}>

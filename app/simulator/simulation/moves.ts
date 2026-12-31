@@ -19,9 +19,9 @@ const MOVES: Partial<Record<SendName, Move>> = {
   to_title: (to) => to.change({ scene: "title" }),
   play_without_saving: (to) => to.change({ scene: "field" }),
   choose_slot: (to) => to.change({ scene: "field" }),
-  new_game_mode: (to, value) => to.change({ scene: value === "folder" ? "mode-rules" : "field" }),
+  new_game_mode: (to, value) => to.change({ scene: value === "folder" ? "new-game" : "field" }),
   new_game_mode_back: (to) => to.change({ scene: "title" }),
-  new_game_rules: (to) => to.change({ scene: "randomizer" }),
+  new_game_rules: (to) => to.change({ open: ["new_game_randomizer"] }),
   new_game_rules_back: (to) => to.change({ scene: "title" }),
   new_game_randomizer: (to, value, host) => {
     if (value === "start") return to.change({ scene: "field" });

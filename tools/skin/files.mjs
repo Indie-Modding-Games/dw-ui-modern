@@ -32,8 +32,8 @@ export function sizeOf(file) {
 export function screens() {
   const app = read(join(SOURCES, "App.tsx"));
   const files = new Map(
-    [...app.matchAll(/^import \{ (\w+) \} from "(\.\/screens\/[^"]+)";$/gm)].map(
-      ([, name, file]) => [name, file],
+    [...app.matchAll(/^import \{ ([\w, ]+) \} from "(\.\/screens\/[^"]+)";$/gm)].flatMap(
+      ([, names, file]) => names.split(", ").map((name) => [name, file]),
     ),
   );
   const list = app.slice(

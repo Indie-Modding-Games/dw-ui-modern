@@ -10,12 +10,12 @@ export function ChoiceCard({ choice }: { choice: Choice }) {
   const told = sides.length > MOST ? [0, Math.max(1, at)] : sides.map((_, each) => each);
   const why = useNewGameText(needs ?? { own: "", game: "" });
   return (
-    <div className="astra-choice">
-      <span className="astra-choice-name">{useNewGameText(label)}</span>
+    <div className="setup-choice">
+      <span className="setup-choice-name">{useNewGameText(label)}</span>
       {told.map((each) => (
         <SideBox key={each} side={sides[each]!} on={each === at} />
       ))}
-      {why !== "" && <span className="astra-choice-needs">{why}</span>}
+      {why !== "" && <span className="setup-choice-needs">{why}</span>}
     </div>
   );
 }
@@ -23,9 +23,9 @@ export function ChoiceCard({ choice }: { choice: Choice }) {
 function SideBox({ side, on }: { side: Side; on: boolean }) {
   const about = useNewGameText(side.about);
   return (
-    <div className={`astra-side ${on ? "on" : ""}`}>
-      <span className="astra-side-name">{useNewGameText(side.name)}</span>
-      {about !== "" && <span className="astra-side-about">{about}</span>}
+    <div className={`setup-way ${on ? "on" : ""}`}>
+      <span className="setup-way-name">{useNewGameText(side.name)}</span>
+      {about !== "" && <span className="setup-way-about">{about}</span>}
     </div>
   );
 }

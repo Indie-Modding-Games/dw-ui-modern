@@ -80,7 +80,7 @@ en [Hacer una skin](skins.md).
 | `evolution-notice.css` | `evolution_notice` |
 | `fishing.css` | `fishing_hud`, `fishing_notice` |
 | `fit-label.css` | `gym_stats`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `pause_menu`, `card_market`, `card_deck`, `collections`, `care_achievements` |
-| `fit-text.css` | `versus`, `shop_job_rules`, `jukebox`, `gym_stats`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `save_slots`, `partner_menu`, `pause_menu`, `card_market`, `card_deck`, `card_duel`, `collections`, `dev_menu`, `calendar`, `notebook`, `controls`, `care_achievements` |
+| `fit-text.css` | `versus`, `shop_job_rules`, `jukebox`, `gym_stats`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `save_slots`, `new_game_rules`, `new_game_randomizer`, `partner_menu`, `pause_menu`, `card_market`, `card_deck`, `card_duel`, `collections`, `dev_menu`, `calendar`, `notebook`, `controls`, `care_achievements` |
 | `floating-number.css` | `field_numbers`, `battle` |
 | `game-rule.css` | `merit_shop`, `card_shop`, `trade_menu`, `bird_transport` |
 | `gym.css` | `gym_stats`, `gym_slots` |
@@ -105,7 +105,8 @@ en [Hacer una skin](skins.md).
 | `market-spares.css` | `card_market` |
 | `market.css` | `card_market`, `card_deck` |
 | `naming.css` | `naming_box` |
-| `new-game.css` | `new_game_mode`, `new_game_rules`, `new_game_randomizer` |
+| `new-game-setup.css` | `new_game_rules`, `new_game_randomizer` |
+| `new-game.css` | `new_game_mode` |
 | `notebook-board.css` | `notebook` |
 | `notebook-book.css` | `notebook` |
 | `notebook-chart.css` | `notebook` |
@@ -141,7 +142,7 @@ en [Hacer una skin](skins.md).
 | `shade.css` | `gym_slots` |
 | `shop-job.css` | `hud` |
 | `shop.css` | `shop_menu` |
-| `side-scroll.css` | `partner_menu`, `pause_menu`, `dev_menu` |
+| `side-scroll.css` | `new_game_rules`, `new_game_randomizer`, `partner_menu`, `pause_menu`, `dev_menu` |
 | `sleep.css` | `sleep_menu` |
 | `speaker-box.css` | `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox` |
 | `stage.css` | `battle`, `world_map`, `card_market`, `card_deck`, `card_duel` |
@@ -155,7 +156,8 @@ en [Hacer una skin](skins.md).
 | `tournament-match.css` | `tournament_match` |
 | `tournament-schedule.css` | `tournament_schedule` |
 | `trade.css` | `trade_menu` |
-| `value-arrow.css` | `versus`, `online_rooms`, `pause_menu`, `coop_trade` |
+| `value-arrow.css` | `versus`, `online_rooms`, `new_game_rules`, `new_game_randomizer`, `pause_menu`, `coop_trade` |
+| `value-rows.css` | `new_game_rules`, `new_game_randomizer` |
 | `versus-arena.css` | `versus` |
 | `versus.css` | `versus` |
 | `whole-picture.css` | `versus`, `save_machine`, `online_hub`, `online_profile`, `online_rooms`, `online_status`, `online_room`, `card_duel_hub` |
@@ -382,7 +384,5 @@ Sobre esa base no les llegan las hojas comunes: llevan las suyas, que `styles/` 
 | Pantalla | Base | Sus hojas |
 | --- | --- | --- |
 | `care_menu` | `astra` | `care_menu.css` |
-| `new_game_randomizer` | `astra` |  |
-| `new_game_rules` | `astra` |  |
 | `partner_menu` | `astra` |  |
 | `pause_menu` | `astra` |  |

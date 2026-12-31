@@ -1,4 +1,4 @@
-import { type OwnTexts, useWords, type Words } from "../../../../../contract/own-text";
+import { type OwnTexts, useWords, type Words } from "../../../contract/own-text";
 import { en } from "./en";
 import { es } from "./es";
 

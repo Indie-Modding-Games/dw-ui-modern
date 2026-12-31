@@ -44,7 +44,9 @@ export function useShuffle(): Shuffle {
 
 /** The next order that brings what the game has to what is wanted, or null once it is there. */
 export function stepTo(now: Shuffle, wanted: Shuffle): string | null {
+  if (same(now, wanted)) return null;
+  const preset = presetOf(wanted);
+  if (preset !== "custom") return `preset:${preset}`;
   const different = SHUFFLED.find((name) => now[name] !== wanted[name]);
-  if (different) return `toggle:${different}`;
-  return now.learn === wanted.learn ? null : "learn";
+  return different ? `toggle:${different}` : "learn";
 }

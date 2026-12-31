@@ -1,86 +1,86 @@
-.astra-new-game {
+.setup {
   display: flex;
   flex-direction: column;
   width: 1180px;
 }
-.astra-new-game-body {
+.setup-body {
   display: flex;
   gap: 12px;
   height: 644px;
 }
-.astra-new-game-list,
-.astra-new-game-side {
+.setup-list,
+.setup-side {
   display: flex;
   flex-direction: column;
   border: 2px solid $edge;
   background-color: $panel;
 }
-.astra-new-game-list {
+.setup-list {
   width: 640px;
   padding: 12px 16px 0 16px;
 }
-.astra-new-game-title {
+.setup-title {
   margin-bottom: 4px;
   font-size: 36px;
   line-height: 44px;
   font-weight: bold;
   color: $text;
 }
-.astra-new-game-rows {
+.setup-rows {
   display: flex;
 }
-.astra-new-game-scroll {
+.setup-scroll {
   flex: 1;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
 }
-.astra-new-game .astra-setting {
-  height: 37px;
+.setup .value-row {
+  height: 35px;
   margin-bottom: 3px;
 }
-.astra-new-game .astra-section {
-  height: 40px;
+.setup .value-section {
+  height: 38px;
 }
-.astra-new-game .astra-setting.astra-typing {
+.setup .value-row.writing {
   color: $text;
   background-color: $deepest;
 }
-.astra-new-game .astra-setting.astra-typing .astra-setting-info {
+.setup .value-row.writing .value-row-info {
   color: $bright;
 }
-.astra-new-game.touch .astra-setting {
+.setup.touch .value-row {
   height: 56px;
   margin-bottom: 4px;
 }
-.astra-new-game.touch .astra-section {
+.setup.touch .value-section {
   height: 60px;
 }
 
-.astra-new-game-side {
+.setup-side {
   flex: 1;
   padding: 16px 20px;
 }
-.astra-choice {
+.setup-choice {
   flex: 1;
   display: flex;
   flex-direction: column;
-  animation: astra-choice-tell 170ms ease-out;
+  animation: setup-choice-tell 170ms ease-out;
 }
-@keyframes astra-choice-tell {
+@keyframes setup-choice-tell {
   from {
     opacity: 0;
     transform: translate(12px, 0);
   }
 }
-.astra-choice-name {
+.setup-choice-name {
   margin-bottom: 12px;
   font-size: 31px;
   line-height: 38px;
   font-weight: bold;
   color: $text;
 }
-.astra-side {
+.setup-way {
   display: flex;
   flex-direction: column;
   margin-bottom: 10px;
@@ -88,67 +88,73 @@
   border-left: 4px solid $line-soft;
   background-color: #0d1a2466;
 }
-.astra-side.on {
+.setup-way.on {
   border-left-color: $focus;
   background-color: $tint;
 }
-.astra-side-name {
+.setup-way-name {
   font-size: 25px;
   line-height: 32px;
   font-weight: bold;
   color: $soft;
 }
-.astra-side.on .astra-side-name {
+.setup-way.on .setup-way-name {
   color: $bright;
 }
-.astra-side-about,
-.astra-choice-text,
-.astra-choice-final {
+.setup-way-about,
+.setup-choice-text,
+.setup-choice-final {
   font-size: 22px;
   line-height: 28px;
   color: $soft;
 }
-.astra-side.on .astra-side-about,
-.astra-choice-text {
+.setup-way.on .setup-way-about,
+.setup-choice-text {
   color: $text;
 }
-.astra-choice-text {
+.setup-choice-text {
   margin-bottom: 16px;
 }
-.astra-choice-needs,
-.astra-choice-typing {
+.setup-choice-needs,
+.setup-choice-typing {
   margin-bottom: 14px;
   font-size: 22px;
   line-height: 28px;
   color: $bright;
 }
-.astra-summary {
+.setup-summary {
   display: flex;
   flex-direction: column;
   margin-bottom: 12px;
 }
-.astra-summary-line {
+.setup-summary-line {
   display: flex;
   justify-content: space-between;
   height: 32px;
   font-size: 23px;
   line-height: 32px;
 }
-.astra-summary-label {
+.setup-summary-label {
+  width: 206px;
+  white-space: nowrap;
   color: $soft;
 }
-.astra-summary-value {
+.setup-summary-value {
+  display: flex;
+  justify-content: flex-end;
+  width: 264px;
+  white-space: nowrap;
   color: $faint;
 }
-.astra-summary-value.on {
+.setup-summary-value.on {
   font-weight: bold;
   color: $bright;
 }
-.astra-new-game-ends {
+.setup-ends {
   display: flex;
   gap: 12px;
 }
-.astra-new-game-end {
+.setup-end {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,20 +166,20 @@
   color: $text;
   background-color: transparent;
 }
-.astra-new-game-end.go {
+.setup-end.go {
   flex: 1;
   font-weight: bold;
 }
-.astra-new-game-end:hover {
+.setup-end:hover {
   background-color: $tint;
 }
-.astra-new-game-end:focus {
+.setup-end:focus {
   border-color: $focus;
   font-weight: bold;
   color: $on-focus;
   background-color: $focus;
 }
-.astra-new-game-foot {
+.setup-foot {
   display: flex;
   align-items: center;
   justify-content: flex-end;

@@ -2,7 +2,7 @@ import type { FilledSection } from "../../../../contract/screens/pause_menu/cate
 import { useText } from "../../../../contract/text";
 import { SideScroll, useTopRow } from "../../../../parts/SideScroll";
 import type { Rows } from "../../../../parts/use-rows";
-import { SectionTitle } from "../parts/SectionTitle";
+import { SectionTitle } from "../../../../parts/SectionTitle";
 import { SettingRow } from "./SettingRow";
 
 /** How many rows show and how tall each is with its gap, in dp, as options.css has them. */
@@ -37,7 +37,7 @@ export function OptionList({ sections, locked, rows, touch }: OptionListProps) {
   const total = sections.reduce((sum, each) => sum + titleRows(each) + each.options.length, 0);
   const top = useTopRow(rowOf(rows.focused, sections), shown, total);
   return (
-    <div className="astra-settings-window astra-rows">
+    <div className="astra-settings-window value-rows">
       <div className="astra-settings-list" style={{ height: shown * row }}>
         <div style={{ transform: `translateY(${(top % 1) * row}px)` }}>
           {sections.map(({ title, options }) => (

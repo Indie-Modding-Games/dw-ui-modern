@@ -1,5 +1,5 @@
-import type { Words } from "../../../../contract/own-text";
-import type { Rules } from "../../../../contract/screens/new_game/ruleset";
+import type { Words } from "../../contract/own-text";
+import type { Rules } from "../../contract/screens/new_game/ruleset";
 import {
   CHAOS,
   LEARN,
@@ -7,7 +7,7 @@ import {
   presetOf,
   type Shuffle,
   type Shuffled,
-} from "../../../../contract/screens/new_game/shuffle";
+} from "../../contract/screens/new_game/shuffle";
 
 /** A way that something can be, and what it means to play with it. */
 export interface Side {
@@ -46,24 +46,29 @@ interface Offered {
   mega: boolean;
 }
 
+/** The rules to choose; without `set`, as the game already has them. */
 export function ruleChoices(
   rules: Rules,
   offered: Offered,
-  set: (rules: Rules) => void,
+  set?: (rules: Rules) => void,
 ): readonly Choice[] {
+  const change = (wanted: Partial<Rules>) => () => set?.({ ...rules, ...wanted });
+  const fixed = set ? {} : { needs: words("rules.fixed", NONE) };
   const all: Choice = {
     id: "all",
     label: words("all", `${RULES}.all`),
     sides: twoSides("all", `${RULES}.all_off`, `${RULES}.all_on`),
     at: Number(rules.all),
-    turn: () => set({ ...rules, all: !rules.all }),
+    ...fixed,
+    turn: change({ all: !rules.all }),
   };
   const hidden: Choice = {
     id: "hidden",
     label: words("hidden", `${RULES}.hidden`),
     sides: twoSides("hidden", `${RULES}.hidden_off`, `${RULES}.hidden_on`),
     at: Number(rules.hidden),
-    turn: () => set({ ...rules, hidden: !rules.hidden, mega: false }),
+    ...fixed,
+    turn: change({ hidden: !rules.hidden, mega: false }),
   };
   const mega: Choice = {
     id: "mega",
@@ -71,7 +76,8 @@ export function ruleChoices(
     sides: twoSides("mega", NONE, `${RULES}.mega_about`),
     at: Number(rules.mega),
     ...(rules.hidden ? {} : { needs: words("mega.needs", NONE) }),
-    turn: () => rules.hidden && set({ ...rules, mega: !rules.mega }),
+    ...fixed,
+    turn: change({ mega: !rules.mega }),
   };
   return [...(offered.all ? [all] : []), hidden, ...(offered.mega ? [mega] : [])];
 }
@@ -140,23 +146,5 @@ export function shuffleChoices(
   ];
 }
 
-export const seedChoice = (writes: boolean, set: (writes: boolean) => void): Choice => ({
-  id: "seed",
-  label: words("seed", `${RANDOM}.seed`),
-  sides: [
-    {
-      name: words("seed.off", `${RANDOM}.reseed`),
-      about: words("seed.off.about", `${RANDOM}.about_reseed`),
-    },
-    {
-      name: words("seed.on", `${RANDOM}.paste`),
-      about: words("seed.on.about", `${RANDOM}.about_paste`),
-    },
-  ],
-  at: Number(writes),
-  turn: () => set(!writes),
-});
-
 export const RULES_TITLE = words("section.rules", `${RULES}.title`);
 export const SHUFFLE_TITLE = words("section.shuffle", `${RANDOM}.title`);
-export const SEED_TITLE = words("section.seed", `${RANDOM}.seed`);

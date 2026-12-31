@@ -6,8 +6,8 @@ import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
 import { useSides } from "../../../../parts/use-ring";
 import type { Rows } from "../../../../parts/use-rows";
-import { Turner } from "../parts/Turner";
-import "../parts/setting-row.css";
+import { Turner } from "../../../../parts/Turner";
+import "../../../../styles/value-rows.css";
 
 const LABEL_ROOM = 500;
 const VALUE_ROOM = 226;
@@ -36,15 +36,15 @@ export function SettingRow({ option, locked, rows }: SettingRowProps) {
 
   return (
     <button
-      className={`astra-setting ${fixed ? "fixed" : ""}`}
+      className={`value-row ${fixed ? "fixed" : ""}`}
       {...rows.row(name)}
       onClick={() => (option.open ? option.open() : turn(1, false))}
     >
-      <div className="astra-setting-label">
+      <div className="value-row-label">
         <FitText text={useText(option.label)} room={LABEL_ROOM} size={LETTERS} />
       </div>
       {kind === "toggle" && <Switch on={value === "true"} text={text} />}
-      {kind === "info" && <span className="astra-setting-info">{text}</span>}
+      {kind === "info" && <span className="value-row-info">{text}</span>}
       {(kind === "list" || kind === "range") && (
         <Turner onTurn={(by) => turn(by, true)}>
           {kind === "range" ? (
@@ -60,10 +60,10 @@ export function SettingRow({ option, locked, rows }: SettingRowProps) {
 
 function Switch({ on, text }: { on: boolean; text: string }) {
   return (
-    <div className="astra-switch-place">
-      <span className={`astra-switch-text ${on ? "on" : ""}`}>{text}</span>
-      <div className={`astra-switch ${on ? "on" : ""}`}>
-        <div className="astra-switch-knob" />
+    <div className="value-switch-place">
+      <span className={`value-switch-text ${on ? "on" : ""}`}>{text}</span>
+      <div className={`value-switch ${on ? "on" : ""}`}>
+        <div className="value-switch-knob" />
       </div>
     </div>
   );
@@ -73,11 +73,11 @@ function Switch({ on, text }: { on: boolean; text: string }) {
 function Level({ value, max }: { value: number; max: number }) {
   const steps = Array.from({ length: max }, (_, at) => at + 1);
   return (
-    <div className="astra-level">
+    <div className="value-level">
       {steps.map((step) => (
-        <div key={step} className={`astra-level-step ${step <= value ? "on" : ""}`} />
+        <div key={step} className={`value-level-step ${step <= value ? "on" : ""}`} />
       ))}
-      <span className="astra-level-number">{String(value)}</span>
+      <span className="value-level-number">{String(value)}</span>
     </div>
   );
 }

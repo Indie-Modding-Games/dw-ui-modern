@@ -105,7 +105,7 @@ export default function FieldItemNotice() {
   them by what they are about: an option that the game adds goes there. `new_game/` has the rules and the randomizer. In the
   others, the screen uses `useSetting`, `useQuery` and `send`.
 - **Words of your own** go through `useWords` of `dw-ui/contract/own-text`: a table by language, and the key of the
-  game's text for the languages that it lacks. Astra explains a new game that way (`screens/new-game/texts`).
+  game's text for the languages that it lacks. The window of a new game is explained that way (`app/src/screens/newgame/texts`).
 - **Where it stands and the room it takes** are for it to say, beside the component. Left out, they are the base's:
 
   ```tsx
