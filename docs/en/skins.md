@@ -118,8 +118,8 @@ export default function FieldItemNotice() {
 - **It moves** with Orion's transitions and `@keyframes`, which move `opacity`, `transform` and the colours, or from code
   with `requestAnimationFrame`. When it closes, the game takes it away at once: there is no leaving animation.
 - **A whole example** is Astra's care screen, `app/src/skins/astra/screens/care_menu.tsx`, beside the common one,
-  `app/src/screens/care/CareMenu.tsx`: the same logic with another layout. Its bag, `screens/partner_menu.tsx`, draws
-  one page and leaves the others to the common screen.
+  `app/src/screens/care/CareMenu.tsx`: the same logic with another layout. Its `screens/partner_menu.tsx` opens
+  one window for the bag and another for the partner.
 - Its sheet stands beside it and takes `$name` too. Give its classes names of your own, for the sheets of every screen
   live together. Its other components have a name in capitals: `screens/MyBox.tsx`.
 - It only uses `react` and `dw-ui/`: a skin has no packages of its own.

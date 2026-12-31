@@ -1,0 +1,495 @@
+.astra-partner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 900px;
+}
+.astra-partner-box {
+  border: 2px solid $edge;
+  padding: 12px 18px;
+  color: $text;
+  background-color: $panel;
+}
+.astra-partner-box.head {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 18px;
+}
+.astra-partner-heading {
+  margin-right: 28px;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: bold;
+}
+.astra-partner-tab {
+  height: 44px;
+  padding: 0 18px;
+  border-bottom: 4px solid transparent;
+  font-size: 24px;
+  line-height: 40px;
+  color: $soft;
+  background-color: transparent;
+}
+.astra-partner-tab.on {
+  border-bottom-color: $focus;
+  color: $bright;
+}
+.astra-partner-body {
+  display: flex;
+  gap: 10px;
+  animation: astra-partner-open 170ms ease-out;
+}
+@keyframes astra-partner-open {
+  from {
+    opacity: 0;
+    transform: translate(0, 14px);
+  }
+}
+.astra-partner-title {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: bold;
+  color: $bright;
+}
+.astra-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 26px;
+}
+
+.astra-partner-box.who {
+  width: 270px;
+  padding: 14px 16px 10px 16px;
+}
+.astra-partner-who {
+  display: flex;
+  flex-direction: column;
+}
+.astra-portrait {
+  position: relative;
+  width: 234px;
+  height: 206px;
+  overflow: hidden;
+  background-color: $deepest;
+}
+/* The game draws the partner at the left of a wide picture. */
+.astra-portrait-picture {
+  position: absolute;
+  left: -72px;
+  top: -130px;
+  width: 540px;
+  height: 405px;
+}
+.astra-portrait .stage-badge {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 0 10px;
+  font-size: 20px;
+  line-height: 26px;
+}
+.astra-partner-name {
+  margin-top: 10px;
+  font-size: 31px;
+  line-height: 38px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-partner-species {
+  font-size: 21px;
+  line-height: 26px;
+  color: $soft;
+}
+.astra-lives {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  font-size: 23px;
+  line-height: 30px;
+}
+.astra-hearts {
+  display: flex;
+  gap: 5px;
+}
+.astra-weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  border-top: 1px solid $line-soft;
+  font-size: 21px;
+  line-height: 23px;
+}
+.astra-weather-words {
+  display: flex;
+  flex-direction: column;
+}
+.astra-weather-title {
+  font-size: 18px;
+  line-height: 21px;
+  color: $soft;
+}
+
+.astra-partner-box.how {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.astra-ails {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.astra-ail {
+  font-size: 22px;
+  color: $bad;
+}
+.astra-ail.well {
+  color: $good;
+}
+.astra-gauge {
+  width: 277px;
+  height: 44px;
+}
+.astra-gauge-words {
+  display: flex;
+  justify-content: space-between;
+  font-size: 23px;
+  line-height: 30px;
+}
+.astra-gauge-label,
+.astra-fact-label {
+  color: $soft;
+}
+.astra-gauge-label,
+.astra-fact-label {
+  white-space: nowrap;
+}
+.astra-gauge-value {
+  font-weight: bold;
+}
+.bar.astra-gauge-bar {
+  position: relative;
+  width: 277px;
+  height: 7px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-image: none;
+  background-color: $deepest;
+}
+.bar.astra-gauge-bar .fill {
+  height: 7px;
+  border: none;
+  border-image: none;
+  background-color: $blue;
+}
+.bar.astra-gauge-bar.good .fill {
+  background-color: $focus;
+}
+.bar.astra-gauge-bar.bad .fill {
+  background-color: $bad;
+}
+.astra-stats {
+  display: flex;
+  gap: 8px;
+  margin: 5px 0 2px 0;
+}
+.astra-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4px 10px;
+  font-size: 20px;
+  line-height: 24px;
+  white-space: nowrap;
+  color: $soft;
+  background-color: #0d1a2466;
+}
+.astra-stat-value {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-fact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 277px;
+  height: 33px;
+  border-bottom: 1px solid $line-soft;
+  font-size: 23px;
+  line-height: 30px;
+}
+.astra-fact.wide {
+  width: 580px;
+}
+.astra-fact-value {
+  display: flex;
+  justify-content: flex-end;
+  white-space: nowrap;
+  font-weight: bold;
+}
+.astra-fact.short .astra-fact-value {
+  color: $bad;
+}
+
+.astra-partner-change {
+  height: 36px;
+  margin-left: auto;
+  padding: 0 18px;
+  border: 2px solid $edge;
+  font-size: 22px;
+  line-height: 32px;
+  color: $text;
+  background-color: transparent;
+}
+.astra-partner-change:hover {
+  background-color: $tint;
+}
+.astra-partner-change:focus {
+  border-color: $focus;
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-equipped {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+.astra-equipped-row {
+  display: flex;
+  align-items: center;
+  width: 420px;
+  height: 34px;
+  margin-top: 5px;
+  padding: 0 12px;
+  font-size: 23px;
+  line-height: 30px;
+  background-color: #0d1a2466;
+}
+.astra-equipped-mark {
+  min-width: 24px;
+  margin-right: 10px;
+  color: $soft;
+}
+.astra-equipped-row.final .astra-equipped-mark {
+  color: $bright;
+}
+.astra-equipped-name {
+  flex: 1;
+  white-space: nowrap;
+}
+.astra-equipped-row.empty .astra-equipped-name {
+  color: $faint;
+}
+.astra-equipped-row .tech-number {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  display: flex;
+  width: auto;
+  padding-right: 18px;
+  font-size: 23px;
+  line-height: 30px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-equipped-row .boost {
+  position: absolute;
+  right: 0;
+  top: 7px;
+}
+
+.astra-partner-box.grid {
+  width: 570px;
+  padding: 14px 14px 10px 16px;
+}
+.astra-tech-line {
+  display: flex;
+  align-items: center;
+  height: 55px;
+}
+.astra-tech-kind {
+  width: 96px;
+  font-size: 21px;
+  line-height: 28px;
+  white-space: nowrap;
+  color: $soft;
+}
+.astra-tech-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin-right: 5px;
+  border: 2px solid transparent;
+}
+.astra-tech-cell.useless,
+.astra-tech-swatch.useless {
+  background-color: #0d1a2466;
+}
+.astra-tech-cell.useless .sprite {
+  opacity: 0.35;
+}
+.astra-tech-cell.learnable,
+.astra-tech-swatch.learnable {
+  border-color: $line-soft;
+  background-color: #0d1a2466;
+}
+.astra-tech-cell.known,
+.astra-tech-swatch.known {
+  background-color: #3f6f8c;
+}
+.astra-tech-cell.equipped,
+.astra-tech-swatch.equipped {
+  border-color: $focus;
+  background-color: #a8602a;
+}
+.astra-tech-cell:focus {
+  border-color: $text;
+}
+.astra-tech-cell .boost {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+}
+.astra-tech-picture {
+  width: 36px;
+  height: 36px;
+}
+.astra-tech-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 36px;
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 24px;
+  color: $soft;
+}
+.astra-tech-meaning {
+  display: flex;
+  align-items: center;
+}
+.astra-tech-swatch {
+  width: 20px;
+  height: 20px;
+  margin-right: 7px;
+  border: 2px solid transparent;
+}
+.astra-tech-pages {
+  margin-left: auto;
+  color: $bright;
+}
+.astra-tech-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.astra-tech-side .astra-equipped-row {
+  width: 280px;
+}
+.astra-partner-box.card {
+  flex: 1;
+}
+.astra-tech-card {
+  display: flex;
+  flex-direction: column;
+}
+.astra-tech-name {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-tech-state {
+  margin-bottom: 6px;
+  font-size: 20px;
+  line-height: 26px;
+  color: $soft;
+}
+.astra-tech-state.equipped {
+  color: $bright;
+}
+.astra-tech-state.known {
+  color: $blue;
+}
+.astra-tech-facts .astra-fact {
+  width: 278px;
+}
+
+.astra-partner-box.traits {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+.astra-trait {
+  padding: 8px 0;
+  border-bottom: 1px solid $line-soft;
+}
+.astra-trait-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.astra-trait-name {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: bold;
+}
+.astra-trait-from {
+  font-size: 21px;
+  line-height: 28px;
+  color: $bright;
+}
+.astra-trait-text {
+  font-size: 22px;
+  line-height: 28px;
+  color: $soft;
+}
+
+.astra-partner-foot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 22px;
+  line-height: 30px;
+  color: $text;
+  background-color: $panel;
+}
+.astra-partner-note {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: $bright;
+}
+.astra-carer-level {
+  color: $text;
+}
+.astra-carer-score {
+  color: $soft;
+}
+.astra-partner-back {
+  font-size: 22px;
+  line-height: 30px;
+  color: $text;
+  background-color: transparent;
+}

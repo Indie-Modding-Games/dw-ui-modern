@@ -119,8 +119,8 @@ export default function FieldItemNotice() {
 - **Se anima** con las transiciones y `@keyframes` de Orion, que mueven `opacity`, `transform` y los colores, o desde el
   código con `requestAnimationFrame`. Al cerrarse, el juego la quita en el acto: no hay animación de salida.
 - **Un ejemplo completo** es la pantalla de cuidados de Astra, `app/src/skins/astra/screens/care_menu.tsx`, frente a la
-  común, `app/src/screens/care/CareMenu.tsx`: la misma lógica con otra distribución. Su bolsa,
-  `screens/partner_menu.tsx`, dibuja una página y deja las demás a la pantalla común.
+  común, `app/src/screens/care/CareMenu.tsx`: la misma lógica con otra distribución. Su
+  `screens/partner_menu.tsx` abre una ventana distinta para la bolsa y para el compañero.
 - Su hoja va a su lado y también admite `$nombre`. Da a sus clases nombres propios, porque las hojas de todas las
   pantallas conviven. Sus otros componentes llevan mayúscula: `screens/MiCaja.tsx`.
 - Solo usa `react` y `dw-ui/`: una skin no tiene paquetes propios.
