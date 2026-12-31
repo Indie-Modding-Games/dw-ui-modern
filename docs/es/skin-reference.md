@@ -7,36 +7,36 @@ en [Hacer una skin](skins.md).
 
 | Token | Qué pinta | Retro | Astra |
 | --- | --- | --- | --- |
-| `$text` | El texto principal | `#f2f0e1` | `#d8f1ff` |
-| `$body` | Un texto largo, como una explicación | `#c4d2de` | `#d5eaf7` |
-| `$note` | Una nota al margen | `#93a6bc` | `#b8cfe0` |
-| `$label` | El nombre de un dato | `#b6e4f7` | `#8edcff` |
-| `$soft` | Un texto que importa menos | `#93a6bc` | `#a8c7d9` |
-| `$faint` | El texto de lo que no se puede elegir | `#5f6f82` | `#7890a2` |
-| `$focus` | Los títulos y lo elegido | `#efc63c` | `#ffd51e` |
-| `$bright` | Lo elegido, donde debe destacar | `#ffe58a` | `#ffe64a` |
-| `$on-focus` | El texto sobre el color de focus | `#050c1a` | `#081724` |
-| `$tint` | Detrás de la fila elegida | `#efc63c29` | `#153653` |
-| `$pressed` | Detrás de una fila mientras se pulsa | `#efc63c47` | `#244764` |
-| `$panel` | El fondo de una ventana | `#181f2cf0` | `#0b1c2df2` |
-| `$edge` | El borde de una ventana | `#4a79a8` | `#397ca4` |
-| `$rule` | Las líneas que dividen una ventana | `#4a79a8` | `#345875` |
-| `$well` | El fondo de una caja hundida | `#101a29` | `#102a40` |
-| `$well-over` | Lo mismo, sobre el campo | `#101a29f0` | `#0a2035f2` |
-| `$raised` | El fondo de un botón | `#222b4a` | `#153653` |
-| `$deep` | Un fondo oscuro que deja pasar algo | `#0b1322e0` | `#071522e0` |
-| `$deepest` | El fondo más oscuro | `#0b1322` | `#071522` |
-| `$line` | El borde de una caja pequeña | `#4c6a8c` | `#345875` |
-| `$line-soft` | Lo mismo, menos visible | `#2c3d55` | `#193c56` |
-| `$shade` | Detrás de un aviso sobre el juego | `#0a101ceb` | `#0b1c2de8` |
+| `$text` | El texto principal | `#f2f0e1` | `#eef3f4` |
+| `$body` | Un texto largo, como una explicación | `#c4d2de` | `#dfe9ee` |
+| `$note` | Una nota al margen | `#93a6bc` | `#b4cad6` |
+| `$label` | El nombre de un dato | `#b6e4f7` | `#b4cad6` |
+| `$soft` | Un texto que importa menos | `#93a6bc` | `#b4cad6` |
+| `$faint` | El texto de lo que no se puede elegir | `#5f6f82` | `#8299a6` |
+| `$focus` | Los títulos y lo elegido | `#efc63c` | `#eea35c` |
+| `$bright` | Lo elegido, donde debe destacar | `#ffe58a` | `#f5b272` |
+| `$on-focus` | El texto sobre el color de focus | `#050c1a` | `#24130a` |
+| `$tint` | Detrás de la fila elegida | `#efc63c29` | `#eea35c38` |
+| `$pressed` | Detrás de una fila mientras se pulsa | `#efc63c47` | `#eea35c5c` |
+| `$panel` | El fondo de una ventana | `#181f2cf0` | `#182b3acc` |
+| `$edge` | El borde de una ventana | `#4a79a8` | `#a07a5a` |
+| `$rule` | Las líneas que dividen una ventana | `#4a79a8` | `#a07a5a` |
+| `$well` | El fondo de una caja hundida | `#101a29` | `#0d1a24` |
+| `$well-over` | Lo mismo, sobre el campo | `#101a29f0` | `#0d1a24d9` |
+| `$raised` | El fondo de un botón | `#222b4a` | `#223a4c` |
+| `$deep` | Un fondo oscuro que deja pasar algo | `#0b1322e0` | `#0d1a24e0` |
+| `$deepest` | El fondo más oscuro | `#0b1322` | `#0d1a24` |
+| `$line` | El borde de una caja pequeña | `#4c6a8c` | `#a07a5a` |
+| `$line-soft` | Lo mismo, menos visible | `#2c3d55` | `#4d5c66` |
+| `$shade` | Detrás de un aviso sobre el juego | `#0a101ceb` | `#182b3acc` |
 | `$sheen` | Un velo claro sobre una caja | `#ffffff0d` | `#ffffff0d` |
-| `$blue` | El segundo color de acento | `#7cb6e2` | `#72c7ff` |
-| `$good` | Lo que va bien o se puede hacer | `#5fd36a` | `#6fe08a` |
-| `$bad` | Lo que va mal o no se puede | `#e2483d` | `#ff6b5a` |
-| `$scrim` | Sobre el juego, detrás de un menú | `#050c1ac0` | `#071522c0` |
-| `$scrim-dark` | Lo mismo, más oscuro | `#050c1af0` | `#071522f0` |
-| `$font` | La fuente del texto | `"Pixel Body"` | `"Pixel Body"` |
-| `$small-font` | La fuente del texto pequeño | `"Pixel Small"` | `"Pixel Small"` |
+| `$blue` | El segundo color de acento | `#7cb6e2` | `#7fb6d3` |
+| `$good` | Lo que va bien o se puede hacer | `#5fd36a` | `#8fcf8a` |
+| `$bad` | Lo que va mal o no se puede | `#e2483d` | `#e8755f` |
+| `$scrim` | Sobre el juego, detrás de un menú | `#050c1ac0` | `#0d1a2499` |
+| `$scrim-dark` | Lo mismo, más oscuro | `#050c1af0` | `#0d1a24f0` |
+| `$font` | La fuente del texto | `"Pixel Body"` | `"Saira"` |
+| `$small-font` | La fuente del texto pequeño | `"Pixel Small"` | `"Saira Small"` |
 
 ## Hojas
 
@@ -382,3 +382,4 @@ Sobre esa base no les llegan las hojas comunes: llevan las suyas, que `styles/` 
 | Pantalla | Base | Sus hojas |
 | --- | --- | --- |
 | `care_menu` | `astra` | `care_menu.css` |
+| `partner_menu` | `astra` |  |

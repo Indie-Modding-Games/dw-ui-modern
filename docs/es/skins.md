@@ -72,6 +72,7 @@ Hay dos maneras de cambiar una pantalla, y una skin puede mezclarlas:
    nueva puede tener cualquiera: una hoja de `styles/` la nombra como `url("../art/mia.png")`.
 5. **Todas las letras de una fuente son igual de anchas**: 9/15 del tamaño en `body.ttf` y 7/13 en `small.ttf`. Las
    pantallas cuentan letras para saber si un texto cabe. Las letras que no tenga la fuente salen de las del juego.
+   La fuente de Astra tiene letras de varios anchos; la de un paquete no puede.
 6. **Lo que la base hace en el código se queda**: cuántas filas se ven a la vez o cuánto puede medir un texto no está en
    las hojas. Si una skin lo necesita, sustituye la pantalla.
 7. **Las imágenes, fuentes y nombres son tuyos o puedes compartirlos.** No pongas en la skin lo que hayas sacado de un
@@ -100,8 +101,8 @@ export default function FieldItemNotice() {
 - **Lo que lee y envía** sale de `dw-ui/contract/`. [Escribir pantallas](writing-screens.md) explica cada llamada, y
   `check` avisa de un nombre equivocado.
 - **La lógica puede venir hecha.** `dw-ui/contract/screens/<nombre>` sabe lo que hace una pantalla sin dibujar nada:
-  `care_menu` da las necesidades, sus textos y cómo atenderlas. De momento solo está esa; en las demás, la pantalla usa
-  `useSetting`, `useQuery` y `send`.
+  `care_menu` da las necesidades, sus textos y cómo atenderlas, y `partner_menu`, los huecos de la bolsa, lo que se
+  puede hacer con cada uno y el filtro por tipo. En las demás, la pantalla usa `useSetting`, `useQuery` y `send`.
 - **Dónde va y cuánto ocupa** lo puede decir ella, al lado del componente. Si no lo dice, es lo de la base:
 
   ```tsx
@@ -114,7 +115,8 @@ export default function FieldItemNotice() {
 - **Se anima** con las transiciones y `@keyframes` de Orion, que mueven `opacity`, `transform` y los colores, o desde el
   código con `requestAnimationFrame`. Al cerrarse, el juego la quita en el acto: no hay animación de salida.
 - **Un ejemplo completo** es la pantalla de cuidados de Astra, `app/src/skins/astra/screens/care_menu.tsx`, frente a la
-  común, `app/src/screens/care/CareMenu.tsx`: la misma lógica con otra distribución.
+  común, `app/src/screens/care/CareMenu.tsx`: la misma lógica con otra distribución. Su bolsa,
+  `screens/partner_menu.tsx`, dibuja una página y deja las demás a la pantalla común.
 - Su hoja va a su lado y también admite `$nombre`. Da a sus clases nombres propios, porque las hojas de todas las
   pantallas conviven. Sus otros componentes llevan mayúscula: `screens/MiCaja.tsx`.
 - Solo usa `react` y `dw-ui/`: una skin no tiene paquetes propios.

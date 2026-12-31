@@ -8,7 +8,7 @@ import { ItemBox } from "./ItemBox";
 import { slotEntry } from "./pages";
 import { SideScroll, useTopRow } from "../../parts/SideScroll";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
-import type { Bag, Slot } from "./use-bag";
+import type { Bag, Slot } from "../../contract/screens/partner_menu";
 
 const COLUMNS = 2;
 const LETTERS = 30;

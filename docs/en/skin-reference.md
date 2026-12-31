@@ -7,36 +7,36 @@
 
 | Token | What it paints | Retro | Astra |
 | --- | --- | --- | --- |
-| `$text` | The main text | `#f2f0e1` | `#d8f1ff` |
-| `$body` | A long text, as an explanation | `#c4d2de` | `#d5eaf7` |
-| `$note` | A side note | `#93a6bc` | `#b8cfe0` |
-| `$label` | The name of a value | `#b6e4f7` | `#8edcff` |
-| `$soft` | Text that matters less | `#93a6bc` | `#a8c7d9` |
-| `$faint` | Text of what cannot be chosen | `#5f6f82` | `#7890a2` |
-| `$focus` | Titles and what is chosen | `#efc63c` | `#ffd51e` |
-| `$bright` | What is chosen, where it has to stand out | `#ffe58a` | `#ffe64a` |
-| `$on-focus` | Text over the colour of focus | `#050c1a` | `#081724` |
-| `$tint` | Behind the chosen row | `#efc63c29` | `#153653` |
-| `$pressed` | Behind a row while it is pressed | `#efc63c47` | `#244764` |
-| `$panel` | Behind a window | `#181f2cf0` | `#0b1c2df2` |
-| `$edge` | The edge of a window | `#4a79a8` | `#397ca4` |
-| `$rule` | The lines that part a window | `#4a79a8` | `#345875` |
-| `$well` | Behind a sunken box | `#101a29` | `#102a40` |
-| `$well-over` | The same, over the field | `#101a29f0` | `#0a2035f2` |
-| `$raised` | Behind a button | `#222b4a` | `#153653` |
-| `$deep` | A dark ground that lets some light through | `#0b1322e0` | `#071522e0` |
-| `$deepest` | The darkest ground | `#0b1322` | `#071522` |
-| `$line` | The edge of a small box | `#4c6a8c` | `#345875` |
-| `$line-soft` | The same, less seen | `#2c3d55` | `#193c56` |
-| `$shade` | Behind a notice over the game | `#0a101ceb` | `#0b1c2de8` |
+| `$text` | The main text | `#f2f0e1` | `#eef3f4` |
+| `$body` | A long text, as an explanation | `#c4d2de` | `#dfe9ee` |
+| `$note` | A side note | `#93a6bc` | `#b4cad6` |
+| `$label` | The name of a value | `#b6e4f7` | `#b4cad6` |
+| `$soft` | Text that matters less | `#93a6bc` | `#b4cad6` |
+| `$faint` | Text of what cannot be chosen | `#5f6f82` | `#8299a6` |
+| `$focus` | Titles and what is chosen | `#efc63c` | `#eea35c` |
+| `$bright` | What is chosen, where it has to stand out | `#ffe58a` | `#f5b272` |
+| `$on-focus` | Text over the colour of focus | `#050c1a` | `#24130a` |
+| `$tint` | Behind the chosen row | `#efc63c29` | `#eea35c38` |
+| `$pressed` | Behind a row while it is pressed | `#efc63c47` | `#eea35c5c` |
+| `$panel` | Behind a window | `#181f2cf0` | `#182b3acc` |
+| `$edge` | The edge of a window | `#4a79a8` | `#a07a5a` |
+| `$rule` | The lines that part a window | `#4a79a8` | `#a07a5a` |
+| `$well` | Behind a sunken box | `#101a29` | `#0d1a24` |
+| `$well-over` | The same, over the field | `#101a29f0` | `#0d1a24d9` |
+| `$raised` | Behind a button | `#222b4a` | `#223a4c` |
+| `$deep` | A dark ground that lets some light through | `#0b1322e0` | `#0d1a24e0` |
+| `$deepest` | The darkest ground | `#0b1322` | `#0d1a24` |
+| `$line` | The edge of a small box | `#4c6a8c` | `#a07a5a` |
+| `$line-soft` | The same, less seen | `#2c3d55` | `#4d5c66` |
+| `$shade` | Behind a notice over the game | `#0a101ceb` | `#182b3acc` |
 | `$sheen` | A light veil over a box | `#ffffff0d` | `#ffffff0d` |
-| `$blue` | The second accent | `#7cb6e2` | `#72c7ff` |
-| `$good` | What went well or can be done | `#5fd36a` | `#6fe08a` |
-| `$bad` | What went wrong or cannot be done | `#e2483d` | `#ff6b5a` |
-| `$scrim` | Over the game, behind a menu | `#050c1ac0` | `#071522c0` |
-| `$scrim-dark` | The same, darker | `#050c1af0` | `#071522f0` |
-| `$font` | The font of the text | `"Pixel Body"` | `"Pixel Body"` |
-| `$small-font` | The font of the small text | `"Pixel Small"` | `"Pixel Small"` |
+| `$blue` | The second accent | `#7cb6e2` | `#7fb6d3` |
+| `$good` | What went well or can be done | `#5fd36a` | `#8fcf8a` |
+| `$bad` | What went wrong or cannot be done | `#e2483d` | `#e8755f` |
+| `$scrim` | Over the game, behind a menu | `#050c1ac0` | `#0d1a2499` |
+| `$scrim-dark` | The same, darker | `#050c1af0` | `#0d1a24f0` |
+| `$font` | The font of the text | `"Pixel Body"` | `"Saira"` |
+| `$small-font` | The font of the small text | `"Pixel Small"` | `"Saira Small"` |
 
 ## Sheets
 
@@ -382,3 +382,4 @@ Over that base the common sheets do not reach them: they wear their own, which `
 | Screen | Base | Its sheets |
 | --- | --- | --- |
 | `care_menu` | `astra` | `care_menu.css` |
+| `partner_menu` | `astra` |  |

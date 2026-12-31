@@ -71,6 +71,7 @@ There are two ways to change a screen, and a skin may mix them:
    have any size: a sheet of `styles/` names it as `url("../art/mine.png")`.
 5. **Every letter of a font is as wide**: 9/15 of the size in `body.ttf` and 7/13 in `small.ttf`. The screens count
    letters to know whether a text fits. The languages with letters that the font lacks take them from the game's fonts.
+   Astra's own font has letters of several widths; a package's cannot.
 6. **What the base does in code stays**: how many rows show at once or how long a text can be is not in the sheets. If a
    skin needs that, it replaces the screen.
 7. **The pictures, fonts and names are yours or you may share them.** Do not put in the skin what you took out of a game.
@@ -99,8 +100,8 @@ export default function FieldItemNotice() {
 - **What it reads and sends** comes from `dw-ui/contract/`. [Writing screens](writing-screens.md) explains each call, and
   `check` tells a wrong name.
 - **The logic may be there already.** `dw-ui/contract/screens/<name>` knows what a screen does and draws nothing:
-  `care_menu` gives the needs, their texts and how to tend them. It is the only one for now; in the others, the screen
-  uses `useSetting`, `useQuery` and `send`.
+  `care_menu` gives the needs, their texts and how to tend them, and `partner_menu` the slots of the bag, what can be
+  done with each and the filter by kind. In the others, the screen uses `useSetting`, `useQuery` and `send`.
 - **Where it stands and the room it takes** are for it to say, beside the component. Left out, they are the base's:
 
   ```tsx
@@ -113,7 +114,8 @@ export default function FieldItemNotice() {
 - **It moves** with Orion's transitions and `@keyframes`, which move `opacity`, `transform` and the colours, or from code
   with `requestAnimationFrame`. When it closes, the game takes it away at once: there is no leaving animation.
 - **A whole example** is Astra's care screen, `app/src/skins/astra/screens/care_menu.tsx`, beside the common one,
-  `app/src/screens/care/CareMenu.tsx`: the same logic with another layout.
+  `app/src/screens/care/CareMenu.tsx`: the same logic with another layout. Its bag, `screens/partner_menu.tsx`, draws
+  one page and leaves the others to the common screen.
 - Its sheet stands beside it and takes `$name` too. Give its classes names of your own, for the sheets of every screen
   live together. Its other components have a name in capitals: `screens/MyBox.tsx`.
 - It only uses `react` and `dw-ui/`: a skin has no packages of its own.
