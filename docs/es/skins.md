@@ -103,8 +103,10 @@ export default function FieldItemNotice() {
 - **La lógica puede venir hecha.** `dw-ui/contract/screens/<nombre>` sabe lo que hace una pantalla sin dibujar nada:
   `care_menu` da las necesidades, sus textos y cómo atenderlas, y `partner_menu`, los huecos de la bolsa, lo que se
   puede hacer con cada uno y el filtro por tipo. `pause_menu/` tiene las opciones, lo que hace cada una y
-  `categories.ts`, que las reparte por tema: una opción nueva del juego se apunta ahí. En las demás, la pantalla usa
-  `useSetting`, `useQuery` y `send`.
+  `categories.ts`, que las reparte por tema: una opción nueva del juego se apunta ahí. `new_game/` tiene las reglas y el aleatorizador.
+  En las demás, la pantalla usa `useSetting`, `useQuery` y `send`.
+- **Los textos propios** pasan por `useWords`, de `dw-ui/contract/own-text`: una tabla por idioma, y la clave del texto
+  del juego para los idiomas que no tenga. Astra explica así la partida nueva (`screens/new-game/texts`).
 - **Dónde va y cuánto ocupa** lo puede decir ella, al lado del componente. Si no lo dice, es lo de la base:
 
   ```tsx

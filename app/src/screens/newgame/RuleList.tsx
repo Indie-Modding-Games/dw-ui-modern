@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { send, useSetting, useStep } from "../../contract/game";
+import { rulesetOf } from "../../contract/screens/new_game/ruleset";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { AcceptPrompts } from "../../parts/Prompt";
@@ -9,12 +10,6 @@ import { SwitchEntry } from "./RuleEntry";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/new-game.css";
 import { Scenery } from "../title/Scenery";
-
-function rulesOf(all: boolean, hidden: boolean, mega: boolean): string {
-  const base = hidden ? (mega ? "oculto_mega" : "oculto") : "";
-  if (!all) return base || "original";
-  return base ? `todas_${base}` : "todas";
-}
 
 const About = ({ text }: { text: string }) => <div className="rule-about">{useText(text)}</div>;
 
@@ -32,8 +27,10 @@ export function RuleList() {
   useStep((step) => {
     if (step === "cancel" || step === "menu") back();
   });
-  const start = () =>
-    send("new_game_rules", rulesOf(all && allOffered, hidden, hidden && mega && megaOffered));
+  const start = () => {
+    const rules = { all: all && allOffered, hidden, mega: hidden && mega && megaOffered };
+    send("new_game_rules", rulesetOf(rules));
+  };
   return (
     <Scrim look="scrim title-back" back={<Scenery soft />}>
       <div className="panel new-game rules" data-focus-wrap="vertical">

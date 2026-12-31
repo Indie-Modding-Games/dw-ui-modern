@@ -1,0 +1,188 @@
+.astra-new-game {
+  display: flex;
+  flex-direction: column;
+  width: 1180px;
+}
+.astra-new-game-body {
+  display: flex;
+  gap: 12px;
+  height: 644px;
+}
+.astra-new-game-list,
+.astra-new-game-side {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid $edge;
+  background-color: $panel;
+}
+.astra-new-game-list {
+  width: 640px;
+  padding: 12px 16px 0 16px;
+}
+.astra-new-game-title {
+  margin-bottom: 4px;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-new-game-rows {
+  display: flex;
+}
+.astra-new-game-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.astra-new-game .astra-setting {
+  height: 37px;
+  margin-bottom: 3px;
+}
+.astra-new-game .astra-section {
+  height: 40px;
+}
+.astra-new-game .astra-setting.astra-typing {
+  color: $text;
+  background-color: $deepest;
+}
+.astra-new-game .astra-setting.astra-typing .astra-setting-info {
+  color: $bright;
+}
+.astra-new-game.touch .astra-setting {
+  height: 56px;
+  margin-bottom: 4px;
+}
+.astra-new-game.touch .astra-section {
+  height: 60px;
+}
+
+.astra-new-game-side {
+  flex: 1;
+  padding: 16px 20px;
+}
+.astra-choice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: astra-choice-tell 170ms ease-out;
+}
+@keyframes astra-choice-tell {
+  from {
+    opacity: 0;
+    transform: translate(12px, 0);
+  }
+}
+.astra-choice-name {
+  margin-bottom: 12px;
+  font-size: 31px;
+  line-height: 38px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-side {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  padding: 10px 16px 12px 14px;
+  border-left: 4px solid $line-soft;
+  background-color: #0d1a2466;
+}
+.astra-side.on {
+  border-left-color: $focus;
+  background-color: $tint;
+}
+.astra-side-name {
+  font-size: 25px;
+  line-height: 32px;
+  font-weight: bold;
+  color: $soft;
+}
+.astra-side.on .astra-side-name {
+  color: $bright;
+}
+.astra-side-about,
+.astra-choice-text,
+.astra-choice-final {
+  font-size: 22px;
+  line-height: 28px;
+  color: $soft;
+}
+.astra-side.on .astra-side-about,
+.astra-choice-text {
+  color: $text;
+}
+.astra-choice-text {
+  margin-bottom: 16px;
+}
+.astra-choice-needs,
+.astra-choice-typing {
+  margin-bottom: 14px;
+  font-size: 22px;
+  line-height: 28px;
+  color: $bright;
+}
+.astra-summary {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+.astra-summary-line {
+  display: flex;
+  justify-content: space-between;
+  height: 32px;
+  font-size: 23px;
+  line-height: 32px;
+}
+.astra-summary-label {
+  color: $soft;
+}
+.astra-summary-value {
+  color: $faint;
+}
+.astra-summary-value.on {
+  font-weight: bold;
+  color: $bright;
+}
+.astra-new-game-ends {
+  display: flex;
+  gap: 12px;
+}
+.astra-new-game-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 24px;
+  border: 2px solid $edge;
+  font-size: 26px;
+  line-height: 32px;
+  color: $text;
+  background-color: transparent;
+}
+.astra-new-game-end.go {
+  flex: 1;
+  font-weight: bold;
+}
+.astra-new-game-end:hover {
+  background-color: $tint;
+}
+.astra-new-game-end:focus {
+  border-color: $focus;
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-new-game-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  height: 40px;
+  margin-top: 10px;
+  padding: 0 14px;
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: $panel;
+}

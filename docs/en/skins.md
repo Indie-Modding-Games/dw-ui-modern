@@ -102,8 +102,10 @@ export default function FieldItemNotice() {
 - **The logic may be there already.** `dw-ui/contract/screens/<name>` knows what a screen does and draws nothing:
   `care_menu` gives the needs, their texts and how to tend them, and `partner_menu` the slots of the bag, what can be
   done with each and the filter by kind. `pause_menu/` has the options, what each does and `categories.ts`, which puts
-  them by what they are about: an option that the game adds goes there. In the others, the screen uses
-  `useSetting`, `useQuery` and `send`.
+  them by what they are about: an option that the game adds goes there. `new_game/` has the rules and the randomizer. In the
+  others, the screen uses `useSetting`, `useQuery` and `send`.
+- **Words of your own** go through `useWords` of `dw-ui/contract/own-text`: a table by language, and the key of the
+  game's text for the languages that it lacks. Astra explains a new game that way (`screens/new-game/texts`).
 - **Where it stands and the room it takes** are for it to say, beside the component. Left out, they are the base's:
 
   ```tsx

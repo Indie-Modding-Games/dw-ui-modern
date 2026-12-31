@@ -382,5 +382,7 @@ Sobre esa base no les llegan las hojas comunes: llevan las suyas, que `styles/` 
 | Pantalla | Base | Sus hojas |
 | --- | --- | --- |
 | `care_menu` | `astra` | `care_menu.css` |
+| `new_game_randomizer` | `astra` |  |
+| `new_game_rules` | `astra` |  |
 | `partner_menu` | `astra` |  |
 | `pause_menu` | `astra` |  |

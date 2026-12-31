@@ -1,4 +1,3 @@
-import type { MouseEvent, ReactNode } from "react";
 import { change, type Option } from "../../../../contract/screens/pause_menu/options";
 import { useOptionValue } from "../../../../contract/screens/pause_menu/use-option-value";
 import { useStilled } from "../../../../contract/screens/pause_menu/use-stilled";
@@ -7,6 +6,8 @@ import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
 import { useSides } from "../../../../parts/use-ring";
 import type { Rows } from "../../../../parts/use-rows";
+import { Turner } from "../parts/Turner";
+import "../parts/setting-row.css";
 
 const LABEL_ROOM = 500;
 const VALUE_ROOM = 226;
@@ -63,30 +64,6 @@ function Switch({ on, text }: { on: boolean; text: string }) {
       <span className={`astra-switch-text ${on ? "on" : ""}`}>{text}</span>
       <div className={`astra-switch ${on ? "on" : ""}`}>
         <div className="astra-switch-knob" />
-      </div>
-    </div>
-  );
-}
-
-interface TurnerProps {
-  onTurn: (by: number) => void;
-  children: ReactNode;
-}
-
-/** A value between the two arrows that change it. */
-function Turner({ onTurn, children }: TurnerProps) {
-  const press = (by: number) => (event: MouseEvent) => {
-    event.stopPropagation();
-    onTurn(by);
-  };
-  return (
-    <div className="astra-turner">
-      <div className="astra-turn" onClick={press(-1)}>
-        <span>‹</span>
-      </div>
-      <div className="astra-turner-value">{children}</div>
-      <div className="astra-turn" onClick={press(1)}>
-        <span>›</span>
       </div>
     </div>
   );

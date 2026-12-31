@@ -1,0 +1,98 @@
+/** What the game's texts leave open of a new game. The rest of the languages say it with those. */
+export const es: Readonly<Record<string, string>> = {
+  yours: "Tu partida",
+  final: "Lo que pongas al azar ya no se puede cambiar después.",
+  next: "Siguiente: la semilla",
+  "section.rules": "Qué Digimon puedes criar",
+  "section.shuffle": "Qué se decide al azar",
+  "section.seed": "Semilla",
+
+  all: "Especies",
+  "all.off": "Las del original",
+  "all.on": "Todas",
+  "all.off.about":
+    "Tu compañero solo llega a los Digimon que se podían criar en el juego de PlayStation.",
+  "all.on.about":
+    "También llega, evolucionando, a los que allí solo eran enemigos o vecinos. Las evoluciones del original tienen preferencia.",
+
+  hidden: "Contenido oculto",
+  "hidden.off": "Como el original",
+  "hidden.on": "Se puede criar",
+  "hidden.off.about":
+    "Panjyamon, Gigadramon y MetalEtemon solo salen con un objeto, y Myotismon es un jefe.",
+  "hidden.on.about":
+    "Los cuatro se consiguen también evolucionando, si cumples lo que pide cada uno.",
+
+  mega: "Última etapa",
+  "mega.off": "Ultra",
+  "mega.on": "Mega",
+  "mega.off.about": "Un Ultra es el final del camino.",
+  "mega.on.about":
+    "Un Ultra puede evolucionar una vez más: a MetalEtemon o a Machinedramon. Un Mega vive 72 horas de juego.",
+  "mega.needs": "Antes pon «Contenido oculto» en «Se puede criar».",
+
+  preset: "Cuánto al azar",
+  "preset.off": "Nada",
+  "preset.custom": "A tu gusto",
+  "preset.chaos": "Todo (Caos)",
+  "preset.off.about":
+    "La isla es la de siempre: tu compañero, los enemigos y los objetos del original.",
+  "preset.custom.about": "Solo cambia lo que elijas en las filas de abajo.",
+  "preset.chaos.about": "Todo lo de abajo a la vez, y se aprende cada técnica que veas.",
+
+  starter: "Primer compañero",
+  "starter.off": "El del original",
+  "starter.on": "Al azar",
+  "starter.off.about": "Agumon o Gabumon, según lo que respondas al empezar.",
+  "starter.on.about": "Un Digimon cualquiera de etapa Novato. Lo descubres al empezar.",
+
+  evolutions: "Al evolucionar",
+  "evolutions.off": "Según lo críes",
+  "evolutions.on": "Forma al azar",
+  "evolutions.off.about":
+    "Sus stats, su peso, los cuidados y los combates deciden en qué Digimon se convierte.",
+  "evolutions.on.about":
+    "Sigue haciendo falta cumplir los requisitos, pero sale otro Digimon cualquiera de esa misma etapa.",
+
+  learn: "Aprender técnicas",
+  "learn.off": "Como el original",
+  "learn.off.about":
+    "Al ver una técnica en combate puedes aprenderla. Unas son fáciles y otras muy difíciles.",
+  "learn.on.about":
+    "Todas las técnicas que ves en combate tienen esta misma probabilidad de aprenderse.",
+
+  enemies: "Enemigos salvajes",
+  "enemies.off": "Los de cada zona",
+  "enemies.on": "Especies al azar",
+  "enemies.off.about": "En cada mapa están los Digimon del original.",
+  "enemies.on.about":
+    "En su sitio hay otra especie de la misma etapa, igual de fuerte. Los jefes y los personajes de la historia no cambian.",
+
+  items: "Objetos del mapa",
+  "items.off": "Los de cada sitio",
+  "items.on": "Al azar",
+  "items.off.about": "En el suelo y en los cofres está lo del original.",
+  "items.on.about":
+    "En el suelo y en los cofres hay otra cosa. Los objetos clave y los que pide la historia siguen en su sitio.",
+
+  drops: "Botín al ganar",
+  "drops.off": "El de cada enemigo",
+  "drops.on": "Al azar",
+  "drops.off.about": "Cada enemigo suelta sus objetos de siempre.",
+  "drops.on.about": "Lo que suelta un enemigo es un objeto cualquiera, y cambia en cada pelea.",
+
+  seed: "Semilla",
+  "seed.off": "Una nueva",
+  "seed.on": "Escribir una",
+  "seed.off.about":
+    "La semilla es la que reparte todo lo que has puesto al azar. El juego saca una para ti.",
+  "seed.on.about":
+    "Con la semilla o el código de otra persona te toca su mismo reparto. Los escribes o pegas en el paso siguiente.",
+
+  "write.about":
+    "La semilla son 8 letras y números. El código lleva además qué va al azar, así que cambia las filas de arriba.",
+  "paste.about": "Pega la semilla o el código que hayas copiado.",
+  "reseed.about": "Saca otra semilla: el mismo tipo de partida, con otro reparto.",
+  "code.about":
+    "Da este código a otra persona y le tocará lo mismo que a ti, si elige también las mismas especies.",
+};

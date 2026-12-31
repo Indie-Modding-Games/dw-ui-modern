@@ -1,0 +1,180 @@
+/* The rows with a value of the windows of Astra, in sections. */
+.astra-rows .side-scroll {
+  width: 6px;
+  margin: 0 0 16px 8px;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.astra-rows .side-thumb {
+  width: 6px;
+  border-radius: 0;
+  background-color: $edge;
+}
+.astra-section {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 8px 0 0 2px;
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 28px;
+  color: $bright;
+}
+.astra-section-line {
+  flex: 1;
+  height: 1px;
+  margin-left: 14px;
+  background-color: $line-soft;
+}
+
+.astra-setting {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 4px;
+  padding: 0 6px 0 14px;
+  font-size: 25px;
+  line-height: 32px;
+  color: $text;
+  background-color: #0d1a2466;
+  transition: background-color 110ms ease-out;
+}
+.astra-setting:hover {
+  background-color: $tint;
+}
+.astra-setting:focus {
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-setting.fixed {
+  color: $faint;
+}
+.astra-setting.fixed:focus {
+  color: $on-focus;
+  background-color: #eea35c80;
+}
+.astra-setting-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.astra-turner,
+.astra-switch-place {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  width: 306px;
+}
+.astra-turner-value {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  color: $bright;
+}
+.astra-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 38px;
+  padding-bottom: 4px;
+  font-size: 34px;
+  line-height: 34px;
+  color: $soft;
+}
+.astra-turn:hover {
+  color: $text;
+}
+.astra-setting-info {
+  flex-shrink: 0;
+  width: 306px;
+  text-align: center;
+  color: $bright;
+}
+.astra-setting.fixed .astra-turner-value,
+.astra-setting.fixed .astra-setting-info,
+.astra-setting.fixed .astra-switch-text {
+  color: $faint;
+}
+.astra-setting:focus .astra-turner-value,
+.astra-setting:focus .astra-turn,
+.astra-setting:focus .astra-setting-info,
+.astra-setting:focus .astra-switch-text {
+  color: $on-focus;
+}
+.astra-switch-place {
+  justify-content: center;
+}
+.astra-switch-text {
+  width: 64px;
+  margin-right: 12px;
+  text-align: right;
+  color: $faint;
+}
+.astra-switch-text.on {
+  color: $bright;
+}
+.astra-switch {
+  display: flex;
+  width: 50px;
+  height: 22px;
+  margin-right: 38px;
+  padding: 3px;
+  border: 2px solid $line-soft;
+}
+.astra-switch-knob {
+  width: 16px;
+  height: 12px;
+  background-color: $faint;
+  transition: transform 130ms ease-out;
+}
+.astra-switch.on {
+  border-color: $focus;
+}
+.astra-switch.on .astra-switch-knob {
+  background-color: $focus;
+  transform: translate(24px, 0);
+}
+.astra-setting:focus .astra-switch {
+  border-color: $on-focus;
+}
+.astra-setting:focus .astra-switch-knob {
+  background-color: $on-focus;
+}
+.astra-level {
+  display: flex;
+  align-items: center;
+}
+.astra-level-step {
+  width: 12px;
+  height: 14px;
+  margin-right: 4px;
+  background-color: $line-soft;
+}
+.astra-level-step.on {
+  background-color: $focus;
+}
+.astra-setting:focus .astra-level-step {
+  background-color: #24130a40;
+}
+.astra-setting:focus .astra-level-step.on {
+  background-color: $on-focus;
+}
+.astra-level-number {
+  width: 34px;
+  margin-left: 6px;
+  text-align: right;
+}
+
+.touch .astra-setting {
+  height: 56px;
+}
+.touch .astra-section {
+  height: 60px;
+}
+.touch .astra-turn {
+  width: 56px;
+  height: 56px;
+}

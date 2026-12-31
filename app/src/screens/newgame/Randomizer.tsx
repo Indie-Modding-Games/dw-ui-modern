@@ -1,5 +1,6 @@
 import { useHostState } from "@adoriona/orion-react";
 import { send, useSetting, useStep } from "../../contract/game";
+import { presetOf, type Shuffled, useShuffle } from "../../contract/screens/new_game/shuffle";
 import { useText } from "../../contract/text";
 import { Entry } from "../../parts/Entry";
 import { Prompts } from "../../parts/Prompt";
@@ -12,24 +13,9 @@ import "../../styles/new-game.css";
 import { Scenery } from "../title/Scenery";
 
 const TEXTS = "new_game_randomizer";
-const EVERY_TECHNIQUE = "100";
 const PRESETS = ["off", "chaos"] as const;
 
 const ask = (what: string) => send("new_game_randomizer", what);
-
-function useShuffled() {
-  const switches = {
-    evolutions: useSetting("new_game_randomizer.evolutions") === true,
-    starter: useSetting("new_game_randomizer.starter") === true,
-    enemies: useSetting("new_game_randomizer.enemies") === true,
-    items: useSetting("new_game_randomizer.items") === true,
-    drops: useSetting("new_game_randomizer.drops") === true,
-  };
-  const learn = useSetting("new_game_randomizer.learn") ?? "original";
-  const active = useSetting("new_game_randomizer.active") === true;
-  const chaos = learn === EVERY_TECHNIQUE && Object.values(switches).every(Boolean);
-  return { switches, learn, active, chaos };
-}
 
 interface AboutState {
   active: boolean;
@@ -48,7 +34,9 @@ function aboutOf(row: string, { active, chaos, editing, invalid }: AboutState): 
 
 /** What a new game shuffles, and the seed it does it with. */
 export function Randomizer() {
-  const { switches, learn, active, chaos } = useShuffled();
+  const shuffle = useShuffle();
+  const active = useSetting("new_game_randomizer.active") === true;
+  const chaos = presetOf(shuffle) === "chaos";
   const editing = useSetting("new_game_randomizer.editing") === true;
   const invalid = useSetting("new_game_randomizer.invalid") === true;
   const draft = useSetting("new_game_randomizer.draft") ?? "";
@@ -69,11 +57,11 @@ export function Randomizer() {
   const plain = (id: string, text: string, look = "") => (
     <Entry id={id} look={look} text={text} focus={rows.row(id)} onChoose={() => ask(id)} />
   );
-  const turned = (id: keyof typeof switches) => (
+  const turned = (id: Shuffled) => (
     <SwitchEntry
       id={id}
       text={`${TEXTS}.${id}`}
-      on={switches[id]}
+      on={shuffle[id]}
       focus={rows.row(id)}
       onChoose={() => ask(`toggle:${id}`)}
     />
@@ -101,7 +89,7 @@ export function Randomizer() {
         <RuleEntry
           id="learn"
           text={`${TEXTS}.learn`}
-          value={useText(`${TEXTS}.learn_${learn}`)}
+          value={useText(`${TEXTS}.learn_${shuffle.learn}`)}
           focus={rows.row("learn")}
           onChoose={() => ask("learn")}
         />

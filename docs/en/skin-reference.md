@@ -382,5 +382,7 @@ Over that base the common sheets do not reach them: they wear their own, which `
 | Screen | Base | Its sheets |
 | --- | --- | --- |
 | `care_menu` | `astra` | `care_menu.css` |
+| `new_game_randomizer` | `astra` |  |
+| `new_game_rules` | `astra` |  |
 | `partner_menu` | `astra` |  |
 | `pause_menu` | `astra` |  |
