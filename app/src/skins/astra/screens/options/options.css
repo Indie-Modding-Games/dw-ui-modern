@@ -173,6 +173,34 @@
 .astra-styled-name.on {
   color: $bright;
 }
+.astra-setting-flag {
+  flex-shrink: 0;
+  width: 36px;
+  height: 24px;
+  margin-right: 12px;
+}
+/* The room that SettingRow gives to the name. */
+.astra-setting-named {
+  max-width: 178px;
+}
+.astra-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  width: 658px;
+  margin-top: 8px;
+}
+.astra-flag {
+  width: 41px;
+  height: 28px;
+  padding: 1px;
+  border: 2px solid transparent;
+  opacity: 0.55;
+}
+.astra-flag.on {
+  border-color: $focus;
+  opacity: 1;
+}
 .astra-settings .option-side {
   flex-shrink: 0;
   display: flex;

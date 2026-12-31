@@ -1,8 +1,13 @@
-import { type Option, STYLE_ROW } from "../../../../contract/screens/pause_menu/options";
+import {
+  LANGUAGE_ROW,
+  type Option,
+  STYLE_ROW,
+} from "../../../../contract/screens/pause_menu/options";
 import { picturedBy } from "../../../../contract/screens/pause_menu/style-group";
 import { useOptionHelp } from "../../../../contract/screens/pause_menu/use-option-help";
 import { useOptionValue } from "../../../../contract/screens/pause_menu/use-option-value";
 import { useText } from "../../../../contract/text";
+import { Flag } from "../../../../parts/Flag";
 import { PromptedText } from "../../../../parts/PromptedText";
 import { StylePictures } from "../../../../screens/pause/StylePictures";
 
@@ -33,6 +38,7 @@ export function OptionCard({ option, styled, locked, hosted }: OptionCardProps) 
         <span className="astra-setting-help">
           <PromptedText text={help} />
         </span>
+        {option.name === LANGUAGE_ROW && <Languages option={option} />}
         {isStyle && (
           <div className="astra-styled">
             {styled.map((each) => (
@@ -42,6 +48,18 @@ export function OptionCard({ option, styled, locked, hosted }: OptionCardProps) 
         )}
       </div>
       {pictured && <StylePictures of={pictured} option={option} width={PICTURE} icon={ICON} />}
+    </div>
+  );
+}
+
+/** All the languages there are, with the chosen one lit. */
+function Languages({ option }: { option: Option }) {
+  const chosen = useOptionValue(option);
+  return (
+    <div className="astra-flags">
+      {option.values.map((code) => (
+        <Flag key={code} of={code} look={`astra-flag ${code === chosen ? "on" : ""}`} />
+      ))}
     </div>
   );
 }

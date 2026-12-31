@@ -1,9 +1,10 @@
-import { change, type Option } from "../../../../contract/screens/pause_menu/options";
+import { change, LANGUAGE_ROW, type Option } from "../../../../contract/screens/pause_menu/options";
 import { useOptionValue } from "../../../../contract/screens/pause_menu/use-option-value";
 import { useStilled } from "../../../../contract/screens/pause_menu/use-stilled";
 import { useValueText } from "../../../../contract/screens/pause_menu/use-value-text";
 import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
+import { Flag } from "../../../../parts/Flag";
 import { useSides } from "../../../../parts/use-ring";
 import type { Rows } from "../../../../parts/use-rows";
 import { Turner } from "../../../../parts/Turner";
@@ -11,6 +12,8 @@ import "../../../../styles/value-rows.css";
 
 const LABEL_ROOM = 500;
 const VALUE_ROOM = 226;
+/** Beside a flag. */
+const NAME_ROOM = 178;
 const LETTERS = 25;
 /** What the style reads while its options are of both. */
 const MIXED = "–";
@@ -27,6 +30,7 @@ export function SettingRow({ option, locked, rows }: SettingRowProps) {
   const fixed = locked || stilled;
   const text = useValueText(option, stilled ? "off" : value);
   const { kind, max, name } = option;
+  const flagged = name === LANGUAGE_ROW;
   const turn = (by: number, clamp: boolean) => {
     if (fixed) return;
     if (option.turn) option.turn(value, by);
@@ -50,7 +54,17 @@ export function SettingRow({ option, locked, rows }: SettingRowProps) {
           {kind === "range" ? (
             <Level value={Number(value)} max={max} />
           ) : (
-            <FitText text={text || MIXED} room={VALUE_ROOM} size={LETTERS} held="center" />
+            <>
+              {flagged && <Flag of={value} look="astra-setting-flag" />}
+              <div className={flagged ? "astra-setting-named" : ""}>
+                <FitText
+                  text={text || MIXED}
+                  room={flagged ? NAME_ROOM : VALUE_ROOM}
+                  size={LETTERS}
+                  held={flagged ? "left" : "center"}
+                />
+              </div>
+            </>
           )}
         </Turner>
       )}

@@ -10,6 +10,7 @@ export const STYLE_ROW = "style";
 export const DEVICE_ROW = "graphics.mode";
 /** The page where the player changes the keys, over this one. */
 export const CONTROLS_ROW = "controls";
+export const LANGUAGE_ROW = "language";
 export type OptionName =
   (SettingName & SendName) | typeof STYLE_ROW | typeof DEVICE_ROW | typeof CONTROLS_ROW;
 export type Value = boolean | number | string;
@@ -205,7 +206,7 @@ export function displayOptions(
     },
     {
       ...shown,
-      name: "language",
+      name: LANGUAGE_ROW,
       kind: "list",
       label: "main_menu.language",
       help: "pause_menu.help.language",

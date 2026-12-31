@@ -4,19 +4,17 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { capitalsOf } from "../../parts/capitals";
 import { Entry } from "../../parts/Entry";
+import { Flag } from "../../parts/Flag";
 import { lettersOf } from "../../parts/letters";
 import { Prompt, Prompts } from "../../parts/Prompt";
-import { usePicture } from "../../parts/Sprite";
 import { type RowFocus, useRows } from "../../parts/use-rows";
 
 /** A language in its own words, with its flag when the packs have one. */
 function Language({ code, focus, onChoose }: LanguageProps) {
   const name = useText(`language.native.${code}`);
-  const asset = useText(`language.flag.${code}`);
-  const flag = usePicture(asset && `/${asset}`);
   return (
     <Entry id={`language-${code}`} look="language" focus={focus} onChoose={onChoose}>
-      {flag ? <img className="flag" src={flag.src} /> : <div className="flag" />}
+      <Flag of={code} look="flag" held />
       <span className={`entry-text language-name ${lettersOf(code)}`}>
         {capitalsOf(name, code)}
       </span>
