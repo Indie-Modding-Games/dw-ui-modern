@@ -21,7 +21,7 @@ interface Size {
 }
 /** The bag of the start fills the window; one that has grown shows more, and rolls. */
 const SMALL: Size = { look: "large", shown: 5, row: 68, icon: 44, letters: 27 };
-const GROWN: Size = { look: "small", shown: 8, row: 43, icon: 30, letters: 24 };
+const GROWN: Size = { look: "small", shown: 10, row: 40, icon: 30, letters: 24 };
 /** In a fight the field stays in sight. */
 const FIGHT: Size = { ...GROWN, shown: 3 };
 

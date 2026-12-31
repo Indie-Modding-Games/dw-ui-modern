@@ -199,8 +199,8 @@ const ALL = "";
 /** The kinds a bag can be looked through by, with their names. */
 const KIND_NAMES: Readonly<Record<string, string>> = {
   [ALL]: "dev_menu.all",
-  hp: "battle.number_icon.hp",
-  mp: "battle.number_icon.mp",
+  hp: "main.stat_labels.0000",
+  mp: "main.stat_labels.0001",
   medicine: "dev_menu.group.medicine",
   food: "dev_menu.group.food",
 };

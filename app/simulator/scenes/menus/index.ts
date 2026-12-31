@@ -1,6 +1,7 @@
 import { group } from "../scene";
 import { bag } from "./bag";
 import { bagFull } from "./bag-full";
+import { bagStart } from "./bag-start";
 import { calendar } from "./calendar";
 import { care } from "./care";
 import { careNeeds } from "./care-needs";
@@ -22,6 +23,7 @@ export const menus = group({
     techniques,
     bag,
     bagFull,
+    bagStart,
     player,
     care,
     careNeeds,
