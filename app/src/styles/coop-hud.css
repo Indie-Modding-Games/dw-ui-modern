@@ -28,6 +28,14 @@
   font-size: 14px;
   color: $focus;
 }
+.tag-trade.pressable {
+  margin: 4px 0;
+  padding: 26px 32px;
+  border: 2px solid #ffffff80;
+  border-radius: 8px;
+  background-color: #1a1f27e0;
+  pointer-events: auto;
+}
 .players-away {
   position: absolute;
   right: 16px;

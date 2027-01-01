@@ -1,4 +1,5 @@
-import { send, useControl, useSetting, useStep } from "../../contract/game";
+import { useRef } from "react";
+import { send, useControl, useSetting, useStep, useWheel } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { DescriptionBox } from "../../parts/DescriptionBox";
@@ -7,6 +8,7 @@ import { EmptyRow, type ListShape, ListWindow, rowsOf } from "../../parts/ListWi
 import { KeyFace } from "../../parts/KeyFace";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { PackIcon } from "../../parts/PackIcon";
+import { type ListPlace, moveToRow, tapAnswer, useListTurns } from "../../parts/taps";
 import "../../styles/item-keeper.css";
 
 const ICON = 48;
@@ -14,6 +16,8 @@ const ROWS = 5;
 const KEPT: ListShape = { look: "kept", shown: ROWS, cursorTop: 102, row: 57.75, track: 240 };
 const BAG: ListShape = { ...KEPT, look: "kept bag" };
 const BAG_SIDE = 1;
+const KEPT_SIDE = 0;
+type WindowSide = typeof KEPT_SIDE | typeof BAG_SIDE;
 const WINDOWS: readonly string[] = ["windows", "description"];
 /** What each key moves, in the words of the keeper. */
 const HELP = [
@@ -21,6 +25,8 @@ const HELP = [
   { action: "alt", before: "item_keeper.help.use", after: "item_keeper.help.ten", ink: "ten" },
   { action: "extra", before: "item_keeper.help.and", after: "item_keeper.help.all", ink: "all" },
 ] as const;
+
+const press = (step: string) => send("item_keeper_action", step);
 
 function Item({ columns, at }: { columns: ListColumns; at: string }) {
   const name = useText(columns.name.text(at));
@@ -39,15 +45,22 @@ function Item({ columns, at }: { columns: ListColumns; at: string }) {
   );
 }
 
+/** What the mouse or a finger does over one of the windows. */
+interface Hand {
+  onEnter: () => void;
+  onRow: (row: number) => void;
+}
+
 interface ItemsProps {
   shape: ListShape;
   title: string;
   active: boolean;
   columns: ListColumns;
-  place: { cursor: number; top: number; total: number };
+  place: ListPlace;
+  hand: Hand;
 }
 
-function Items({ shape, title, active, columns, place }: ItemsProps) {
+function Items({ shape, title, active, columns, place, hand }: ItemsProps) {
   const labels = (
     <>
       <span className={`kept-title ${active ? "active" : ""}`}>{useText(title)}</span>
@@ -58,7 +71,7 @@ function Items({ shape, title, active, columns, place }: ItemsProps) {
     </>
   );
   return (
-    <ListWindow shape={shape} labels={labels} {...place}>
+    <ListWindow shape={shape} labels={labels} {...place} {...hand}>
       {rowsOf(ROWS).map((at) =>
         columns.name.text(at) === "" ? (
           <EmptyRow key={at} />
@@ -70,18 +83,15 @@ function Items({ shape, title, active, columns, place }: ItemsProps) {
   );
 }
 
-function Kept({ active }: { active: boolean }) {
+type WindowProps = Pick<ItemsProps, "active" | "place" | "hand">;
+
+function Kept({ active, place, hand }: WindowProps) {
   const columns = {
     name: usePlaces("item_keeper.kept.<n>.name"),
     count: usePlaces("item_keeper.kept.<n>.count"),
     choosable: usePlaces("item_keeper.kept.<n>.movable"),
     icon: usePlaces("item_keeper.kept.<n>.icon"),
     iconRect: usePlaces("item_keeper.kept.<n>.icon_rect"),
-  };
-  const place = {
-    cursor: useSetting("item_keeper.kept.cursor") ?? 0,
-    top: useSetting("item_keeper.kept.top") ?? 0,
-    total: useSetting("item_keeper.kept.total") ?? 0,
   };
   return (
     <Items
@@ -90,22 +100,18 @@ function Kept({ active }: { active: boolean }) {
       active={active}
       columns={columns}
       place={place}
+      hand={hand}
     />
   );
 }
 
-function Bag({ active }: { active: boolean }) {
+function Bag({ active, place, hand }: WindowProps) {
   const columns = {
     name: usePlaces("item_keeper.bag.<n>.name"),
     count: usePlaces("item_keeper.bag.<n>.count"),
     choosable: usePlaces("item_keeper.bag.<n>.movable"),
     icon: usePlaces("item_keeper.bag.<n>.icon"),
     iconRect: usePlaces("item_keeper.bag.<n>.icon_rect"),
-  };
-  const place = {
-    cursor: useSetting("item_keeper.bag.cursor") ?? 0,
-    top: useSetting("item_keeper.bag.top") ?? 0,
-    total: useSetting("item_keeper.bag.total") ?? 0,
   };
   return (
     <Items
@@ -114,6 +120,7 @@ function Bag({ active }: { active: boolean }) {
       active={active}
       columns={columns}
       place={place}
+      hand={hand}
     />
   );
 }
@@ -146,16 +153,54 @@ export function ItemKeeper() {
   const chosen = useSetting("item_keeper.choice") ?? 0;
   const answering = phase === "choice";
   const said = answering ? answers : line;
-  useStep((step) => send("item_keeper_action", step));
+  const places = [
+    {
+      cursor: useSetting("item_keeper.kept.cursor") ?? 0,
+      top: useSetting("item_keeper.kept.top") ?? 0,
+      total: useSetting("item_keeper.kept.total") ?? 0,
+    },
+    {
+      cursor: useSetting("item_keeper.bag.cursor") ?? 0,
+      top: useSetting("item_keeper.bag.top") ?? 0,
+      total: useSetting("item_keeper.bag.total") ?? 0,
+    },
+  ] as const;
+  const under = useRef<WindowSide>(KEPT_SIDE);
+  const turns = [useListTurns(ROWS), useListTurns(ROWS)] as const;
+  /** Takes the cursor to one of the windows: whether they are the ones to move in now. */
+  const toSide = (to: WindowSide) => {
+    if (phase !== "windows") return false;
+    if (to !== side) press(to === KEPT_SIDE ? "left" : "right");
+    return true;
+  };
+  const handOf = (of: WindowSide): Hand => ({
+    onEnter: () => {
+      under.current = of;
+    },
+    // A tap only chooses: the buttons say how many of the item to move.
+    onRow: (row) => {
+      if (toSide(of)) moveToRow(press, places[of], row);
+    },
+  });
+  useStep(press);
+  useWheel((down) => {
+    const of = under.current;
+    if (toSide(of)) turns[of](press, places[of], down);
+  });
   return (
     <>
-      {windows && <Kept active={side !== BAG_SIDE} />}
-      {windows && <Bag active={side === BAG_SIDE} />}
+      {windows && (
+        <Kept active={side !== BAG_SIDE} place={places[KEPT_SIDE]} hand={handOf(KEPT_SIDE)} />
+      )}
+      {windows && (
+        <Bag active={side === BAG_SIDE} place={places[BAG_SIDE]} hand={handOf(BAG_SIDE)} />
+      )}
       <SpeakerBox
         look="keeper"
         speaker={useText(useSetting("item_keeper.speaker") ?? "")}
         text={windows ? "" : said}
         chosen={answering ? chosen : undefined}
+        onAnswer={(answer) => tapAnswer(press, chosen, answer)}
         hugs
         waits={phase === "ask" || phase === "farewell"}
       >

@@ -31,6 +31,9 @@ export const isStill = (): boolean =>
 
 export const isFast = (): boolean => getState("setting.card_motion") === "fast";
 
+/** How long a movement takes of its normal time. */
+export const paceNow = (): number => (isFast() ? FAST : 1);
+
 /** What is moving on a screen now, counted once a drawn frame while there is something. */
 export class Timeline {
   #tracks: Running[] = [];
@@ -40,7 +43,12 @@ export class Timeline {
   add(track: Track): void {
     const old = this.#drop(track.key);
     old?.done?.();
-    this.#tracks.push({ ...track, at: track.at ?? 0, time: 0, pace: isFast() ? FAST : 1 });
+    this.#tracks.push({
+      ...track,
+      at: track.at ?? 0,
+      time: 0,
+      pace: paceNow(),
+    });
     track.step?.(0);
     this.#frame ??= requestAnimationFrame(this.#count);
   }

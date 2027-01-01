@@ -1,9 +1,11 @@
 import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
+import { AmountSteps } from "../../parts/AmountSteps";
 import { EmptyRow, LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { RarityCard } from "../../parts/RarityCard";
 import { SpeakerBox } from "../../parts/SpeakerBox";
+import { tapRow, tapSide, useListWheel } from "../../parts/taps";
 import { YesNoBox } from "../../parts/YesNoBox";
 import "../../styles/amount-box.css";
 import "../../styles/card-shop.css";
@@ -29,6 +31,9 @@ const LISTS: Readonly<Record<string, CardList>> = {
   packs: { shape: PACKS, labels: { name: "bulk.card", price: "", count: "bulk.copies" } },
 };
 const LISTED: readonly string[] = ["list", "confirm", "amount", "summary"];
+const CHOOSING: readonly string[] = ["list", "summary"];
+
+const press = (step: string) => send("card_shop_action", step);
 
 interface CardProps {
   rarity: number;
@@ -51,12 +56,18 @@ function Card({ rarity, name, price, count, ink }: CardProps) {
   );
 }
 
-function Cards({ shape, labels }: CardList) {
+function Cards({ shape, labels, choosing }: CardList & { choosing: boolean }) {
   const rarities = usePlaces("card_shop.row.<n>.rarity");
   const names = usePlaces("card_shop.row.<n>.name");
   const prices = usePlaces("card_shop.row.<n>.price");
   const counts = usePlaces("card_shop.row.<n>.count");
   const inks = usePlaces("card_shop.row.<n>.ink");
+  const place = {
+    cursor: useSetting("card_shop.cursor") ?? 0,
+    top: useSetting("card_shop.top") ?? 0,
+    total: useSetting("card_shop.total") ?? 0,
+  };
+  useListWheel(press, place, LIST_ROWS, choosing);
   const columns = (
     <>
       <span className="list-label">{useText(labels.name)}</span>
@@ -68,9 +79,8 @@ function Cards({ shape, labels }: CardList) {
     <ListWindow
       shape={shape}
       labels={columns}
-      cursor={useSetting("card_shop.cursor") ?? 0}
-      top={useSetting("card_shop.top") ?? 0}
-      total={useSetting("card_shop.total") ?? 0}
+      {...place}
+      onRow={choosing ? (row) => tapRow(press, place, row) : undefined}
     >
       {rowsOf(LIST_ROWS).map((at) =>
         names.text(at) === "" ? (
@@ -96,6 +106,7 @@ interface CardAmountProps {
   price: number;
   value: number;
   total: number;
+  onStep: (by: 1 | -1) => void;
 }
 
 function CardAmount(props: CardAmountProps) {
@@ -111,6 +122,7 @@ function CardAmount(props: CardAmountProps) {
       <span className="card-amount-value">{props.value}</span>
       <div className="game-rule low" />
       <span className="card-amount-total">{props.total}</span>
+      <AmountSteps onStep={props.onStep} />
     </div>
   );
 }
@@ -123,6 +135,7 @@ function OneCard() {
       price={useSetting("card_shop.amount.price") ?? 0}
       value={useSetting("card_shop.amount.value") ?? 0}
       total={useSetting("card_shop.amount.total") ?? 0}
+      onStep={(by) => press(by > 0 ? "up" : "down")}
     />
   );
 }
@@ -135,6 +148,7 @@ function PackAmount() {
       price={useSetting("card_shop.packs.price") ?? 0}
       value={useSetting("card_shop.packs.value") ?? 0}
       total={useSetting("card_shop.packs.total") ?? 0}
+      onStep={(by) => press(by > 0 ? "right" : "left")}
     />
   );
 }
@@ -159,16 +173,18 @@ export function CardShop() {
   const question = useSetting("card_shop.confirm_key") ?? "";
   const choice = useSetting("card_shop.choice") ?? 0;
   const line = useLine(mode, phase);
-  useStep((step) => send("card_shop_action", step));
+  useStep(press);
   return (
     <>
-      {LISTED.includes(phase) && list && <Cards {...list} />}
+      {LISTED.includes(phase) && list && <Cards {...list} choosing={CHOOSING.includes(phase)} />}
       <SpeakerBox
         speaker={useText(useSetting("card_shop.speaker") ?? "")}
         text={line}
         waits={phase === "talk"}
       />
-      {phase === "confirm" && <YesNoBox text={question} choice={choice} />}
+      {phase === "confirm" && (
+        <YesNoBox text={question} choice={choice} onSide={(side) => tapSide(press, side)} />
+      )}
       {phase === "amount" && <OneCard />}
       {phase === "packs" && <PackAmount />}
     </>

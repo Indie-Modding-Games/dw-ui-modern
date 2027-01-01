@@ -29,12 +29,20 @@ dwe_ui_rect seen(const OrionDrawItem& item) {
 // Rounds of questions and answers within one frame, so a screen draws with what it asked for.
 constexpr int Rounds = 6;
 constexpr float WheelStep = 48.0F;
+// A row of the lists the game moves.
+constexpr float DragStep = 54.0F;
+
+constexpr std::uint32_t LeftButton = 0;
+constexpr std::uint32_t RightButton = 2;
+// The finger that stands for the mouse's left button.
+constexpr std::uint64_t HeldPointer = 0;
 constexpr std::string_view FontList = "game_fonts.json";
 constexpr const char* MinimapPicture = "host:minimap";
 constexpr std::uint32_t MinimapSize = 160;
 // What the game lends the UI: a figure it draws itself, shown as "host:<name>".
 constexpr std::array LentPictures{"runtime/partner-portrait", "runtime/player-portrait",
-                                  "runtime/medal-figure", "runtime/save-figure"};
+                                  "runtime/medal-figure",     "runtime/save-figure",
+                                  "runtime/duel-figure-you",  "runtime/duel-figure-rival"};
 constexpr std::uint32_t LentSize = 1;
 
 // The deck builder's steps come after the last one the engine's header names.
@@ -211,35 +219,34 @@ bool Backend::event(const dwe_ui_event& event) {
   }
   OrionRuntime* runtime = runtime_.get();
   const auto [x, y] = pointer_;
-  bool over = false;
   switch (event.type) {
   case DWE_UI_EV_POINTER_MOVE:
-    if (!std::exchange(pointerKnown_, true)) {
-      runtime_.check(orion_pointer_rest(runtime, x, y), "pointer");
-      return true; // nor do the prompts switch to the mouse
-    }
-    runtime_.check(orion_pointer_move(runtime, x, y, &over), "pointer");
-    return pressed_ || takes(over);
+    return pointerMoved();
   case DWE_UI_EV_POINTER_DOWN:
-    runtime_.check(orion_pointer_down(runtime, x, y, &over), "pointer");
-    return pressed_ = takes(over);
+    return event.button == LeftButton ? press(HeldPointer) : otherButton(event.button);
   case DWE_UI_EV_POINTER_UP:
-    runtime_.check(orion_pointer_up(runtime, x, y, nullptr), "pointer");
-    return std::exchange(pressed_, false) || screens_.topModal();
+    if (event.button != LeftButton) {
+      return screens_.topModal().has_value();
+    }
+    return release(HeldPointer) || screens_.topModal();
   case DWE_UI_EV_WHEEL:
-    return orion_scroll(runtime, x, y, static_cast<float>(-event.dx) * WheelStep,
-                        static_cast<float>(-event.dy) * WheelStep) ||
-           screens_.topModal();
+    if (orion_scroll(runtime, x, y, static_cast<float>(-event.dx) * WheelStep,
+                     static_cast<float>(-event.dy) * WheelStep)) {
+      return true;
+    }
+    if (event.dy != 0) {
+      turnWheel(event.dy < 0);
+    }
+    return screens_.topModal().has_value();
   case DWE_UI_EV_TOUCH_START:
-    runtime_.check(orion_touch_start(runtime, event.finger, x, y, &over), "touch");
-    return pressed_ = takes(over);
+    return press(event.finger);
   case DWE_UI_EV_TOUCH_MOVE:
-    runtime_.check(orion_touch_move(runtime, event.finger, x, y), "touch");
+    drag(event.finger);
     return pressed_;
   case DWE_UI_EV_TOUCH_END:
-    runtime_.check(orion_touch_end(runtime, event.finger, x, y), "touch");
-    return std::exchange(pressed_, false);
+    return release(event.finger);
   case DWE_UI_EV_TOUCH_CANCEL:
+    dragged_.reset();
     runtime_.check(orion_touch_cancel(runtime, event.finger), "touch");
     return std::exchange(pressed_, false);
   case DWE_UI_EV_TEXT:
@@ -254,12 +261,74 @@ bool Backend::event(const dwe_ui_event& event) {
   }
 }
 
+bool Backend::pointerMoved() {
+  OrionRuntime* runtime = runtime_.get();
+  if (!std::exchange(pointerKnown_, true)) {
+    runtime_.check(orion_pointer_rest(runtime, pointer_.x, pointer_.y), "pointer");
+    return true; // nor do the prompts switch to the mouse
+  }
+  if (dragged_) {
+    drag(HeldPointer);
+    return true;
+  }
+  bool over = false;
+  runtime_.check(orion_pointer_move(runtime, pointer_.x, pointer_.y, &over), "pointer");
+  return pressed_ || takes(over);
+}
+
+// The game tells of a finger as of the mouse, so both scroll the list they drag over.
+bool Backend::press(std::uint64_t finger) {
+  bool over = false;
+  runtime_.check(orion_touch_start(runtime_.get(), finger, pointer_.x, pointer_.y, &over), "touch");
+  if (!dragged_) {
+    dragged_ = pointer_.y;
+  }
+  return pressed_ = takes(over);
+}
+
+bool Backend::release(std::uint64_t finger) {
+  dragged_.reset();
+  runtime_.check(orion_touch_end(runtime_.get(), finger, pointer_.x, pointer_.y), "touch");
+  if (finger == HeldPointer && device_ != DWE_UI_DEVICE_TOUCH) {
+    runtime_.check(orion_pointer_move(runtime_.get(), pointer_.x, pointer_.y, nullptr), "pointer");
+  }
+  return std::exchange(pressed_, false);
+}
+
+bool Backend::otherButton(std::uint32_t button) {
+  if (!screens_.topModal()) {
+    return false;
+  }
+  if (button == RightButton) {
+    step(DWE_UI_NAV_CANCEL);
+  }
+  return true;
+}
+
+void Backend::turnWheel(bool down) {
+  Json payload = Json::object();
+  payload.set("down", Json{down});
+  runtime_.emit("host.wheel", payload);
+}
+
+void Backend::drag(std::uint64_t finger) {
+  runtime_.check(orion_touch_move(runtime_.get(), finger, pointer_.x, pointer_.y), "touch");
+  if (!dragged_) {
+    return;
+  }
+  for (float moved = pointer_.y - *dragged_; std::abs(moved) >= DragStep;
+       moved = pointer_.y - *dragged_) {
+    *dragged_ += std::copysign(DragStep, moved);
+    turnWheel(moved < 0.0F);
+  }
+}
+
 void Backend::forgetPointer() {
   constexpr float Outside = -1.0F;
+  runtime_.check(orion_touch_cancel(runtime_.get(), HeldPointer), "touch");
   runtime_.check(orion_pointer_move(runtime_.get(), Outside, Outside, nullptr), "pointer");
-  if (std::exchange(pressed_, false)) {
-    runtime_.check(orion_pointer_up(runtime_.get(), Outside, Outside, nullptr), "pointer");
-  }
+  dragged_.reset();
+  pressed_ = false;
   pointerKnown_ = false;
 }
 

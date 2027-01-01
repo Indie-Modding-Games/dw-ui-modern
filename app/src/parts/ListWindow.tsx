@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { RowTaps } from "./RowTaps";
 import "../styles/list-window.css";
 
 /** Where the original's lists put their rows; the box itself is of each `look`. */
@@ -42,7 +43,10 @@ interface ListWindowProps extends ScrollbarProps {
   /** The rows. */
   children: ReactNode;
   /** What is said in place of a list with nothing. */
-  empty?: string;
+  empty?: string | undefined;
+  /** A row was clicked. */
+  onRow?: ((row: number) => void) | undefined;
+  onEnter?: () => void;
 }
 
 /** A box of the original's lists: the game itself moves the cursor and the rows. */
@@ -54,16 +58,19 @@ export function ListWindow({
   total,
   children,
   empty,
+  onRow,
+  onEnter,
 }: ListWindowProps) {
   const nothing = empty !== undefined;
   return (
-    <div className={`list-window ${shape.look}`}>
+    <div className={`list-window ${shape.look}`} onPointerEnter={onEnter}>
       {labels}
       {nothing && <span className="list-empty">{empty}</span>}
       {total > 0 && !nothing && (
         <div className="list-cursor" style={{ top: shape.cursorTop + shape.row * cursor }} />
       )}
       <div className="list-rows">{children}</div>
+      {onRow && <RowTaps top={shape.cursorTop} row={shape.row} shown={shape.shown} onRow={onRow} />}
       {!nothing && <Scrollbar top={top} total={total} shape={shape} />}
     </div>
   );

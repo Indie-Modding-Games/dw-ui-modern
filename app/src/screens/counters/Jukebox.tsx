@@ -4,6 +4,7 @@ import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
 import { EmptyRow, LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../parts/ListWindow";
 import { SpeakerBox } from "../../parts/SpeakerBox";
+import { tapRow, useListWheel } from "../../parts/taps";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 
 const SHAPE: ListShape = { look: "songs", shown: LIST_ROWS, cursorTop: 51, row: 54, track: 270 };
@@ -15,6 +16,8 @@ const NAME_ROOM = 510;
 const NAME_SIZE = 30;
 /** Where the line names the song that was chosen. */
 const CHOSEN_SONG = /\{bgm:pstat=\d+\}/g;
+
+const press = (step: string) => send("jukebox_action", step);
 
 function Song({ number, name, playing }: { number: string; name: string; playing: boolean }) {
   return (
@@ -32,6 +35,12 @@ function Songs() {
   const numbers = usePlaces("jukebox.row.<n>.number");
   const names = usePlaces("jukebox.row.<n>.name");
   const playing = usePlaces("jukebox.row.<n>.playing");
+  const place = {
+    cursor: useSetting("jukebox.cursor") ?? 0,
+    top: useSetting("jukebox.top") ?? 0,
+    total: useSetting("jukebox.total") ?? 0,
+  };
+  useListWheel(press, place, LIST_ROWS, true);
   const labels = (
     <>
       <span className="list-label">{useText("list_labels.number")}</span>
@@ -42,9 +51,8 @@ function Songs() {
     <ListWindow
       shape={SHAPE}
       labels={labels}
-      cursor={useSetting("jukebox.cursor") ?? 0}
-      top={useSetting("jukebox.top") ?? 0}
-      total={useSetting("jukebox.total") ?? 0}
+      {...place}
+      onRow={(row) => tapRow(press, place, row)}
     >
       {rowsOf(LIST_ROWS).map((at) =>
         names.text(at) === "" ? (
@@ -62,7 +70,7 @@ export function Jukebox() {
   const phase = useSetting("jukebox.phase") ?? "";
   const song = useText(useSetting("jukebox.chosen_key") ?? "");
   const line = useText(useSetting("jukebox.line_key") ?? "").replace(CHOSEN_SONG, () => song);
-  useStep((step) => send("jukebox_action", step));
+  useStep(press);
   return (
     <>
       {phase === "list" && <Songs />}

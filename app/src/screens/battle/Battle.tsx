@@ -1,5 +1,6 @@
 import type { Answer } from "../../contract/names";
 import { useQuery } from "../../contract/query";
+import { useWindow } from "../../contract/safe-area";
 import { useText } from "../../contract/text";
 import { Prompt, useSameControl } from "../../parts/Prompt";
 import { HintKey, useDrawnWhole } from "../../parts/HintKey";
@@ -19,6 +20,7 @@ import { FolderNotice, FolderPanel } from "./FolderPanel";
 import { Opening } from "./Opening";
 import { OrderBar } from "./OrderBar";
 import { type Hint, useHintsWidth } from "./hint-room";
+import { shownEnemies } from "./hud-boxes";
 import { OverFighters, OwnerMarks, Shout } from "./OverFighters";
 import { STATE_EVENTS, useOrders } from "./use-orders";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
@@ -100,6 +102,7 @@ function Fight({ state, folder }: FightProps) {
   // A partner that fights alone takes no orders and no items, so neither they nor their keys show.
   const alone = orders.commands.length === 0 && !state.bag.available && !state.helper;
   const hints = useHintsWidth(alone ? [] : hintsOf(state.helper, canTarget));
+  const height = useWindow()?.height ?? Infinity;
   const { phase } = state;
   const opening = phase === "intro";
   const after = !opening && phase !== "fight";
@@ -133,7 +136,7 @@ function Fight({ state, folder }: FightProps) {
           )}
           {led && (
             <div className="fight-enemies">
-              {enemies.map((enemy) => (
+              {shownEnemies(enemies, height).map((enemy) => (
                 <EnemyCard key={enemy.id} of={enemy} />
               ))}
             </div>

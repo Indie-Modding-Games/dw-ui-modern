@@ -1,5 +1,6 @@
 import * as ease from "../../../parts/motion/ease";
 import { countTo, type Who } from "../duel";
+import { answer } from "../living/living";
 import type { SideBoard } from "./board";
 import type { Flown } from "./flows";
 import * as loose from "./loose";
@@ -21,13 +22,19 @@ export function shuffle(who: Who, side: SideBoard, at: number): number {
   const { seconds, apart, rise, tilt } = SHUFFLE;
   let ends = at;
   table.play("shuffle", at);
+  answer("shuffle", who, at);
   for (const packet of countTo(SHUFFLE.packets)) {
     const id = loose.take(null, side.back, top);
     if (id === null) continue;
     const rest = { ...loose.over(id, top), turn: BACK };
     const starts = at + packet * apart;
     const angle = packet % 2 === 0 ? tilt : -tilt;
-    const how = { from: rest, at: starts, blocks: true, done: () => loose.giveBack(id) };
+    const how = {
+      from: rest,
+      at: starts,
+      blocks: true,
+      done: () => loose.giveBack(id),
+    };
     table.poses.walk(id, how, [
       { seconds, ease: ease.sway, y: rest.y + rise * away, angle },
       { seconds, ease: ease.sway, y: rest.y, angle: 0 },
@@ -44,10 +51,19 @@ export function toDeck(who: Who, side: SideBoard, cards: readonly Flown[], at: n
   cards.slice(0, MOST_COPIES).forEach(({ face, from, waits }, order) => {
     const id = loose.take(face, side.back, from);
     if (id === null) return;
-    const start = { ...loose.over(id, from), turn: face ? 0 : BACK, opacity: waits ? 0 : 1 };
+    const start = {
+      ...loose.over(id, from),
+      turn: face ? 0 : BACK,
+      opacity: waits ? 0 : 1,
+    };
     const goal = { ...loose.over(id, top), angle: 0, turn: BACK };
     const starts = at + order * RETURN.apart;
-    const how = { from: start, at: starts, blocks: true, done: () => loose.giveBack(id) };
+    const how = {
+      from: start,
+      at: starts,
+      blocks: true,
+      done: () => loose.giveBack(id),
+    };
     table.poses.walk(id, how, [
       { seconds: APPEAR, opacity: 1 },
       { ...goal, seconds: RETURN.seconds, ease: ease.glide, arc: RETURN.arc },

@@ -5,7 +5,7 @@ import { ArrowMark } from "../../parts/ArrowMark";
 import { FloatingNumber } from "../../parts/FloatingNumber";
 import { type Box, boxOf, clearSpot, type Room } from "./clear-spot";
 import { useInsets, useWindow } from "../../contract/safe-area";
-import { HUD_LOOKS, hudBoxes } from "./hud-boxes";
+import { HUD_LOOKS, hudBoxes, shownEnemies } from "./hud-boxes";
 import { LifeBar, lifeBarBox } from "./LifeBar";
 import { useSkin } from "../../skins/use-skin";
 
@@ -36,7 +36,7 @@ function useRoom(): Room {
   const inside = { width: width - left - right, height: height - top - bottom };
   const taken = hudBoxes({
     ...inside,
-    enemies: fighters.length - 1,
+    enemies: shownEnemies(fighters.slice(1), height).length,
     allies,
     led,
     orders,

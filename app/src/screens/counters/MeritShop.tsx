@@ -7,6 +7,7 @@ import { EmptyRow, LIST_ROWS, type ListShape, ListWindow, rowsOf } from "../../p
 import { RarityCard } from "../../parts/RarityCard";
 import { SpeakerBox } from "../../parts/SpeakerBox";
 import { PackIcon } from "../../parts/PackIcon";
+import { tapAnswer, tapRow, useListWheel } from "../../parts/taps";
 
 const ICON = 48;
 const CARDS: ListShape = {
@@ -22,12 +23,15 @@ const LISTS: Readonly<Record<string, { shape: ListShape; second: string }>> = {
   cards: { shape: CARDS, second: "list_labels.count" },
   items: { shape: ITEMS, second: "list_labels.point" },
 };
+const CHOOSING: readonly string[] = ["card_list", "item_list"];
 const ANSWERS: readonly string[] = ["choice", "card_choice", "item_choice"];
 /** What each amount does with the thing that was chosen. */
 const AMOUNTS: Readonly<Record<string, string>> = {
   card_amount: "bulk.give",
   item_amount: "bulk.get",
 };
+
+const press = (step: string) => send("merit_shop_action", step);
 
 interface GoodProps {
   name: string;
@@ -51,7 +55,13 @@ function Good({ name, value, stuck, rarity, icon, iconRect }: GoodProps) {
   );
 }
 
-function Goods({ shape, second }: { shape: ListShape; second: string }) {
+interface GoodsProps {
+  shape: ListShape;
+  second: string;
+  choosing: boolean;
+}
+
+function Goods({ shape, second, choosing }: GoodsProps) {
   const names = usePlaces("merit_shop.row.<n>.name");
   const values = usePlaces("merit_shop.row.<n>.value");
   const stuck = usePlaces("merit_shop.row.<n>.stuck");
@@ -59,6 +69,12 @@ function Goods({ shape, second }: { shape: ListShape; second: string }) {
   const icons = usePlaces("merit_shop.row.<n>.icon");
   const iconRects = usePlaces("merit_shop.row.<n>.icon_rect");
   const nothing = useText("shop.empty");
+  const place = {
+    cursor: useSetting("merit_shop.cursor") ?? 0,
+    top: useSetting("merit_shop.top") ?? 0,
+    total: useSetting("merit_shop.total") ?? 0,
+  };
+  useListWheel(press, place, LIST_ROWS, choosing);
   const labels = (
     <>
       <span className="list-label">{useText("list_labels.menu")}</span>
@@ -69,9 +85,8 @@ function Goods({ shape, second }: { shape: ListShape; second: string }) {
     <ListWindow
       shape={shape}
       labels={labels}
-      cursor={useSetting("merit_shop.cursor") ?? 0}
-      top={useSetting("merit_shop.top") ?? 0}
-      total={useSetting("merit_shop.total") ?? 0}
+      {...place}
+      onRow={choosing ? (row) => tapRow(press, place, row) : undefined}
       {...(useSetting("merit_shop.held") === 0 && { empty: nothing })}
     >
       {rowsOf(LIST_ROWS).map((at) =>
@@ -98,7 +113,8 @@ function Amount({ text }: { text: string }) {
   const value = useSetting("merit_shop.amount.value") ?? 0;
   const line = useText(text, { count: value, item });
   const most = useSetting("merit_shop.amount.most") ?? 0;
-  return <AmountBox look="right" line={line} value={value} most={most} />;
+  const step = (by: number) => press(by > 0 ? "right" : "left");
+  return <AmountBox look="right" line={line} value={value} most={most} onStep={step} />;
 }
 
 function Talk({ phase }: { phase: string }) {
@@ -113,6 +129,7 @@ function Talk({ phase }: { phase: string }) {
       speaker={answers ? player : speaker}
       text={useText(useSetting("merit_shop.line_key") ?? "", { shopvar })}
       chosen={answers ? chosen : undefined}
+      onAnswer={(answer) => tapAnswer(press, chosen, answer)}
       waits={phase === "greeting"}
     />
   );
@@ -125,13 +142,13 @@ export function MeritShop() {
   const amount = AMOUNTS[phase];
   const points = useSetting("merit_shop.points") ?? 0;
   const pointsText = useSetting("merit_shop.points_key") ?? "";
-  useStep((step) => send("merit_shop_action", step));
+  useStep(press);
   return (
     <>
       {useSetting("merit_shop.points_shown") === true && (
         <BitsBox text={pointsText} money={points} unit="merit" look="shop points" />
       )}
-      {list && <Goods {...list} />}
+      {list && <Goods {...list} choosing={CHOOSING.includes(phase)} />}
       <Talk phase={phase} />
       {amount && <Amount text={amount} />}
     </>

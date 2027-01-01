@@ -1,6 +1,7 @@
 import * as ease from "../../../parts/motion/ease";
 import type { Leg, Walk } from "../../../parts/motion/poses";
 import { countTo, type Who } from "../duel";
+import { answer, windup } from "../living/living";
 import type { Board, SideBoard } from "./board";
 import { flash } from "./effects";
 import type { Flown } from "./flows";
@@ -20,7 +21,13 @@ const LOST = { seconds: 0.5, waits: 0.35 };
 const COUNTS = 0.4;
 const EVOLVE = { gathers: 0.34, turns: 0.2, opens: 0.24, lands: 0.2 };
 const JOINS = { seconds: 0.46, melts: 0.2, arc: 26, meets: 0.36 };
-const FALLEN = { shade: 0.6, darkens: 0.3, leans: 0.34, lies: 0.12, scale: 0.97 };
+const FALLEN = {
+  shade: 0.6,
+  darkens: 0.3,
+  leans: 0.34,
+  lies: 0.12,
+  scale: 0.97,
+};
 const BLINK = 0.01;
 const ON_EDGE = 89;
 const SLOTS = [0, 1, 2];
@@ -83,6 +90,7 @@ export function evolve(before: Board, now: Board, who: Who): void {
   const starts = join(before, now, who, field);
   const turned = starts + gathers + turns;
   table.play("evolve", starts + gathers * 0.5);
+  answer("evolve", who, starts + gathers * 0.5);
   flash("light", starts, field.x, field.y, {
     seconds: gathers + turns + opens + 0.5,
     rise: 0.45,
@@ -96,7 +104,11 @@ export function evolve(before: Board, now: Board, who: Who): void {
     [opens + 0.3, 0],
   ] as const;
   table.cover(`${who}-active`, "light", turned, shine);
-  flash("ring", turned + 0.06, field.x, field.y, { seconds: 0.6, small: 0.5, large: 1.8 });
+  flash("ring", turned + 0.06, field.x, field.y, {
+    seconds: 0.6,
+    small: 0.5,
+    large: 1.8,
+  });
   const from = { turn: -ON_EDGE, y: -12, scale: 1.04, opacity: 0 };
   table.poses.walk(`${who}-active`, { from, at: turned, blocks: true }, [
     { seconds: BLINK, opacity: 1 },
@@ -184,7 +196,14 @@ function mend(was: SideBoard, is: SideBoard, who: Who, at: number): number {
   if (is.hpLost <= 0 || !stays || was.hp === whole) return at;
   runLife(who, is, was.hp, whole, at);
   const { x, y } = placeOf(who, "field");
-  const look = { seconds: 0.6, rise: 0.4, small: 0.6, large: 1.4, strength: 0.5, spin: 12 };
+  const look = {
+    seconds: 0.6,
+    rise: 0.4,
+    small: 0.6,
+    large: 1.4,
+    strength: 0.5,
+    spin: 12,
+  };
   flash("light", at, x, y, look);
   return at + MEND;
 }
@@ -192,11 +211,17 @@ function mend(was: SideBoard, is: SideBoard, who: Who, at: number): number {
 export function strike(before: Board, now: Board, who: Who, starts: number): void {
   const struck = otherOf(who);
   const side = now[struck];
-  const at = mend(before[struck], side, struck, starts);
+  const mended = mend(before[struck], side, struck, starts);
+  const at = mended + (side.hpLost > 0 ? windup() : 0);
   const towards = who === "you" ? 1 : -1;
   const hit = at + CLASH.back + CLASH.lunge;
   walkWhole(who, now[who], { at, blocks: true, done: raised(`${who}-fighter`) }, [
-    { seconds: CLASH.back, ease: ease.out, x: -16 * towards, angle: -2.5 * towards },
+    {
+      seconds: CLASH.back,
+      ease: ease.out,
+      x: -16 * towards,
+      angle: -2.5 * towards,
+    },
     {
       seconds: CLASH.lunge,
       ease: ease.into,
@@ -209,16 +234,35 @@ export function strike(before: Board, now: Board, who: Who, starts: number): voi
   table.play("step", at + CLASH.back);
   if (side.hpLost <= 0) return;
   table.play("hit", hit);
+  answer("hit", struck, hit);
   const [x, y] = [CONTACT.x + CONTACT.off * towards, CONTACT.y];
   const angle = 12 * towards;
-  const burst = { seconds: 0.42, rise: 0.2, small: 0.35, large: 1.35, angle, spin: 10 * towards };
+  const burst = {
+    seconds: 0.42,
+    rise: 0.2,
+    small: 0.35,
+    large: 1.35,
+    angle,
+    spin: 10 * towards,
+  };
   flash("burst", hit - 0.02, x, y, burst);
-  flash("ring", hit, x, y, { seconds: 0.5, small: 0.3, large: 1.6, strength: 0.8 });
+  flash("ring", hit, x, y, {
+    seconds: 0.5,
+    small: 0.3,
+    large: 1.6,
+    strength: 0.8,
+  });
   shake(struck, side, towards, hit);
   const lose = (from: number) => runLife(struck, side, side.hp + side.hpLost, side.hp, from);
   // The same bar cannot wait for the blow while it is still being mended.
-  if (at === starts) lose(hit);
-  else table.timeline.add({ key: `${struck} loses`, at: hit, seconds: 0, done: () => lose(0) });
+  if (mended === starts) lose(hit);
+  else
+    table.timeline.add({
+      key: `${struck} loses`,
+      at: hit,
+      seconds: 0,
+      done: () => lose(0),
+    });
   showDamage(struck, hit);
 }
 
@@ -230,7 +274,10 @@ function carryOff(side: SideBoard, who: Who, angle: number): void {
     .reverse()
     .map((place) => {
       table.poses.hide(`${who}-below-${place}`, true);
-      return { face: side.below[place] ?? null, from: { ...field, width, y: field.y + 18 } };
+      return {
+        face: side.below[place] ?? null,
+        from: { ...field, width, y: field.y + 18 },
+      };
     });
   const from = { ...field, width, y: field.y + 14 };
   cards.push({ face: side.active, from, shade: FALLEN.shade });
@@ -242,7 +289,10 @@ export function fall(now: Board, who: Who, at: number): void {
   const angle = who === "you" ? -5 : 5;
   const { shade, darkens, leans, lies, scale } = FALLEN;
   table.play("knockout", at);
-  table.cover(`${who}-active`, "shadow", at, [[darkens, shade]], { keep: true });
+  answer("knockout", who, at);
+  table.cover(`${who}-active`, "shadow", at, [[darkens, shade]], {
+    keep: true,
+  });
   table.poses.walk(`${who}-life`, { at, keep: true }, [{ seconds: 0.25, opacity: 0 }]);
   const gone = () => {
     table.poses.hide(`${who}-active`, true);
@@ -264,6 +314,7 @@ export function rise(now: Board, who: Who): void {
     { seconds: 0.2, y: 0, scale: 1 },
   ]);
   table.play("evolve", 0.24);
+  answer("evolve", who, 0.24);
   table.play("place", 0.68);
   const shine = [
     [0.2, 0.7],

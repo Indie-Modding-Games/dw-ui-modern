@@ -61,6 +61,14 @@ export function useStep(listener: (step: string) => void): void {
   });
 }
 
+/** The wheel, or a finger that drags, where nothing scrolls by itself: one turn a call. */
+export function useWheel(listener: (down: boolean) => void): void {
+  const active = useActive();
+  useHostEvent("host.wheel", ({ down }) => {
+    if (active) listener(down);
+  });
+}
+
 export interface Control {
   label: string;
   /** What is drawn on it: a short name in capitals, or a sign such as `@left`. */

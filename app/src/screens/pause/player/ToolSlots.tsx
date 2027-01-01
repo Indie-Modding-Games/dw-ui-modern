@@ -3,7 +3,10 @@ import type { Answer } from "../../../contract/names";
 import { useQuery } from "../../../contract/query";
 import { FitText } from "../../../parts/FitText";
 import { PackIcon } from "../../../parts/PackIcon";
+import { type Picture, Sprite } from "../../../parts/Sprite";
 import { usePages } from "../../../parts/use-pages";
+import smoothBags from "../../../skins/astra/art/bags.png";
+import pixelBags from "../../../skins/pixel/art/bags.png";
 import { type PerSkin, useSkin } from "../../../skins/use-skin";
 import { clamped } from "./tabs";
 
@@ -22,7 +25,25 @@ const TURNS: PerSkin<Readonly<Record<string, number>>> = {
   astra: { up: -1, down: 1 },
 };
 
+const BAGS: PerSkin<Picture> = {
+  pixel: { src: pixelBags, width: 96, height: 48, pixelArt: true },
+  astra: { src: smoothBags, width: 96, height: 48 },
+};
+
+/** The bigger bags have no icon, only the name of a drawing. */
+const BAG_AT: Readonly<Record<string, number>> = { "player-item-2": 0, "player-item-3": 48 };
+
 type Tool = Answer<"player.tools">[number];
+
+function ToolPicture({ tool }: { tool: Tool }) {
+  const bags = useSkin(BAGS);
+  const bag = BAG_AT[tool.sprite];
+  return tool.icon === "" && bag !== undefined ? (
+    <Sprite of={bags} rect={[bag, 0, ICON_SIZE, ICON_SIZE]} />
+  ) : (
+    <PackIcon icon={tool.icon} rect={tool.icon_rect} size={ICON_SIZE} />
+  );
+}
 
 function ToolSlot({ slot, tool }: { slot: number; tool: Tool | undefined }) {
   const { room, size } = useSkin(GAUGES);
@@ -30,7 +51,7 @@ function ToolSlot({ slot, tool }: { slot: number; tool: Tool | undefined }) {
   return (
     <>
       <div className={`tool-slot at-${slot}`}>
-        {tool?.owned && <PackIcon icon={tool.icon} rect={tool.icon_rect} size={ICON_SIZE} />}
+        {tool?.owned && <ToolPicture tool={tool} />}
       </div>
       {gauge !== "" && (
         <div className={`tool-gauge held-center at-${slot} ${tool?.gauge_full ? "full" : ""}`}>

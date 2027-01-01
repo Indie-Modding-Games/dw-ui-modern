@@ -39,6 +39,7 @@ interface GameListProps {
   cursor: number;
   top: number;
   total: number;
+  onRow?: ((row: number) => void) | undefined;
 }
 
 /** A list of items the game itself moves, with what each row is and how many there are. */

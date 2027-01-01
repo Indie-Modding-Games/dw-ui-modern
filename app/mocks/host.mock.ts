@@ -126,12 +126,14 @@ async function pictureAt(file: string) {
   if (!found.ok) return null;
   const picture = await createImageBitmap(await found.blob());
   const { width, height } = picture;
-  return { src: Math.max(width, height) > MOST ? await smaller(picture) : src, width, height };
+  const fits =
+    Math.max(width, height) <= MOST && !found.headers.get("content-type")?.includes("webp");
+  return { src: fits ? src : await redrawn(picture), width, height };
 }
 
-/** The preview's renderer takes no larger picture; the game does. */
-async function smaller(picture: ImageBitmap): Promise<string> {
-  const scale = MOST / Math.max(picture.width, picture.height);
+/** The preview's renderer takes no larger picture and no WebP; the game does. */
+async function redrawn(picture: ImageBitmap): Promise<string> {
+  const scale = Math.min(1, MOST / Math.max(picture.width, picture.height));
   const [width, height] = [picture.width * scale, picture.height * scale];
   const canvas = new OffscreenCanvas(width, height);
   const drawing = canvas.getContext("2d")!;

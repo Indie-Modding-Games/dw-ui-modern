@@ -1,7 +1,8 @@
 import { useHostState } from "@adoriona/orion-react";
-import { useSetting } from "../../contract/game";
+import { send, useSetting } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText, useTexts } from "../../contract/text";
+import { useTouch } from "../../contract/touch";
 import { PromptedText } from "../../parts/PromptedText";
 import { useNameOr, usePlayerName } from "./player-name";
 import { stacked, type Tag } from "./tag-stack";
@@ -13,6 +14,8 @@ const AWAY_ROWS = ["1", "2", "3"];
 
 /** What the key of the trade takes, in letters. */
 const KEY_LETTERS = 4;
+/** What the button of the trade is taller than a line, in lines. */
+const BUTTON_LINES = 2;
 
 type SeenTag = Omit<PlayerTag, "letters">;
 
@@ -59,18 +62,31 @@ function useOtherTags() {
   }));
 }
 
+/** The key that asks for a trade, or a button for a finger. */
+function TradeHint() {
+  const named = useText("coop_trade.hint", { key: "{prompt:trade}" });
+  const bare = useText("coop_trade.hint", { key: "" }).trim();
+  if (useTouch()) {
+    return (
+      <div className="tag-trade pressable" onClick={() => send("coop_trade_ask")}>
+        {bare}
+      </div>
+    );
+  }
+  return (
+    <div className="tag-trade">
+      <PromptedText text={named} />
+    </div>
+  );
+}
+
 function NameTag({ tag, bottom }: { tag: PlayerTag; bottom: number }) {
   const training = useText("online.coop.training");
-  const trade = useText("coop_trade.hint", { key: "{prompt:trade}" });
   return (
     <div className="name-tag" style={{ left: tag.x, top: bottom }}>
       <span>{tag.name}</span>
       {tag.training && <span className="tag-training">{training}</span>}
-      {tag.trade && (
-        <div className="tag-trade">
-          <PromptedText text={trade} />
-        </div>
-      )}
+      {tag.trade && <TradeHint />}
     </div>
   );
 }
@@ -81,6 +97,7 @@ function NameTags() {
   const trade = useText("coop_trade.hint", { key: "" }).length + KEY_LETTERS;
   const lettersOf = (tag: SeenTag) =>
     Math.max(tag.name.length, tag.training ? training : 0, tag.trade ? trade : 0);
+  const touch = useTouch();
   const own = useOwnTag();
   const tags = [own, ...useOtherTags()]
     .filter(({ visible }) => visible)
@@ -89,6 +106,7 @@ function NameTags() {
       x: (tag.x / 100) * width,
       y: (tag.y / 100) * height,
       letters: lettersOf(tag),
+      lines: tag.lines + (touch && tag.trade ? BUTTON_LINES : 0),
     }));
   const bottoms = stacked(tags);
   return tags.map((tag, at) => <NameTag key={at} tag={tag} bottom={bottoms[at] ?? tag.y} />);

@@ -11,7 +11,7 @@ The host is a static library with one entry, `dwe_ui_backend_entry_orion`. It in
 | `fire_event` | Emits `event.<name>` |
 | screens | State `screen.<name>` and `host.top`; an unbuilt screen counts as open and is logged once |
 | `tick` | Menu steps become Orion's actions, and the event `host.step` for the screens. The device in use is the state `host.device`; the pad's family and the player's own controls are `host.controls`, and each change asks for the prompts again |
-| `event` | Pointer and wheel |
+| `event` | Pointer, wheel and the drag of a list. A turn of the wheel that scrolls nothing, and each step of a drag, is the event `host.wheel` |
 | `update` | Runs Orion and answers its commands, up to six rounds in a frame, then paints |
 | `draw_list` | The last painted list |
 
@@ -49,6 +49,10 @@ The mouse takes the focus with it to the entry it enters, so one entry at most i
 the keys chose stays when a list moves below it. Its first movement in the window only says where it is. The rows of a
 question and the letters of a name are the game's to choose, which finds them by their classes (`row-<n>`,
 `cell-<row>-<column>`).
+
+A finger comes as the pointer, since the game sends no touch of its own. Any list follows it, and the left button held
+down too. The lists whose cursor is the game's (the counters, the jukebox) hear the wheel and the drag with `useWheel`
+and move the cursor a row at a time. The right button goes back in a window, as the cancel key does.
 
 A step of the pad or the keys goes to Orion first. When a direction moved the focus the host plays the move sound, and
 the screens hear of every step as `host.step`.

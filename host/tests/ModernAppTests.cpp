@@ -400,6 +400,71 @@ TEST_CASE("the shop job's bar shows while the job runs and its button asks for t
   CHECK(namesOf(on.ui->takeCommands()) == std::vector<std::string>{"shop_job_rules"});
 }
 
+struct BirdList {
+  AppUi on;
+
+  BirdList() {
+    on.ui->resize(1280, 720);
+    on.ui->setSetting("bird.phase", std::string{"list"});
+    on.ui->setSetting("bird.total", 5.0);
+    place(1.0);
+    on.ui->show("bird_transport", true);
+    on.played.frame();
+    static_cast<void>(on.ui->takeCommands());
+  }
+
+  void place(double cursor) { on.ui->setSetting("bird.cursor", cursor); }
+
+  [[nodiscard]] std::pair<float, float> row(int at) const {
+    const auto box = on.ui->elementRect("bird_transport", "row-tap");
+    REQUIRE(box.has_value());
+    return {(box->left + box->right) / 2.0F,
+            box->top + (static_cast<float>(at) + 0.5F) * (box->bottom - box->top)};
+  }
+
+  [[nodiscard]] std::vector<std::string> pressed() {
+    std::vector<std::string> steps;
+    for (const ui::UiCommand& command : on.ui->takeCommands()) {
+      CHECK(command.name == "bird_action");
+      steps.push_back(std::get<std::string>(command.value));
+    }
+    return steps;
+  }
+};
+
+TEST_CASE("a click takes the cursor of a game's list to its row, and another picks it") {
+  BirdList list;
+  const auto [x, y] = list.row(3);
+  list.on.played.click(x, y);
+  CHECK(list.pressed() == std::vector<std::string>{"down", "down"});
+  list.place(3.0);
+  list.on.played.frame();
+  list.on.played.click(x, y);
+  CHECK(list.pressed() == std::vector<std::string>{"confirm"});
+}
+
+TEST_CASE("the wheel and a drag move the cursor of a game's list") {
+  BirdList list;
+  const auto [x, y] = list.row(1);
+  list.on.ui->handleEvent(platform::MouseMoved{.x = x, .y = y});
+  list.on.ui->handleEvent(platform::MouseWheelMoved{.x = 0.0F, .y = -1.0F});
+  list.on.played.frame();
+  CHECK(list.pressed() == std::vector<std::string>{"down"});
+  list.on.ui->handleEvent(platform::MouseWheelMoved{.x = 0.0F, .y = 1.0F});
+  list.on.played.frame();
+  CHECK(list.pressed() == std::vector<std::string>{"up"});
+
+  list.on.played.drag(x, list.row(3).second, list.row(2).second - 2.0F);
+  CHECK(list.pressed() == std::vector<std::string>{"down"});
+}
+
+TEST_CASE("the right button goes back in a window") {
+  BirdList list;
+  const auto [x, y] = list.row(0);
+  list.on.played.click(x, y, platform::MouseButton::Right);
+  CHECK(list.pressed() == std::vector<std::string>{"cancel"});
+}
+
 TEST_CASE("the story's box holds a name over four lines") {
   AppUi on;
   on.ui->resize(1280, 720);

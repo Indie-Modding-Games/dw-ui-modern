@@ -29,7 +29,7 @@ Every request is generic: none needs to know about a game engine. No screen wait
     browser. *Meanwhile:* an empty bar has no fill.
 15. **The boxes a part of the page draws.** The game asks a backend for everything the other screens draw, to hide the
     minimap under a window and to lift the save notice over it. The C interface only gives the first box of a class.
-    *Meanwhile:* the host does not answer, and both stay where they are, with the windows over the minimap.
+    *Solved:* the host reads them from the display list (`drawnBeside`).
 16. **A box round text that breaks into lines as wide as it may be.** Orion makes it as wide as its longest line; a browser
     leaves it at its `max-width`. *Meanwhile:* the hint of the card table is a little narrower than in the game.
 17. **Pictures drawn far under their own size.** The runtime's own renderer reads four texels, so a large picture on a small
@@ -41,5 +41,5 @@ Every request is generic: none needs to know about a game engine. No screen wait
     by their boxes. *Meanwhile:* the smaller one is moved by hand, as the count beside "Deck" in the duel.
 20. **A radius for each corner.** The build refuses `border-radius: 6px 6px 0 0`. *Meanwhile:* the tabs of the partner's
     menu have a rounded piece behind them that is longer than the tab, which cuts its foot off.
-21. **The mouse wheel for a screen.** The runtime scrolls a list with it and tells the app nothing. *Meanwhile:* the wheel
-    does not turn the pages of the deck builder; its arrows and the page keys do.
+21. **The mouse wheel for a screen.** The runtime scrolls a list with it and tells the app nothing.
+    *Solved:* the host tells the app itself with `host.wheel`.
