@@ -15,7 +15,7 @@ concurrency:
 
 env:
   RUSTUP_TOOLCHAIN: 1.99.1
-  TARGETS: x86_64-unknown-linux-gnu x86_64-pc-windows-msvc
+  TARGETS: x86_64-unknown-linux-gnu x86_64-pc-windows-msvc aarch64-linux-android x86_64-linux-android
   XWIN_VERSION: 0.6.5
   # The same as the game's (dw-engine: packages/tooling/dev.sh windows-sdk).
   WINDOWS_SDK: 10.0.22621
@@ -81,6 +81,7 @@ jobs:
           ORION_DIR: ${{ github.workspace }}/build/orion-source
           WINSYSROOT: ${{ runner.temp }}/xwin/sysroot
         run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           read -ra targets <<<"$TARGETS"
           tools/build-app.sh
           for target in "${targets[@]}"; do tools/stage-orion.sh "$target"; done

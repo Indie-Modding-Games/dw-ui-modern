@@ -31,12 +31,11 @@ carpeta del sistema para el que compila; `ORION_TARGET` nombra otra.
 |---|---|---|
 | Linux | `x86_64-unknown-linux-gnu` | |
 | Windows, desde Linux | `x86_64-pc-windows-msvc` | `clang-cl`, `llvm-lib` y los archivos de xwin, en `WINSYSROOT` |
-| Android | `aarch64-linux-android` | el NDK, en `ANDROID_NDK_HOME`; el nivel de API es `ANDROID_API` |
+| Android | `aarch64-linux-android`, `x86_64-linux-android` | el NDK, en `ANDROID_NDK_HOME`, y libclang; el nivel de API es `ANDROID_API` |
 | macOS | `aarch64-apple-darwin`, `x86_64-apple-darwin` | Xcode |
 
 Rust debe tener antes el sistema: `rustup target add <nombre>`. Solo Linux se ha compilado y corrido entero. La biblioteca
-compila para Windows desde Linux. Android espera las definiciones de
-[lo que pediríamos a Orion](orion-requests.md).
+compila para Windows y Android desde Linux.
 
 ## En un paquete del juego
 
