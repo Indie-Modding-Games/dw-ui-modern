@@ -1,0 +1,7 @@
+/* Goes over the title of the base: the rest of its rules stay. */
+.title-menu .entry {
+  justify-content: center;
+}
+.press-start-line {
+  color: $focus;
+}

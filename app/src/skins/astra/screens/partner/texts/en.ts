@@ -1,0 +1,21 @@
+/** Whole words for what the game shortens, as here there is room for them. */
+export const en: Readonly<Record<string, string>> = {
+  lives: "Lives",
+  likes: "Likes",
+  dislikes: "Dislikes",
+  mistakes: "Care mistakes",
+  lifetime: "Life left",
+  offense: "Offense",
+  defense: "Defense",
+  speed: "Speed",
+  brains: "Brains",
+  range: "Range",
+  effect: "Effect",
+  none: "None",
+  training: "Training",
+  care: "Care",
+  life: "Its life",
+  boosted: "Its best technique: it hits 25% harder and costs 25% less MP.",
+  choose: "Choose up to three",
+  empty: "Empty",
+};

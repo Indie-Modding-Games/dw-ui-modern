@@ -12,7 +12,7 @@ export const parameter = (name: string, otherwise: string): string =>
   address.get(name) ?? otherwise;
 
 export async function load<Kind>(file: string, otherwise: Kind): Promise<Kind> {
-  const found = await fetch(`/${file}`);
+  const found = await fetch(file);
   return found.ok ? ((await found.json()) as Kind) : otherwise;
 }
 
@@ -27,8 +27,13 @@ const recorded = address.has("state")
   ? await load(`states/${parameter("state", "")}.json`, EMPTY)
   : EMPTY;
 
-/** The state the address names: `?state=partner-partner_open`. */
-export const recording: Recording = {
+/** What the mocks answer with. The address names the first one: `?state=partner-partner_open`. */
+export let recording: Recording = {
   ...recorded,
   setting: { ...recorded.setting, ...cutOut() },
 };
+
+/** Puts another one in its place. The settings still have to be published. */
+export function play(state: Recording): void {
+  recording = state;
+}

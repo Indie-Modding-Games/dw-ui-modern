@@ -23,7 +23,7 @@
   top: -3px;
   height: 42px;
   border-top: 3px solid $focus;
-  background-color: #153653e8;
+  background-color: #223a4ce8;
 }
 .choice-mark {
   display: none;
@@ -37,10 +37,10 @@
   min-width: 26px;
   height: 34px;
   padding: 0 9px;
-  border-color: #90d9fa;
-  border-radius: 4px;
+  border-color: #a07a5a;
+  border-radius: 0;
   line-height: 30px;
-  background-color: #102a40cc;
+  background-color: #182b3acc;
 }
 .story-box.of-notice {
   width: 690px;

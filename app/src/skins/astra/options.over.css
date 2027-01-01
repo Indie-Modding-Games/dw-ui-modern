@@ -71,7 +71,7 @@
   border-bottom: 0 solid transparent;
   border-image: url("./art/tab.png") 42 fill / 21px;
   font-weight: normal;
-  color: #288ad0;
+  color: #8299a6;
 }
 .tab span {
   margin-top: -2px;
@@ -83,7 +83,7 @@
 .tab.selected {
   height: 48px;
   border-image-source: url("./art/tab_on.png");
-  color: #0a1929;
+  color: #0d1a24;
 }
 .tab.selected span {
   margin-top: -5px;
@@ -114,7 +114,7 @@
   width: 6px;
   margin-left: 6px;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .options-panel .side-thumb {
   width: 6px;
@@ -138,7 +138,7 @@
 }
 .option.locked,
 .option.locked .option-value {
-  color: #718595;
+  color: #8299a6;
 }
 .option.locked .arrow {
   opacity: 0;
@@ -161,7 +161,7 @@
   min-width: 96px;
   height: 30px;
   padding: 0;
-  border: 3px solid #4a5a64;
+  border: 3px solid #a07a5a;
   border-radius: 0;
   font-size: 30px;
   line-height: 24px;
@@ -170,7 +170,7 @@
 }
 .option.toggle .option-value.on,
 .entry:focus.toggle .option-value.on {
-  border-color: #90d9fa;
+  border-color: #a07a5a;
   color: $bright;
   background-color: transparent;
 }
@@ -183,7 +183,7 @@
   width: 156px;
   height: 24px;
   margin: 0 9px;
-  border: 3px solid #4a9fc5;
+  border: 3px solid #a07a5a;
   border-radius: 0;
   background-color: #00000080;
 }
@@ -191,7 +191,7 @@
 .entry:focus .range-bar .fill {
   height: 18px;
   border-radius: 0;
-  background-color: #90d9fa;
+  background-color: #7fb6d3;
 }
 
 .option-info {
@@ -212,7 +212,7 @@
 .option-tag {
   margin: 0 12px 0 0;
   padding: 0 6px;
-  border: 3px solid #4a5a64;
+  border: 3px solid #a07a5a;
   border-radius: 0;
   font-size: 26px;
   font-weight: normal;
@@ -240,7 +240,7 @@
   padding: 5px 0 0 20px;
   border-top: 0 solid transparent;
   border-left: 3px solid $edge;
-  color: #c9e2f0;
+  color: #eef3f4;
 }
 .option-info.beside .option-tag {
   margin: 0 0 12px 0;
@@ -332,7 +332,7 @@
   font-size: 30px;
   line-height: 32px;
   font-weight: normal;
-  color: #fff371;
+  color: #f5b272;
 }
 .reset-question .note {
   margin: 6px 0 12px 0;

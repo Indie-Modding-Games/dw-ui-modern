@@ -1,0 +1,184 @@
+/* The rows with a value that the sides change, in sections. */
+.value-rows .side-scroll {
+  width: 6px;
+  margin: 0 0 16px 8px;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.value-rows .side-thumb {
+  width: 6px;
+  border-radius: 0;
+  background-color: $edge;
+}
+.value-section {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 8px 0 0 2px;
+  font-family: $small-font;
+  font-size: 22px;
+  line-height: 28px;
+  color: $bright;
+}
+.value-section-line {
+  flex: 1;
+  height: 1px;
+  margin-left: 14px;
+  background-color: $line-soft;
+}
+
+.value-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 4px;
+  padding: 0 6px 0 14px;
+  font-size: 25px;
+  line-height: 32px;
+  color: $text;
+  background-color: #0d1a2466;
+  transition: background-color 110ms ease-out;
+}
+.value-row:hover {
+  background-color: $tint;
+}
+.value-row:focus {
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+.value-row.fixed {
+  color: $faint;
+}
+.value-row.fixed:focus {
+  color: $on-focus;
+  background-color: #eea35c80;
+}
+.value-row-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.value-turner,
+.value-switch-place {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  width: 306px;
+}
+.value-turner-value {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $bright;
+}
+.value-turn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 38px;
+  padding-bottom: 4px;
+  font-size: 34px;
+  line-height: 34px;
+  color: $soft;
+}
+.value-turn:hover {
+  color: $text;
+}
+.value-row-info {
+  flex-shrink: 0;
+  width: 306px;
+  text-align: center;
+  color: $bright;
+}
+.value-row.fixed .value-turner-value,
+.value-row.fixed .value-row-info,
+.value-row.fixed .value-switch-text {
+  color: $faint;
+}
+.value-row:focus .value-turner-value,
+.value-row:focus .value-turn,
+.value-row:focus .value-row-info,
+.value-row:focus .value-switch-text {
+  color: $on-focus;
+}
+.value-switch-place {
+  justify-content: center;
+}
+.value-switch-text {
+  width: 64px;
+  margin-right: 12px;
+  text-align: right;
+  color: $faint;
+}
+.value-switch-text.on {
+  color: $bright;
+}
+.value-switch {
+  display: flex;
+  width: 50px;
+  height: 22px;
+  margin-right: 38px;
+  padding: 3px;
+  border: 2px solid $line-soft;
+}
+.value-switch-knob {
+  width: 16px;
+  height: 12px;
+  background-color: $faint;
+  transition: transform 130ms ease-out;
+}
+.value-switch.on {
+  border-color: $focus;
+}
+.value-switch.on .value-switch-knob {
+  background-color: $focus;
+  transform: translate(24px, 0);
+}
+.value-row:focus .value-switch {
+  border-color: $on-focus;
+}
+.value-row:focus .value-switch-knob {
+  background-color: $on-focus;
+}
+.value-level {
+  display: flex;
+  align-items: center;
+}
+.value-level-step {
+  width: 12px;
+  height: 14px;
+  margin-right: 4px;
+  background-color: $line-soft;
+}
+.value-level-step.on {
+  background-color: $focus;
+}
+.value-row:focus .value-level-step {
+  background-color: #24130a40;
+}
+.value-row:focus .value-level-step.on {
+  background-color: $on-focus;
+}
+.value-level-number {
+  width: 34px;
+  margin-left: 6px;
+  text-align: right;
+}
+
+.touch .value-row {
+  height: 56px;
+}
+.touch .value-section {
+  height: 60px;
+}
+.touch .value-turn {
+  width: 56px;
+  height: 56px;
+}

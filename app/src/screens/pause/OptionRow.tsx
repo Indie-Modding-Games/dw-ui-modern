@@ -5,11 +5,11 @@ import { FitLabel } from "../../parts/FitLabel";
 import { ValueArrow } from "../../parts/ValueArrow";
 import { useSides } from "../../parts/use-ring";
 import type { Rows } from "../../parts/use-rows";
-import { change, type Option, STYLE_ROW } from "./options";
-import { useOptionValue } from "./use-option-value";
-import { useStilled } from "./use-stilled";
+import { change, type Option, STYLE_ROW } from "../../contract/screens/pause_menu/options";
+import { useOptionValue } from "../../contract/screens/pause_menu/use-option-value";
+import { useStilled } from "../../contract/screens/pause_menu/use-stilled";
 import type { OptionRoom } from "./option-room";
-import { useValueText } from "./use-value-text";
+import { useValueText } from "../../contract/screens/pause_menu/use-value-text";
 
 interface OptionRowProps {
   option: Option;

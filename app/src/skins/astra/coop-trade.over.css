@@ -3,12 +3,12 @@
   bottom: 5.28%;
 }
 .swap-column {
-  border-color: #338bb4;
+  border-color: #a07a5a;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .swap-heading {
-  border-bottom-color: #338bb4;
+  border-bottom-color: #a07a5a;
   color: $body;
 }
 .swap-row {
@@ -17,7 +17,7 @@
 }
 .swap-row.at {
   border-color: $focus;
-  background-color: #153653;
+  background-color: #223a4c;
 }
 .swap-count {
   color: $soft;
@@ -27,7 +27,7 @@
   color: $focus;
 }
 .swap-none {
-  color: #7890a2;
+  color: #b4cad6;
 }
 .swap-help {
   font-size: 26px;

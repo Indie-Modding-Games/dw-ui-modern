@@ -1,7 +1,7 @@
 .growing-box.reels {
   border: 2px solid $edge;
   border-radius: 0;
-  background-color: #0b1c2dcc;
+  background-color: #0d1a24cc;
 }
 .gym-box,
 .gym-notes,
@@ -44,7 +44,7 @@
   background-color: #787878;
 }
 .gym-fill.raised {
-  background-color: #69c2ff;
+  background-color: #7fb6d3;
 }
 .gym-plus {
   border-image: url("./art/arrow_up.png") 0 fill / 0;
@@ -55,7 +55,7 @@
 }
 .slot-reel {
   border-color: $line;
-  background-color: #0b1c2d;
+  background-color: #0d1a24;
 }
 .slot-middle {
   display: none;

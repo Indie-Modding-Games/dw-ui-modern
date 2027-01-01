@@ -98,6 +98,12 @@ def fitted(picture, side):
     return out
 
 
+def grey(picture):
+    """The shades of a picture without its colour."""
+    shades = picture.convert("L").point(lambda shade: min(255, shade * 3 // 2))
+    return Image.merge("RGBA", (shades, shades, shades, picture.getchannel("A")))
+
+
 def tinted(picture, color):
     """The shape of a picture in one colour."""
     out = Image.new("RGBA", picture.size, color)
@@ -176,47 +182,26 @@ def retro(ui):
 
 
 BLACK = (0, 0, 0, 255)
-CYAN = (0x90, 0xD9, 0xFA, 255)
-DEEP_CYAN = (0x4A, 0x9F, 0xC5, 255)
-TEAL = (0x00, 0xA5, 0xCE, 255)
-GLOW = (0x84, 0xEF, 0xFF, 255)
+RIM = (0xA0, 0x7A, 0x5A, 255)
+ORANGE = (0xEE, 0xA3, 0x5C, 255)
+NIGHT = (0x18, 0x2B, 0x3A)
+DEEP = (0x0D, 0x1A, 0x24)
+LIFTED = (0x22, 0x3A, 0x4C)
 CLEAR = (0, 0, 0, 0)
 
 
-GOLD = (0xFF, 0xD6, 0x00, 255)
-DEEP_GOLD = (0xBD, 0x84, 0x00, 255)
-BRIGHT_GOLD = (0xFF, 0xF3, 0x71, 255)
 
-
-LINE = 3
-CORNER = 4 * LINE
 SHARPNESS = 2
-SAMPLES = 4
+# How much of the field a window hides.
+GLASS = 0xCC
 
 
-def lined(fill, light=CYAN, deep=DEEP_CYAN, bend=(TEAL, GLOW), size=48):
-    """A frame with three lines above and below and four at the sides, 3 dp each, whose round corners shine."""
-    edge, inside = bend
-
-    def colour(x, y):
-        x, y = min(x, size - x), min(y, size - y)
-        if x < CORNER and y < CORNER:
-            away = ((CORNER - x) ** 2 + (CORNER - y) ** 2) ** 0.5
-            if away > CORNER:
-                return CLEAR
-            if away > CORNER - LINE:
-                return BLACK
-            if away > CORNER - 2 * LINE:
-                return edge
-            return BLACK if min(x, y) >= 3 * LINE else inside
-        if y < 3 * LINE:
-            return (BLACK, light, BLACK)[int(y // LINE)]
-        return (BLACK, deep, light, BLACK)[int(x // LINE)] if x < CORNER else fill
-
-    fine = SHARPNESS * SAMPLES
-    many = Image.new("RGBA", (size * fine, size * fine))
-    many.putdata([colour((x + 0.5) / fine, (y + 0.5) / fine) for y in range(size * fine) for x in range(size * fine)])
-    return many.resize((size * SHARPNESS, size * SHARPNESS), Image.Resampling.BOX)
+def framed(fill, line=RIM, size=48, wide=2):
+    """A window: one straight line around a flat fill, in dp."""
+    out = Image.new("RGBA", (size * SHARPNESS, size * SHARPNESS), line)
+    edge = wide * SHARPNESS
+    out.paste(fill, (edge, edge, size * SHARPNESS - edge, size * SHARPNESS - edge))
+    return out
 
 
 def shaded(line, top, bottom, width=2, height=128):
@@ -239,34 +224,10 @@ def ramp(left, right, width=78, height=4):
     return out
 
 
-def tab(fill, line, side, wide=48, lean=15, top=5):
-    """A tab that narrows upwards, with a dark edge and a lit line inside it."""
-    slope = (wide**2 + lean**2) ** 0.5
-
-    def colour(x, y):
-        x = min(x, wide - x)
-        in_side = (x * wide - (wide - y) * lean) / slope
-        in_all = min(in_side, y)
-        if in_side < top and y < top:
-            in_all = top - ((top - in_side) ** 2 + (top - y) ** 2) ** 0.5
-        if in_all < 0:
-            return CLEAR
-        if in_all < LINE:
-            return BLACK
-        if in_all < LINE + 2 or (y >= LINE and y < 2 * LINE):
-            return line
-        return side if in_side < 3 * LINE else fill
-
-    fine = SHARPNESS * SAMPLES
-    many = Image.new("RGBA", (wide * fine, wide * fine))
-    many.putdata([colour((x + 0.5) / fine, (y + 0.5) / fine) for y in range(wide * fine) for x in range(wide * fine)])
-    return many.resize((wide * SHARPNESS, wide * SHARPNESS), Image.Resampling.BOX)
-
-
 def vital():
     """The plate of a bar of the partner, with the well its bar fills, in pixels of three dp."""
     wide, high = 104, 8
-    dark, deep, fill, lit, glow, well = "#040608", "#254052", "#335a73", "#5ca1ce", "#72c7ff", "#0f1a21"
+    dark, deep, fill, lit, glow, well = "#0d1a24", "#182b3a", "#182b3a", "#a07a5a", "#a07a5a", "#0d1a24"
     out = Image.new("RGBA", (wide, high))
 
     def box(left, top, right, bottom, colour):
@@ -279,7 +240,7 @@ def vital():
     box(1, 2, 1, 4, lit)
     box(2, 6, wide - 2, 6, deep)
     box(wide - 2, 2, wide - 2, 5, deep)
-    box(15, 1, 70, 6, "#467a9c")
+    box(15, 1, 70, 6, "#223a4c")
     box(15, 2, 16, 4, glow)
     box(69, 2, 70, 3, glow)
     box(17, 2, 68, 5, well)
@@ -302,12 +263,7 @@ def notched(colour, size=12, line=2):
     return out
 
 
-def dimmed(colour, share=0.39):
-    return (*(round(part * share) for part in colour[:3]), 255)
-
-
 ASTRA_ARROW = (360, 168, 72, 72)
-ASTRA_TAB = ((0x84, 0xEF, 0xFF, 255), TEAL, (0x4A, 0xCE, 0xEF, 255))
 
 
 def astra(ui):
@@ -315,28 +271,31 @@ def astra(ui):
     pictures = {name: cut(glyphs, *rect) for name, rect in STATS.items()}
     arrow = cut(glyphs, *ASTRA_ARROW).transpose(Image.Transpose.ROTATE_270)
     pictures["arrow_up"] = cut(glyphs, *ASTRA_ARROW)
-    pictures["arrow"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, CYAN))
-    pictures["arrow_on"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, "#ffe64a"))
-    pictures["arrow_end"] = ImageChops.multiply(arrow, Image.new("RGBA", arrow.size, "#4a5a64"))
-    pictures["tab_on"] = tab(*ASTRA_TAB)
-    pictures["tab"] = tab(*map(dimmed, ASTRA_TAB))
-    pictures["window"] = lined((0x0B, 0x1C, 0x2D, 0xF2))
-    pictures["window_over"] = lined((0x10, 0x2A, 0x40, 0xF5))
-    pictures["hint"] = lined((0x05, 0x0C, 0x14, 0xE0))
-    pictures["name"] = lined((0, 0, 0, 0xA8))
-    pictures["corners"] = lined(CLEAR, GOLD, DEEP_GOLD, (GOLD, BRIGHT_GOLD))
+    for name, colour in (("arrow", "#b4cad6"), ("arrow_on", "#eea35c"), ("arrow_end", "#4d5c66")):
+        pictures[name] = ImageChops.multiply(grey(arrow), Image.new("RGBA", arrow.size, colour))
+    pictures["tab_on"] = framed(ORANGE, ORANGE)
+    pictures["tab"] = framed((*NIGHT, GLASS))
+    pictures["window"] = framed((*NIGHT, GLASS))
+    pictures["window_over"] = framed((*NIGHT, 0xF2))
+    pictures["hint"] = framed((*NIGHT, GLASS))
+    pictures["name"] = framed((*DEEP, GLASS))
+    pictures["corners"] = framed(CLEAR, ORANGE, wide=3)
     cards = opened(ui / "skins/devvago/assets/needs_cards.png")
     for name, rect in CARDS.items():
         pictures[name] = cut(cards, *rect)
+    pictures["card"] = framed((*NIGHT, GLASS), size=126).crop((0, 0, 252, 228))
+    pictures["card"].paste(RIM, (0, 224, 252, 228))
+    pictures["tube"] = Image.new("RGBA", (54, 186), RIM)
+    pictures["tube"].paste(CLEAR, (6, 6, 48, 180))
     pictures["danger"] = opened(ui / "skins/devvago/assets/danger.png")
-    pictures["plate"] = shaded((0x72, 0xC7, 0xFF, 255), (0x15, 0x36, 0x53, 255), (0x0A, 0x19, 0x29, 255))
+    pictures["plate"] = shaded(RIM, (*NIGHT, GLASS), (*NIGHT, GLASS))
     pictures["glyphs"], pictures["marks"] = glyphs, opened(ui / "skins/devvago/assets/marks.png")
     pictures["online_back"] = opened(ui / "skins/devvago/assets/main_menu_background.png")
-    pictures["cursor"] = notched((0xFF, 0xFF, 0x61, 255))
-    pictures["map_box"] = shaded((0x7C, 0xC4, 0xFF, 255), (0x17, 0x4A, 0x7E, 0xF5), (0x0B, 0x24, 0x44, 0xF5), 4)
+    pictures["cursor"] = notched(ORANGE)
+    pictures["map_box"] = shaded(RIM, (*NIGHT, GLASS), (*NIGHT, GLASS), 4)
     pictures["vital"] = vital()
-    pictures["fill_pink"] = ramp((0xE7, 0x42, 0x84), (0xF7, 0xC6, 0xEF))
-    pictures["fill_blue"] = ramp((0x31, 0x63, 0xA5), (0x9C, 0xBE, 0xDE))
+    pictures["fill_pink"] = ramp(ORANGE[:3], ORANGE[:3])
+    pictures["fill_blue"] = ramp((0x7F, 0xB6, 0xD3), (0x7F, 0xB6, 0xD3))
     save(pictures, ASTRA)
 
 
@@ -372,11 +331,11 @@ def market(_ui):
     """The shelf of the pack shop, and the windows Astra has there."""
     shelves = {
         "pixel": shelf((0xB6, 0xE4, 0xF7, 255), (0x5F, 0x93, 0xC4, 255), (0x1D, 0x33, 0x50, 255), (0x0B, 0x10, 0x1C, 255)),
-        "devvago": shelf((0xBF, 0xE8, 0xFF, 255), (0x39, 0x7C, 0xA4, 255), (0x12, 0x39, 0x5C, 255)),
+        "devvago": shelf(RIM, (*LIFTED, 255), (*NIGHT, 255)),
     }
     for skin, out in (("pixel", RETRO), ("devvago", ASTRA)):
         save({"shelf": shelves[skin]}, out)
-    box = shaded((0x6C, 0xC0, 0xF0, 255), (0x17, 0x40, 0x6A, 0xF2), (0x0A, 0x1A, 0x2E, 0xF5))
+    box = shaded(RIM, (*NIGHT, GLASS), (*NIGHT, GLASS))
     save({"market_box": box}, ASTRA)
 
 
@@ -408,7 +367,7 @@ def online(ui):
     wood = cut(opened(ui / "skins/pixel/assets/online_art.png"), *WOOD)
     up = cut(opened(ui / "skins/pixel/assets/frames.png"), *UP_ARROW)
     save({"online": sheet, "online_wood": wood, "up": up}, RETRO)
-    plate = shaded((0xFF, 0xD5, 0x1E, 255), (0x15, 0x36, 0x53, 255), (0x0A, 0x19, 0x29, 255))
+    plate = shaded(ORANGE, (*LIFTED, 0xF2), (*LIFTED, 0xF2))
     save({"plate_focus": plate}, ASTRA)
 
 

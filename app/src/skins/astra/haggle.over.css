@@ -29,7 +29,7 @@
   border-radius: 0;
   font-size: 26px;
   color: $text;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .haggle-rules:hover {
   border-color: $blue;
@@ -43,7 +43,7 @@
 .haggle-item {
   border: 1px solid $line;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .haggle-customer {
   height: auto;
@@ -114,9 +114,9 @@
 .entry.haggle-price {
   height: 34px;
   margin: 0 0 1px 0;
-  border: 2px solid #1d3b55;
+  border: 2px solid #6b5545;
   line-height: 30px;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .entry.haggle-price:hover {
   border-color: $blue;
@@ -185,7 +185,7 @@
   border: 2px solid $edge;
   border-radius: 0;
   color: $text;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .entry.haggle-action:focus {
   border-color: $focus;

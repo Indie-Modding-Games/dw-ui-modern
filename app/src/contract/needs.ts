@@ -5,6 +5,8 @@ import type { Room } from "./safe-area";
 export const MENU: Room = { width: 960, height: 720 };
 /** For a menu that has a size of its own for each window. */
 const ANY: Room = { width: 0, height: 0 };
+/** The one window of a new game, which the game opens as two screens. */
+const NEW_GAME: Room = { width: 1200, height: 712 };
 /** A question or a short list, which keeps the large letters a player asked for. */
 const BOX: Room = { width: 700, height: 440 };
 
@@ -19,6 +21,8 @@ const NEEDS: Partial<Record<ScreenName, Room>> = {
   fishing_notice: BOX,
   fishing_bait: { width: 700, height: 600 },
   dev_menu: { width: 1216, height: 700 },
+  new_game_rules: NEW_GAME,
+  new_game_randomizer: NEW_GAME,
   pause_menu: ANY,
   ds_settings: MENU,
   partner_menu: MENU,

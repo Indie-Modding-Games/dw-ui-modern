@@ -1,19 +1,26 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { RewriteCss } from "@adoriona/orion-vite";
-import type { Plugin } from "vite";
-import { SKIN_IDS, type SkinId } from "./src/skins/ids.ts";
+import { normalizePath, type Plugin } from "vite";
+import { BUILT_SKINS, SKIN } from "./skin-package/active.ts";
+import { readJson } from "./skin-package/manifest.ts";
+import type { SkinId } from "./src/skins/ids.ts";
 
-const SOURCES = fileURLToPath(new URL("src", import.meta.url));
+/** With `/` on Windows too, as Vite writes the files that import a sheet. */
+const SOURCES = normalizePath(fileURLToPath(new URL("src", import.meta.url)));
 const SKINS = `${SOURCES}/skins`;
 const PREFIX = "\0skin-sheet:";
 /** Vite's own CSS plugins would take an id that ends in .css. */
 const SUFFIX = ".js";
 const TOKEN = /\$([a-z][a-z\d-]*)/g;
 
-const tokensOf = (skin: string): Readonly<Record<string, string>> =>
-  JSON.parse(readFileSync(`${SKINS}/${skin}/tokens.json`, "utf8"));
+/** The tokens of a skin, with those of the package over them. */
+function tokensOf(skin: string): Readonly<Record<string, string>> {
+  const own = `${SKIN?.folder}/tokens.json`;
+  const over = SKIN && existsSync(own) ? readJson(own) : {};
+  return { ...readJson(`${SKINS}/${skin}/tokens.json`), ...over } as Record<string, string>;
+}
 
 /** `$name` in a sheet is what the skin of its import gives that name in its tokens.json. */
 export const withTokens: RewriteCss = (source, file, query) => {
@@ -27,12 +34,27 @@ export const withTokens: RewriteCss = (source, file, query) => {
   });
 };
 
-/** `<skin>/x.css` takes the place of `styles/x.css`, and `<skin>/x.over.css` goes over it. */
+/**
+ * `<skin>/x.css` takes the place of `styles/x.css`, and `<skin>/x.over.css` goes over it. The package's come after those
+ * of its base, by the same rules; a sheet of one of its own screens is as it is. What is under a skin's folder is of
+ * that skin alone.
+ */
 function filesOf(sheet: string, skin: SkinId): string[] {
-  const own = `${SKINS}/${skin}/${basename(sheet)}`;
-  const over = own.replace(/css$/, "over.css");
-  return [existsSync(own) ? own : sheet, over].filter((file) => existsSync(file));
+  if (!sheet.startsWith(SOURCES)) return [sheet];
+  if (sheet.startsWith(`${SKINS}/`) && !sheet.startsWith(`${SKINS}/${skin}/`)) return [];
+  const folders = [`${SKINS}/${skin}`, ...(SKIN ? [`${SKIN.folder}/styles`] : [])];
+  return folders.reduce<string[]>(
+    (files, folder) => {
+      const own = `${folder}/${basename(sheet)}`;
+      const over = own.replace(/css$/, "over.css");
+      return [...(existsSync(own) ? [own] : files), ...(existsSync(over) ? [over] : [])];
+    },
+    [sheet],
+  );
 }
+
+const hasSheets = (importer: string): boolean =>
+  [SOURCES, SKIN?.folder].some((folder) => folder && normalizePath(importer).startsWith(folder));
 
 const PICTURE_IMPORT = /^import (picture\d+) from (".*");$/gm;
 const PICTURE_USE = /"url":(picture\d+)/g;
@@ -109,8 +131,8 @@ export const skinSheets: Plugin = {
   name: "skin-sheets",
   enforce: "pre",
   resolveId(source, importer) {
-    if (!source.endsWith(".css") || !importer?.startsWith(SOURCES)) return undefined;
-    return PREFIX + resolve(dirname(importer), source) + SUFFIX;
+    if (!source.endsWith(".css") || !importer || !hasSheets(importer)) return undefined;
+    return PREFIX + normalizePath(resolve(dirname(importer), source)) + SUFFIX;
   },
   async load(id) {
     if (!id.startsWith(PREFIX)) return undefined;
@@ -125,7 +147,7 @@ export const skinSheets: Plugin = {
     // The preview's server hands over no code of another module.
     if (this.environment.mode !== "build") {
       const imports: string[] = [];
-      const dressed = SKIN_IDS.map((skin) => {
+      const dressed = BUILT_SKINS.map((skin) => {
         const names = askFor(skin).map((table) => {
           const name = `table${imports.length}`;
           imports.push(`import ${name} from ${JSON.stringify(table)};`);
@@ -138,7 +160,7 @@ export const skinSheets: Plugin = {
 
     const shared = new SharedRules();
     const dressed: string[] = [];
-    for (const skin of SKIN_IDS) {
+    for (const skin of BUILT_SKINS) {
       const tables: StyleTable[] = [];
       for (const table of askFor(skin)) {
         const found = await this.resolve(table, id);

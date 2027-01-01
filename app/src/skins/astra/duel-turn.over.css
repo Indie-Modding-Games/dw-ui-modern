@@ -1,7 +1,7 @@
 .turn-name {
   border-radius: 0;
-  background-color: #061321e0;
-  color: #a8c7d9;
+  background-color: #0d1a24e0;
+  color: #b4cad6;
   font-family: $small-font;
   font-size: 13px;
 }
@@ -12,7 +12,7 @@
 }
 .turn-stage.current .turn-name {
   display: flex;
-  color: #ffe64a;
+  color: #f5b272;
   font-weight: normal;
 }
 .next-word {
@@ -20,20 +20,20 @@
   font-weight: normal;
 }
 .table-next.off .outlined-face {
-  color: #a8c7d9;
+  color: #b4cad6;
 }
 .table-goal {
   font-size: 15px;
 }
 .goal-said {
   border-radius: 0;
-  background-color: #061321e0;
+  background-color: #0d1a24e0;
 }
 .table-hint,
 .table-note {
-  border: 2px solid #345875;
+  border: 2px solid #a07a5a;
   border-radius: 0;
-  background-color: #061321e0;
+  background-color: #0d1a24e0;
 }
 .hint-title,
 .hint-row,
@@ -42,15 +42,15 @@
   font-weight: normal;
 }
 .table-band {
-  border-color: #ffd51e;
-  background-color: #061321f0;
+  border-color: #eea35c;
+  background-color: #0d1a24f0;
 }
 .band-title {
   font-size: 60px;
   font-weight: normal;
 }
 .band-text {
-  color: #ffe64a;
+  color: #f5b272;
   font-size: 30px;
   font-weight: normal;
 }

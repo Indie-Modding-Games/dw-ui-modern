@@ -15,7 +15,7 @@
   border: 3px solid #020202;
   border-right-color: $edge;
   border-bottom-color: $edge;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .bar.row-progress {
   height: 12px;
@@ -23,7 +23,7 @@
 .care-summary .fill,
 .row-progress .fill,
 .card-progress .fill {
-  background-color: #32c8c8;
+  background-color: #3f6f8c;
 }
 .care-row {
   color: $text;
@@ -31,14 +31,14 @@
 .care-row.at {
   padding: 0 7px;
   border: 2px solid $focus;
-  background-color: #24405a;
+  background-color: #223a4c;
 }
 .care-row.held .care-name {
   color: $bright;
 }
 .care-row.locked .care-name,
 .care-none {
-  color: #6f8ea6;
+  color: #8299a6;
 }
 .care-brief {
   color: $blue;

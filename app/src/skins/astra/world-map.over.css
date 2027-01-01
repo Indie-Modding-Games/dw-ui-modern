@@ -2,26 +2,26 @@
   font-family: $font;
   font-size: 17px;
   font-weight: normal;
-  color: #eef6ff;
+  color: #eef3f4;
 }
 .map-edge {
   display: flex;
-  border: 5px solid #0b2444;
+  border: 5px solid #182b3a;
 }
 .map-edge-line {
   flex: 1;
-  border: 2px solid #7cc4ff;
+  border: 2px solid #a07a5a;
 }
 
 .map-icon {
-  -orion-tint: #eef6ff;
+  -orion-tint: #eef3f4;
 }
 .map-icon.amber {
-  -orion-tint: #ffe64a;
+  -orion-tint: #f5b272;
 }
 
 .map-box {
-  border: 2px solid #7cc4ff;
+  border: 2px solid #a07a5a;
   border-radius: 0;
   border-image: url("./art/map_box.png") 4 fill / 2px;
   background-color: transparent;
@@ -32,53 +32,53 @@
 .map-choice.chosen,
 .map-choice.focused,
 .map-choice:hover {
-  color: #0b2444;
-  background-color: #ffe64a;
+  color: #182b3a;
+  background-color: #eea35c;
 }
 .map-choice.chosen .map-icon,
 .map-choice:hover .map-icon {
-  -orion-tint: #0b2444;
+  -orion-tint: #182b3a;
 }
 .map-aside,
 .crumb,
 .crumb-turn,
 .map-level,
 .search-text.ask {
-  color: #a3c6ea;
+  color: #b4cad6;
 }
 .map-choice.chosen .map-aside,
 .map-choice:hover .map-aside,
 .map-level.chosen,
 .map-level:hover {
-  color: #0b2444;
+  color: #182b3a;
 }
 
 .world-map .key {
-  border: 2px solid #7cc4ff;
+  border: 2px solid #a07a5a;
   border-radius: 0px;
   border-image: none;
   font-family: $font;
   line-height: 1.4;
-  color: #f6e25a;
-  background-color: #0b2a4e;
+  color: #f5b272;
+  background-color: #182b3a;
 }
 .world-map .key .map-icon {
-  -orion-tint: #ffe64a;
+  -orion-tint: #f5b272;
 }
 
 .crumb.chosen,
 .route-name {
   font-weight: normal;
-  color: #ffe64a;
+  color: #f5b272;
 }
 .map-time {
-  color: #ffe64a;
+  color: #f5b272;
 }
 .map-clock .map-icon.amber {
-  -orion-tint: #ffd84a;
+  -orion-tint: #f5b272;
 }
 .mate-face {
-  background-color: #0b2a4e;
+  background-color: #182b3a;
 }
 .map-foot {
   height: 2.335em;
@@ -90,7 +90,7 @@
   width: 26.44em;
 }
 .search-line {
-  border: 2px solid #7cc4ff;
+  border: 2px solid #a07a5a;
   border-radius: 0;
-  background-color: #0b2a4e;
+  background-color: #182b3a;
 }

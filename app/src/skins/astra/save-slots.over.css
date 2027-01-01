@@ -20,14 +20,14 @@
 }
 .save-list .dimmed,
 .save-list .entry.dimmed.at {
-  border-color: #263b4b;
-  color: #7890a2;
-  background-color: #0a1a29;
+  border-color: #6b5545;
+  color: #b4cad6;
+  background-color: #0d1a24;
 }
 .save-list .no-save {
   margin: 12px 0 0 0;
   border-color: $edge;
-  background-color: #102a40;
+  background-color: #182b3a;
 }
 .slots-more {
   width: 36px;

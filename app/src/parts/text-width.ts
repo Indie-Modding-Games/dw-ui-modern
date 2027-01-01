@@ -1,5 +1,15 @@
-/** The two fonts of the skins, each as wide for every letter, in sizes of its letters. */
-const ADVANCE = { body: 9 / 15, small: 7 / 13 } as const;
+import { advanceOf, type Face, type Letters, PIXEL } from "./letter-widths";
+
+export type { Face } from "./letter-widths";
+
+/** Those of the skin that is on. */
+let letters: Letters = PIXEL;
+
+/** The skin that goes on says how wide its fonts write, before anything is drawn with them. */
+export function writeWith(those: Letters): void {
+  letters = those;
+}
+
 /** Where the letters begin that come from the game's own fonts, as wide as tall. */
 const WIDE_FROM = 0x1100;
 const isWide = (letter: string): boolean => {
@@ -7,9 +17,11 @@ const isWide = (letter: string): boolean => {
   return code >= WIDE_FROM && !(code >= 0x1e00 && code < 0x2e80);
 };
 
-export type Face = keyof typeof ADVANCE;
-
 /** How wide a text is, in sizes of its letters. */
 export function textWidth(text: string, face: Face = "body"): number {
-  return [...text].reduce((width, letter) => width + (isWide(letter) ? 1 : ADVANCE[face]), 0);
+  const advance = letters[face];
+  return [...text].reduce(
+    (width, letter) => width + (isWide(letter) ? 1 : advanceOf(letter, advance)),
+    0,
+  );
 }

@@ -15,11 +15,11 @@
   font-weight: normal;
   padding: 0 12px 3px 12px;
   line-height: 36px;
-  color: #fff371;
+  color: #f5b272;
 }
 .ruled {
   margin-bottom: 12px;
-  border-bottom: 3px solid #90d9fa;
+  border-bottom: 3px solid #a07a5a;
 }
 
 .entry {
@@ -29,7 +29,7 @@
   border: 1px solid $line;
   border-radius: 0;
   color: $text;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .entry.short {
   height: 36px;
@@ -48,7 +48,7 @@
   color: $bright;
 }
 .entry:disabled {
-  color: #718595;
+  color: #8299a6;
 }
 
 .key {
@@ -58,18 +58,18 @@
   height: 34px;
   margin-right: 9px;
   padding: 0 9px;
-  border: 2px solid #90d9fa;
+  border: 2px solid #a07a5a;
   border-radius: 0;
   font-size: 26px;
   line-height: 30px;
   color: $text;
-  background-color: #102a40cc;
+  background-color: #182b3acc;
 }
 
 .prompts {
   margin-top: 12px;
   padding-top: 6px;
-  border-top: 3px solid #90d9fa;
+  border-top: 3px solid #a07a5a;
   font-family: $small-font;
   font-size: 26px;
   line-height: 34px;
@@ -78,7 +78,7 @@
 
 /* The panel of a list of its own, in the middle of the darkened field. */
 .scrim {
-  background-color: #061321a8;
+  background-color: #0d1a24a8;
 }
 .panel.listed {
   width: 700px;

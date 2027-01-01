@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skin.json",
+  "description": "What a skin of its own is (docs/en/skins.md).",
+  "type": "object",
+  "required": ["contract", "id", "name", "version", "base"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "contract": { "const": 1, "description": "The version of the skin contract it was made for." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,31}$",
+      "description": "Its name in folders and in the settings of the game. It never changes once it is out."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "What the player reads."
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "author": { "type": "string" },
+    "description": { "type": "string" },
+    "base": {
+      "enum": ["pixel", "astra"],
+      "description": "The skin that gives all it does not change: Retro or Astra."
+    }
+  }
+}

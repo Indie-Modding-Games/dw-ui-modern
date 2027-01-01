@@ -41,3 +41,36 @@ do as in the game, `q` and `e` turn the tabs and `m` is the menu key.
 
 The mocks (`app/mocks`) answer with the recording and never play: a command only changes the setting of its name. Pictures
 the game draws itself, such as the minimap and the partner's figure, are flat boxes.
+
+## A web page of the screens
+
+`app/simulator` is a page of its own that shows the same screens without the game: a scene, a skin, a language, a kind of
+controls and a size of the window, all of them in its address, which can be shared. The gear or `F2` opens its panel.
+
+```sh
+cd app
+npm run simulator           # the page while working, with the player's own pictures when content.py gathered them
+npm run simulator:build     # the page to publish, in build/simulator
+npm run simulator:build:own # the same with the player's own pictures, in build/simulator-own; never publish it
+npm run simulator:check     # opens every scene in both skins and languages, and tells what went wrong
+```
+
+Pictures that are free to share, as those of the calendar, are in `app/simulator/public/pictures` beside their license, and
+show without the player's copy.
+
+A scene is a moment of the game: a file that says what it is (`app/simulator/scenes/<group>/<scene>.ts`) and what the
+game published then (`app/simulator/scenes/data`). To add one:
+
+1. Record it in each language, and name its state in `app/simulator/scenes/list.yaml`.
+2. Write its file in the folder of its group, and name it in that folder's `index.ts`.
+3. Write the data and the texts again:
+
+```sh
+tools/simulator/scenes.py app/simulator/scenes/list.yaml <states in English> <states in Spanish>
+tools/simulator/texts.py --engine <dw-engine> --content <extracted content>
+```
+
+Only the commands of `simulation/moves.ts` do something. The bag (`simulation/bag.ts`) moves, sorts, uses and drops as the
+game does, and the shop (`simulation/shop.ts`) sells and buys at its prices, until another scene is shown. The browser places the texts, so it is not
+exact to the pixel; `shots.mjs` is for that. What the game draws itself, and the world, are drawings of ours.
+`vite.simulator.config.ts` changes a few lines of Orion's DOM mode, and stops the build when they are no longer there.

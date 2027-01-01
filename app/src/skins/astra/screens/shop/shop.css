@@ -1,0 +1,467 @@
+/* As high as with the goods, so the seller's words never move. */
+.astra-shop {
+  display: flex;
+  flex-direction: column;
+  width: 900px;
+  height: 606px;
+}
+.astra-shop-head,
+.astra-shop-shelf,
+.astra-counter,
+.astra-shop-choice {
+  border: 2px solid $edge;
+  background-color: $panel;
+}
+.astra-shop-head {
+  display: flex;
+  align-items: center;
+  height: 84px;
+  padding: 0 22px;
+}
+.astra-shop-line {
+  flex: 1;
+  font-size: 27px;
+  line-height: 34px;
+  white-space: pre-wrap;
+  color: $text;
+  animation: astra-shop-say 200ms ease-out;
+}
+@keyframes astra-shop-say {
+  from {
+    opacity: 0;
+    transform: translate(-10px, 0);
+  }
+}
+.astra-shop-money {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 29px;
+  line-height: 36px;
+  font-weight: bold;
+  color: $bright;
+}
+.astra-shop-coin {
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+}
+.astra-shop-bits {
+  margin-right: 10px;
+  font-weight: normal;
+  color: $soft;
+}
+.astra-shop-change {
+  position: absolute;
+  right: 0;
+  top: 22px;
+  opacity: 0;
+  color: $bad;
+  animation: astra-shop-change 1100ms ease-out;
+}
+.astra-shop-change.gain {
+  color: $good;
+}
+@keyframes astra-shop-change {
+  0% {
+    opacity: 0;
+    transform: translate(0, 12px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(0, 4px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(0, 4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -8px);
+  }
+}
+
+.astra-shop-talk {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.astra-shop-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  height: 48px;
+  border: 2px solid $edge;
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: bold;
+  color: $text;
+  background-color: $deep;
+  transition: background-color 110ms ease-out;
+}
+.astra-shop-button:hover {
+  border-color: $focus;
+}
+.astra-shop-button:focus {
+  border-color: $focus;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-shop-button.plain {
+  font-weight: normal;
+  color: $soft;
+}
+
+.astra-shop-choices {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.astra-shop-choice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 176px;
+  padding-top: 22px;
+  color: $text;
+  animation: astra-shop-open 180ms ease-out;
+  transition: background-color 110ms ease-out;
+}
+.astra-shop-choice:focus {
+  border-color: $focus;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-shop-picture {
+  width: 84px;
+  height: 84px;
+}
+.astra-shop-word {
+  display: flex;
+  justify-content: center;
+  width: 250px;
+  margin-top: 10px;
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: bold;
+}
+/* A word wider than its room keeps to the middle. */
+.astra-shop-word .fit-text,
+.astra-shop-button .fit-text {
+  flex-shrink: 0;
+}
+@keyframes astra-shop-open {
+  from {
+    opacity: 0;
+    transform: translate(0, 16px);
+  }
+}
+
+.astra-shop-body {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  animation: astra-shop-open 180ms ease-out;
+}
+.astra-shop-shelf,
+.astra-counter {
+  width: 444px;
+  height: 452px;
+}
+.astra-shop-shelf {
+  padding: 12px 12px 0 14px;
+}
+.astra-shop-trades {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  margin-bottom: 10px;
+}
+.astra-shop-tab {
+  height: 42px;
+  margin: 0 8px;
+  padding: 0 8px;
+  border-bottom: 4px solid transparent;
+  font-size: 27px;
+  line-height: 34px;
+  color: $soft;
+  background-color: transparent;
+  transition: color 110ms ease-out;
+}
+.astra-shop-tab:hover {
+  color: $text;
+}
+.astra-shop-tab.on {
+  border-color: $focus;
+  font-weight: bold;
+  color: $text;
+}
+.astra-shop-rows {
+  display: flex;
+}
+.astra-shop-list {
+  flex: 1;
+  height: 372px;
+  overflow-y: auto;
+}
+.astra-shop-empty {
+  padding: 8px 10px;
+  font-size: 25px;
+  line-height: 32px;
+  color: $soft;
+}
+.astra-good {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  width: 404px;
+  height: 42px;
+  margin-bottom: 4px;
+  padding: 0 12px 0 8px;
+  font-size: 25px;
+  line-height: 32px;
+  color: $text;
+  background-color: #0d1a2459;
+  transition: background-color 110ms ease-out;
+}
+.astra-good:hover {
+  background-color: $tint;
+}
+.astra-good.dimmed {
+  color: $faint;
+}
+.astra-good:focus,
+.astra-good.picked {
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-good.dimmed:focus {
+  background-color: #eea35c99;
+}
+.astra-good-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-right: 12px;
+}
+.astra-good.dimmed .astra-good-icon {
+  opacity: 0.45;
+}
+.astra-good-loved {
+  position: absolute;
+  left: 28px;
+  bottom: 2px;
+  width: 18px;
+  height: 18px;
+  border-image: url("../../art/heart.png") 0 fill / 0;
+}
+.astra-good-name {
+  flex: 1;
+}
+.astra-good-count {
+  margin-right: 14px;
+  color: $soft;
+}
+.astra-good-price {
+  font-weight: bold;
+  color: $bright;
+}
+.astra-good.dimmed .astra-good-price {
+  color: $faint;
+}
+.astra-good .astra-good-price.dear {
+  color: $bad;
+}
+.astra-good:focus .astra-good-price,
+.astra-good:focus .astra-good-count,
+.astra-good.picked .astra-good-price,
+.astra-good.picked .astra-good-count {
+  color: $on-focus;
+}
+.astra-shop .side-scroll {
+  width: 6px;
+  margin: 0 0 8px 6px;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.astra-shop .side-thumb {
+  width: 6px;
+  border-radius: 0;
+  background-color: $edge;
+}
+
+.astra-counter {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 18px 20px;
+}
+.astra-counter-about {
+  display: flex;
+  flex-direction: column;
+  animation: astra-counter-tell 170ms ease-out;
+}
+@keyframes astra-counter-tell {
+  from {
+    opacity: 0;
+    transform: translate(14px, 0);
+  }
+}
+.astra-counter-top {
+  display: flex;
+  align-items: center;
+  height: 88px;
+}
+.astra-counter-icon {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  margin-right: 20px;
+}
+.astra-counter-words {
+  flex: 1;
+}
+.astra-counter-name {
+  font-size: 31px;
+  line-height: 40px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-counter-facts {
+  display: flex;
+  justify-content: space-between;
+  font-size: 25px;
+  line-height: 32px;
+}
+.astra-counter-price {
+  color: $bright;
+}
+.astra-counter-owned {
+  color: $soft;
+  animation: astra-counter-pop 260ms ease-out;
+}
+@keyframes astra-counter-pop {
+  from {
+    transform: scale(1.3);
+  }
+}
+.astra-counter-text {
+  height: 90px;
+  margin-top: 12px;
+  font-size: 24px;
+  line-height: 30px;
+  white-space: pre-wrap;
+  color: $body;
+}
+.astra-counter-deal {
+  display: flex;
+  flex-direction: column;
+  height: 214px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 2px solid $line-soft;
+  transition: opacity 140ms ease-out;
+}
+.astra-counter-deal.resting {
+  opacity: 0.55;
+}
+.astra-counter-refused {
+  margin-top: 8px;
+  font-size: 26px;
+  line-height: 34px;
+  color: $bad;
+}
+.astra-counter-amount {
+  display: flex;
+  align-items: center;
+  height: 44px;
+}
+.astra-counter-by {
+  height: 42px;
+  min-width: 46px;
+  margin-right: 5px;
+  padding: 0 6px;
+  border: 2px solid $line-soft;
+  font-size: 24px;
+  line-height: 32px;
+  text-align: center;
+  color: $text;
+  background-color: $deep;
+  transition: border-color 110ms ease-out;
+}
+.astra-counter-by:hover {
+  border-color: $focus;
+}
+.astra-counter-by.off {
+  color: $faint;
+}
+.astra-counter-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+}
+.astra-counter-many {
+  font-size: 34px;
+  line-height: 42px;
+  font-weight: bold;
+  color: $bright;
+  animation: astra-counter-pop 130ms ease-out;
+}
+.astra-counter-max {
+  margin-left: 8px;
+  font-size: 24px;
+  line-height: 32px;
+  color: $soft;
+}
+.astra-counter-total {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  margin-top: 8px;
+  font-size: 29px;
+  line-height: 36px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-counter-after {
+  height: 32px;
+  margin-left: 38px;
+  font-size: 24px;
+  line-height: 30px;
+  color: $soft;
+}
+.astra-counter-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.astra-shop-foot {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 40px;
+  margin-top: 10px;
+  padding: 0 14px;
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: $panel;
+}
+.astra-shop-hints {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+  color: $soft;
+}
+.astra-shop-back {
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: transparent;
+}

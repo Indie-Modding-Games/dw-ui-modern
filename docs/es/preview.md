@@ -42,3 +42,36 @@ Enter y Esc hacen lo mismo que en el juego, `q` y `e` cambian de pestaña y `m` 
 
 Los mocks (`app/mocks`) responden con lo grabado y no juegan: una orden solo cambia el ajuste de su nombre. Las imágenes
 que dibuja el propio juego, como el minimapa y la figura del compañero, son cajas lisas.
+
+## Una página web con las pantallas
+
+`app/simulator` es una página aparte que enseña las mismas pantallas sin el juego: un escenario, una skin, un idioma, un tipo de
+controles y un tamaño de ventana, todo en su dirección, que se puede compartir. El engranaje o `F2` abre su panel.
+
+```sh
+cd app
+npm run simulator           # la página mientras se trabaja, con las imágenes del jugador si content.py las juntó
+npm run simulator:build     # la página para publicar, en build/simulator
+npm run simulator:build:own # la misma con las imágenes del jugador, en build/simulator-own; no se publica nunca
+npm run simulator:check     # abre cada escenario en las dos skins y los dos idiomas y dice qué ha fallado
+```
+
+Las imágenes que se pueden compartir, como las del calendario, están en `app/simulator/public/pictures` junto a su licencia,
+y se ven sin la copia del jugador.
+
+Una escena es un momento del juego: un archivo que dice qué es (`app/simulator/scenes/<grupo>/<escena>.ts`) y lo que
+publicaba el juego entonces (`app/simulator/scenes/data`). Para añadir una:
+
+1. Se graba en cada idioma y se pone el nombre de su estado en `app/simulator/scenes/list.yaml`.
+2. Se escribe su archivo en la carpeta de su grupo y se nombra en el `index.ts` de esa carpeta.
+3. Se vuelven a escribir los datos y los textos:
+
+```sh
+tools/simulator/scenes.py app/simulator/scenes/list.yaml <estados en inglés> <estados en español>
+tools/simulator/texts.py --engine <dw-engine> --content <contenido extraído>
+```
+
+Solo hacen algo las órdenes de `app/simulator/simulation/moves.ts`. La bolsa (`simulation/bag.ts`) mueve, ordena, usa y tira
+como el juego, y la tienda (`simulation/shop.ts`) vende y compra a sus precios, hasta que se muestra otra escena. El navegador coloca los textos, así que no es exacta
+al píxel; para eso está `shots.mjs`. Lo que dibuja el propio juego, y el mundo, son dibujos nuestros.
+`vite.simulator.config.ts` cambia unas líneas del modo DOM de Orion y detiene el build si ya no están.

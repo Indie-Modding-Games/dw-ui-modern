@@ -2,34 +2,34 @@
   font-weight: normal;
 }
 .map-label .outlined-edge {
-  color: #0b2444;
+  color: #182b3a;
 }
 .map-badge {
-  background-color: #0b2444;
+  background-color: #182b3a;
 }
 .map-badge.found {
-  border-color: #0b2444;
-  background-color: #f6e25a;
+  border-color: #182b3a;
+  background-color: #eea35c;
 }
 .map-badge.found .map-icon {
-  -orion-tint: #0b2444;
+  -orion-tint: #182b3a;
 }
 .stand-pin,
 .friend.picked .stand-pin,
 .stand-dot {
-  -orion-tint: #f6e25a;
+  -orion-tint: #f5b272;
 }
 .stand-face {
-  border-color: #0b2444;
-  background-color: #0b2a4e;
+  border-color: #182b3a;
+  background-color: #182b3a;
 }
 .map-plate {
-  border: 2px solid #7cc4ff;
+  border: 2px solid #a07a5a;
   border-radius: 0;
   border-image: url("./art/map_box.png") 4 fill / 2px;
   background-color: transparent;
 }
 .plate-name {
   font-weight: normal;
-  color: #ffe64a;
+  color: #f5b272;
 }

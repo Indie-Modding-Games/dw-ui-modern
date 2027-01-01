@@ -22,28 +22,28 @@
 .cup-grade.open {
   border-color: $blue;
   color: $text;
-  background-color: #102a40;
+  background-color: #182b3a;
 }
 .cup-grade.closed {
   border-color: $line;
-  color: #7890a2;
-  background-color: #0a2035;
+  color: #b4cad6;
+  background-color: #182b3a;
 }
 .cup-grade.overlevel {
   border-color: $bad;
   color: $bad;
-  background-color: #102a40;
+  background-color: #182b3a;
 }
 .cup-cursor {
   height: 44px;
   margin-top: -9px;
   border: 2px solid $focus;
-  background-color: #ffd51e30;
+  background-color: #eea35c30;
 }
 .cup-line.at {
   border-top: 3px solid $focus;
   color: $bright;
-  background-color: #ffd51e30;
+  background-color: #eea35c30;
 }
 .cup-line .text-color-1 {
   color: $text;

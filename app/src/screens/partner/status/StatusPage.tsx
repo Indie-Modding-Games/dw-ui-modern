@@ -7,6 +7,7 @@ import { Conditions, Life, Marks, StageBadge } from "./Marks";
 import { Meters } from "./Meters";
 import { Parameters } from "./Parameters";
 import { useActiveHours } from "./use-active-hours";
+import { useEvolutionText } from "./use-evolution-text";
 import { useOriginalLabels } from "./use-original-labels";
 import "../../../styles/partner-status.css";
 
@@ -62,15 +63,6 @@ function FavouriteFood() {
 
 function ActiveHours({ extras }: { extras: boolean }) {
   return <Field name="active" label="partner_menu.profile.active" value={useActiveHours(extras)} />;
-}
-
-function useEvolutionText(): string {
-  const hours = useSetting("partner.evolution.hours") ?? 0;
-  const check = useSetting("partner.evolution.check_hours") ?? -1;
-  const left = Math.floor(useSetting("partner.evolution.hours_left") ?? -1);
-  const counts = useSetting("evolution_timer_info") !== false && left >= 0;
-  const inCheck = counts ? (left > 0 ? "evolution.left" : "evolution.due") : "evolution.value";
-  return useText(`partner_menu.${check < 0 ? "hours.value" : inCheck}`, { hours, check, left });
 }
 
 function Extras() {

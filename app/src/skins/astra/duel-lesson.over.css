@@ -1,8 +1,8 @@
 .lesson-dark {
-  background-color: #061321b8;
+  background-color: #0d1a24b8;
 }
 .lesson-ring {
-  border-color: #ffd51e;
+  border-color: #eea35c;
   border-radius: 0;
 }
 .lesson-text {
@@ -13,12 +13,12 @@
   font-size: 15px;
 }
 .lesson-ask {
-  color: #ffe64a;
+  color: #f5b272;
   font-weight: normal;
 }
 .lesson-menu,
 .lesson-step {
-  color: #a8c7d9;
+  color: #b4cad6;
 }
 .lesson-step {
   font-family: $small-font;

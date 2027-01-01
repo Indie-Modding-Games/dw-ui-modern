@@ -14,15 +14,15 @@
 .coop-button {
   margin: 0;
   padding: 6px 16px;
-  border: 2px solid #338bb4;
+  border: 2px solid #a07a5a;
   border-radius: 0;
   color: $body;
-  background-color: #102a40;
+  background-color: #182b3a;
 }
 .coop-button.at {
   border-color: $focus;
   color: $bright;
-  background-color: #153653;
+  background-color: #223a4c;
 }
 .coop-help,
 .duel-banner-text,

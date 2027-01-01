@@ -1,17 +1,17 @@
 .table-who {
   border-radius: 0;
-  background-color: #061321e0;
+  background-color: #0d1a24e0;
 }
 .who-name {
   font-size: 30px;
   font-weight: normal;
 }
 .who-deck {
-  color: #d8f1ff;
+  color: #eef3f4;
   font-size: 15px;
 }
 .points-word {
-  color: #ffe64a;
+  color: #f5b272;
   font-family: $small-font;
   font-size: 13px;
   font-weight: normal;
@@ -21,15 +21,15 @@
   font-weight: normal;
 }
 .empty-word {
-  color: #d8f1ff;
+  color: #eef3f4;
   font-family: $small-font;
   font-size: 13px;
 }
 
 .fighter-life {
-  border: 2px solid #061321f0;
+  border: 2px solid #0d1a24f0;
   border-radius: 0;
-  background-color: #345875;
+  background-color: #3f6f8c;
 }
 .life-before,
 .life-now {
@@ -46,15 +46,15 @@
   font-weight: normal;
 }
 .support-tag {
-  background-color: #061321f0;
+  background-color: #0d1a24f0;
 }
 
 .attack-cross {
   left: 10px;
   width: 180px;
   border-radius: 0;
-  background-color: #061321f0;
-  color: #a8c7d9;
+  background-color: #0d1a24f0;
+  color: #b4cad6;
   font-family: $small-font;
   font-size: 13px;
 }

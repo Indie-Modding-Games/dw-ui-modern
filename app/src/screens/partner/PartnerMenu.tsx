@@ -16,7 +16,7 @@ import { StatusPage } from "./status/StatusPage";
 import { TechList, TechPage } from "./tech/TechPage";
 import { useTechniques } from "./tech/use-techniques";
 import { TraitsPage } from "./TraitsPage";
-import { useBag } from "./use-bag";
+import { useBag } from "../../contract/screens/partner_menu";
 import { usePortrait } from "./use-portrait";
 import "../../styles/partner.css";
 

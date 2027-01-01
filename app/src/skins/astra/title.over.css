@@ -28,9 +28,9 @@
   color: $bright;
 }
 .title-menu .entry.play:focus {
-  border-color: #fff39b;
-  color: #071321;
-  background-color: #ffdf22;
+  border-color: #eea35c;
+  color: #0d1a24;
+  background-color: #eea35c;
 }
 
 .press-start {
@@ -64,7 +64,7 @@
   border-left: 4px solid $focus;
   font-size: 26px;
   line-height: 28px;
-  color: #8fdcff;
+  color: #7fb6d3;
 }
 .languages {
   grid-template-columns: 1fr 1fr;

@@ -1,5 +1,7 @@
 import { memo } from "react";
 import "../styles/fit-text.css";
+import { LETTERS } from "../skins/letters";
+import { useSkin } from "../skins/use-skin";
 import { type Face, textWidth } from "./text-width";
 
 /** Where a squeezed text stays. */
@@ -22,6 +24,8 @@ export const FitText = memo(function FitText({
   face = "body",
   held = "left",
 }: FitTextProps) {
+  // Another skin writes with other letters.
+  useSkin(LETTERS);
   const width = textWidth(text, face) * size;
   const squeeze = Math.min(1, room / Math.max(1, width));
   return (

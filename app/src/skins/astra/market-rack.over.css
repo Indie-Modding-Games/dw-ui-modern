@@ -6,9 +6,9 @@
   display: none;
 }
 .price-tag {
-  border: 2px solid #397ca4;
+  border: 2px solid #a07a5a;
   border-radius: 0;
-  background-color: #0a2238;
+  background-color: #182b3a;
 }
 .price-line {
   font-family: $font;
@@ -20,34 +20,34 @@
   font-size: 13px;
   font-weight: normal;
   line-height: 20px;
-  color: #a8c7d9;
+  color: #b4cad6;
 }
 .price-tag.won .price-line {
-  color: #ffe14a;
+  color: #f5b272;
 }
 .price-tag.chosen {
-  border-color: #ffe14a;
-  background-color: #17466f;
-  color: #d8f1ff;
+  border-color: #eea35c;
+  background-color: #223a4c;
+  color: #eef3f4;
 }
 .price-tag.chosen .price-line {
-  color: #d8f1ff;
+  color: #eef3f4;
 }
 .price-tag.chosen .price-owned {
-  color: #ffe14a;
+  color: #f5b272;
 }
 .info-luck {
-  border-left: 1px solid #397ca4;
+  border-left: 1px solid #a07a5a;
 }
 .stock-pip {
-  border: 2px solid #397ca4;
+  border: 2px solid #a07a5a;
   border-radius: 0;
-  background-color: #06182a;
+  background-color: #0d1a24;
 }
 .stock-pip.here {
-  border-color: #ffe14a;
+  border-color: #eea35c;
   background-color: #b08a1c;
 }
 .stock-pip.coming {
-  border-color: #ffe14a;
+  border-color: #eea35c;
 }

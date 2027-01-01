@@ -68,6 +68,12 @@ compilación hace de ella una tabla por skin:
 - `skins/<skin>/x.over.css` va encima de `styles/x.css`, y `skins/<skin>/x.css` ocupa su lugar.
 - Lo que una hoja no puede decir, como el espacio de un texto o cuántas filas se ven a la vez, es un valor `PerSkin` que
   se lee con `useSkin`. Un componente nunca pregunta qué skin está puesto.
+- Si un skin quiere otra distribución u otras animaciones, dibuja la pantalla él mismo en
+  `skins/<skin>/screens/<nombre>.tsx`, apuntada en el `index.ts` de ahí. Lo que la pantalla sabe y puede hacer pasa a
+  `contract/screens/<nombre>.ts`, y lo usan las dos: así la lógica está una sola vez.
+
+Cualquiera puede hacer otro como una carpeta aparte, sobre uno de estos dos: [Hacer una skin](skins.md) dice en qué puede
+confiar. Cambiar un token, una imagen, el nombre de una pantalla o `app/src/contract` es cambiar ese contrato.
 
 `tools/art/make_skin_frames.py` hace los marcos y los iconos de `skins/<skin>/art`. Las ventanas son imágenes de nueve
 partes en `border-image`; `0 fill / 0` dibuja una imagen sobre toda la caja, así un icono puede ser otro en cada skin. Las

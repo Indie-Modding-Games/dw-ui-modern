@@ -1,0 +1,134 @@
+.astra-modes {
+  display: flex;
+  flex-direction: column;
+  width: 1180px;
+}
+.astra-modes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 22px;
+  border: 2px solid $edge;
+  background-color: $panel;
+}
+.astra-modes-title {
+  font-size: 34px;
+  line-height: 42px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-modes-fixed {
+  font-size: 22px;
+  line-height: 28px;
+  color: $soft;
+}
+.astra-modes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+.astra-mode {
+  display: flex;
+  flex-direction: column;
+  width: 584px;
+  padding: 20px 22px 10px 22px;
+  border: 2px solid $edge;
+  text-align: left;
+  color: $text;
+  background-color: $panel;
+  transition: border-color 110ms ease-out;
+}
+.astra-mode:focus {
+  border-color: $focus;
+}
+.astra-mode-name {
+  align-self: stretch;
+  padding: 6px 14px;
+  border-left: 4px solid $line-soft;
+  font-size: 31px;
+  line-height: 38px;
+  font-weight: bold;
+  background-color: #0d1a2466;
+  transition: background-color 110ms ease-out;
+}
+.astra-mode:focus .astra-mode-name {
+  border-left-color: $focus;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-mode-for {
+  min-height: 60px;
+  margin: 14px 0 12px 0;
+  font-size: 24px;
+  line-height: 30px;
+}
+.astra-mode-fact {
+  display: flex;
+  align-self: stretch;
+  min-height: 69px;
+  padding: 7px 0;
+  border-top: 1px solid $line-soft;
+  font-size: 22px;
+  line-height: 27px;
+}
+.astra-mode-label {
+  flex-shrink: 0;
+  width: 204px;
+  color: $soft;
+}
+.astra-mode-value {
+  flex: 1;
+  color: $soft;
+}
+.astra-mode:focus .astra-mode-value {
+  color: $bright;
+}
+.astra-modes-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.astra-modes-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 48px;
+  border: 2px solid $edge;
+  font-size: 26px;
+  line-height: 32px;
+  color: $text;
+  background-color: $panel;
+}
+.astra-modes-back:focus {
+  border-color: $focus;
+  font-weight: bold;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-modes-keys {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: $panel;
+}
+
+/* With the modes of the mods they are three to a row, each with its line alone. */
+.astra-modes.many .astra-mode {
+  width: 385px;
+}
+.astra-modes.many .astra-mode-fact {
+  display: none;
+}
+.astra-modes.many .astra-mode-for {
+  min-height: 150px;
+}

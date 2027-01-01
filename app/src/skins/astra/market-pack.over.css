@@ -1,12 +1,12 @@
 .luck-pillar {
-  background-color: #1f4a6c;
+  background-color: #223a4c;
 }
 .luck-pillar.rising {
   background-color: #8a7a24;
 }
 .luck-pillar.passed {
-  background-color: #ffe14a;
+  background-color: #eea35c;
 }
 .luck-kind {
-  border-bottom-color: #397ca4;
+  border-bottom-color: #a07a5a;
 }

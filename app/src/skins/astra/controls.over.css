@@ -4,8 +4,8 @@
 .controls-panel {
   padding: 10px 18px 8px 18px;
   border: 3px solid $blue;
-  border-radius: 6px;
-  background-color: #0b1c2dfa;
+  border-radius: 0;
+  background-color: #0d1a24fa;
   font-family: $small-font;
   font-size: 26px;
 }
@@ -24,7 +24,7 @@
   border-radius: 0;
   font-size: 26px;
   line-height: 38px;
-  color: #8fb4cc;
+  color: #b4cad6;
 }
 .control-group.shown {
   border-left-color: $focus;
@@ -39,7 +39,7 @@
 }
 .control-row {
   font-size: 26px;
-  border-bottom-color: #1d4059;
+  border-bottom-color: #6b5545;
 }
 .control-row.head {
   border-bottom-color: $blue;
@@ -66,7 +66,7 @@
   color: $blue;
 }
 .control-reset {
-  color: #8fb4cc;
+  color: #b4cad6;
 }
 .control-cell:focus,
 .control-reset:focus {
@@ -88,7 +88,7 @@
   height: 26px;
   margin-right: 6px;
   padding: 0 7px;
-  border: 1px solid #90d9fa;
+  border: 1px solid #a07a5a;
   line-height: 23px;
 }
 .control-keys .more {
@@ -105,7 +105,7 @@
   align-self: flex-start;
   margin-top: 3px;
   line-height: 1.077;
-  color: #a9cfe6;
+  color: #b4cad6;
 }
 .telling .controls-message {
   color: #ffffff;
@@ -114,7 +114,7 @@
 .touch .entry.controls-button {
   height: 36px;
   padding: 0 12px;
-  border: 3px solid #2f6f98;
+  border: 3px solid #a07a5a;
   font-size: 26px;
   color: $text;
   background-color: $tint;
@@ -128,7 +128,7 @@
   gap: 14px;
   font-size: 26px;
   line-height: 38px;
-  color: #a9cfe6;
+  color: #b4cad6;
 }
 .controls-foot .key {
   min-width: 48px;

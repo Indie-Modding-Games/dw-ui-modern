@@ -22,13 +22,13 @@
   border: 1px solid $line;
   border-left: 6px solid $edge;
   color: $text;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .rules-tier.lowest {
-  border-left-color: #2674a2;
+  border-left-color: #a07a5a;
 }
 .rules-tier.better {
-  border-left-color: #c69c15;
+  border-left-color: #eea35c;
 }
 .rules-tier.bonus {
   border-left-color: $good;
@@ -57,7 +57,7 @@
   gap: 0;
   border: 1px solid $line;
   border-radius: 0;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .rules-face {
   width: 132px;
@@ -85,7 +85,7 @@
   border: 2px solid $edge;
   border-radius: 0;
   color: $text;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .rules-close:hover {
   border-color: $blue;

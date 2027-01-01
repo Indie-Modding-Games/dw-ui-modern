@@ -1,23 +1,23 @@
 .care-prompt {
   height: 38px;
   padding: 0 10px;
-  background-color: #2d384080;
+  background-color: #223a4c80;
 }
 .care-prompt-key {
   min-width: 35px;
   height: 32px;
   padding: 0 7px;
-  border: 2px solid #90d9fa;
+  border: 2px solid #a07a5a;
   text-align: center;
   line-height: 27px;
-  background-color: #102a40cc;
+  background-color: #182b3acc;
 }
 .carer-level {
   right: 30px;
   bottom: 111px;
   width: 294px;
   padding: 6px 12px 12px 12px;
-  background-color: #0b1c2de8;
+  background-color: #0d1a24e8;
 }
 .carer-level .bar {
   height: 15px;
@@ -25,10 +25,10 @@
   border: 3px solid #020202;
   border-right-color: $edge;
   border-bottom-color: $edge;
-  background-color: #0a2035;
+  background-color: #182b3a;
 }
 .carer-level .fill {
-  background-color: #32c8c8;
+  background-color: #3f6f8c;
 }
 .arrow-mark.to-pile {
   -orion-tint: $blue;

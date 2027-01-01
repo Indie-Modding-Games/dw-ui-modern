@@ -31,8 +31,8 @@ Van 74 de 75. La que falta, la segunda pantalla, está dibujada, pero nada la ab
 | `naming_box` | Escribir un nombre | hecha |
 | `save_machine` | La máquina que guarda y cambia de compañero | hecha |
 | `new_game_mode` | Partida nueva: el modo | hecha |
-| `new_game_rules` | Partida nueva: las reglas | hecha |
-| `new_game_randomizer` | Partida nueva: lo que se baraja | hecha |
+| `new_game_rules` | Partida nueva: todo en una ventana | hecha |
+| `new_game_randomizer` | La misma ventana, al escribir una semilla | hecha |
 | `world_map` | El mapa del mundo | hecha |
 | `card_market` | La tienda de sobres de cartas | hecha |
 | `card_deck` | El armador de mazos; la rueda no pasa sus páginas | hecha |

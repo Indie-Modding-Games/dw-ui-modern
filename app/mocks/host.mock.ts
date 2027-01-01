@@ -1,17 +1,11 @@
 import type { AnyMock, MockHost } from "@adoriona/orion-host/mock";
 import { padControl } from "./pad";
-import { load, parameter } from "./recorded/state";
+import { image } from "./recorded/pictures";
+import { device, look, player } from "./recorded/player";
+import { parameter } from "./recorded/state";
+import { filled, texts } from "./recorded/texts";
+import { setOpen } from "./recorded/windows";
 
-const PICTURES = "/pictures";
-/** The longest side of a picture, in pixels. */
-const MOST = 2048;
-const RECOLOURED = /\?palette=(\d+)/;
-const GREYED = /[?&]tone=grey$/;
-const PAD = parameter("pad", "");
-const LANGUAGE = parameter("language", "en");
-const SKIN = parameter("skin", "pixel");
-
-const texts = await load<Record<string, string>>(`texts/${LANGUAGE}.json`, {});
 const KEYS: Readonly<Record<string, string>> = {
   confirm: "Space",
   nav_up: "Up",
@@ -51,6 +45,12 @@ const KEYS: Readonly<Record<string, string>> = {
   deck_complete: "A",
   deck_rename: "R",
   deck_menu: "M",
+  world_map: "M",
+  map_goal: "G",
+  map_home: "H",
+  map_filters: "V",
+  map_search: "B",
+  map_legend: "L",
 };
 const KEY_NAMES: Readonly<Record<string, string>> = { Esc: "escape", Del: "delete" };
 /** The keys the preview gives no action of Orion, and those that are a menu step as well. */
@@ -106,70 +106,14 @@ const keyOf = (action: string) => ({
   position: "",
 });
 
-function look() {
-  return {
-    width: innerWidth,
-    height: innerHeight,
-    unit: devicePixelRatio,
-    language: LANGUAGE,
-    skin: SKIN,
-    textFont: 0,
-  };
-}
-
-const setOpen = (host: MockHost, screen: string, open: boolean, modal = true) =>
-  host.set(`screen.${screen}` as never, { open, modal, args: {} } as never);
-
-async function pictureAt(file: string) {
-  const src = `${PICTURES}${file}${file.endsWith(".webp") ? "" : ".png"}`;
-  const found = await fetch(src);
-  if (!found.ok) return null;
-  const picture = await createImageBitmap(await found.blob());
-  const { width, height } = picture;
-  const fits =
-    Math.max(width, height) <= MOST && !found.headers.get("content-type")?.includes("webp");
-  return { src: fits ? src : await redrawn(picture), width, height };
-}
-
-/** The preview's renderer takes no larger picture and no WebP; the game does. */
-async function redrawn(picture: ImageBitmap): Promise<string> {
-  const scale = Math.min(1, MOST / Math.max(picture.width, picture.height));
-  const [width, height] = [picture.width * scale, picture.height * scale];
-  const canvas = new OffscreenCanvas(width, height);
-  const drawing = canvas.getContext("2d")!;
-  drawing.imageSmoothingQuality = "high";
-  drawing.drawImage(picture, 0, 0, width, height);
-  return URL.createObjectURL(await canvas.convertToBlob());
-}
-
-/** Grey pictures are made for the recoloured ones only; the others show in their colours. */
-async function image({ reference }: { reference: string }) {
-  const plain = reference
-    .replace(/\.png$/, "")
-    .replace(GREYED, "")
-    .replace(RECOLOURED, "@$1");
-  const grey = GREYED.test(reference) ? await pictureAt(`${plain}@grey`) : null;
-  return grey ?? (await pictureAt(plain)) ?? { src: "", width: 0, height: 0 };
-}
-
-/** As the game fills a text; its plurals here are the English ones only. */
-function filled(text: string, values: ReadonlyMap<string, string>): string {
-  return text.replace(/\{(\w+)(?::([^}|]*)\|([^}]*))?\}/g, (all, name, one, other) => {
-    const value = values.get(name);
-    if (value === undefined) return all;
-    return one === undefined ? value : value === "1" ? one : other;
-  });
-}
-
 export default {
   module: "host",
-  state: { look: look(), device: PAD ? "gamepad" : "keyboard", top: "", map: parameter("map", "") },
+  state: { look: look(), device: device(), top: "", map: parameter("map", "") },
   commands: {
     ready: () => ({}),
     cue: () => ({}),
     open: ({ screen, modal }: { screen: string; modal: boolean }, host: MockHost) => {
       setOpen(host, screen, true, modal);
-      if (modal) host.set("host.top", screen);
       return {};
     },
     close: ({ screen }: { screen: string }, host: MockHost) => {
@@ -183,7 +127,7 @@ export default {
       Object.keys(texts).flatMap((key) => (key.startsWith(NATIVE) ? key.slice(NATIVE.length) : [])),
     prompt: ({ action }: { action: string }) => {
       if (action.startsWith(NAMED)) return controlOf(action.slice(NAMED.length));
-      return PAD ? padControl(action, PAD) : keyOf(action);
+      return player.pad ? padControl(action, player.pad) : keyOf(action);
     },
     image,
   },

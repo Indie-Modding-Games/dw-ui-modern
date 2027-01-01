@@ -5,6 +5,7 @@ import { useCovered } from "./contract/covered";
 import { tell } from "./contract/game";
 import type { ScreenName } from "./contract/names";
 import { needOf } from "./contract/needs";
+import { placeOf } from "./contract/screen-place";
 import { Fitted } from "./parts/Fitted";
 import { lettersOf } from "./parts/letters";
 import { SafeArea } from "./parts/SafeArea";
@@ -12,14 +13,13 @@ import { useKeptFocus } from "./parts/use-kept-focus";
 import { EarlyPictures } from "./screens/EarlyPictures";
 import { DiscardMenu } from "./screens/bag/DiscardMenu";
 import { Calendar } from "./screens/calendar/Calendar";
-import { Notebook } from "./screens/notebook/Notebook";
+import { Notebook } from "./screens/notebook/Notebook.tsx";
 import { CareAchievements } from "./screens/care/CareAchievements";
 import { CareHud } from "./screens/care/CareHud";
 import { CareMenu } from "./screens/care/CareMenu";
 import { Hud } from "./screens/hud/Hud";
 import { ModeList } from "./screens/newgame/ModeList";
-import { Randomizer } from "./screens/newgame/Randomizer";
-import { RuleList } from "./screens/newgame/RuleList";
+import { NewGameRandomizer, NewGameRules } from "./screens/newgame/NewGame";
 import { DevMenu } from "./screens/dev/DevMenu";
 import { DestinationChoice } from "./screens/choices/DestinationChoice";
 import { EggBox } from "./screens/choices/EggBox";
@@ -85,6 +85,8 @@ import { SleepMenu } from "./screens/sleep/SleepMenu";
 import { StoryBox } from "./screens/talk/StoryBox";
 import { SkinPicker } from "./screens/title/SkinPicker";
 import { TitleScreen } from "./screens/title/TitleScreen";
+import { OWN_SCREENS } from "./skins/own-screens";
+import { useSkin } from "./skins/use-skin";
 
 const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["hud", Hud],
@@ -129,8 +131,8 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
   ["online_room", OnlineRoom],
   ["save_slots", SaveSlots],
   ["new_game_mode", ModeList],
-  ["new_game_rules", RuleList],
-  ["new_game_randomizer", Randomizer],
+  ["new_game_rules", NewGameRules],
+  ["new_game_randomizer", NewGameRandomizer],
   ["partner_menu", PartnerMenu],
   ["pause_menu", PauseMenu],
   ["tamer_look", PlayerLook],
@@ -168,39 +170,6 @@ const SCREENS: readonly (readonly [ScreenName, ComponentType])[] = [
 /** The menus that hide while a page of theirs is over them, so it darkens the world and not the menu. */
 const MENUS: ReadonlySet<ScreenName> = new Set(["partner_menu", "pause_menu"]);
 
-/** The screens that follow the picture, take a share of the window or change place: they keep off a cut-out by themselves. */
-const ON_THE_PICTURE: ReadonlySet<ScreenName> = new Set([
-  "hud",
-  "field_numbers",
-  "battle",
-  "lives_box",
-  "care_hud",
-  "coop_hud",
-  "world_map",
-  "calendar",
-  "notebook",
-  "ds_settings",
-  "curling_hud",
-  "versus",
-  "partner_menu",
-  "software_notice",
-  "ui_notice",
-  "touch_layout_editor",
-  "coop_battle",
-  "coop_trade",
-  "coop_duel",
-]);
-
-/** The screens at a side of the window: only a cut-out on that side moves them. */
-const AT_A_SIDE: ReadonlySet<ScreenName> = new Set([
-  "fishing_hud",
-  "tamer_look",
-  "save_indicator",
-  "stream_notice",
-  "screenshot_notice",
-  "bug_report",
-]);
-
 /** One screen over the ones before it. Only the one that takes the input is in the mouse's way. */
 function Layer({
   covers,
@@ -224,24 +193,36 @@ function Layer({
   );
 }
 
-function Screen({ name, of: Shown }: { name: ScreenName; of: ComponentType }) {
+/** The common screen, or the one that the skin draws itself, with the room that it asks for. */
+function Drawn({ name, common: Common }: { name: ScreenName; common: ComponentType }) {
+  const own = useSkin(OWN_SCREENS)[name];
+  const place = own?.place ?? placeOf(name);
+  const need = own?.room ?? needOf(name, place !== "middle");
+  const Shown = own?.default ?? Common;
+  if (place === "picture") {
+    return (
+      <Fitted need={need} overWindow>
+        <Shown />
+      </Fitted>
+    );
+  }
+  return (
+    <SafeArea centred={place === "middle"}>
+      <Fitted need={need}>
+        <Shown />
+      </Fitted>
+    </SafeArea>
+  );
+}
+
+function Screen({ name, common }: { name: ScreenName; common: ComponentType }) {
   const open = useHostState(`screen.${name}`)?.open;
   const active = useHostState("host.top", (top) => top === name);
   if (!open) return null;
   return (
     <Active value={active}>
       <Layer covers={MENUS.has(name)} active={active}>
-        {ON_THE_PICTURE.has(name) ? (
-          <Fitted need={needOf(name, true)} overWindow>
-            <Shown />
-          </Fitted>
-        ) : (
-          <SafeArea centred={!AT_A_SIDE.has(name)}>
-            <Fitted need={needOf(name, AT_A_SIDE.has(name))}>
-              <Shown />
-            </Fitted>
-          </SafeArea>
-        )}
+        <Drawn name={name} common={common} />
       </Layer>
     </Active>
   );
@@ -254,7 +235,7 @@ export function App() {
   return (
     <>
       {SCREENS.map(([name, screen]) => (
-        <Screen key={name} name={name} of={screen} />
+        <Screen key={name} name={name} common={screen} />
       ))}
       <EarlyPictures />
     </>

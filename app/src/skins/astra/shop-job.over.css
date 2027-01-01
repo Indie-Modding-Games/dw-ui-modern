@@ -41,17 +41,17 @@
   height: 12px;
   margin-top: 38px;
   border-radius: 0;
-  background-color: #071522;
+  background-color: #0d1a24;
 }
 .job-fill {
   height: 12px;
-  border-top: 3px solid #90d9fa;
+  border-top: 3px solid #a07a5a;
   border-radius: 0;
-  background-color: #2674a2;
+  background-color: #3f6f8c;
 }
 .job-fill.better {
   border-top-color: $focus;
-  background-color: #c69c15;
+  background-color: #eea35c;
 }
 .job-fill.joins {
   border-top-color: #ffffff;

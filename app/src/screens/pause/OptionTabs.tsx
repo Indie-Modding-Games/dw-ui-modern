@@ -1,20 +1,6 @@
-import { useState } from "react";
-import { cue, useStep } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { Key } from "../../parts/Prompt";
-import { TABS } from "./options";
-
-/** The tab shown and how to pick another; the tab steps turn them while `turns`. */
-export function useTab(turns: boolean): [string, (tab: string) => void] {
-  const [tab, setTab] = useState<string>(TABS[0]);
-  useStep((step) => {
-    if (!turns || (step !== "tab_previous" && step !== "tab_next")) return;
-    const at = TABS.indexOf(tab as (typeof TABS)[number]) + (step === "tab_next" ? 1 : -1);
-    setTab(TABS[(at + TABS.length) % TABS.length]!);
-    cue("move");
-  });
-  return [tab, setTab];
-}
+import { TABS } from "../../contract/screens/pause_menu/options";
 
 export function Tabs({ tab, onPick }: { tab: string; onPick: (tab: string) => void }) {
   return (

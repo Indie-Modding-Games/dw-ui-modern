@@ -5,10 +5,10 @@ import { FitText } from "../../parts/FitText";
 import { SideScroll, useTopRow } from "../../parts/SideScroll";
 import { useStepFrom } from "../../parts/use-ring";
 import type { Rows } from "../../parts/use-rows";
-import { change, type Option, reset } from "../pause/options";
-import { useDeveloperOptions } from "../pause/use-developer-options";
-import { useOptionValue } from "../pause/use-option-value";
-import { useValueText } from "../pause/use-value-text";
+import { change, type Option, reset } from "../../contract/screens/pause_menu/options";
+import { useDeveloperOptions } from "../../contract/screens/pause_menu/use-developer-options";
+import { useOptionValue } from "../../contract/screens/pause_menu/use-option-value";
+import { useValueText } from "../../contract/screens/pause_menu/use-value-text";
 import { Step } from "./Controls";
 import type { PageProps } from "./page";
 

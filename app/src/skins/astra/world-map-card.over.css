@@ -3,44 +3,44 @@
 }
 .place-title {
   font-weight: normal;
-  color: #ffe64a;
+  color: #f5b272;
 }
 .card-note,
 .card-aside {
-  color: #a3c6ea;
+  color: #b4cad6;
 }
 .card-bar {
   border-radius: 0;
-  background-color: #06182e;
+  background-color: #0d1a24;
 }
 .card-fill {
-  background-color: #ffe64a;
+  background-color: #eea35c;
 }
 .card-service .map-icon {
-  -orion-tint: #ffe64a;
+  -orion-tint: #f5b272;
 }
 .card-act {
-  border: 2px solid #7cc4ff;
-  background-color: #0b2a4e;
+  border: 2px solid #a07a5a;
+  background-color: #182b3a;
 }
 
 .legend-road,
 .legend-dash {
-  border-color: #0b2444;
-  background-color: #e9f5ff;
+  border-color: #182b3a;
+  background-color: #7fb6d3;
 }
 .legend-drop {
-  border-color: #0b2444;
+  border-color: #182b3a;
 }
 .legend-point {
-  background-color: #0b2444;
+  background-color: #182b3a;
 }
 .legend-point.next {
-  background-color: #ffe64a;
+  background-color: #eea35c;
 }
 .legend-point.door {
-  background-color: #e9f5ff;
+  background-color: #7fb6d3;
 }
 .legend-point.door .map-icon {
-  -orion-tint: #0b2444;
+  -orion-tint: #182b3a;
 }

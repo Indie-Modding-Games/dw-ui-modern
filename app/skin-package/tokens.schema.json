@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tokens.json",
+  "description": "The colours and the fonts that every sheet shares. A skin writes only those it changes.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "text": {
+      "$ref": "#/$defs/colour",
+      "description": "The main text",
+      "x-es": "El texto principal"
+    },
+    "body": {
+      "$ref": "#/$defs/colour",
+      "description": "A long text, as an explanation",
+      "x-es": "Un texto largo, como una explicación"
+    },
+    "note": {
+      "$ref": "#/$defs/colour",
+      "description": "A side note",
+      "x-es": "Una nota al margen"
+    },
+    "label": {
+      "$ref": "#/$defs/colour",
+      "description": "The name of a value",
+      "x-es": "El nombre de un dato"
+    },
+    "soft": {
+      "$ref": "#/$defs/colour",
+      "description": "Text that matters less",
+      "x-es": "Un texto que importa menos"
+    },
+    "faint": {
+      "$ref": "#/$defs/colour",
+      "description": "Text of what cannot be chosen",
+      "x-es": "El texto de lo que no se puede elegir"
+    },
+    "focus": {
+      "$ref": "#/$defs/colour",
+      "description": "Titles and what is chosen",
+      "x-es": "Los títulos y lo elegido"
+    },
+    "bright": {
+      "$ref": "#/$defs/colour",
+      "description": "What is chosen, where it has to stand out",
+      "x-es": "Lo elegido, donde debe destacar"
+    },
+    "on-focus": {
+      "$ref": "#/$defs/colour",
+      "description": "Text over the colour of focus",
+      "x-es": "El texto sobre el color de focus"
+    },
+    "tint": {
+      "$ref": "#/$defs/colour",
+      "description": "Behind the chosen row",
+      "x-es": "Detrás de la fila elegida"
+    },
+    "pressed": {
+      "$ref": "#/$defs/colour",
+      "description": "Behind a row while it is pressed",
+      "x-es": "Detrás de una fila mientras se pulsa"
+    },
+    "panel": {
+      "$ref": "#/$defs/colour",
+      "description": "Behind a window",
+      "x-es": "El fondo de una ventana"
+    },
+    "edge": {
+      "$ref": "#/$defs/colour",
+      "description": "The edge of a window",
+      "x-es": "El borde de una ventana"
+    },
+    "rule": {
+      "$ref": "#/$defs/colour",
+      "description": "The lines that part a window",
+      "x-es": "Las líneas que dividen una ventana"
+    },
+    "well": {
+      "$ref": "#/$defs/colour",
+      "description": "Behind a sunken box",
+      "x-es": "El fondo de una caja hundida"
+    },
+    "well-over": {
+      "$ref": "#/$defs/colour",
+      "description": "The same, over the field",
+      "x-es": "Lo mismo, sobre el campo"
+    },
+    "raised": {
+      "$ref": "#/$defs/colour",
+      "description": "Behind a button",
+      "x-es": "El fondo de un botón"
+    },
+    "deep": {
+      "$ref": "#/$defs/colour",
+      "description": "A dark ground that lets some light through",
+      "x-es": "Un fondo oscuro que deja pasar algo"
+    },
+    "deepest": {
+      "$ref": "#/$defs/colour",
+      "description": "The darkest ground",
+      "x-es": "El fondo más oscuro"
+    },
+    "line": {
+      "$ref": "#/$defs/colour",
+      "description": "The edge of a small box",
+      "x-es": "El borde de una caja pequeña"
+    },
+    "line-soft": {
+      "$ref": "#/$defs/colour",
+      "description": "The same, less seen",
+      "x-es": "Lo mismo, menos visible"
+    },
+    "shade": {
+      "$ref": "#/$defs/colour",
+      "description": "Behind a notice over the game",
+      "x-es": "Detrás de un aviso sobre el juego"
+    },
+    "sheen": {
+      "$ref": "#/$defs/colour",
+      "description": "A light veil over a box",
+      "x-es": "Un velo claro sobre una caja"
+    },
+    "blue": {
+      "$ref": "#/$defs/colour",
+      "description": "The second accent",
+      "x-es": "El segundo color de acento"
+    },
+    "good": {
+      "$ref": "#/$defs/colour",
+      "description": "What went well or can be done",
+      "x-es": "Lo que va bien o se puede hacer"
+    },
+    "bad": {
+      "$ref": "#/$defs/colour",
+      "description": "What went wrong or cannot be done",
+      "x-es": "Lo que va mal o no se puede"
+    },
+    "scrim": {
+      "$ref": "#/$defs/colour",
+      "description": "Over the game, behind a menu",
+      "x-es": "Sobre el juego, detrás de un menú"
+    },
+    "scrim-dark": {
+      "$ref": "#/$defs/colour",
+      "description": "The same, darker",
+      "x-es": "Lo mismo, más oscuro"
+    },
+    "font": {
+      "enum": ["\"Pixel Body\"", "\"Pixel Small\"", "\"Saira\"", "\"Saira Small\"", "\"Noto Sans\""],
+      "description": "The font of the text",
+      "x-es": "La fuente del texto"
+    },
+    "small-font": {
+      "enum": ["\"Pixel Body\"", "\"Pixel Small\"", "\"Saira\"", "\"Saira Small\"", "\"Noto Sans\""],
+      "description": "The font of the small text",
+      "x-es": "La fuente del texto pequeño"
+    }
+  },
+  "$defs": {
+    "colour": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "description": "#rrggbb, or #rrggbbaa with how much it covers"
+    }
+  }
+}

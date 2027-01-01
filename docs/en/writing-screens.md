@@ -64,6 +64,12 @@ makes one table of it for each skin:
 - `skins/<skin>/x.over.css` goes over `styles/x.css`, and `skins/<skin>/x.css` takes its place.
 - What a sheet cannot say, such as the room of a text or how many rows show at once, is a `PerSkin` value read with
   `useSkin`. A component never asks which skin is on.
+- A skin that wants another layout or other animations draws the screen itself in `skins/<skin>/screens/<name>.tsx`,
+  listed in the `index.ts` there. What the screen knows and can do goes to `contract/screens/<name>.ts`, and both use it,
+  so the logic is there a single time.
+
+Anyone can make another as a folder of its own, over one of these two: [Making a skin](skins.md) says what it may rely on.
+A change of a token, a picture, the name of a screen or `app/src/contract` is a change of that contract.
 
 `tools/art/make_skin_frames.py` makes the frames and icons in `skins/<skin>/art`. Windows are nine-slice pictures in
 `border-image`; `0 fill / 0` draws a picture over the whole box, so an icon can be another one in each skin. Letters of the

@@ -1,38 +1,38 @@
 .calendar-page {
   font-family: $font;
   font-weight: normal;
-  color: #eef6ff;
+  color: #eef3f4;
 }
 .calendar-plate {
-  border: 2.8px solid #7cc4ff;
+  border: 2.8px solid #a07a5a;
   border-radius: 0;
   border-image: url("./art/map_box.png") 4 fill / 2.8px;
   background-color: transparent;
 }
 .calendar-heading {
   font-weight: normal;
-  color: #ffe64a;
+  color: #f5b272;
 }
 .calendar .quiet,
 .calendar-none-note {
-  color: #a3c6ea;
+  color: #b4cad6;
 }
 .calendar-rule {
-  background-color: #3f7fb8;
+  background-color: #3f6f8c;
 }
 
 .calendar-cup {
   border-radius: 0;
 }
 .calendar-cup:hover {
-  background-color: #1f5a94;
+  background-color: #3f6f8c;
 }
 .calendar-cup.on {
-  background-color: #ffe64a;
+  background-color: #eea35c;
 }
 .calendar-cup.on .calendar-line,
 .calendar-cup.on .calendar-grade {
-  color: #0b2444;
+  color: #182b3a;
 }
 
 .calendar-number,
@@ -41,19 +41,19 @@
   font-weight: normal;
 }
 .calendar .outlined-edge {
-  color: #0b2444;
+  color: #182b3a;
 }
 .calendar-corner {
-  background-color: #ffe64a;
+  background-color: #eea35c;
 }
 .calendar-stroke {
-  background-color: #f6e25a;
+  background-color: #eea35c;
 }
 
 .calendar-close {
-  border: 2.8px solid #7cc4ff;
+  border: 2.8px solid #a07a5a;
   border-radius: 0;
   font-weight: normal;
-  color: #f6e25a;
-  background-color: #0b2a4e;
+  color: #f5b272;
+  background-color: #182b3a;
 }
