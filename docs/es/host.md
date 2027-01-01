@@ -11,7 +11,7 @@ El host es una biblioteca estática con una entrada, `dwe_ui_backend_entry_orion
 | `fire_event` | Emite `event.<nombre>` |
 | pantallas | Estado `screen.<nombre>` y `host.top`; una pantalla sin hacer cuenta como abierta y se apunta una vez en el log |
 | `tick` | Los pasos de menú son acciones de Orion y el evento `host.step` para las pantallas. El dispositivo en uso es el estado `host.device`; la familia del mando y los controles del jugador son `host.controls`, y cada cambio vuelve a pedir los nombres de las teclas |
-| `event` | Puntero y rueda |
+| `event` | Puntero, rueda y el arrastre de una lista. Un giro de la rueda que no mueve ninguna lista, y cada paso de un arrastre, es el evento `host.wheel` |
 | `update` | Corre Orion y responde sus comandos, hasta seis rondas por frame, y luego pinta |
 | `draw_list` | La última lista pintada |
 
@@ -51,6 +51,10 @@ El ratón se lleva el foco a la entrada en la que entra, así que solo una está
 eligieron las teclas se queda cuando una lista se mueve debajo. Su primer movimiento en la ventana solo dice dónde está.
 Las filas de una pregunta y las letras de un nombre las elige el juego, que las encuentra por sus clases (`row-<n>`,
 `cell-<fila>-<columna>`).
+
+Un dedo llega como el puntero, porque el juego no manda un toque aparte. Cualquier lista lo sigue, y también al botón
+izquierdo mantenido. Las listas cuyo cursor es del juego (los mostradores, la rocola) oyen la rueda y el arrastre con
+`useWheel` y mueven el cursor fila a fila. El botón derecho vuelve atrás en una ventana, como la tecla de cancelar.
 
 Un paso del mando o de las teclas va primero a Orion. Cuando una dirección movió el foco, el host pone el sonido de
 mover, y las pantallas oyen cada paso como `host.step`.

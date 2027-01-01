@@ -17,7 +17,7 @@ const PALETTE = "palette=";
 
 const lookOf = (picture: Picture, look: string) => (picture.pixelArt ? `${look} pixel-art` : look);
 
-const cutOf = (picture: Picture, [left, top, width, height]: Rect): string => {
+export const cutOf = (picture: Picture, [left, top, width, height]: Rect): string => {
   const across = (pixels: number) => `${(pixels / picture.width) * 100}%`;
   const down = (pixels: number) => `${(pixels / picture.height) * 100}%`;
   return `xywh(${across(left)} ${down(top)} ${across(width)} ${down(height)})`;
@@ -77,7 +77,10 @@ function load(reference: string): Promise<void> {
   let answer = loading.get(reference);
   if (!answer) {
     answer = command("host.image", { reference }).then((picture) => {
-      answered.set(reference, { ...picture, pixelArt: reference.includes(PALETTE) });
+      answered.set(reference, {
+        ...picture,
+        pixelArt: reference.includes(PALETTE),
+      });
     });
     loading.set(reference, answer);
   }
@@ -102,6 +105,21 @@ function useAnswered(reference: string): Picture | undefined {
 export function usePicture(reference: string): Picture | null {
   const picture = useAnswered(reference);
   return picture && picture.src !== "" ? picture : null;
+}
+
+/** Pictures that are only of use together; null until the game has loaded them all, or when one is missing. */
+export function usePictures(references: readonly string[]): readonly Picture[] | null {
+  const [, setCount] = useState(0);
+  useEffect(() => {
+    let left = false;
+    void Promise.all(references.map(load)).then(() => left || setCount((count) => count + 1));
+    return () => {
+      left = true;
+    };
+  }, [references.join()]);
+  const found = references.flatMap((reference) => answered.get(reference) ?? []);
+  const whole = found.length === references.length && found.every(({ src }) => src !== "");
+  return whole ? found : null;
 }
 
 /** The source of a picture of the packs or, when they do not have it, of `other`; null until it is known. */

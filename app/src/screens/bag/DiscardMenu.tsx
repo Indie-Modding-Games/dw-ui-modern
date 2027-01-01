@@ -3,12 +3,17 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { DescriptionBox } from "../../parts/DescriptionBox";
 import { GameList } from "../../parts/GameList";
+import { LIST_ROWS } from "../../parts/ListWindow";
 import { Prompt } from "../../parts/Prompt";
+import { tapRow, tapSide, useListWheel } from "../../parts/taps";
 import { YesNoBox } from "../../parts/YesNoBox";
+
+const press = (step: string) => send("discard_action", step);
 
 function Question() {
   const text = useSetting("discard.confirm_key") ?? "";
-  return <YesNoBox text={text} choice={useSetting("discard.choice") ?? 0} />;
+  const choice = useSetting("discard.choice") ?? 0;
+  return <YesNoBox text={text} choice={choice} onSide={(side) => tapSide(press, side)} />;
 }
 
 function Description() {
@@ -28,14 +33,22 @@ export function DiscardMenu() {
     count: usePlaces("discard.row.<n>.count"),
     choosable: usePlaces("discard.row.<n>.choosable"),
   };
-  const cursor = useSetting("discard.cursor") ?? 0;
-  const top = useSetting("discard.top") ?? 0;
-  const total = useSetting("discard.total") ?? 0;
+  const place = {
+    cursor: useSetting("discard.cursor") ?? 0,
+    top: useSetting("discard.top") ?? 0,
+    total: useSetting("discard.total") ?? 0,
+  };
+  const choosing = phase === "list";
   const cancellable = useSetting("discard.cancellable") === true;
-  useStep((step) => send("discard_action", step));
+  useStep(press);
+  useListWheel(press, place, LIST_ROWS, choosing);
   return (
     <>
-      <GameList columns={columns} cursor={cursor} top={top} total={total} />
+      <GameList
+        columns={columns}
+        {...place}
+        onRow={choosing ? (row) => tapRow(press, place, row) : undefined}
+      />
       <div className="list-prompts">
         <Prompt action="confirm" text="common.accept" />
         {cancellable && <Prompt action="cancel" text="common.back" />}

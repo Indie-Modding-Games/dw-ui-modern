@@ -354,7 +354,7 @@
 }
 
 .touch.options-panel {
-  top: 94px;
+  top: 72px;
   width: 996px;
   margin-left: -498px;
 }
@@ -402,7 +402,7 @@
   height: 52px;
 }
 .touch .option-info {
-  min-height: 92px;
+  min-height: 112px;
 }
 .touch .option-foot {
   flex-wrap: nowrap;

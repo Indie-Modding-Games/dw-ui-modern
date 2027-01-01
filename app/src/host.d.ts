@@ -1691,6 +1691,11 @@ declare module "@adoriona/orion-host" {
     "setting.notebook.entry.<n>.y": ({ at: string; value: number | null })[];
     "setting.notebook.tab.<n>.icon": ({ at: string; value: string | null })[];
     "setting.notebook.goal.finished": boolean | null;
+    "setting.card_duel.side.<n>.figure": ({ at: string; value: string | null })[];
+    "setting.card_duel.side.<n>.figure.left": ({ at: string; value: number | null })[];
+    "setting.card_duel.side.<n>.figure.top": ({ at: string; value: number | null })[];
+    "setting.card_duel.side.<n>.figure.width": ({ at: string; value: number | null })[];
+    "setting.card_duel.side.<n>.figure.height": ({ at: string; value: number | null })[];
     "setting.minimap": string | null;
     "setting.minimap_size": string | null;
     "setting.digital_time": boolean | null;
@@ -1805,6 +1810,7 @@ declare module "@adoriona/orion-host" {
     "setting.card_motion": string | null;
     "setting.notebook_style": string | null;
     "setting.notebook_hints": boolean | null;
+    "setting.card_figures": string | null;
     "screen.hud": { open: boolean; modal: boolean; args: Record<string, never> };
     "screen.pause_menu": { open: boolean; modal: boolean; args: { entry: string | null } };
     "screen.ui_notice": { open: boolean; modal: boolean; args: Record<string, never> };
@@ -1932,6 +1938,7 @@ declare module "@adoriona/orion-host" {
     "event.carer.changed": { version: number; name: string; value: string };
     "event.carer.notice": { version: number; name: string; value: string };
     "host.step": { step: string };
+    "host.wheel": { down: boolean };
   }
   interface HostCommands {
     "command.open_menu": { args: { value: string | null }; result: boolean };
@@ -2100,6 +2107,7 @@ declare module "@adoriona/orion-host" {
     "command.dev_menu_filter": { args: { value: string | null }; result: boolean };
     "command.card_sound": { args: { value: string | null }; result: boolean };
     "command.notebook_action": { args: { value: string | null }; result: boolean };
+    "command.coop_trade_ask": { args: { value: string | null }; result: boolean };
     "command.minimap": { args: { value: string | null }; result: boolean };
     "command.minimap_size": { args: { value: string | null }; result: boolean };
     "command.digital_time": { args: { value: boolean | null }; result: boolean };
@@ -2214,6 +2222,7 @@ declare module "@adoriona/orion-host" {
     "command.card_motion": { args: { value: string | null }; result: boolean };
     "command.notebook_style": { args: { value: string | null }; result: boolean };
     "command.notebook_hints": { args: { value: boolean | null }; result: boolean };
+    "command.card_figures": { args: { value: string | null }; result: boolean };
     "report.pause_menu.portrait": { args: { value: boolean | null }; result: boolean };
     "report.pause_menu.medal": { args: { value: number | null }; result: boolean };
     "report.partner_menu.portrait": { args: { value: boolean | null }; result: boolean };

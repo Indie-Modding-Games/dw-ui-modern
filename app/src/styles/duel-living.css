@@ -1,0 +1,11 @@
+.living-table {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.living-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
