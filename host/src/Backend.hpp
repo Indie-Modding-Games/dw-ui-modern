@@ -56,6 +56,14 @@ public:
 private:
   Backend(const dwe_ui_host& host, Bundle bundle, Runtime runtime);
   void step(std::uint8_t step);
+  [[nodiscard]] bool pointerMoved();
+  [[nodiscard]] bool press(std::uint64_t finger);
+  [[nodiscard]] bool release(std::uint64_t finger);
+  // The right button goes back in a window.
+  [[nodiscard]] bool otherButton(std::uint32_t button);
+  void turnWheel(bool down);
+  // Over a list the game moves by itself a drag turns the wheel, a row at a time.
+  void drag(std::uint64_t finger);
   void publishLook();
   void applySize();
   // Takes the size that the open screens are drawn for.
@@ -79,6 +87,8 @@ private:
   Fit fit_ = menuFit();
   float unit_ = 1.0F;
   Point pointer_;
+  // Where the drag last turned the wheel.
+  std::optional<float> dragged_;
   bool pressed_ = false;
   bool pointerKnown_ = false;
   std::optional<std::uint32_t> menu_;

@@ -171,7 +171,8 @@ Json host() {
                            {"controls", text},
                            {"top", text},
                            {"map", text}})},
-       {"events", objectOf({{"step", objectOf({{"step", text}})}})},
+       {"events",
+        objectOf({{"step", objectOf({{"step", text}})}, {"wheel", objectOf({{"down", flag}})}})},
        {"commands",
         objectOf(
             {{"ready", commandType(objectOf({{"screens", listOf(text)}}), nothing)},

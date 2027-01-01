@@ -2,7 +2,9 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { BitsBox } from "../../parts/BitsBox";
+import { RowTaps } from "../../parts/RowTaps";
 import { SpeakerBox } from "../../parts/SpeakerBox";
+import { tapAnswer, tapRow, useListWheel } from "../../parts/taps";
 import "../../styles/bird-transport.css";
 import "../../styles/game-rule.css";
 import "../../styles/list-window.css";
@@ -10,6 +12,8 @@ import "../../styles/list-window.css";
 const CURSOR_TOP = 54;
 const ROW = 54;
 const LISTED: readonly string[] = ["list", "confirm", "choice"];
+
+const press = (step: string) => send("bird_action", step);
 
 function Place({ name, cost, affordable }: { name: string; cost: string; affordable: boolean }) {
   return (
@@ -20,12 +24,14 @@ function Place({ name, cost, affordable }: { name: string; cost: string; afforda
   );
 }
 
-function PlaceList() {
+function PlaceList({ choosing }: { choosing: boolean }) {
   const names = usePlaces("bird.row.<n>.name");
   const costs = usePlaces("bird.row.<n>.cost");
   const affordable = usePlaces("bird.row.<n>.affordable");
   const total = useSetting("bird.total") ?? 0;
   const cursor = useSetting("bird.cursor") ?? 0;
+  const place = { cursor, top: 0, total };
+  useListWheel(press, place, total, choosing);
   return (
     <div className="place-list">
       <span className="place-label">{useText("list_labels.place")}</span>
@@ -44,6 +50,14 @@ function PlaceList() {
           />
         ))}
       </div>
+      {choosing && (
+        <RowTaps
+          top={CURSOR_TOP}
+          row={ROW}
+          shown={total}
+          onRow={(row) => tapRow(press, place, row)}
+        />
+      )}
     </div>
   );
 }
@@ -62,17 +76,18 @@ export function BirdTransport() {
       look="shop high"
     />
   );
-  useStep((step) => send("bird_action", step));
+  useStep(press);
   return (
     <>
       {LISTED.includes(phase) && bits}
-      {LISTED.includes(phase) && <PlaceList />}
+      {LISTED.includes(phase) && <PlaceList choosing={phase === "list"} />}
       <SpeakerBox
         look="counter"
         speaker={answers ? player : speaker}
         player={answers}
         text={useText(useSetting("bird.line_key") ?? "")}
         chosen={answers ? chosen : undefined}
+        onAnswer={(answer) => tapAnswer(press, chosen, answer)}
         waits={phase === "greeting" || phase === "farewell"}
       />
     </>

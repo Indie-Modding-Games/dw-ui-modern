@@ -21,6 +21,8 @@ import { Cover } from "./Cover";
 import { useGuide } from "./guide-pages";
 import { GuideView } from "./GuideView";
 import { Lesson } from "./Lesson";
+import { LivingTable } from "./LivingTable";
+import { sideOf } from "./living/scene";
 import { Curtain, LooseCards } from "./Loose";
 import { SHADE } from "./motion/covers";
 import { table } from "./motion/table";
@@ -61,13 +63,19 @@ function Cloth({ box }: { box: Box }) {
   return source === null ? null : <img className="table-cloth" src={source} style={box} />;
 }
 
-/** The table again, as large as the window, for what the one with the cards leaves free. */
+/** What the table with the cards leaves free of the window: a dark picture of it, or the table again. */
 function ClothBehind() {
+  const side = sideOf(useWord("table"));
   const { width, height } = useWindow() ?? STAGE;
   const scale = Math.max(width / STAGE.width, height / STAGE.height);
   const [across, down] = [STAGE.width * scale, STAGE.height * scale];
-  const box = { left: (width - across) / 2, top: (height - down) / 2, width: across, height: down };
-  return <Cloth box={box} />;
+  const box = {
+    left: (width - across) / 2,
+    top: (height - down) / 2,
+    width: across,
+    height: down,
+  };
+  return side ? <img className="table-cloth" src={side} style={box} /> : <Cloth box={box} />;
 }
 
 function TableSide({ who }: { who: Who }) {
@@ -176,6 +184,7 @@ export function CardDuel() {
     <Scrim look="table-scrim" back={<ClothBehind />}>
       <Stage>
         <Cloth box={TABLE} />
+        {view === "duel" && <LivingTable />}
         {view === "duel" && <DuelTable />}
         <Cover id={SHADE} on={deck || Object.values(covers).includes(true)}>
           <div className="table-shade" ref={table.poses.ref(SHADE)} />

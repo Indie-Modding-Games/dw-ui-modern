@@ -34,6 +34,7 @@ async function startOrion(stage: Stage): Promise<void> {
 async function start(): Promise<void> {
   const stage = new Stage(elementOf("stage"), elementOf("window"), elementOf("backdrop"));
   shelf.has = (file) => pictures.has(file);
+  shelf.webp = true;
   player.window = () => stage.window();
   await startOrion(stage);
 

@@ -2,7 +2,9 @@ import { send, useSetting, useStep } from "../../contract/game";
 import { usePlaces } from "../../contract/places";
 import { useText } from "../../contract/text";
 import { AmountBox } from "../../parts/AmountBox";
+import { RowTaps } from "../../parts/RowTaps";
 import { SpeakerBox } from "../../parts/SpeakerBox";
+import { tapAnswer, tapRow, useListWheel } from "../../parts/taps";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 import "../../styles/game-rule.css";
 import "../../styles/list-window.css";
@@ -21,6 +23,8 @@ const OFFERED = /\{item:pstat=\d+\}/g;
 /** The names of both columns are one text, with a gap between them. */
 const COLUMNS = /^(.*?)\s{2,}(.+)$/;
 const TRADED = "-";
+
+const press = (step: string) => send("trade_action", step);
 
 function columnsOf(label: string): [string, string] {
   const [, give, get] = COLUMNS.exec(label) ?? [];
@@ -48,7 +52,7 @@ function Trade({ give, get, owned, traded }: TradeProps) {
 }
 
 /** What each trade asks and gives; with an amount to choose, only the chosen one. */
-function Trades({ only }: { only: boolean }) {
+function Trades({ only, choosing }: { only: boolean; choosing: boolean }) {
   const gives = usePlaces("trade.row.<n>.give");
   const gets = usePlaces("trade.row.<n>.get");
   const owned = usePlaces("trade.row.<n>.owned");
@@ -58,6 +62,8 @@ function Trades({ only }: { only: boolean }) {
   const [give, get] = useSkin(PLAIN_COLUMNS) ? plain : named;
   const cursor = useSetting("trade.cursor") ?? 0;
   const total = Math.min(ROWS, useSetting("trade.total") ?? 0);
+  const place = { cursor, top: 0, total };
+  useListWheel(press, place, ROWS, choosing);
   const shown = only ? [cursor] : Array.from({ length: total }, (_, row) => row);
   return (
     <div className={`trade-window ${only ? "single" : ""}`}>
@@ -79,6 +85,14 @@ function Trades({ only }: { only: boolean }) {
           );
         })}
       </div>
+      {choosing && (
+        <RowTaps
+          top={CURSOR_TOP}
+          row={ROW}
+          shown={total}
+          onRow={(row) => tapRow(press, place, row)}
+        />
+      )}
     </div>
   );
 }
@@ -95,6 +109,7 @@ function Amount() {
       back={useText("bulk.get", { count, item: get })}
       value={count}
       most={useSetting("trade.amount.most") ?? 0}
+      onStep={(by) => press(by > 0 ? "right" : "left")}
     />
   );
 }
@@ -112,6 +127,7 @@ function Talk({ phase }: { phase: string }) {
       player={answers}
       text={useText(useSetting("trade.line_key") ?? "").replace(OFFERED, () => offered)}
       chosen={answers ? chosen : undefined}
+      onAnswer={(answer) => tapAnswer(press, chosen, answer)}
       waits={WAITING.includes(phase)}
     />
   );
@@ -120,10 +136,10 @@ function Talk({ phase }: { phase: string }) {
 /** Someone who trades an item for another. */
 export function TradeMenu() {
   const phase = useSetting("trade.phase") ?? "";
-  useStep((step) => send("trade_action", step));
+  useStep(press);
   return (
     <>
-      {LISTED.includes(phase) && <Trades only={phase === "amount"} />}
+      {LISTED.includes(phase) && <Trades only={phase === "amount"} choosing={phase === "list"} />}
       <Talk phase={phase} />
       {phase === "amount" && <Amount />}
     </>

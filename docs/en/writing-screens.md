@@ -75,6 +75,16 @@ A change of a token, a picture, the name of a screen or `app/src/contract` is a 
 `border-image`; `0 fill / 0` draws a picture over the whole box, so an icon can be another one in each skin. Letters of the
 two fonts are all as wide, so `FitText` knows whether a text fits and draws it narrower when it does not.
 
+## The card duel's tables
+
+The rival's seat names the table, and the pack of the cards holds its pictures. A table with a scene in
+`screens/duel/living/scenes` moves: `LivingTable` lays its pieces once and `Player` writes their places each frame, without
+React. What happens in the duel reaches it through `answer` (`living/living.ts`), and a click through `touch`. A table
+without a scene, or without the picture sheets the scene names, shows its still picture.
+
+The two creatures are pictures the game draws (`side.<n>.figure`); with "Table creatures" on Still the scene's own painted
+ones stay. `tools/living_tables.py <classic UI pack>` writes the scenes again after one changes there.
+
 ## CSS
 
 One CSS pixel is one dp, 720 of them to the height of a 4:3 or wider window. Orion takes a subset of CSS and the build

@@ -32,6 +32,8 @@ export const CATEGORIES: readonly Category[] = [
           "auto_pause",
           "game_speed",
           "controls",
+          "touch_scale",
+          "touch_opacity",
           "walk_control",
           "sprint",
         ],
@@ -125,7 +127,14 @@ export const CATEGORIES: readonly Category[] = [
       { title: "pause_menu.style", names: ["map_art", "item_art", "chibi_style"] },
       {
         title: "pause_menu.display_mode",
-        names: ["fullscreen", "vsync", "frame_limit", "graphics.mode", "widescreen_pictures"],
+        names: [
+          "fullscreen",
+          "vsync",
+          "refresh_rate",
+          "frame_limit",
+          "graphics.mode",
+          "widescreen_pictures",
+        ],
       },
       {
         title: "pause_menu.graphics_preset.quality",
@@ -186,6 +195,7 @@ export const CATEGORIES: readonly Category[] = [
           "ui_scale",
           "notebook_style",
           "card_motion",
+          "card_figures",
           "reduced_motion",
           "menu_vitals",
           "animated_icons",

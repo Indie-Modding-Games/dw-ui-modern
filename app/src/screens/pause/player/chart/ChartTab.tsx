@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { cue, useSetting, useStep } from "../../../../contract/game";
+import { cue, useSetting, useStep, useWheel } from "../../../../contract/game";
 import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
 import { useTicks } from "../../../../parts/use-ticks";
@@ -115,6 +115,7 @@ export function ChartTab({ mode, onMode }: TabProps) {
     opening.start(false);
   };
 
+  useWheel((down) => turnByHand(down ? 1 : -1));
   useStep((step) => {
     if (opened) {
       if (step === "cancel" && !opening.frame) opening.start(true);
@@ -142,7 +143,7 @@ export function ChartTab({ mode, onMode }: TabProps) {
       ? isFlashing(tick)
       : animated && isSecondIdle(tick, one.at);
   return (
-    <div className="chart-tab" onWheel={({ deltaY }) => turnByHand(Math.sign(deltaY))}>
+    <div className="chart-tab">
       <div className="chart-clip">
         <div className="chart-pages" style={{ top: -slide.at * PAGE_HEIGHT - 6 }}>
           <StageBoxes page={page} />

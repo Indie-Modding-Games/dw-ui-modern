@@ -10,6 +10,8 @@ function useListed(): Option[] {
   const list = useQuery("options.list");
   const addons = useSetting("ui_addons") ?? "";
   const device = useSetting("graphics.gpu") ?? "";
+  const touchButtons = useSetting("touch.available") === true;
+  const refreshRates = useSetting("refresh_rate.available") === true;
   const [languages, setLanguages] = useState<string[]>([]);
   useEffect(() => {
     void command("host.languages", {}).then(setLanguages);
@@ -18,11 +20,17 @@ function useListed(): Option[] {
     () =>
       list
         ? [
-            ...displayOptions(languages, addons.split(" ").filter(Boolean), device),
+            ...displayOptions({
+              languages,
+              addons: addons.split(" ").filter(Boolean),
+              device,
+              touchButtons,
+              refreshRates,
+            }),
             ...list.map(optionOf),
           ]
         : [],
-    [list, addons, device, languages],
+    [list, addons, device, languages, touchButtons, refreshRates],
   );
 }
 

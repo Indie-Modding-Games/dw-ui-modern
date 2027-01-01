@@ -67,7 +67,7 @@
   background-color: #05070c;
 }
 
-/* Darker cards: one the player lacks, one left out, one that waits. */
+/* Darker cards: one the player lacks, one left out, one that waits, one that lost. */
 .lacking .duel-picture,
 .lacking .duel-frame {
   -orion-tint: #404040;
@@ -79,6 +79,10 @@
 .dim .duel-picture,
 .dim .duel-frame {
   -orion-tint: #a6a6a6;
+}
+.beaten .duel-picture,
+.beaten .duel-frame {
+  -orion-tint: #6f6f6f;
 }
 
 .duel-title {

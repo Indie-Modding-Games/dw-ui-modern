@@ -12,3 +12,9 @@
   border-bottom-color: #a07a5a;
   background-color: #0d1a24;
 }
+.amount-step {
+  border: 0 solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  border-image: url("./art/window_over.png") 30 fill / 15px;
+}

@@ -73,6 +73,11 @@
   width: 126px;
   height: 39px;
 }
+.cup-tap {
+  position: absolute;
+  width: 153px;
+  height: 48px;
+}
 .cup-info {
   top: 213px;
   width: 756px;

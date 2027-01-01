@@ -17,6 +17,9 @@ OUT = ROOT / "app/simulator/public/texts"
 SCENES = ROOT / "app/simulator/scenes/data"
 PACKS = "packages/content/packs"
 SCREENS = ROOT / "app/src"
+# It writes the keys of its items from their numbers.
+BAG = ROOT / "app/simulator/scenes/bag-slots.ts"
+ITEM = re.compile(r"^  (\d+): \{", re.MULTILINE)
 FAMILY = re.compile(r"\bmain\.[a-z_]+")
 KEY = re.compile(r"[\w-]+(?:\.[\w-]+)+")
 
@@ -41,6 +44,8 @@ def main():
     named |= {key for file in SCENES.parent.rglob("*.ts") for key in KEY.findall(file.read_text(encoding="utf-8"))}
     screens = [file.read_text(encoding="utf-8") for file in SCREENS.rglob("*.ts*")]
     named |= {key for text in screens for key in KEY.findall(text)}
+    items = [f"{int(number):04}" for number in ITEM.findall(BAG.read_text(encoding="utf-8"))]
+    named |= {f"main.item_{kind}.{item}" for kind in ("names", "descs") for item in items}
     # A screen may put the number of a text after the name of its family.
     families = {name for text in screens for name in FAMILY.findall(text)}
     OUT.mkdir(parents=True, exist_ok=True)

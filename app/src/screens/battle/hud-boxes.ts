@@ -36,6 +36,20 @@ const STRIP = { left: 51, top: 42, height: 141 };
 const PROMPTS = { side: 16, bottom: 12, width: 420, height: 34 };
 const ORDERS_WIDTH = 480;
 
+/** A window this low has no room for every rival over the orders: the target stays alone, and then none does. */
+const LOW = { target: 640, none: 520 };
+
+/** The rivals of a battle the player leads that a window of this height shows. */
+export const shownEnemies = <Enemy extends { targeted: boolean }>(
+  enemies: readonly Enemy[],
+  height: number,
+): readonly Enemy[] =>
+  height <= LOW.none
+    ? []
+    : height <= LOW.target
+      ? enemies.filter(({ targeted }) => targeted)
+      : enemies;
+
 interface Shown {
   width: number;
   height: number;

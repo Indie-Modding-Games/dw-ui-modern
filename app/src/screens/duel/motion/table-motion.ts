@@ -1,6 +1,7 @@
 import * as ease from "../../../parts/motion/ease";
 import { isStill } from "../../../parts/motion/timeline";
 import type { Who } from "../duel";
+import { answer } from "../living/living";
 import * as battle from "./battle";
 import { type Board, emptyBoard, isSameMoment, numberNow, readBoard, wordNow } from "./board";
 import { flowsOf, takenBack } from "./flows";
@@ -104,7 +105,9 @@ function movePiles(before: Board, is: Board, who: Who, starts: number | null, la
 }
 
 function winGems(who: Who, from: number, to: number): void {
-  if (to > from) table.play("win");
+  if (to <= from) return;
+  table.play("win");
+  answer("win", who);
   for (let gem = from; gem < to; gem += 1) {
     table.poses.walk(`${who}-gem-${gem}`, { from: { scale: 0.3 } }, [
       { seconds: 0.3, ease: ease.out, scale: 1.7 },
@@ -145,7 +148,10 @@ function enterBand(at: number): void {
 function playPage(before: Board, is: Board, at: number): void {
   const { page, pageSide: side } = is;
   if (page === "") return;
-  if (page === "stage" || page === "rival_turn") return enterBand(at);
+  if (page === "stage" || page === "rival_turn") {
+    answer("turn", page === "stage" ? side : "rival", at);
+    return enterBand(at);
+  }
   if (page === "strike") battle.strike(before, is, side, at);
   else if (page === "knockout") battle.fall(is, side, at);
   else if (page === "support_failed") battle.fizzle(side, at);

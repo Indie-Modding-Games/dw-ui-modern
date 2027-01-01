@@ -1,6 +1,7 @@
 import * as ease from "../../../parts/motion/ease";
 import type { Leg } from "../../../parts/motion/poses";
 import type { Who } from "../duel";
+import { answer } from "../living/living";
 import type { Board, SideBoard } from "./board";
 import { flash } from "./effects";
 import type { Flown } from "./flows";
@@ -43,7 +44,10 @@ export function originOf(before: Board, now: Board, who: Who, card: number): Ori
   }
   const { cards } = before.rival;
   if (cards === 0 || now.rival.deck !== before.rival.deck) return deck;
-  return { from: fan.rivalPlace(Math.floor((cards - 1) / 2), cards), hidden: true };
+  return {
+    from: fan.rivalPlace(Math.floor((cards - 1) / 2), cards),
+    hidden: true,
+  };
 }
 
 /** The pose a played card starts from, over its new place. */
@@ -80,6 +84,7 @@ export function placeCreature(before: Board, now: Board, who: Who, at: number): 
   ]);
   table.play("slide", at);
   table.play("place", lands + PLAY.lands * 0.5);
+  answer("place", who, lands + PLAY.lands * 0.5);
   const dust = { seconds: 0.5, small: 0.7, large: 1.15, strength: 0.8 };
   flash("dust", lands + PLAY.lands * 0.6, field.x, field.y + 100, dust);
 }
@@ -112,7 +117,13 @@ export function charge(before: Board, now: Board, who: Who, at: number): void {
       const target = pointsPlace(who, place);
       const old = poseOver(pointsPlace(who, place + 1), target);
       table.poses.walk(`${who}-points-${place}`, { from: old, at }, [
-        { seconds: CHARGE.moves, ease: ease.glide, x: 0, y: 0, angle: target.angle },
+        {
+          seconds: CHARGE.moves,
+          ease: ease.glide,
+          x: 0,
+          y: 0,
+          angle: target.angle,
+        },
       ]);
     }
   }
@@ -133,20 +144,33 @@ export function drawHand(
   at: number,
   back: number | null,
 ): void {
-  const deck = { ...fan.overPlace(topOf("you", "deck", side.deck)), turn: BACK };
+  const deck = {
+    ...fan.overPlace(topOf("you", "deck", side.deck)),
+    turn: BACK,
+  };
+  if (slots.length > 0) answer("draw", "you", at);
   slots.forEach((slot, order) => {
     const from = back === slot ? fan.overPlace(placeOf("you", "support")) : deck;
     const starts = at + order * DRAW.apart;
     const done = () => fan.landed(slot);
     table.play("draw", starts);
     table.poses.walk(fan.handId(slot), { from, at: starts, blocks: true, keep: true, done }, [
-      { ...fan.spotOf(slot), seconds: DRAW.seconds, ease: ease.glide, arc: DRAW.arc },
+      {
+        ...fan.spotOf(slot),
+        seconds: DRAW.seconds,
+        ease: ease.glide,
+        arc: DRAW.arc,
+      },
     ]);
   });
 }
 
 export function drawRivalHand(first: number, side: SideBoard, at: number): void {
-  const deck = { ...fan.overRivalPlace(topOf("rival", "deck", side.deck)), angle: 90 };
+  const deck = {
+    ...fan.overRivalPlace(topOf("rival", "deck", side.deck)),
+    angle: 90,
+  };
+  answer("draw", "rival", at);
   for (let place = first; place < Math.min(fan.RIVAL_MOST, side.cards); place += 1) {
     const starts = at + (place - first) * DRAW.apart;
     table.play("draw", starts);
@@ -210,5 +234,10 @@ export function throwCards(
 /** The discard shows what is left in it when its cards leave for the deck. */
 export function uncoverDiscard(who: Who, at: number): void {
   const done = () => keepDiscard(who, undefined);
-  table.timeline.add({ key: `discard ${who}`, seconds: at, blocks: true, done });
+  table.timeline.add({
+    key: `discard ${who}`,
+    seconds: at,
+    blocks: true,
+    done,
+  });
 }

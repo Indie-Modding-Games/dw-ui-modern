@@ -9,7 +9,7 @@ import { type DuelCardFace, useCards } from "./duel-cards";
 import { type Guide, GUIDE_PAGES, type GuidePage } from "./guide-pages";
 import { Piece, PIECES, SIGNS, STAGE_ICONS_LIT, TableKey, Word } from "./TableParts";
 
-const TAB = { room: 258, size: 18 };
+const TAB = { room: 258, size: 26, face: "small" } as const;
 const ATTACK = { room: 126, size: 20 };
 const BAR_WIDTH = 190;
 const GEMS = [0, 1, 2];
@@ -25,13 +25,14 @@ interface Shown {
   top?: number;
   turn?: number;
   width?: number;
+  look?: string;
 }
 
 const CARD = { top: 32, width: 185 };
 const SHOWN: Readonly<Record<GuidePage, readonly Shown[]>> = {
   goal: [
     { card: CREATURE, left: 60 },
-    { card: RIVAL, left: 330, top: 44, turn: 9 },
+    { card: RIVAL, left: 330, top: 44, turn: 9, look: "beaten" },
   ],
   table: [
     { card: CREATURE, left: 262, top: 40, width: 120 },

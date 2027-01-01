@@ -6,7 +6,7 @@ import { textWidth } from "../../parts/text-width";
 import { Checks } from "./Checks";
 import { Drawing, Picture, Wiped } from "./Drawing";
 import { Notes } from "./Notes";
-import { type Goal, LEVEL, nameOf, useProgress, useTitle } from "./notebook";
+import { type Goal, LEVEL, nameOf, placeOf, useProgress, useTitle } from "./notebook";
 import { BOARD } from "./notebook-art";
 import type { PageProps } from "./page";
 import { Plate } from "./Plate";
@@ -144,7 +144,7 @@ function Card({ view }: { view: View }) {
   const { goal, chosen, before, opens } = view;
   const entry = goal.entries[chosen];
   const name = useText(entry ? nameOf(entry) : "");
-  const place = useText(entry?.place ?? "");
+  const place = useText(entry ? placeOf(entry) : "");
   if (!entry) return null;
   const done = entry.level === LEVEL.done;
   const room = ROOM.head - (done ? ROOM.seal : 0);

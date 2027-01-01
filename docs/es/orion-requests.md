@@ -33,8 +33,8 @@ de esto.
     navegador. *Mientras tanto:* una barra vacía no tiene relleno.
 15. **Las cajas que dibuja una parte de la página.** El juego pide todo lo que dibujan las demás pantallas para esconder
     el minimapa bajo una ventana y subir el aviso de guardado por encima de ella. La interfaz C solo da la primera caja
-    de una clase. *Mientras tanto:* el anfitrión no contesta y los dos se quedan en su sitio, con las ventanas sobre el
-    minimapa.
+    de una clase.
+    *Resuelto:* el host las lee de la lista de dibujo (`drawnBeside`).
 16. **Una caja con texto partido en líneas, tan ancha como se le permite.** Orion la deja del ancho de su línea más
     larga; un navegador, en su `max-width`. *Mientras tanto:* la pista de la mesa de cartas es algo más estrecha que en el
     juego.
@@ -48,8 +48,5 @@ de esto.
     se alinean por sus cajas. *Mientras tanto:* el más pequeño se mueve a mano, como la cuenta junto a "Deck" en el duelo.
 20. **Un radio para cada esquina.** La compilación rechaza `border-radius: 6px 6px 0 0`. *Mientras tanto:* las pestañas del
     menú del compañero llevan detrás una pieza redondeada más larga que la pestaña, que le corta el pie.
-21. **La rueda del ratón para una pantalla.** El runtime mueve una lista con ella y a la app no le dice nada. *Mientras
-    tanto:* la rueda no pasa las páginas del armador de mazos; sí lo hacen sus flechas y las teclas de página.
-22. **Su motor de JavaScript para Android.** `rquickjs` no trae las definiciones de `aarch64-linux-android`, así que la
-    biblioteca no compila allí. Su opción `bindgen` las hace con libclang, y bastaría con ella solo para ese sistema.
-    *Mientras tanto:* no hay versión de Android con esta interfaz.
+21. **La rueda del ratón para una pantalla.** El runtime mueve una lista con ella y a la app no le dice nada.
+    *Resuelto:* el host se lo dice a la app con `host.wheel`.

@@ -46,7 +46,7 @@ export interface Board {
 const valueOf = (name: string): unknown => getState(`setting.card_duel.${name}` as StateKey);
 export const numberNow = (name: string): number => Number(valueOf(name)) || 0;
 export const wordNow = (name: string): string => String(valueOf(name) ?? "");
-const placesNow = (name: Placed): Places =>
+export const placesNow = (name: Placed): Places =>
   new Places((valueOf(name) as { at: string; value: unknown }[] | null) ?? []);
 
 type SideNumber = "deck" | "discard" | "hand" | "hp" | "hp_full" | "hp_lost" | "points" | "wins";

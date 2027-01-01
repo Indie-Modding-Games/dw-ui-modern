@@ -125,12 +125,33 @@ const percent = (value: string): ValueText => ({
   values: { percent: Math.round(Number(value) * 100) },
 });
 
+const touchPercent = (
+  name: "touch_scale" | "touch_opacity",
+  values: readonly string[],
+): Option => ({
+  ...shown,
+  name,
+  kind: "list",
+  label: `pause_menu.${name}`,
+  help: `pause_menu.help.${name}`,
+  tab: "interface",
+  values,
+  fallback: "100",
+  textOf: (value) => ({ key: "pause_menu.touch_percent", values: { percent: Number(value) } }),
+});
+
+/** What the machine has, and with it the options that make sense. */
+export interface Machine {
+  languages: readonly string[];
+  addons: readonly string[];
+  device: string;
+  touchButtons: boolean;
+  refreshRates: boolean;
+}
+
 /** The machine's own choices, which the game's list of options leaves out. */
-export function displayOptions(
-  languages: readonly string[],
-  addons: readonly string[],
-  device: string,
-): Option[] {
+export function displayOptions(machine: Machine): Option[] {
+  const { languages, addons, device, touchButtons, refreshRates } = machine;
   const options: Option[] = [
     {
       ...shown,
@@ -163,6 +184,17 @@ export function displayOptions(
     },
     {
       ...shown,
+      name: "refresh_rate",
+      kind: "list",
+      label: "pause_menu.refresh_rate",
+      help: "pause_menu.help.refresh_rate",
+      tab: "graphics",
+      values: ["0", "60", "120"],
+      fallback: "0",
+      textOf: (value) => ({ key: `pause_menu.refresh_rate.${value}` }),
+    },
+    {
+      ...shown,
       name: "ui_skin",
       kind: "list",
       label: "pause_menu.ui_skin",
@@ -183,6 +215,8 @@ export function displayOptions(
       open: () => send("controls_open"),
       textOf: () => ({ key: "controls.open" }),
     },
+    touchPercent("touch_scale", ["70", "80", "90", "100", "110", "120", "130"]),
+    touchPercent("touch_opacity", ["30", "40", "50", "60", "70", "80", "90", "100"]),
     {
       ...shown,
       name: "ui_addon",
@@ -215,7 +249,13 @@ export function displayOptions(
       textOf: () => ({ key: "language.name" }),
     },
   ];
-  const absent = [device === "" && DEVICE_ROW, addons.length < 2 && "ui_addon"];
+  const absent = [
+    device === "" && DEVICE_ROW,
+    addons.length < 2 && "ui_addon",
+    !refreshRates && "refresh_rate",
+    !touchButtons && "touch_scale",
+    !touchButtons && "touch_opacity",
+  ];
   return options.filter((option) => !absent.includes(option.name));
 }
 

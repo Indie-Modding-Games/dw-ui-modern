@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <numeric>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -81,13 +82,25 @@ public:
     frame();
   }
 
-  void click(float x, float y) {
+  void click(float x, float y, platform::MouseButton button = platform::MouseButton::Left) {
     ui_->handleEvent(platform::MouseMoved{.x = x, .y = y});
     for (const bool down : {true, false}) {
+      ui_->handleEvent(platform::MouseButtonChanged{.button = button, .down = down});
+      frame();
+    }
+  }
+
+  void drag(float x, float from, float to) {
+    const auto hold = [&](bool down) {
       ui_->handleEvent(
           platform::MouseButtonChanged{.button = platform::MouseButton::Left, .down = down});
       frame();
-    }
+    };
+    point(x, from);
+    hold(true);
+    point(x, std::midpoint(from, to));
+    point(x, to);
+    hold(false);
   }
 
 private:

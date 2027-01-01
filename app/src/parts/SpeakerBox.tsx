@@ -13,14 +13,19 @@ interface AnswersProps {
   answers: string[];
   chosen: number;
   hugs: boolean;
+  onAnswer: ((answer: number) => void) | undefined;
 }
 
-function Answers({ answers, chosen, hugs }: AnswersProps) {
+function Answers({ answers, chosen, hugs, onAnswer }: AnswersProps) {
   const letter = useSkin(LETTER);
   const longest = Math.max(...answers.map((answer) => [...answer].length));
   const wide = letter > 0 && !hugs && { style: { width: longest * letter + BAR_ENDS } };
   return answers.map((answer, at) => (
-    <div key={at} className={`spoken-line answer ${at === chosen ? "selected" : ""}`}>
+    <div
+      key={at}
+      className={`spoken-line answer ${at === chosen ? "selected" : ""}`}
+      onClick={() => onAnswer?.(at)}
+    >
       <span className="answer-cursor" />
       <span className="answer-bar" {...wide}>
         {answer}
@@ -34,6 +39,7 @@ interface SpeakerBoxProps {
   text: string;
   /** The answer the cursor is on, when `text` is the player's answers. */
   chosen?: number | undefined;
+  onAnswer?: (answer: number) => void;
   /** The bar is only as wide as its answer. */
   hugs?: boolean;
   /** It only waits for the player to go on. */
@@ -46,7 +52,7 @@ interface SpeakerBoxProps {
 
 /** What the people of a counter say; the game moves the answers. */
 export function SpeakerBox(props: SpeakerBoxProps) {
-  const { speaker, text, chosen, look = "", children } = props;
+  const { speaker, text, chosen, onAnswer, look = "", children } = props;
   const { hugs = false, waits = false, player = false } = props;
   const lines = linesOf(text);
   return (
@@ -61,7 +67,7 @@ export function SpeakerBox(props: SpeakerBoxProps) {
           </span>
         ))
       ) : (
-        <Answers answers={lines} chosen={chosen} hugs={hugs} />
+        <Answers answers={lines} chosen={chosen} hugs={hugs} onAnswer={onAnswer} />
       )}
       {children}
       {waits && (

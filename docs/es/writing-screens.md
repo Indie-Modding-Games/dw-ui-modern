@@ -80,6 +80,17 @@ partes en `border-image`; `0 fill / 0` dibuja una imagen sobre toda la caja, as�
 letras de las dos fuentes son todas igual de anchas, así que `FitText` sabe si un texto cabe y lo dibuja más estrecho
 cuando no.
 
+## Las mesas del duelo de cartas
+
+El asiento del rival nombra la mesa, y el paquete de las cartas tiene sus imágenes. Una mesa con escena en
+`screens/duel/living/scenes` se mueve: `LivingTable` coloca sus piezas una vez y `Player` escribe sus lugares en cada
+cuadro, sin React. Lo que pasa en el duelo le llega por `answer` (`living/living.ts`) y un clic por `touch`. Una mesa sin
+escena, o sin las láminas de imágenes que la escena nombra, muestra su imagen quieta.
+
+Las dos criaturas son imágenes que dibuja el juego (`side.<n>.figure`); con «Criaturas de la mesa» en Quietas quedan las
+pintadas de la escena. `tools/living_tables.py <paquete de la interfaz clásica>` vuelve a escribir las escenas cuando una
+cambia allí.
+
 ## CSS
 
 Un píxel de CSS es un dp, 720 por el alto de una ventana 4:3 o más ancha. Orion admite una parte de CSS y la compilación

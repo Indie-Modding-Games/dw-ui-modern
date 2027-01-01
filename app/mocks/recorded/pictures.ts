@@ -4,8 +4,8 @@ const MOST = 2048;
 const RECOLOURED = /\?palette=(\d+)/;
 const GREYED = /[?&]tone=grey$/;
 
-/** Which pictures of the packs are there to ask for. The web page knows them; the preview tries each one. */
-export const shelf = { has: (_file: string): boolean => true };
+/** Which pictures of the packs are there to ask for, and whether a WebP can be drawn. The preview tries each one. */
+export const shelf = { has: (_file: string): boolean => true, webp: false };
 
 async function pictureAt(file: string) {
   const src = `${PICTURES}${file}${file.endsWith(".webp") ? "" : ".png"}`;
@@ -14,12 +14,14 @@ async function pictureAt(file: string) {
   if (!found.ok) return null;
   const picture = await createImageBitmap(await found.blob());
   const { width, height } = picture;
-  return { src: Math.max(width, height) > MOST ? await smaller(picture) : src, width, height };
+  const isWebp = found.headers.get("content-type")?.includes("webp") === true;
+  const fits = Math.max(width, height) <= MOST && (shelf.webp || !isWebp);
+  return { src: fits ? src : await redrawn(picture), width, height };
 }
 
-/** The preview's renderer takes no larger picture; the game does. */
-async function smaller(picture: ImageBitmap): Promise<string> {
-  const scale = MOST / Math.max(picture.width, picture.height);
+/** The preview's renderer takes no larger picture and no WebP; the game does. */
+async function redrawn(picture: ImageBitmap): Promise<string> {
+  const scale = Math.min(1, MOST / Math.max(picture.width, picture.height));
   const [width, height] = [picture.width * scale, picture.height * scale];
   const canvas = new OffscreenCanvas(width, height);
   const drawing = canvas.getContext("2d")!;

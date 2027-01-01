@@ -88,6 +88,7 @@ Van 74 de 75. La que falta, la segunda pantalla, está dibujada, pero nada la ab
 - **La segunda pantalla.** En un teléfono doblado por la mitad, la interfaz clásica llena la mitad de abajo con un inicio
   propio, y ese inicio abre `ds_settings`. La nuestra aún no tiene ese inicio y el host no hace nada con `set_split`.
   Ningún jugador llega ahí: ese formato pide Android, donde esta interfaz no se compila.
-- **Palabras largas.** La UI clásica achica el texto hasta que cabe; la nuestra termina en puntos suspensivos.
+- **Los plugins y la letra del aspecto original.** Las opciones no traen ninguno de los dos: un plugin es un documento
+  de la UI clásica, que no se puede dibujar sobre esta, y aquí cada skin tiene una sola letra.
 
 Una pantalla sin documento propio (`story`, `clock`, `partner`…) es un grupo de nombres, no algo que dibujar.

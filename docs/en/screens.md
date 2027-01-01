@@ -88,6 +88,7 @@ nothing yet and says so once in the log.
 - **The second screen.** On a phone folded in half the classic UI fills the lower half with a home of its own, and
   that home opens `ds_settings`. Ours has no such home yet and the host does nothing with `set_split`. No player gets
   there: that format needs Android, where this interface does not build.
-- **Long words.** The classic UI makes a text smaller until it fits; ours ends in an ellipsis.
+- **Plugins and the font of the original look.** The options leave both out: a plugin is a document of the classic UI,
+  which cannot be drawn over this one, and each skin here has one font.
 
 A screen without a document of its own (`story`, `clock`, `partner`…) is a group of names, not something to draw.
