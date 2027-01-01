@@ -31,11 +31,11 @@ folder of the system it builds for; `ORION_TARGET` names another one.
 |---|---|---|
 | Linux | `x86_64-unknown-linux-gnu` | |
 | Windows, from Linux | `x86_64-pc-windows-msvc` | `clang-cl`, `llvm-lib` and the files of xwin, in `WINSYSROOT` |
-| Android | `aarch64-linux-android` | the NDK, in `ANDROID_NDK_HOME`; the API level is `ANDROID_API` |
+| Android | `aarch64-linux-android`, `x86_64-linux-android` | the NDK, in `ANDROID_NDK_HOME`, and libclang; the API level is `ANDROID_API` |
 | macOS | `aarch64-apple-darwin`, `x86_64-apple-darwin` | Xcode |
 
 Rust must have the system first: `rustup target add <name>`. Only Linux has been built and run whole. The library
-builds for Windows from Linux. Android waits for the bindings in [what we would ask of Orion](orion-requests.md).
+builds for Windows and Android from Linux.
 
 ## In a package of the game
 

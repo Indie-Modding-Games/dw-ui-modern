@@ -50,6 +50,3 @@ de esto.
     menú del compañero llevan detrás una pieza redondeada más larga que la pestaña, que le corta el pie.
 21. **La rueda del ratón para una pantalla.** El runtime mueve una lista con ella y a la app no le dice nada. *Mientras
     tanto:* la rueda no pasa las páginas del armador de mazos; sí lo hacen sus flechas y las teclas de página.
-22. **Su motor de JavaScript para Android.** `rquickjs` no trae las definiciones de `aarch64-linux-android`, así que la
-    biblioteca no compila allí. Su opción `bindgen` las hace con libclang, y bastaría con ella solo para ese sistema.
-    *Mientras tanto:* no hay versión de Android con esta interfaz.

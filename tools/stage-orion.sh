@@ -49,6 +49,8 @@ case $target in
     ndk=${ANDROID_NDK_HOME:?set ANDROID_NDK_HOME to the NDK}
     bin=$(echo "$ndk"/toolchains/llvm/prebuilt/*/bin)
     use_compiler "$bin/$target${ANDROID_API:-33}-clang" "$bin/llvm-ar"
+    # bindgen reads the engine's headers with this computer's libclang, so it is told where the NDK's are.
+    export "BINDGEN_EXTRA_CLANG_ARGS_$suffix=--sysroot=${bin%/bin}/sysroot --target=$target${ANDROID_API:-33}"
     ;;
   *-apple-darwin)
     export MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET:-13.3}
