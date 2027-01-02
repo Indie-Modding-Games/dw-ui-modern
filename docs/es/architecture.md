@@ -65,3 +65,9 @@ Cada carpeta se ocupa de una cosa y solo usa las que tiene encima en esta tabla.
 - Cada escena tiene su archivo, su nombre en `list.yaml` y sus datos.
 
 Del resto se ocupan los tipos: una escena que lleva a otra que no existe no compila.
+
+## Por qué es así
+
+Las decisiones se escriben como [registros de decisión](https://github.com/Indie-Modding-Games/dw-engine-docs/blob/main/docs/es/adr/index.md) en dw-engine-docs, donde las comparten todas
+las partes del proyecto: cuál era el problema, qué se decidió y qué se descartó. La que cambie cómo se organiza este
+repositorio, qué puede hacer una skin o de dónde sale algo lleva su propio registro.

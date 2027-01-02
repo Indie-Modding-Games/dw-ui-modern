@@ -65,3 +65,9 @@ know `Viewer` (`simulation/viewer.ts`): the view, and how to change it.
 - Each scene has its file, its name in `list.yaml` and its data.
 
 The types hold the rest: a scene that leads back to one that is not there does not compile.
+
+## Why it is this way
+
+The decisions are written down as [decision records](https://github.com/Indie-Modding-Games/dw-engine-docs/blob/main/docs/adr/index.md) in dw-engine-docs, where every part of the project
+shares them: what the problem was, what was decided and what was ruled out. One that changes how this repository is laid
+out, what a skin may do or where something comes from takes a record of its own.

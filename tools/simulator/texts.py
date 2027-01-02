@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the texts of the simulator (app/simulator/public/texts): all those of the engine's own packs, which its
-repository has, and of the game's content only the ones that a scene or a screen names.
+"""Writes the texts of the simulator (app/simulator/public/texts): all those of the
+interface, which dw-languages has, and of the game's content only the ones that a scene or a screen names.
 
-  texts.py --engine <dw-engine> --content <extracted content>
+  texts.py --languages <dw-languages> --content <extracted content>
 
-The engine's are read at the commit of engine.ref. Run it after scenes.py.
+They are read at the commit of languages.ref, or with --draft as they are on disk, to try a text before it is
+committed. Run it after scenes.py.
 """
 import argparse, io, json, re, subprocess, sys, tarfile, tempfile
 from pathlib import Path
@@ -15,7 +16,8 @@ import content
 ROOT = content.ROOT
 OUT = ROOT / "app/simulator/public/texts"
 SCENES = ROOT / "app/simulator/scenes/data"
-PACKS = "packages/content/packs"
+PACKS = "packs"
+INTERFACE = f"{PACKS}/game_texts"
 SCREENS = ROOT / "app/src"
 # It writes the keys of its items from their numbers.
 BAG = ROOT / "app/simulator/scenes/bag-slots.ts"
@@ -24,10 +26,11 @@ FAMILY = re.compile(r"\bmain\.[a-z_]+")
 KEY = re.compile(r"[\w-]+(?:\.[\w-]+)+")
 
 
-def engine_packs(engine, languages, folder):
-    commit = (ROOT / "engine.ref").read_text().strip()
+def pinned_packs(repository, languages, folder):
+    """The packs of dw-languages at the commit of languages.ref, in the folder."""
+    commit = (ROOT / "languages.ref").read_text().strip()
     translations = [f"{PACKS}/{language}-translation" for language in languages if language != "en"]
-    packed = subprocess.run(["git", "-C", engine, "archive", commit, f"{PACKS}/game/localization", f"{PACKS}/game/text", *translations],
+    packed = subprocess.run(["git", "-C", repository, "archive", commit, INTERFACE, *translations],
                             check=True, capture_output=True).stdout
     with tarfile.open(fileobj=io.BytesIO(packed)) as archive:
         archive.extractall(folder, filter="data")
@@ -36,8 +39,9 @@ def engine_packs(engine, languages, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--engine", type=Path, required=True)
+    parser.add_argument("--languages", type=Path, required=True)
     parser.add_argument("--content", type=Path, required=True)
+    parser.add_argument("--draft", action="store_true")
     options = parser.parse_args()
     languages = json.loads((ROOT / "app/simulator/content/languages.json").read_text())
     named = {key for file in SCENES.glob("*.json") for key in KEY.findall(file.read_text(encoding="utf-8"))}
@@ -50,9 +54,9 @@ def main():
     families = {name for text in screens for name in FAMILY.findall(text)}
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
-        packs = engine_packs(options.engine, languages, folder)
+        packs = options.languages / PACKS if options.draft else pinned_packs(options.languages, languages, folder)
         for language in languages:
-            own = content.texts([packs / "game"], language)
+            own = content.texts([packs / "game_texts"], language)
             english = content.texts([options.content / "base"], "en")
             translated = content.texts([packs / f"{language}-translation"], language)
             game = {key: text for key, text in {**english, **translated}.items() if key in named or key.rpartition(".")[0] in families}

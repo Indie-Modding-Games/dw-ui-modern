@@ -69,8 +69,12 @@ publicaba el juego entonces (`app/simulator/scenes/data`). Para añadir una:
 ```sh
 tools/simulator/scenes.py app/simulator/scenes/list.yaml <estados en inglés> <estados en español>
 tools/simulator/species.py --engine <dw-engine> --content <contenido extraído>
-tools/simulator/texts.py --engine <dw-engine> --content <contenido extraído>
+tools/simulator/texts.py --languages <dw-languages> --content <contenido extraído>
 ```
+
+Los textos son los de [dw-languages](https://github.com/Indie-Modding-Games/dw-languages) en el commit de `languages.ref`.
+Para añadir o corregir uno, se cambia allí, se ve aquí con `--draft` y, cuando esté fusionado, se pone su commit en
+`languages.ref`.
 
 Solo hacen algo las órdenes de `app/simulator/simulation/moves.ts`. La bolsa (`simulation/bag.ts`) mueve, ordena, usa y tira
 como el juego, y la tienda (`simulation/shop.ts`) vende y compra a sus precios, hasta que se muestra otra escena. El navegador coloca los textos, así que no es exacta

@@ -68,8 +68,12 @@ game published then (`app/simulator/scenes/data`). To add one:
 ```sh
 tools/simulator/scenes.py app/simulator/scenes/list.yaml <states in English> <states in Spanish>
 tools/simulator/species.py --engine <dw-engine> --content <extracted content>
-tools/simulator/texts.py --engine <dw-engine> --content <extracted content>
+tools/simulator/texts.py --languages <dw-languages> --content <extracted content>
 ```
+
+The texts are those of [dw-languages](https://github.com/Indie-Modding-Games/dw-languages) at the commit in `languages.ref`.
+To add or correct one, change it there, see it here with `--draft`, and once it is merged put its commit in
+`languages.ref`.
 
 Only the commands of `simulation/moves.ts` do something. The bag (`simulation/bag.ts`) moves, sorts, uses and drops as the
 game does, and the shop (`simulation/shop.ts`) sells and buys at its prices, until another scene is shown. The browser places the texts, so it is not
