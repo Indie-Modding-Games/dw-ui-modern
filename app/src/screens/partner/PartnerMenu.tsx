@@ -4,7 +4,7 @@ import { useCovered } from "../../contract/covered";
 import { closeScreen, openScreen, useSetting, useStep } from "../../contract/game";
 import { useQuery } from "../../contract/query";
 import { AcceptPrompts } from "../../parts/Prompt";
-import { SafeArea } from "../../parts/SafeArea";
+import { BesideTouch, SafeArea } from "../../parts/SafeArea";
 import { Scrim } from "../../parts/Scrim";
 import { useRows } from "../../parts/use-rows";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
@@ -16,7 +16,7 @@ import { StatusPage } from "./status/StatusPage";
 import { TechList, TechPage } from "./tech/TechPage";
 import { useTechniques } from "./tech/use-techniques";
 import { TraitsPage } from "./TraitsPage";
-import { useBag } from "../../contract/screens/partner_menu";
+import { useBag, useWayBack } from "../../contract/screens/partner_menu";
 import { usePortrait } from "./use-portrait";
 import "../../styles/partner.css";
 
@@ -42,6 +42,7 @@ export function PartnerMenu() {
   const active = useActive();
   const inBattle = useSetting("partner_menu.context") === "battle";
   const startsAtItems = useSetting("partner_menu.start_page") === "items";
+  const leave = useWayBack(startsAtItems ? "items" : "partner");
   const traits = useSetting("partner.traits.on") === true;
   const extras = useSetting("status_extras") !== false;
   const carer = useQuery("carer.state")?.kit === true;
@@ -75,7 +76,7 @@ export function PartnerMenu() {
     else if (editing) techniques.finish();
     else if (bag.box) bag.back();
     else if (bag.moving !== null) bag.stopMoving();
-    else close();
+    else leave();
   };
 
   const pages = beside.filter((name) => name !== "traits" || traits);
@@ -95,31 +96,33 @@ export function PartnerMenu() {
 
   return (
     <SafeArea centred>
-      <Scrim look={`scrim ${look} ${inBattle ? "battle-bag" : "partner"}`}>
-        <div className="panel partner-menu">
-          {withTabs && (
-            <PageTabs
-              pages={page === "items" ? BAG : pages}
-              page={page}
-              first={first}
-              rows={rows}
-              onPick={pick}
-              onBack={editing ? techniques.finish : close}
-            />
-          )}
-          <div className={`page page-${editing ? "tech" : page}`}>
-            {page === "status" && !editing && <StatusPage extras={extras} />}
-            {page === "status" && !editing && together && (
-              <TechList techniques={techniques} rows={rows} />
+      <BesideTouch on={!inBattle}>
+        <Scrim look={`scrim ${look} ${inBattle ? "battle-bag" : "partner"}`}>
+          <div className="panel partner-menu">
+            {withTabs && (
+              <PageTabs
+                pages={page === "items" ? BAG : pages}
+                page={page}
+                first={first}
+                rows={rows}
+                onPick={pick}
+                onBack={editing ? techniques.finish : leave}
+              />
             )}
-            {(page === "tech" || editing) && <TechPage techniques={techniques} rows={rows} />}
-            {page === "items" && <ItemsPage bag={bag} rows={rows} inBattle={inBattle} />}
-            {page === "traits" && <TraitsPage />}
+            <div className={`page page-${editing ? "tech" : page}`}>
+              {page === "status" && !editing && <StatusPage extras={extras} />}
+              {page === "status" && !editing && together && (
+                <TechList techniques={techniques} rows={rows} />
+              )}
+              {(page === "tech" || editing) && <TechPage techniques={techniques} rows={rows} />}
+              {page === "items" && <ItemsPage bag={bag} rows={rows} inBattle={inBattle} />}
+              {page === "traits" && <TraitsPage />}
+            </div>
+            <AcceptPrompts />
           </div>
-          <AcceptPrompts />
-        </div>
-        {active && carer && page === "status" && !editing && <CarerBar />}
-      </Scrim>
+          {active && carer && page === "status" && !editing && <CarerBar />}
+        </Scrim>
+      </BesideTouch>
     </SafeArea>
   );
 }

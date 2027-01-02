@@ -43,3 +43,5 @@ Every request is generic: none needs to know about a game engine. No screen wait
     menu have a rounded piece behind them that is longer than the tab, which cuts its foot off.
 21. **The mouse wheel for a screen.** The runtime scrolls a list with it and tells the app nothing.
     *Solved:* the host tells the app itself with `host.wheel`.
+22. **How far a list has scrolled.** The wheel and a finger move it, and the app cannot read where it is.
+    *Solved:* the host measures the start of the list (`SideStart`) in its window and sets `host.scrolled`.

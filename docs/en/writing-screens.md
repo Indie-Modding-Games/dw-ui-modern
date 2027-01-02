@@ -52,7 +52,8 @@ smaller as it takes to be whole. A screen inside one asks `useRoom`, `useWindow`
 its measures are those of the space it was given. What stands over the field has no need: it only keeps to its corner.
 
 `useTouch` says that the player uses the buttons on the screen. The options, the map and the name have a layout for it,
-with rows a finger can press and without hints of keys.
+with rows a finger can press and without hints of keys. `BesideTouch` moves a menu in the middle of a wide phone off the
+buttons at the right.
 
 ## Skins
 

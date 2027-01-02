@@ -9,6 +9,7 @@ import { MENU } from "../../contract/needs";
 import type { Room } from "../../contract/safe-area";
 import { useTouch } from "../../contract/touch";
 import { Fitted } from "../../parts/Fitted";
+import { BesideTouch } from "../../parts/SafeArea";
 import { Scrim } from "../../parts/Scrim";
 import "../../styles/options.css";
 import "../../styles/pause.css";
@@ -68,15 +69,17 @@ export function PauseMenu({ Main = MainPage, options }: PauseMenuProps) {
   const optionsRoom = options?.room ?? (touch ? MENU : OPTIONS);
   const props = { left, onOpen: open, onBack: back };
   return (
-    <Fitted need={page === "options" ? optionsRoom : MENU}>
-      <Scrim look={`scrim pause-pages ${page === "main" ? "bare" : ""}`}>
-        {page === "main" && <Main {...props} />}
-        {page === "player" && <PlayerPages {...props} />}
-        {page === "minimap" && <MinimapPage onBack={back} />}
-        {page === "options" && (
-          <Options asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
-        )}
-      </Scrim>
-    </Fitted>
+    <BesideTouch on={page === "options"} menu={options?.room.width}>
+      <Fitted need={page === "options" ? optionsRoom : MENU}>
+        <Scrim look={`scrim pause-pages ${page === "main" ? "bare" : ""}`}>
+          {page === "main" && <Main {...props} />}
+          {page === "player" && <PlayerPages {...props} />}
+          {page === "minimap" && <MinimapPage onBack={back} />}
+          {page === "options" && (
+            <Options asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />
+          )}
+        </Scrim>
+      </Fitted>
+    </BesideTouch>
   );
 }

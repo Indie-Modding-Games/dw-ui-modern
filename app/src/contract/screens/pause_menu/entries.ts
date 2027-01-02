@@ -14,6 +14,15 @@ export interface PageEntry {
   hidden?: boolean;
 }
 
+export type ReturnEntry = "items" | "partner";
+let opener: ReturnEntry = "items";
+
+/** The entry the menu opens on from now on: the window it comes back from. */
+export const returnTo = (entry: ReturnEntry): void => {
+  opener = entry;
+};
+export const firstEntry = (): ReturnEntry => opener;
+
 /** What the pause menu offers now, in the order of the game. */
 export function useEntries(openPlayer: () => void): PageEntry[] {
   const canSleep = useSetting("pause_menu.sleep_enabled") === true;

@@ -20,10 +20,10 @@ export function useSlide(page: number): Slide {
   const [way, setWay] = useState({ from: page, to: page, step: 0 });
   useEffect(() => {
     if (page === way.to) return undefined;
-    let step = 0;
-    setWay({ from: way.to, to: page, step });
+    const began = Date.now();
+    setWay({ from: way.to, to: page, step: 0 });
     const timer = setInterval(() => {
-      step += 1;
+      const step = Math.round(((Date.now() - began) / SECOND) * rate);
       const arrived = step >= SECONDS * rate;
       if (arrived) clearInterval(timer);
       setWay(arrived ? { from: page, to: page, step: 0 } : { from: way.to, to: page, step });

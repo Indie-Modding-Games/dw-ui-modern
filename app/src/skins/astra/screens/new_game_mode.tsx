@@ -6,7 +6,6 @@ import { Scrim } from "../../../parts/Scrim";
 import { useRows } from "../../../parts/use-rows";
 import { Scenery } from "../../../screens/title/Scenery";
 import { type Mode, ModeCard } from "./modes/ModeCard";
-import { useModeText } from "./modes/texts";
 import "./modes/modes.css";
 
 export const room = { width: 1200, height: 700 };
@@ -40,7 +39,7 @@ export default function AstraModes() {
       <div className={`astra-modes ${modes.length > 2 ? "many" : ""}`}>
         <div className="astra-modes-head">
           <span className="astra-modes-title">{useText("modes.title")}</span>
-          <span className="astra-modes-fixed">{useModeText("fixed")}</span>
+          <span className="astra-modes-fixed">{useText("new_game_mode.fixed")}</span>
         </div>
         <div className="astra-modes-list">
           {modes.map((mode, at) => (

@@ -1,5 +1,7 @@
 import { useInsets, useRoom } from "../../contract/safe-area";
+import { useText } from "../../contract/text";
 import { STAGE } from "../../parts/Stage";
+import { textWidth } from "../../parts/text-width";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { type Command, groupsOf } from "./commands";
 
@@ -14,7 +16,7 @@ interface Size {
   height: number;
 }
 
-/** The bar's place from its sides, how big a button is and what its words need, in dp. */
+/** The bar's place from its sides, how big a button is and the least its words get, in dp. */
 interface BarLook {
   left: number;
   bottom: number;
@@ -38,6 +40,8 @@ const FOOT = 0.45;
 const GAP = 0.25;
 const ABOVE_MIDDLE = 2.25;
 const AFTER = 0.3;
+/** The letters of a button's word and its two sides, in dp. */
+const WORD = { letters: 18, sides: 24 };
 const STEP = { others: 1.12, techniques: 1.1 };
 
 export interface BarRoom {
@@ -56,6 +60,7 @@ export interface BarRoom {
 /** Where each order stands: the stances in a cross, the others and the techniques after it, the flight at the end. */
 export function useBarRoom(commands: readonly Command[]): BarRoom {
   const look = useSkin(LOOKS);
+  const bagWord = useText("battle.bag.open");
   const { width } = useRoom(STAGE, useInsets());
   const { side } = look;
   const { stances, others, techniques, flee } = groupsOf(commands);
@@ -90,9 +95,10 @@ export function useBarRoom(commands: readonly Command[]): BarRoom {
     spots.set(flee, { ...look.flee, left: fleeLeft, top: middle - look.flee.height / 2 });
   }
   const limit = flee ? fleeLeft - gap : whole;
+  const bagWidth = Math.max(look.bag?.width ?? 0, textWidth(bagWord) * WORD.letters + WORD.sides);
   const bag =
-    look.bag && next + look.bag.width <= limit
-      ? { ...look.bag, left: next, top: middle - look.bag.height / 2 }
+    look.bag && next + bagWidth <= limit
+      ? { ...look.bag, width: bagWidth, left: next, top: middle - look.bag.height / 2 }
       : null;
   if (bag) end = bag.left + bag.width;
   return { look, height, middle, spots, bag, end, limit };

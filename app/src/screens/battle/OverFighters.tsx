@@ -6,6 +6,7 @@ import { FloatingNumber } from "../../parts/FloatingNumber";
 import { type Box, boxOf, clearSpot, type Room } from "./clear-spot";
 import { useInsets, useWindow } from "../../contract/safe-area";
 import { HUD_LOOKS, hudBoxes, shownEnemies } from "./hud-boxes";
+import { useFightHints } from "./hint-room";
 import { LifeBar, lifeBarBox } from "./LifeBar";
 import { useSkin } from "../../skins/use-skin";
 
@@ -17,8 +18,8 @@ const OVERLAYS: readonly GameEvent[] = ["battle.overlays"];
 const PIXEL = 3;
 const DIGIT = 24;
 const ARROW = 24;
-/** A number belongs to its fighter: it goes two digits aside at most. */
-const NUMBER_REACH = 48;
+/** A number belongs to its fighter: it goes four digits aside at most. */
+const NUMBER_REACH = 96;
 const SHOUT = { letter: 36, height: 48, edge: 140, glyph: 12 };
 
 const KINDS: Readonly<Record<string, "poison" | "gain">> = { poison: "poison", gain: "gain" };
@@ -31,6 +32,7 @@ function useRoom(): Room {
   const width = window?.width ?? 0;
   const height = window?.height ?? 0;
   const orders = useQuery("battle.commands")?.length ?? 0;
+  const hints = useFightHints();
   const look = useSkin(HUD_LOOKS);
   const { left, top, right, bottom } = useInsets();
   const inside = { width: width - left - right, height: height - top - bottom };
@@ -39,6 +41,7 @@ function useRoom(): Room {
     enemies: shownEnemies(fighters.slice(1), height).length,
     allies,
     led,
+    hints,
     orders,
     look,
   }).map((box) => ({
@@ -123,22 +126,27 @@ function lifeBars(bars: Bars, fighters: readonly Fighter[], led: boolean, places
   });
 }
 
-/** What the rivals have left and the numbers that rise from who is hit, clear of the panels. */
-export function OverFighters() {
+function useBars() {
   const room = useRoom();
   const signs = useSigns(room);
   const fighters = useQuery("battle.fighters") ?? [];
   const led = useQuery("battle.folder")?.active === true;
   const life = useQuery("battle.hp_bars", OVERLAYS);
-  const numbers = useQuery("battle.numbers") ?? [];
   const places = new Places(room, signs);
-  const always = life?.always === true || led;
-  return (
-    <>
-      {always && life && lifeBars(life.bars, fighters, led, places)}
-      {numbers.map((number, at) => damage(number, at, places))}
-    </>
-  );
+  const shown = life && (life.always || led);
+  return { places, bars: shown ? lifeBars(life.bars, fighters, led, places) : null };
+}
+
+/** What the rivals have left, clear of the panels, or under them where there is no room. */
+export function RivalBars() {
+  return useBars().bars;
+}
+
+/** The numbers that rise from who is hit, clear of the panels and of the bars. */
+export function Numbers() {
+  const { places } = useBars();
+  const numbers = useQuery("battle.numbers") ?? [];
+  return numbers.map((number, at) => damage(number, at, places));
 }
 
 /** What the player shouts at the partner, over who shouts. */

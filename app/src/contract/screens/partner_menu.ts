@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { send, useSetting } from "../game";
+import { closeScreen, openScreen, send, useSetting } from "../game";
+import { type ReturnEntry, returnTo } from "./pause_menu/entries";
 import { type Places, usePlaces } from "../places";
 
 export interface Slot {
@@ -90,6 +91,17 @@ export interface Bag {
 
 export const mayChoose = (slot: Slot, option: OptionName): boolean =>
   option === "use" ? slot.usable : option === "drop" ? slot.discardable : true;
+
+/** The way back: to the pause menu it was opened from, or to the field or the fight. */
+export function useWayBack(opener: ReturnEntry): () => void {
+  const context = useSetting("partner_menu.context");
+  return () => {
+    closeScreen("partner_menu");
+    if (context === "battle" || context === "shortcut") return;
+    returnTo(opener);
+    openScreen("pause_menu");
+  };
+}
 
 /** The bag: a slot picked opens its options, and an item being moved goes to the next one picked. */
 export function useBag(inBattle: boolean, close: () => void, whole = false): Bag {

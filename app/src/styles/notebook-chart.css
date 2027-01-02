@@ -142,12 +142,12 @@
 }
 .chart-halo {
   position: absolute;
-  left: -10px;
-  top: -10px;
-  width: 176px;
-  height: 176px;
-  border: 9px solid #ffcf4a;
-  border-radius: 88px;
+  left: -14px;
+  top: -14px;
+  width: 184px;
+  height: 184px;
+  border: 6px solid #f0c23a;
+  border-radius: 92px;
 }
 .chart-tag-room {
   position: absolute;

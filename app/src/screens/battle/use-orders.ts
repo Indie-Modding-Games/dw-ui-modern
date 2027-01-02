@@ -7,7 +7,7 @@ import { type BarRoom, useBarRoom } from "./bar-room";
 import { type Command, FINISHER, groupsOf, isStance, openingWalk, QUICK_KEYS } from "./commands";
 
 export const STATE_EVENTS: readonly GameEvent[] = ["battle.phase", "battle.speed", "bag.changed"];
-const INTRO_EVENTS: readonly GameEvent[] = ["battle.phase"];
+export const INTRO_EVENTS: readonly GameEvent[] = ["battle.phase"];
 const BAG = "bag";
 
 export interface Orders {

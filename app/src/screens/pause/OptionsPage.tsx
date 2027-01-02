@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useRoom } from "../../contract/safe-area";
 import { useTouch } from "../../contract/touch";
-import { SideScroll, useTopRow } from "../../parts/SideScroll";
+import { SideScroll, SideStart, useTopRow } from "../../parts/SideScroll";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 import { type Ring, useRing } from "../../parts/use-ring";
 import { useRows } from "../../parts/use-rows";
@@ -146,7 +146,12 @@ export function OptionsPage({ asking, ask, atTitle, onBack }: OptionsPageProps) 
       )}
       <div>
         <div className="option-room">
-          <div className={`option-list rows-${room}`} style={{ width: sizes.list }}>
+          <div
+            key={tab}
+            className={`option-list side-window rows-${room}`}
+            style={{ width: sizes.list }}
+          >
+            <SideStart />
             <div style={{ transform: `translateY(${(top % 1) * sizes.row}px)` }}>
               {rowsShown.map((row) => (
                 <OptionRow

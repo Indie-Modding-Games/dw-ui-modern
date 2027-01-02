@@ -64,6 +64,8 @@ private:
   void turnWheel(bool down);
   // Over a list the game moves by itself a drag turns the wheel, a row at a time.
   void drag(std::uint64_t finger);
+  // Tells the app how many times its own height a list with a side bar has scrolled.
+  void followList();
   void publishLook();
   void applySize();
   // Takes the size that the open screens are drawn for.
@@ -89,6 +91,7 @@ private:
   Point pointer_;
   // Where the drag last turned the wheel.
   std::optional<float> dragged_;
+  float scrolled_ = 0.0F;
   bool pressed_ = false;
   bool pointerKnown_ = false;
   std::optional<std::uint32_t> menu_;

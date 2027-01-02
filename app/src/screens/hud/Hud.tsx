@@ -1,3 +1,4 @@
+import { useHostState } from "@adoriona/orion-react";
 import type { ReactNode } from "react";
 import { openScreen, send, useSetting } from "../../contract/game";
 import { useQuery, useQueryPart } from "../../contract/query";
@@ -64,8 +65,9 @@ function FadedPanels({ children }: { children: ReactNode }) {
 
 export function Hud() {
   const running = useQueryPart("clock.now", (clock) => clock.running);
+  const curling = useHostState("screen.curling_hud")?.open === true;
   return (
-    <div className="hud">
+    <div className={`hud ${curling ? "under-curling" : ""}`}>
       <FarmBubble />
       <PartnerBubble />
       <FadedPanels>

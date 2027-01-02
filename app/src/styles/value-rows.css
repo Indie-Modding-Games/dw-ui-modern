@@ -112,8 +112,10 @@
   justify-content: center;
 }
 .value-switch-text {
-  width: 64px;
+  width: 124px;
+  margin-left: -60px;
   margin-right: 12px;
+  white-space: nowrap;
   text-align: right;
   color: $faint;
 }

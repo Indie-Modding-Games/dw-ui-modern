@@ -104,8 +104,9 @@ export default function FieldItemNotice() {
   done with each and the filter by kind. `pause_menu/` has the options, what each does and `categories.ts`, which puts
   them by what they are about: an option that the game adds goes there. `new_game/` has the rules and the randomizer. In the
   others, the screen uses `useSetting`, `useQuery` and `send`.
-- **Words of your own** go through `useWords` of `dw-ui/contract/own-text`: a table by language, and the key of the
-  game's text for the languages that it lacks. The window of a new game is explained that way (`app/src/screens/newgame/texts`).
+- **Words** are the game's: `useText("new_game_setup.all")` says them in the player's language. Those that only your skin
+  has go through `useWords` of `dw-ui/contract/own-text`: a table by language, and the key of the game's text for the
+  languages that it lacks.
 - **Where it stands and the room it takes** are for it to say, beside the component. Left out, they are the base's:
 
   ```tsx

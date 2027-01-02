@@ -50,3 +50,5 @@ de esto.
     menú del compañero llevan detrás una pieza redondeada más larga que la pestaña, que le corta el pie.
 21. **La rueda del ratón para una pantalla.** El runtime mueve una lista con ella y a la app no le dice nada.
     *Resuelto:* el host se lo dice a la app con `host.wheel`.
+22. **Cuánto ha bajado una lista.** La rueda y el dedo la mueven, y la app no puede leer dónde está.
+    *Resuelto:* el host mide el principio de la lista (`SideStart`) en su ventana y pone `host.scrolled`.

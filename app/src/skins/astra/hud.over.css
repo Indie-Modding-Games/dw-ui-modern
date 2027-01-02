@@ -19,8 +19,7 @@
   height: 28px;
   line-height: 24px;
 }
-.plate .care-badge,
-.apart .care-badge {
+.plate .care-badge {
   color: #ff9488;
 }
 .apart .hud-button {
@@ -36,6 +35,7 @@
   background-color: #223a4cc0;
 }
 .apart .menu-button {
+  bottom: 27px;
   border: 2px solid #a07a5a;
   background-color: #0d1a24f2;
 }
@@ -45,7 +45,8 @@
   background-color: #223a4c;
 }
 .apart .care-badge {
-  top: 72px;
+  bottom: 70px;
+  color: #ff6b5a;
 }
 
 .map-title {
@@ -164,4 +165,8 @@
   line-height: 20px;
   text-align: center;
   color: $text;
+}
+.under-curling .field-hints,
+.under-curling .field-status {
+  display: none;
 }

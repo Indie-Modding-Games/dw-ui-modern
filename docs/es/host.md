@@ -12,7 +12,7 @@ El host es una biblioteca estática con una entrada, `dwe_ui_backend_entry_orion
 | pantallas | Estado `screen.<nombre>` y `host.top`; una pantalla sin hacer cuenta como abierta y se apunta una vez en el log |
 | `tick` | Los pasos de menú son acciones de Orion y el evento `host.step` para las pantallas. El dispositivo en uso es el estado `host.device`; la familia del mando y los controles del jugador son `host.controls`, y cada cambio vuelve a pedir los nombres de las teclas |
 | `event` | Puntero, rueda y el arrastre de una lista. Un giro de la rueda que no mueve ninguna lista, y cada paso de un arrastre, es el evento `host.wheel` |
-| `update` | Corre Orion y responde sus comandos, hasta seis rondas por frame, y luego pinta |
+| `update` | Corre Orion y responde sus comandos, hasta seis rondas por frame, y luego pinta. El estado `host.scrolled` dice cuántas páginas ha bajado una lista larga, para la barra de al lado |
 | `draw_list` | La última lista pintada |
 
 Un comando de las pantallas llega al juego por su prefijo: `command.` y `report.` se mandan, `query.` y `action.` se

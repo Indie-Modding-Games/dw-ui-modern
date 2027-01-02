@@ -90,6 +90,9 @@
   flex-wrap: wrap;
   align-content: flex-start;
   flex: 1;
+  overflow-y: hidden;
+}
+.astra-bag-list.rolls {
   overflow-y: auto;
 }
 .astra-slot {

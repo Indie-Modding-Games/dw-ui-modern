@@ -5,7 +5,7 @@ import { FitText } from "../../../../parts/FitText";
 import { useHeld } from "../../../../parts/motion/held";
 import type { Mover } from "../../../../parts/motion/mover";
 import { PackIcon } from "../../../../parts/PackIcon";
-import { SideScroll, useTopRow } from "../../../../parts/SideScroll";
+import { SideScroll, SideStart, useTopRow } from "../../../../parts/SideScroll";
 import type { RowFocus, Rows } from "../../../../parts/use-rows";
 import { OptionBox } from "./OptionBox";
 import { flightOf, useFlights } from "./use-flights";
@@ -68,14 +68,15 @@ function SlotButton({ slot, size, look, mover, focus, onPick }: SlotButtonProps)
 
 interface SlotGridProps {
   bag: Bag;
-  /** Those of the kind looked for. */
+  /** The kind looked for, and those of it. */
+  kind: string;
   shown: readonly Slot[];
   chosen: Slot | undefined;
   rows: Rows;
   inBattle: boolean;
 }
 
-export function SlotGrid({ bag, shown, chosen, rows, inBattle }: SlotGridProps) {
+export function SlotGrid({ bag, kind, shown, chosen, rows, inBattle }: SlotGridProps) {
   const { slots, box, picked, moving } = bag;
   const whole = Math.ceil(slots.length / COLUMNS);
   const total = Math.ceil(shown.length / COLUMNS);
@@ -91,7 +92,12 @@ export function SlotGrid({ bag, shown, chosen, rows, inBattle }: SlotGridProps) 
     slot === moving ? "moving" : box !== null && slot === picked ? "picked" : "";
   return (
     <div className="astra-bag-slots">
-      <div className="astra-bag-list" style={{ height: seen * row }}>
+      <div
+        key={kind}
+        className={`astra-bag-list side-window ${total > seen ? "rolls" : ""}`}
+        style={{ height: seen * row }}
+      >
+        <SideStart />
         {shown.map((slot) => (
           <SlotButton
             key={slot.index}

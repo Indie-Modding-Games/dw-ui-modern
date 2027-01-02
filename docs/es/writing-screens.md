@@ -56,7 +56,8 @@ Una ventana de menos de 360 líneas, o una interfaz más grande en las opciones,
 nada: solo se queda en su esquina.
 
 `useTouch` dice que el jugador usa los botones de la pantalla. Las opciones, el mapa y el nombre tienen una disposición
-para eso, con filas que se pueden pulsar con el dedo y sin pistas de teclas.
+para eso, con filas que se pueden pulsar con el dedo y sin pistas de teclas. `BesideTouch` aparta de los botones de la
+derecha un menú que está en el centro de un móvil ancho.
 
 ## Skins
 

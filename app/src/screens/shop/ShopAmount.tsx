@@ -6,7 +6,7 @@ import { type RowFocus, useRows } from "../../parts/use-rows";
 
 const CONFIRM = "amount-confirm";
 const CANCEL = "amount-cancel";
-const OTHERS_BEFORE = [
+const STEPS = [
   { id: "amount-less", text: "shop.less", choose: () => send("shop_amount", -1) },
   { id: "amount-more", text: "shop.more", choose: () => send("shop_amount", 1) },
   { id: "amount-max", text: "shop.max", choose: () => send("shop_amount_max", true) },
@@ -24,13 +24,19 @@ function Owned() {
   );
 }
 
-/** Up and down change the amount, so only the pointer reaches the other buttons. */
+/**
+ * Up and down change the amount, so only the pointer reaches the other buttons.
+ * The ones that change it never hold the focus: the accept key still accepts.
+ */
 function usePointed(): (id: string) => RowFocus {
   const [pointed, setPointed] = useState(CONFIRM);
   const { row, focus } = useRows(CONFIRM);
   useEffect(() => focus(pointed), [pointed]);
   return (id) => {
     const own = row(id);
+    if (STEPS.some((step) => step.id === id)) {
+      return { ...own, tabIndex: -1, onPointerEnter: () => {} };
+    }
     return {
       ...own,
       tabIndex: id === pointed ? own.tabIndex : -1,
@@ -54,7 +60,7 @@ export function ShopAmount() {
       <span className="amount-count">{amount}</span>
       <span className="amount-total">{total}</span>
       {useSetting("shop_extras") === true && <Owned />}
-      {OTHERS_BEFORE.map(({ id, text, choose }) => (
+      {STEPS.map(({ id, text, choose }) => (
         <Entry key={id} id={id} text={text} focus={row(id)} onChoose={choose} />
       ))}
       <div className="shop-rule" />

@@ -1,3 +1,4 @@
+import { useHostState } from "@adoriona/orion-react";
 import { useRef } from "react";
 import "../styles/side-scroll.css";
 
@@ -16,13 +17,18 @@ interface SideScrollProps {
   total: number;
 }
 
+/** Inside the list, before its rows: the host measures from it how far the list has gone (Backend::followList). */
+export const SideStart = () => <div className="side-start" />;
+
 /** The thin bar beside a list that is longer than its place. */
 export function SideScroll({ top, shown, total }: SideScrollProps) {
+  const pages = useHostState("host.scrolled");
   if (total <= shown) return null;
+  const first = pages === undefined ? top : Math.min(pages * shown, total - shown);
   const percent = (rows: number) => `${(rows / total) * 100}%`;
   return (
     <div className="side-scroll">
-      <div className="side-thumb" style={{ top: percent(top), height: percent(shown) }} />
+      <div className="side-thumb" style={{ top: percent(first), height: percent(shown) }} />
     </div>
   );
 }

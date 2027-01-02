@@ -4,7 +4,7 @@ import type { Good, Shop } from "../../../../contract/screens/shop_menu";
 import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
 import { Key } from "../../../../parts/Prompt";
-import { SideScroll, useTopRow } from "../../../../parts/SideScroll";
+import { SideScroll, SideStart, useTopRow } from "../../../../parts/SideScroll";
 import { type RowFocus, useRows } from "../../../../parts/use-rows";
 import { pageStep } from "../../../../parts/use-pages";
 import { Counter } from "./Counter";
@@ -53,7 +53,8 @@ export function Goods({ shop }: { shop: Shop }) {
       <div className="astra-shop-shelf">
         <Trades shop={shop} />
         <div className="astra-shop-rows">
-          <div className="astra-shop-list">
+          <div className="astra-shop-list side-window">
+            <SideStart />
             {goods.map((good) => (
               <GoodRow
                 key={good.row}

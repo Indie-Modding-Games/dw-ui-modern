@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { closeScreen, useSetting, useStep } from "../../../../contract/game";
-import { useBag, useKindFilter } from "../../../../contract/screens/partner_menu";
+import { useBag, useKindFilter, useWayBack } from "../../../../contract/screens/partner_menu";
 import { useText } from "../../../../contract/text";
 import { Key, Prompt } from "../../../../parts/Prompt";
-import { SafeArea } from "../../../../parts/SafeArea";
+import { BesideTouch, SafeArea } from "../../../../parts/SafeArea";
 import { Scrim } from "../../../../parts/Scrim";
 import { useRows } from "../../../../parts/use-rows";
 import { FilterButton } from "./FilterButton";
@@ -15,6 +15,7 @@ const close = () => closeScreen("partner_menu");
 
 /** Two rows of slots over a card that tells the one chosen. Those of the kind looked for gather at the top. */
 export function BagWindow({ inBattle }: { inBattle: boolean }) {
+  const leave = useWayBack("items");
   const bag = useBag(inBattle, close, true);
   const filter = useKindFilter(bag.slots);
   const { slots, box, moving, picked } = bag;
@@ -36,7 +37,7 @@ export function BagWindow({ inBattle }: { inBattle: boolean }) {
   const back = () => {
     if (box) bag.back();
     else if (moving) bag.stopMoving();
-    else close();
+    else leave();
   };
   useStep((step) => {
     if (step === "cancel") back();
@@ -45,30 +46,39 @@ export function BagWindow({ inBattle }: { inBattle: boolean }) {
 
   return (
     <SafeArea centred>
-      <Scrim look="scrim bare">
-        <div className={`astra-bag ${inBattle ? "fighting" : ""}`}>
-          <div className="astra-bag-window">
-            <div className="astra-bag-head">
-              <span className="astra-bag-title">{useText("partner_menu.nav.bag")}</span>
-              {filter.kinds.length > 1 && <FilterButton filter={filter} />}
-              {!inBattle && <Money />}
+      <BesideTouch on={!inBattle}>
+        <Scrim look="scrim bare">
+          <div className={`astra-bag ${inBattle ? "fighting" : ""}`}>
+            <div className="astra-bag-window">
+              <div className="astra-bag-head">
+                <span className="astra-bag-title">{useText("partner_menu.nav.bag")}</span>
+                {filter.kinds.length > 1 && <FilterButton filter={filter} />}
+                {!inBattle && <Money />}
+              </div>
+              <SlotGrid
+                bag={bag}
+                kind={filter.kind}
+                shown={shown}
+                chosen={chosen}
+                rows={rows}
+                inBattle={inBattle}
+              />
             </div>
-            <SlotGrid bag={bag} shown={shown} chosen={chosen} rows={rows} inBattle={inBattle} />
+            <ItemCard
+              slot={moving ?? (box ? picked : null) ?? chosen}
+              moving={moving !== null}
+              none={!shown[0]}
+            />
+            <div className="astra-bag-foot">
+              <Result />
+              <Prompt action="confirm" text="common.accept" />
+              <button className="astra-bag-back" tabIndex={-1} onClick={back}>
+                <Prompt action="cancel" text="common.back" />
+              </button>
+            </div>
           </div>
-          <ItemCard
-            slot={moving ?? (box ? picked : null) ?? chosen}
-            moving={moving !== null}
-            none={!shown[0]}
-          />
-          <div className="astra-bag-foot">
-            <Result />
-            <Prompt action="confirm" text="common.accept" />
-            <button className="astra-bag-back" tabIndex={-1} onClick={back}>
-              <Prompt action="cancel" text="common.back" />
-            </button>
-          </div>
-        </div>
-      </Scrim>
+        </Scrim>
+      </BesideTouch>
     </SafeArea>
   );
 }

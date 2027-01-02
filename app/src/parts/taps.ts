@@ -41,7 +41,9 @@ export function tapSide(press: Press, side: "left" | "right"): void {
 }
 
 /** Scrolls a list a row at a time: the cursor goes to the edge first. */
-export function useListTurns(shown: number): (press: Press, place: ListPlace, down: boolean) => void {
+export function useListTurns(
+  shown: number,
+): (press: Press, place: ListPlace, down: boolean) => void {
   const last = useRef("");
   return (press, { cursor, top, total }, down) => {
     if (top + cursor === (down ? total - 1 : 0)) return;

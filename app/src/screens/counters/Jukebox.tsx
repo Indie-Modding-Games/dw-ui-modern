@@ -48,12 +48,7 @@ function Songs() {
     </>
   );
   return (
-    <ListWindow
-      shape={SHAPE}
-      labels={labels}
-      {...place}
-      onRow={(row) => tapRow(press, place, row)}
-    >
+    <ListWindow shape={SHAPE} labels={labels} {...place} onRow={(row) => tapRow(press, place, row)}>
       {rowsOf(LIST_ROWS).map((at) =>
         names.text(at) === "" ? (
           <EmptyRow key={at} />

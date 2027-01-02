@@ -311,6 +311,18 @@ void Backend::turnWheel(bool down) {
   runtime_.emit("host.wheel", payload);
 }
 
+void Backend::followList() {
+  std::array<float, 4> window{};
+  std::array<float, 4> start{};
+  const bool listed = orion_box_by_class(runtime_.get(), "side-window", window.data()) &&
+                      orion_box_by_class(runtime_.get(), "side-start", start.data()) &&
+                      window[3] > 0.0F;
+  const float pages = listed ? std::max(0.0F, (window[1] - start[1]) / window[3]) : 0.0F;
+  if (std::exchange(scrolled_, pages) != pages) {
+    runtime_.setState("host.scrolled", Json{static_cast<double>(pages)});
+  }
+}
+
 void Backend::drag(std::uint64_t finger) {
   runtime_.check(orion_touch_move(runtime_.get(), finger, pointer_.x, pointer_.y), "touch");
   if (!dragged_) {
@@ -401,6 +413,7 @@ void Backend::update(double seconds) {
   if (!std::exchange(repaint_, false)) {
     return;
   }
+  followList();
   std::size_t count = 0;
   const OrionDrawItem* items = orion_display_list(runtime_.get(), &count, nullptr, nullptr);
   std::size_t glyphs = 0;

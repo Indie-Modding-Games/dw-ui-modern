@@ -133,11 +133,11 @@
 .board-frame {
   position: absolute;
   display: none;
-  left: 14px;
-  top: 16px;
-  width: 267px;
-  height: 247px;
-  border: 8px solid #f0a928;
+  left: 16px;
+  top: 18px;
+  width: 263px;
+  height: 243px;
+  border: 6px solid #f0a928;
 }
 .board-photo.on .board-frame {
   display: flex;

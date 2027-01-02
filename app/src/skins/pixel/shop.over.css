@@ -150,9 +150,9 @@
   right: 0;
   min-width: 74px;
 }
-.shop .entry.amount-less:focus,
-.shop .entry.amount-more:focus,
-.shop .entry.amount-max:focus {
+.shop .entry.amount-less:hover,
+.shop .entry.amount-more:hover,
+.shop .entry.amount-max:hover {
   border: 3px solid $focus;
   color: $focus;
   border-image: url("./art/plate.png") 2 fill / 0;

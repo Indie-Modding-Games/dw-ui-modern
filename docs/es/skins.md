@@ -105,8 +105,9 @@ export default function FieldItemNotice() {
   puede hacer con cada uno y el filtro por tipo. `pause_menu/` tiene las opciones, lo que hace cada una y
   `categories.ts`, que las reparte por tema: una opción nueva del juego se apunta ahí. `new_game/` tiene las reglas y el aleatorizador.
   En las demás, la pantalla usa `useSetting`, `useQuery` y `send`.
-- **Los textos propios** pasan por `useWords`, de `dw-ui/contract/own-text`: una tabla por idioma, y la clave del texto
-  del juego para los idiomas que no tenga. La ventana de partida nueva se explica así (`app/src/screens/newgame/texts`).
+- **Los textos** son los del juego: `useText("new_game_setup.all")` los dice en el idioma de quien juega. Los que solo
+  tiene tu skin pasan por `useWords`, de `dw-ui/contract/own-text`: una tabla por idioma, y la clave del texto del juego
+  para los idiomas que no tenga.
 - **Dónde va y cuánto ocupa** lo puede decir ella, al lado del componente. Si no lo dice, es lo de la base:
 
   ```tsx
