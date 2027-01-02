@@ -10,7 +10,6 @@ import {
   useMedals,
   useMedalTexts,
 } from "../../../../screens/pause/player/use-medals";
-import { usePlayerText } from "./texts";
 
 const COLUMNS = 8;
 const ROWS = Math.ceil(MEDALS / COLUMNS);
@@ -66,13 +65,17 @@ export function MedalWall({ mode, onMode }: TabProps) {
 }
 
 function Hint({ any }: { any: boolean }) {
-  return <span className="astra-medal-line">{usePlayerText(any ? "hint" : "none", "")}</span>;
+  return (
+    <span className="astra-medal-line">
+      {useText(any ? "orion.player.hint" : "orion.player.none")}
+    </span>
+  );
 }
 
 function Told({ at, held }: { at: number; held: boolean }) {
   const { name, lines } = useMedalTexts(at, held);
-  const locked = usePlayerText("locked", "collections.locked");
-  const help = usePlayerText("locked-help", "");
+  const locked = useText("orion.player.locked");
+  const help = useText("orion.player.locked_help");
   return (
     <div key={at} className="astra-medal-told">
       <div className={`astra-medal-name ${held ? "" : "off"}`}>

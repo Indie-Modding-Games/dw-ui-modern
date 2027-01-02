@@ -1,13 +1,13 @@
+import { useText } from "../../../../../contract/text";
 import type { ReactNode } from "react";
 import { Prompt } from "../../../../../parts/Prompt";
 import type { Mode } from "../../../../../screens/pause/player/tabs";
 import { WayKeys } from "../../parts/WayKeys";
-import { useTreeText } from "./texts";
 
 /** What the keys do in the tree, for the foot of the window. */
 export function TreePrompts({ mode }: { mode: Mode }) {
-  const point = useTreeText("point", "pause_menu.chart_select");
-  const walk = useTreeText("walk", "pause_menu.chart_tree");
+  const point = useText("orion.tree.point");
+  const walk = useText("orion.tree.walk");
   if (mode !== "opened") return <Prompt action="confirm" text="pause_menu.chart_select" />;
   return (
     <>

@@ -1,6 +1,5 @@
 import { useText } from "../../../../contract/text";
 import type { Tab } from "../../../../screens/pause/player/tabs";
-import { usePlayerText } from "./texts";
 
 interface HeadProps {
   tabs: readonly Tab[];
@@ -28,7 +27,7 @@ export function Head({ tabs, tab, here, onTab }: HeadProps) {
 }
 
 function PageTab({ name, look, onPick }: { name: Tab; look: string; onPick: () => void }) {
-  const profile = usePlayerText("profile", "pause_menu.player");
+  const profile = useText("orion.player.profile");
   const text = useText(`pause_menu.player_tab_${name}`);
   return (
     <button className={`astra-player-tab ${look}`} tabIndex={-1} onClick={onPick}>

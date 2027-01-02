@@ -3,7 +3,6 @@ import { type Places, usePlaces } from "../../../../contract/places";
 import { useText } from "../../../../contract/text";
 import { percentOf } from "../../../../parts/Bar";
 import { Gauge } from "./Gauge";
-import { usePartnerText } from "./texts";
 
 const HAPPINESS = 0;
 const DISCIPLINE = 1;
@@ -14,9 +13,7 @@ export function Care({ extras }: { extras: boolean }) {
   const meters = usePlaces("partner.meter.<n>.<id>");
   return (
     <div className="astra-partner-box half">
-      <div className="astra-partner-title">
-        {usePartnerText("care", "partner_menu.section.condition")}
-      </div>
+      <div className="astra-partner-title">{useText("orion.partner.care")}</div>
       <Share meters={meters} row={HAPPINESS} />
       <Share meters={meters} row={DISCIPLINE} />
       {extras && <Tiredness />}

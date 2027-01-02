@@ -3,7 +3,6 @@ import { type Places, usePlaces } from "../../../../contract/places";
 import { useText } from "../../../../contract/text";
 import { Bar, percentOf } from "../../../../parts/Bar";
 import { FitText } from "../../../../parts/FitText";
-import { usePartnerText } from "./texts";
 
 const POOLS = ["hp", "mp"] as const;
 const STATS = ["offense", "defense", "speed", "brains"] as const;
@@ -16,9 +15,7 @@ export function Training() {
   const now = [useSetting("partner.hp") ?? 0, useSetting("partner.mp") ?? 0];
   return (
     <div className="astra-partner-box training">
-      <div className="astra-partner-title">
-        {usePartnerText("training", "partner_menu.section.parameter")}
-      </div>
+      <div className="astra-partner-title">{useText("orion.partner.training")}</div>
       <div className="astra-trained">
         {POOLS.map((name, row) => (
           <Pool key={name} name={name} pools={pools} row={row} now={now[row]!} />
@@ -55,7 +52,7 @@ function Pool({ name, pools, row, now }: PoolProps) {
 }
 
 function Stat({ name, stats, row }: { name: string; stats: Places; row: number }) {
-  const label = usePartnerText(name, stats.text(`${row}.label`));
+  const label = useText(`orion.partner.${name}`);
   const value = stats.number(`${row}.value`);
   const fill = percentOf(value, stats.number(`${row}.min`), stats.number(`${row}.max`));
   return (

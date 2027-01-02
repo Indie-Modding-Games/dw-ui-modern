@@ -1,12 +1,10 @@
-import type { Language } from "../../content/languages";
-import { switcher } from "../parts";
+import { type Language, LANGUAGES } from "../../content/languages";
+import { select } from "../parts";
 import type { Control } from "./control";
 
-const NAMES: Readonly<Record<Language, string>> = { en: "English", es: "Español" };
+const CHOICES = Object.entries(LANGUAGES).map(([value, text]) => ({ value, text }));
 
-export const languages: Control = ({ view, words, change }) => {
-  const choices = Object.entries(NAMES).map(([value, text]) => ({ value, text }));
-  return switcher(words.language, view.language, choices, (value) =>
+export const languages: Control = ({ view, words, change }) =>
+  select(words.language, view.language, CHOICES, (value) =>
     change({ language: value as Language }),
   );
-};

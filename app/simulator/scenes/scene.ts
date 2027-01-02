@@ -1,10 +1,10 @@
 import type { ScreenName } from "../../src/contract/names";
 import type { SkinId } from "../../src/skins/ids";
-import type { Language } from "../content/languages";
+import type { Spoken } from "../content/languages";
 import type { Backdrop } from "../stage/backdrops";
 import type { Changes } from "./read";
 
-type Name = Readonly<Record<Language, string>>;
+type Name = Readonly<Record<Spoken, string>>;
 
 /** A moment of the game: what a file of a group's folder says of it. What the game published then is in data. */
 export interface Entry {

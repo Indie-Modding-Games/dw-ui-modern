@@ -5,7 +5,6 @@ import { FitText } from "../../../../../../parts/FitText";
 import type { Cell } from "../../../../../../screens/pause/player/chart/use-chart";
 import { useRequirements } from "../../../../../../screens/pause/player/chart/use-requirements";
 import { Obtain } from "../obtain/Obtain";
-import { useTreeText } from "../texts";
 import { useFormName } from "../use-form-name";
 import { type Forest, formsAt } from "../use-forest";
 import { Figure } from "./Figure";
@@ -99,7 +98,7 @@ export function BranchView({ forest, at, onAt, onBack }: BranchViewProps) {
 }
 
 function Name({ form, isPartner, at }: { form: Cell; isPartner: boolean; at: boolean }) {
-  const partner = useTreeText("partner");
+  const partner = useText("orion.tree.partner");
   const facts = [useText(form.stageName), isPartner ? partner : ""];
   return (
     <div className={`astra-branch-name ${at ? "at" : ""}`}>

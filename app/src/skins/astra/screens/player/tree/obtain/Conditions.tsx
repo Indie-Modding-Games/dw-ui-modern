@@ -1,3 +1,4 @@
+import { useText } from "../../../../../../contract/text";
 import {
   type Condition,
   type Conditions as AllConditions,
@@ -5,7 +6,6 @@ import {
 } from "../../../../../../screens/pause/player/chart/conditions";
 import type { Row, Score, Words } from "../../../../../../screens/pause/player/chart/requirements";
 import { useRequirementWords } from "../../../../../../screens/pause/player/chart/use-requirement-words";
-import { useTreeText } from "../texts";
 
 const ONE_COLUMN = 3;
 /** The range of a condition that any partner meets. */
@@ -42,8 +42,8 @@ export function Conditions({
 }
 
 function Enough({ count, score }: { count: number; score?: Score }) {
-  const asks = useTreeText("asks", "", { pass: PASSES, count });
-  const meets = useTreeText("meets", "pause_menu.evoreq.ready", {
+  const asks = useText("orion.tree.asks", { pass: PASSES, count });
+  const meets = useText("orion.tree.meets", {
     met: score?.points ?? 0,
     total: count,
     count,
@@ -53,7 +53,7 @@ function Enough({ count, score }: { count: number; score?: Score }) {
 }
 
 function Must({ of: { words, met } }: { of: Row }) {
-  const always = useTreeText("must");
+  const always = useText("orion.tree.must");
   return (
     <span className={`astra-obtain-must ${lookOf(met)}`}>
       {[always, useRequirementWords(words)].filter((text) => text !== "").join(": ")}
@@ -81,7 +81,7 @@ function ConditionBox({ of: { title, asks, met } }: { of: Condition }) {
 }
 
 function Ask({ words, look }: { words: Words; look: string }) {
-  const any = useTreeText("any") || ANY;
+  const any = useText("orion.tree.any");
   const text = useRequirementWords(words);
   return <span className={`astra-ask ${look}`}>{text === ANY ? any : text}</span>;
 }

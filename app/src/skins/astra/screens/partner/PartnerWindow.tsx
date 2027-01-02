@@ -13,7 +13,6 @@ import { CarerNote } from "./CarerNote";
 import { Fights } from "./Fights";
 import { StatusPage } from "./StatusPage";
 import { TechPage } from "./TechPage";
-import { usePartnerText } from "./texts";
 import { TraitsPage } from "./TraitsPage";
 import "./partner.css";
 
@@ -53,7 +52,7 @@ export function PartnerWindow() {
 
   const said = useText(message);
   const change = useText("partner_menu.tech.change");
-  const choose = usePartnerText("choose", "");
+  const choose = useText("orion.partner.choose");
   const partner = useText("partner_menu.nav.partner");
   return (
     <SafeArea centred>

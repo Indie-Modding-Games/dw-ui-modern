@@ -2,7 +2,6 @@ import { useSetting } from "../../../../contract/game";
 import { useText } from "../../../../contract/text";
 import { useEvolutionText } from "../../../../screens/partner/status/use-evolution-text";
 import { Fact } from "./Fact";
-import { usePartnerText } from "./texts";
 
 /** How far its life has come, and what its next form depends on. */
 export function Life({ extras }: { extras: boolean }) {
@@ -11,9 +10,7 @@ export function Life({ extras }: { extras: boolean }) {
   const weighed = useText("partner_menu.weight.value", { weight });
   return (
     <div className="astra-partner-box half">
-      <div className="astra-partner-title">
-        {usePartnerText("life", "partner_menu.section.profile")}
-      </div>
+      <div className="astra-partner-title">{useText("orion.partner.life")}</div>
       <Fact
         label={useText("partner_menu.age")}
         value={useText("partner_menu.age.value", { days })}
@@ -32,7 +29,7 @@ function Ahead() {
   return (
     <>
       <Fact
-        label={usePartnerText("lifetime", "partner_menu.lifetime")}
+        label={useText("orion.partner.lifetime")}
         value={useText("partner_menu.hours.value", { hours })}
         look={short ? "short" : ""}
       />
@@ -47,11 +44,7 @@ function Counts() {
   return (
     <>
       <Fact label={useText("partner_menu.battles")} value={String(battles)} />
-      <Fact
-        label={usePartnerText("mistakes", "partner_menu.care_mistakes")}
-        value={String(mistakes)}
-        room={60}
-      />
+      <Fact label={useText("orion.partner.mistakes")} value={String(mistakes)} room={60} />
     </>
   );
 }

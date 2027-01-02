@@ -6,7 +6,6 @@ import { useDescription } from "../../../../parts/DescriptionBox";
 import { FitText } from "../../../../parts/FitText";
 import { useRows } from "../../../../parts/use-rows";
 import { ItemIcon } from "../parts/ItemIcon";
-import { useShopText } from "./texts";
 
 const ICON = 88;
 const NAME = { room: 286, size: 31 };
@@ -63,9 +62,9 @@ function About({ shop, good }: { shop: Shop; good: Good }) {
 }
 
 function Refused({ shop, good }: { shop: Shop; good: Good }) {
-  const short = useShopText("short", { bits: good.price - shop.money });
-  const full = useShopText("full");
-  const kept = useShopText("kept");
+  const short = useText("orion.shop.short", { bits: good.price - shop.money });
+  const full = useText("orion.shop.full");
+  const kept = useText("orion.shop.kept");
   const why = shop.trade === "sell" ? kept : good.price > shop.money ? short : full;
   return (
     <div className="astra-counter-deal">

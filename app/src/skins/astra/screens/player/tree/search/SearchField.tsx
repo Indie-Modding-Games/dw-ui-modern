@@ -1,12 +1,12 @@
-import { useTreeText } from "../texts";
+import { useText } from "../../../../../../contract/text";
 import type { Search } from "./use-search";
 
 /** What is looked for, and how many were found. */
 export function SearchField({ search, at }: { search: Search; at: boolean }) {
   const { open, query, hits, shown, start, close } = search;
-  const hint = useTreeText("search", "pause_menu.player_tab_chart");
-  const found = useTreeText("found", "", { at: shown + 1, count: hits.length });
-  const none = useTreeText("not-found");
+  const hint = useText("orion.tree.search");
+  const found = useText("orion.tree.found", { at: shown + 1, count: hits.length });
+  const none = useText("orion.tree.not_found");
   return (
     <div className="astra-search">
       <button

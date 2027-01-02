@@ -1,10 +1,10 @@
+import { useText } from "../../../../contract/text";
 import { Bar, percentOf } from "../../../../parts/Bar";
 import { FitText } from "../../../../parts/FitText";
 import { useChart } from "../../../../screens/pause/player/chart/use-chart";
 import type { Tab } from "../../../../screens/pause/player/tabs";
 import { useNumbers } from "../../../../screens/pause/player/use-numbers";
 import { useResidents } from "../../../../screens/pause/player/use-residents";
-import { usePlayerText } from "./texts";
 
 const ROOM = 186;
 
@@ -16,19 +16,19 @@ export function Progress({ onTab }: { onTab: (tab: Tab) => void }) {
   return (
     <div className="astra-player-box progress">
       <Share
-        name={usePlayerText("forms", "pause_menu.player_tab_chart")}
+        name={useText("orion.player.forms")}
         had={cells.filter(({ raised }) => raised).length}
         all={cells.length}
         onPick={() => onTab("chart")}
       />
       <Share
-        name={usePlayerText("cards", "pause_menu.player_tab_card")}
+        name={useText("orion.player.cards")}
         had={cards.filter((copies) => copies > 0).length}
         all={cards.length}
         onPick={() => onTab("card")}
       />
       <Share
-        name={usePlayerText("residents", "pause_menu.city_residents")}
+        name={useText("orion.player.residents")}
         had={residents.filter(({ here }) => here).length}
         all={residents.length}
         onPick={() => onTab("city")}

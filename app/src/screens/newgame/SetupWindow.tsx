@@ -1,4 +1,3 @@
-import type { Words } from "../../contract/own-text";
 import { useText } from "../../contract/text";
 import { useTouch } from "../../contract/touch";
 import { Scrim } from "../../parts/Scrim";
@@ -14,7 +13,6 @@ import { ChoiceRow } from "./ChoiceRow";
 import type { Choice } from "./choices";
 import { RESEED, SEED, SeedAction, SeedCard, SeedField } from "./Seed";
 import { Summary } from "./Summary";
-import { useNewGameText } from "./texts";
 import "../../styles/new-game-setup.css";
 
 export const START = "start";
@@ -24,7 +22,7 @@ const BY_KEYS = { shown: 15, row: 38 };
 const BY_TOUCH = { shown: 9, row: 60 };
 
 export interface Section {
-  title: Words;
+  title: string;
   choices: readonly Choice[];
   /** The rows of the seed, under those. */
   seed?: { rows: readonly string[]; onChoose: (id: string) => void };
@@ -75,7 +73,7 @@ export function SetupWindow(props: SetupWindowProps) {
               <div className="setup-scroll" style={{ height: shown * row }}>
                 <div style={{ transform: `translateY(${(top % 1) * row}px)` }}>
                   {sections.map((section) => (
-                    <SectionRows key={section.title.own} section={section} rows={rows} />
+                    <SectionRows key={section.title} section={section} rows={rows} />
                   ))}
                 </div>
               </div>
@@ -114,7 +112,7 @@ function SectionRows({ section, rows }: { section: Section; rows: Rows }) {
   const { title, choices, seed } = section;
   return (
     <div>
-      <SectionTitle text={useNewGameText(title)} />
+      <SectionTitle text={useText(title)} />
       {choices.map((choice) => (
         <ChoiceRow key={choice.id} choice={choice} rows={rows} />
       ))}

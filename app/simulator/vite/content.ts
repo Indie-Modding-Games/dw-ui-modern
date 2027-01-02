@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { Plugin } from "vite";
 import { FONTS } from "../../vite.shared.ts";
 import { inApp } from "./paths.ts";
@@ -16,6 +16,18 @@ function filesOf(folder: string): string[] {
     .map((entry) => `${entry.parentPath}/${entry.name}`.replaceAll("\\", "/"));
 }
 
+const textsOf = (file: string): Record<string, string> =>
+  existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+
+/** Gives the player's folder the texts of dw-languages in every language, over those of the copy of the game. */
+function bringTexts(to: string): void {
+  mkdirSync(to, { recursive: true });
+  for (const file of readdirSync(inApp(`${PUBLIC}/texts`))) {
+    const texts = { ...textsOf(`${to}/${file}`), ...textsOf(inApp(`${PUBLIC}/texts/${file}`)) };
+    writeFileSync(`${to}/${file}`, JSON.stringify(texts));
+  }
+}
+
 /** Tells the page its fonts and which pictures it may ask for. */
 export function simulatorContent(own: boolean): Plugin {
   const root = inApp(`${own ? OWN : PUBLIC}/`);
@@ -25,6 +37,7 @@ export function simulatorContent(own: boolean): Plugin {
     config() {
       if (!own) return;
       cpSync(inApp(`${PUBLIC}/pictures`), `${root}pictures`, { recursive: true, force: false });
+      bringTexts(`${root}texts`);
     },
     resolveId: (source) => (source === CONTENT ? `\0${CONTENT}` : undefined),
     load(id) {

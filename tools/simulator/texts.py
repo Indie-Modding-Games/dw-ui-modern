@@ -6,6 +6,8 @@ interface, which dw-languages has, and of the game's content only the ones that 
 
 They are read at the commit of languages.ref, or with --draft as they are on disk, to try a text before it is
 committed. Run it after scenes.py.
+
+The words of our own screens, which the game does not have, go into the pack too (packs/ui_modern/localization).
 """
 import argparse, io, json, re, subprocess, sys, tarfile, tempfile
 from pathlib import Path
@@ -15,6 +17,9 @@ import content
 
 ROOT = content.ROOT
 OUT = ROOT / "app/simulator/public/texts"
+CARRIED = ROOT / "packs/ui_modern/localization"
+# The file of each language with the words of our own screens.
+OURS = "orion.yaml"
 SCENES = ROOT / "app/simulator/scenes/data"
 PACKS = "packs"
 INTERFACE = f"{PACKS}/game_texts"
@@ -37,13 +42,21 @@ def pinned_packs(repository, languages, folder):
     return Path(folder) / PACKS
 
 
+def carry(packs, language):
+    """Gives the pack our own words, as the game reads the texts of every pack."""
+    target = CARRIED / language / OURS
+    target.parent.mkdir(parents=True, exist_ok=True)
+    text = (packs / "game_texts/localization" / language / OURS).read_text(encoding="utf-8")
+    target.write_text(text, encoding="utf-8", newline="\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--languages", type=Path, required=True)
     parser.add_argument("--content", type=Path, required=True)
     parser.add_argument("--draft", action="store_true")
     options = parser.parse_args()
-    languages = json.loads((ROOT / "app/simulator/content/languages.json").read_text())
+    languages = json.loads((ROOT / "app/simulator/content/languages.json").read_text(encoding="utf-8"))
     named = {key for file in SCENES.glob("*.json") for key in KEY.findall(file.read_text(encoding="utf-8"))}
     named |= {key for file in SCENES.parent.rglob("*.ts") for key in KEY.findall(file.read_text(encoding="utf-8"))}
     screens = [file.read_text(encoding="utf-8") for file in SCREENS.rglob("*.ts*")]
@@ -56,6 +69,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         packs = options.languages / PACKS if options.draft else pinned_packs(options.languages, languages, folder)
         for language in languages:
+            carry(packs, language)
             own = content.texts([packs / "game_texts"], language)
             english = content.texts([options.content / "base"], "en")
             translated = content.texts([packs / f"{language}-translation"], language)

@@ -1,10 +1,10 @@
+import { useText } from "../../../../../../contract/text";
 import { FitText } from "../../../../../../parts/FitText";
 import { conditionsOf } from "../../../../../../screens/pause/player/chart/conditions";
 import { deedFor, itemFor } from "../../../../../../screens/pause/player/chart/other-ways";
 import type { Cell } from "../../../../../../screens/pause/player/chart/use-chart";
 import type { ChartRequirements } from "../../../../../../screens/pause/player/chart/use-requirements";
 import { FormRow } from "../FormRow";
-import { useTreeText } from "../texts";
 import { useFormName } from "../use-form-name";
 import { type Forest, formsAt } from "../use-forest";
 import { Conditions } from "./Conditions";
@@ -44,10 +44,10 @@ interface WhoProps {
 }
 
 function Who({ target, parents, onEnter }: WhoProps) {
-  const from = useTreeText("from");
+  const from = useText("orion.tree.from");
   return (
     <div className="astra-obtain-who">
-      <span className="astra-obtain-title">{useTreeText("obtain")}</span>
+      <span className="astra-obtain-title">{useText("orion.tree.obtain")}</span>
       <div className="astra-obtain-name">
         <FitText text={useFormName(target)} room={184} size={28} />
       </div>
@@ -64,8 +64,8 @@ interface HowProps extends Pick<ObtainProps, "forest" | "requirements" | "target
 }
 
 function How({ forest, requirements, target, source }: HowProps) {
-  const unknown = useTreeText("unknown", "pause_menu.evoreq.unknown");
-  const hatches = useTreeText("hatches", "pause_menu.evoreq.special");
+  const unknown = useText("orion.tree.unknown");
+  const hatches = useText("orion.tree.hatches");
   if (!target.raised) return <div className="astra-obtain-say off">{unknown}</div>;
   if (target.level === FIRST_LEVEL) return <div className="astra-obtain-say">{hatches}</div>;
   if (!requirements.on) return null;

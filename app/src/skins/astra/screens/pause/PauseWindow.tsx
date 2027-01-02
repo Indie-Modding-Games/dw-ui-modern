@@ -7,7 +7,6 @@ import { type RowFocus, useRows } from "../../../../parts/use-rows";
 import type { PageProps } from "../../../../screens/pause/pages";
 import { DateHead } from "./DateHead";
 import { PartnerState } from "./PartnerState";
-import { usePauseText } from "./texts";
 import "./pause.css";
 
 /** Inside the edges of the window, in dp, as in pause.css. */
@@ -69,7 +68,7 @@ export function PauseWindow({ left, onOpen, onBack }: PageProps) {
 
 /** What the entry does, or why it cannot be used now. */
 function Help({ entry }: { entry: PageEntry }) {
-  const help = usePauseText(entry.disabled ? `${entry.id}-off` : entry.id);
+  const help = useText(`orion.pause.${entry.id}${entry.disabled ? "_off" : ""}`);
   return <span className={`astra-pause-help ${entry.disabled ? "off" : ""}`}>{help}</span>;
 }
 

@@ -1,7 +1,7 @@
+import { useText } from "../../../../contract/text";
 import { Key, Prompt } from "../../../../parts/Prompt";
 import type { Mode, Tab } from "../../../../screens/pause/player/tabs";
 import { SHARED } from "./pages";
-import { usePlayerText } from "./texts";
 import { TreePrompts } from "./tree/TreePrompts";
 
 interface FootProps {
@@ -15,8 +15,8 @@ interface FootProps {
 
 /** What the keys do now. */
 export function Foot({ tab, mode, chooses, onTools, onBack }: FootProps) {
-  const game = usePlayerText("game", "pause_menu.title.tools");
-  const medals = usePlayerText("medals", "pause_menu.player_medals");
+  const game = useText("orion.player.game");
+  const medals = useText("orion.player.medals");
   return (
     <div className="astra-player-foot">
       <button className="astra-player-key" tabIndex={-1} onClick={onTools}>

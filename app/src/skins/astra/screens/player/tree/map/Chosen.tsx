@@ -3,7 +3,6 @@ import { FitText } from "../../../../../../parts/FitText";
 import type { Cell } from "../../../../../../screens/pause/player/chart/use-chart";
 import { FormPicture } from "../FormPicture";
 import { FormRow } from "../FormRow";
-import { useTreeText } from "../texts";
 import { useFormName } from "../use-form-name";
 import { type Forest, formsAt } from "../use-forest";
 
@@ -20,12 +19,12 @@ interface ChosenProps {
 /** Who the chosen form is, and what it can become. */
 export function Chosen({ forest, form, onChoose, onOpen }: ChosenProps) {
   const founder = forest.cells[forest.families.founder(form.at)];
-  const family = useTreeText("family", "", { name: useFormName(founder) });
+  const family = useText("orion.tree.family", { name: useFormName(founder) });
   const next = formsAt(forest, forest.kin.children[form.at] ?? []);
   const words = {
-    next: useTreeText("next", "pause_menu.chart_tree"),
-    last: useTreeText("last"),
-    open: useTreeText("open", "pause_menu.chart_tree"),
+    next: useText("orion.tree.next"),
+    last: useText("orion.tree.last"),
+    open: useText("orion.tree.open"),
   };
   const facts = [useText(form.stageName), family].filter((fact) => fact !== "").join(" · ");
   return (

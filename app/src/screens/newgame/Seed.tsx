@@ -1,17 +1,16 @@
 import { useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import type { Rows } from "../../parts/use-rows";
-import { useNewGameText } from "./texts";
 
 export const SEED = "seed";
 export const PASTE = "paste";
 export const RESEED = "reseed";
 
 const TEXTS = "new_game_randomizer";
-const ABOUT: Readonly<Record<string, { own: string; game: string }>> = {
-  [SEED]: { own: "write.about", game: `${TEXTS}.about_seed` },
-  [PASTE]: { own: "paste.about", game: `${TEXTS}.about_paste` },
-  [RESEED]: { own: "reseed.about", game: `${TEXTS}.about_reseed` },
+const ABOUT: Readonly<Record<string, string>> = {
+  [SEED]: "orion.new_game.write.about",
+  [PASTE]: "orion.new_game.paste.about",
+  [RESEED]: "orion.new_game.reseed.about",
 };
 
 interface SeedRowProps {
@@ -22,7 +21,7 @@ interface SeedRowProps {
 
 /** The seed, once the game has `dealt` one, or what is typed of another one. */
 export function SeedField({ rows, dealt, onChoose }: SeedRowProps & { dealt: boolean }) {
-  const fresh = useNewGameText({ own: "seed.off", game: `${TEXTS}.reseed` });
+  const fresh = useText("orion.new_game.seed.off");
   const editing = useSetting(`${TEXTS}.editing`) === true;
   const draft = useSetting(`${TEXTS}.draft`) ?? "";
   const seed = useSetting(`${TEXTS}.seed`) ?? "";
@@ -32,9 +31,7 @@ export function SeedField({ rows, dealt, onChoose }: SeedRowProps & { dealt: boo
       {...rows.row(SEED)}
       onClick={() => onChoose(SEED)}
     >
-      <div className="value-row-label">
-        {useNewGameText({ own: "seed", game: `${TEXTS}.seed` })}
-      </div>
+      <div className="value-row-label">{useText("orion.new_game.seed")}</div>
       <span className="value-row-info">{!dealt ? fresh : editing ? `${draft}_` : seed}</span>
     </button>
   );
@@ -55,15 +52,13 @@ export function SeedCard({ at, dealt }: { at: string; dealt: boolean }) {
 
 /** Before the game has the rules there is no seed yet. */
 function SeedToCome({ at }: { at: string }) {
-  const fixes = useNewGameText({ own: "seed.fixes", game: "" });
-  const means = useNewGameText({ own: "seed.off.about", game: "" });
+  const fixes = useText("orion.new_game.seed.fixes");
+  const means = useText("orion.new_game.seed.off.about");
   return (
     <div className="setup-choice">
-      <span className="setup-choice-name">
-        {useNewGameText({ own: "seed", game: `${TEXTS}.seed` })}
-      </span>
+      <span className="setup-choice-name">{useText("orion.new_game.seed")}</span>
       {means !== "" && <span className="setup-choice-text">{means}</span>}
-      <span className="setup-choice-text">{useNewGameText(ABOUT[at] ?? ABOUT[SEED]!)}</span>
+      <span className="setup-choice-text">{useText(ABOUT[at] ?? ABOUT[SEED]!)}</span>
       {fixes !== "" && <span className="setup-choice-needs">{fixes}</span>}
     </div>
   );
@@ -77,15 +72,13 @@ function DealtSeed({ at }: { at: string }) {
   const wrong = useText(`${TEXTS}.seed_invalid`);
   return (
     <div className="setup-choice">
-      <span className="setup-choice-name">
-        {useNewGameText({ own: "seed", game: `${TEXTS}.seed` })}
-      </span>
-      <span className="setup-choice-text">{useNewGameText(ABOUT[at] ?? ABOUT[SEED]!)}</span>
+      <span className="setup-choice-name">{useText("orion.new_game.seed")}</span>
+      <span className="setup-choice-text">{useText(ABOUT[at] ?? ABOUT[SEED]!)}</span>
       {editing && <span className="setup-choice-typing">{typing}</span>}
       {invalid && !editing && <span className="setup-choice-needs">{wrong}</span>}
       <div className="setup-way on">
         <span className="setup-way-name">{useText(`${TEXTS}.code`, { code })}</span>
-        <span className="setup-way-about">{useNewGameText({ own: "code.about", game: "" })}</span>
+        <span className="setup-way-about">{useText("orion.new_game.code.about")}</span>
       </div>
     </div>
   );

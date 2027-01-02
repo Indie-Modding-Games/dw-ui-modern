@@ -1,9 +1,9 @@
 // Opens views of the simulator in a Chrome without a window, takes their pictures and tells what went wrong.
 //
-//   node tools/simulator/check/check.mjs                          every scene in both skins and all the languages
+//   node tools/simulator/check/check.mjs                          every scene in both skins, in English and Spanish
 //   node tools/simulator/check/check.mjs "scene=bag" "scene=bag Down Enter"   these addresses, then these keys
 //
-// SKINS are those to open (pixel,astra). SITE is the folder to serve (build/simulator) or the address of a page that is
+// SKINS are those to open (pixel,astra) and LANGUAGES those to read them in (en,es, or all). SITE is the folder to serve (build/simulator) or the address of a page that is
 // already served, OUT where the pictures go (build/simulator-check), CHROME the browser.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -15,6 +15,7 @@ import { look } from "./view.mjs";
 const SITE = process.env.SITE ?? join(ROOT, "build/simulator");
 const OUT = process.env.OUT ?? join(ROOT, "build/simulator-check");
 const SKINS = (process.env.SKINS ?? "pixel,astra").split(",");
+const LANGUAGES = process.env.LANGUAGES ?? "en,es";
 const AT_ONCE = 4;
 
 const read = (file) => readFileSync(join(ROOT, "app/simulator", file), "utf8");
@@ -22,7 +23,10 @@ const read = (file) => readFileSync(join(ROOT, "app/simulator", file), "utf8");
 /** Every scene, in each skin and language. */
 function allViews() {
   const scenes = read("scenes/list.yaml").match(/^[\w-]+(?=:)/gm);
-  const languages = JSON.parse(read("content/languages.json"));
+  const languages =
+    LANGUAGES === "all"
+      ? Object.keys(JSON.parse(read("content/languages.json")))
+      : LANGUAGES.split(",");
   return SKINS.flatMap((skin) =>
     languages.flatMap((language) =>
       scenes.map((scene) => `scene=${scene}&skin=${skin}&language=${language}`),

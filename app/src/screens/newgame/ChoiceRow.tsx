@@ -1,9 +1,9 @@
+import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
 import { useSides } from "../../parts/use-ring";
 import type { Rows } from "../../parts/use-rows";
 import { Turner } from "../../parts/Turner";
 import type { Choice } from "./choices";
-import { useNewGameText } from "./texts";
 
 const LABEL_ROOM = 268;
 const VALUE_ROOM = 216;
@@ -22,15 +22,10 @@ export function ChoiceRow({ choice, rows }: { choice: Choice; rows: Rows }) {
       onClick={() => change(1)}
     >
       <div className="value-row-label">
-        <FitText text={useNewGameText(label)} room={LABEL_ROOM} size={LETTERS} />
+        <FitText text={useText(label)} room={LABEL_ROOM} size={LETTERS} />
       </div>
       <Turner onTurn={change}>
-        <FitText
-          text={useNewGameText(sides[at]!.name)}
-          room={VALUE_ROOM}
-          size={LETTERS}
-          held="center"
-        />
+        <FitText text={useText(sides[at]!.name)} room={VALUE_ROOM} size={LETTERS} held="center" />
       </Turner>
     </button>
   );

@@ -3,7 +3,6 @@ import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
 import { BoostedNumber } from "../../../../screens/partner/tech/BoostedNumber";
 import { type Technique, techniqueAt } from "../../../../screens/partner/tech/use-techniques";
-import { usePartnerText } from "./texts";
 
 const PLACES = [0, 1, 2] as const;
 const FINAL = 4;
@@ -32,7 +31,7 @@ interface RowProps {
 
 function Row({ mark, technique, look = "" }: RowProps) {
   const name = useText(technique?.name ?? "");
-  const empty = usePartnerText("empty", "");
+  const empty = useText("orion.partner.empty");
   return (
     <div className={`astra-equipped-row ${look} ${technique ? "" : "empty"}`}>
       <span className="astra-equipped-mark">{mark}</span>

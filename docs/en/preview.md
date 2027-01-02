@@ -73,7 +73,11 @@ tools/simulator/texts.py --languages <dw-languages> --content <extracted content
 
 The texts are those of [dw-languages](https://github.com/Indie-Modding-Games/dw-languages) at the commit in `languages.ref`.
 To add or correct one, change it there, see it here with `--draft`, and once it is merged put its commit in
-`languages.ref`.
+`languages.ref`. `texts.py` writes the 27 languages for the simulator, and copies `orion.yaml`, the words that only these
+windows say, to `packs/ui_modern/localization`, where the game reads them: never edit that copy.
+
+A word is longer in some languages. `LANGUAGES=de,el,ru npm run simulator:check` opens every scene in those, and
+`LANGUAGES=all` in all of them.
 
 Only the commands of `simulation/moves.ts` do something. The bag (`simulation/bag.ts`) moves, sorts, uses and drops as the
 game does, and the shop (`simulation/shop.ts`) sells and buys at its prices, until another scene is shown. The browser places the texts, so it is not

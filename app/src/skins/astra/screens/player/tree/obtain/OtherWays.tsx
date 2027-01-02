@@ -1,7 +1,6 @@
 import { useText } from "../../../../../../contract/text";
 import type { Deed } from "../../../../../../screens/pause/player/chart/other-ways";
 import { ItemIcon } from "../../../parts/ItemIcon";
-import { useTreeText } from "../texts";
 
 interface OtherWaysProps {
   /** The key of the name of the item that gives the form, and of the stage it works on. */
@@ -14,7 +13,7 @@ interface OtherWaysProps {
 
 /** The ways to a form that are no requirement: an item, or something that has to happen. */
 export function OtherWays({ item, given, deed, only }: OtherWaysProps) {
-  const title = useTreeText(only ? "only" : "also");
+  const title = useText(only ? "orion.tree.only" : "orion.tree.also");
   return (
     <div className={`astra-other-ways ${only ? "only" : ""}`}>
       <div className="astra-obtain-head">{title}</div>
@@ -31,14 +30,12 @@ function Gift({ item, given }: { item: string; given: string }) {
       <ItemIcon name={item} size={40} />
       <div className="astra-gift-words">
         <span className="astra-gift-name">{useText(item)}</span>
-        <span className="astra-gift-to">{useTreeText("given", "", { stage })}</span>
+        <span className="astra-gift-to">{useText("orion.tree.given", { stage })}</span>
       </div>
     </div>
   );
 }
 
 function DeedText({ deed }: { deed: Deed }) {
-  return (
-    <div className="astra-deed">{useTreeText(`deed-${deed}`, "pause_menu.evoreq.special")}</div>
-  );
+  return <div className="astra-deed">{useText(`orion.tree.deed_${deed}`)}</div>;
 }

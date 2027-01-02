@@ -3,6 +3,7 @@ import type { View } from "../view/view";
 import { CONTROLS } from "./controls";
 import sheet from "./panel.css?raw";
 import { button, make } from "./parts";
+import { spokenFor } from "../content/languages";
 import { type Words, WORDS } from "./words";
 
 const KEY = "F2";
@@ -46,7 +47,7 @@ class Panel {
 
   /** Draws all of it again, with the focus on the control that had it. */
   #draw(view: View): void {
-    const words = WORDS[view.language];
+    const words = WORDS[spokenFor(view.language)];
     Object.assign(this.#toggle, { title: words.toggle, ariaLabel: words.toggle });
     this.#box.ariaLabel = words.title;
     const at = this.#fields().indexOf(this.#focused!);

@@ -7,7 +7,6 @@ import type { Cell } from "../../../../../../screens/pause/player/chart/use-char
 import { LetterPad } from "../search/LetterPad";
 import { SearchField } from "../search/SearchField";
 import { useSearch } from "../search/use-search";
-import { useTreeText } from "../texts";
 import type { Forest } from "../use-forest";
 import { Chosen } from "./Chosen";
 import { besideOnMap, isWay, layOutMap } from "./layout";
@@ -118,11 +117,11 @@ export function StageMap({ forest, chosen, here, onChoose, onOpen, onLeave }: St
 /** How many forms there are, and how many of them the player knows. */
 function Total({ cells }: { cells: readonly Cell[] }) {
   const known = cells.filter(({ raised }) => raised).length;
-  const words = useTreeText("total", "", { count: cells.length });
+  const words = useText("orion.tree.total", { count: cells.length });
   return (
     <div className="astra-map-total">
       <span className="astra-map-sum">{String(known)}</span>
-      <span>{words || `/ ${cells.length}`}</span>
+      <span>{words}</span>
     </div>
   );
 }

@@ -442,11 +442,12 @@
 .astra-tech-legend {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 10px;
   height: 34px;
   margin-top: 4px;
-  font-size: 19px;
+  font-size: 16px;
   line-height: 24px;
+  white-space: nowrap;
   color: $soft;
 }
 .astra-tech-meaning {

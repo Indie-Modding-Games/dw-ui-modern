@@ -1,4 +1,4 @@
-import type { Language } from "../content/languages";
+import type { Spoken } from "../content/languages";
 
 const ENGLISH = {
   title: "Simulator",
@@ -56,5 +56,5 @@ const SPANISH: Words = {
   copied: "Copiado",
 };
 
-export const WORDS: Readonly<Record<Language, Words>> = { en: ENGLISH, es: SPANISH };
+export const WORDS: Readonly<Record<Spoken, Words>> = { en: ENGLISH, es: SPANISH };
 export type { Words };

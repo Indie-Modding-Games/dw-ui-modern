@@ -1,10 +1,10 @@
 import type { Recording } from "../../mocks/recorded/state";
-import type { Language } from "../content/languages";
+import { type Language, type Spoken, spokenFor } from "../content/languages";
 
 type Values = Record<string, unknown>;
 export type Changes = Partial<Record<"setting" | "query", Values>>;
 /** What the scene changes of the common one, and what another language changes of it. */
-type Data = Changes & { [language in Language]?: Changes };
+type Data = Changes & { [language in Spoken]?: Changes };
 
 const FILES = import.meta.glob<Data>("./data/*.json", { import: "default" });
 
@@ -33,6 +33,6 @@ export async function readScene(
   own: Changes = {},
 ): Promise<Recording> {
   const [common, scene] = await Promise.all([dataOf("common"), dataOf(name)]);
-  const layers = [common, scene, scene[language] ?? {}, own];
+  const layers = [common, scene, scene[spokenFor(language)] ?? {}, own];
   return layers.reduce<Recording>(changed, { setting: {}, query: {}, screen: {} });
 }

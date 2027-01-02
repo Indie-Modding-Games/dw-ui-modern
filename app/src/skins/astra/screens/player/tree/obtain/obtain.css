@@ -113,9 +113,10 @@
   color: $bright;
 }
 
+/* It gives way to the conditions, whose words are longer in some languages. */
 .astra-other-ways {
-  width: 226px;
-  flex-shrink: 0;
+  flex: 0 1 226px;
+  min-width: 0;
 }
 .astra-other-ways.only {
   flex: 1;
@@ -127,6 +128,8 @@
   margin-bottom: 6px;
 }
 .astra-gift-words {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   line-height: 20px;
