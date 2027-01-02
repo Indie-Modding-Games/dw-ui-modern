@@ -11,8 +11,7 @@
   background-color: #eea35c;
 }
 .notebook-ring {
-  border: 6px solid #a07a5a;
-  border-radius: 121px;
+  border-color: #a07a5a;
 }
 .board-frame {
   border-color: #a07a5a;

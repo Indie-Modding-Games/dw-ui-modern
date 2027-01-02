@@ -36,6 +36,8 @@ private:
   std::string traditional_ = appFile("fonts/noto_sans_cjk_tc.otf");
   std::string japanese_ = appFile("fonts/noto_sans_cjk_jp.otf");
   std::string korean_ = appFile("fonts/noto_sans_cjk_kr.otf");
+  std::string saira_ = appFile("fonts/saira_semi_condensed_medium.ttf");
+  std::string sairaBold_ = appFile("fonts/saira_semi_condensed_semi_bold.ttf");
   dwe::test_support::StandInBasePacks packs_{
       DWE_GAME_PACK,
       {{"ui/addons/modern/app/orion.json", manifest_},
@@ -47,7 +49,9 @@ private:
        {"ui/addons/modern/app/fonts/noto_sans_cjk_sc.otf", chinese_},
        {"ui/addons/modern/app/fonts/noto_sans_cjk_tc.otf", traditional_},
        {"ui/addons/modern/app/fonts/noto_sans_cjk_jp.otf", japanese_},
-       {"ui/addons/modern/app/fonts/noto_sans_cjk_kr.otf", korean_}}};
+       {"ui/addons/modern/app/fonts/noto_sans_cjk_kr.otf", korean_},
+       {"ui/addons/modern/app/fonts/saira_semi_condensed_medium.ttf", saira_},
+       {"ui/addons/modern/app/fonts/saira_semi_condensed_semi_bold.ttf", sairaBold_}}};
 };
 
 struct AppUi {
@@ -456,6 +460,26 @@ TEST_CASE("the wheel and a drag move the cursor of a game's list") {
 
   list.on.played.drag(x, list.row(3).second, list.row(2).second - 2.0F);
   CHECK(list.pressed() == std::vector<std::string>{"down"});
+}
+
+TEST_CASE("the bar beside a long list follows the wheel") {
+  AppUi on;
+  on.ui->resize(1280, 720);
+  on.ui->setSetting("pause_menu.start_page", std::string{"options"});
+  on.ui->show("pause_menu", true);
+  on.played.frame();
+  const auto list = on.ui->elementRect("pause_menu", "side-window");
+  const auto before = on.ui->elementRect("pause_menu", "side-thumb");
+  REQUIRE(list.has_value());
+  REQUIRE(before.has_value());
+  on.ui->handleEvent(
+      platform::MouseMoved{.x = list->left + 20.0F, .y = (list->top + list->bottom) / 2.0F});
+  on.ui->handleEvent(platform::MouseWheelMoved{.x = 0.0F, .y = -1.0F});
+  on.played.frame();
+  on.played.frame();
+  const auto after = on.ui->elementRect("pause_menu", "side-thumb");
+  REQUIRE(after.has_value());
+  CHECK(after->top > before->top);
 }
 
 TEST_CASE("the right button goes back in a window") {

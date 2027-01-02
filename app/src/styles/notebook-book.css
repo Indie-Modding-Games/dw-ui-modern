@@ -103,6 +103,8 @@
   top: -5px;
   width: 242px;
   height: 242px;
+  border: 4px solid #d0572a;
+  border-radius: 121px;
 }
 .book-entry.on .notebook-ring {
   display: flex;

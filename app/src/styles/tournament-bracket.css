@@ -30,6 +30,9 @@
   position: absolute;
   left: 96px;
   top: 168px;
+  display: flex;
+  align-items: center;
+  height: 384px;
 }
 .bracket-piece {
   position: absolute;

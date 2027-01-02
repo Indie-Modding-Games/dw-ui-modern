@@ -6,7 +6,6 @@ import { Glyph } from "../../../../parts/Glyph";
 import { WeatherIcon } from "../../../../parts/WeatherIcon";
 import { StageBadge } from "../../../../screens/partner/status/Marks";
 import { Ails } from "./Care";
-import { usePartnerText } from "./texts";
 
 const ROOM = 234;
 const LIVES = [0, 1, 2];
@@ -28,7 +27,7 @@ export function Portrait() {
       </div>
       {nickname !== "" && <span className="astra-partner-species">{species}</span>}
       <div className="astra-lives">
-        <span className="astra-fact-label">{usePartnerText("lives", "partner_menu.lifetime")}</span>
+        <span className="astra-fact-label">{useText("hud.lives_box.label")}</span>
         <div className="astra-hearts">
           {LIVES.map((place) => (
             <Glyph key={place} name={place < lives ? "life" : "no-life"} scale={0.85} />
@@ -57,8 +56,8 @@ function Food() {
 function Weathers() {
   const likes = useSetting("partner.weather.likes") ?? "";
   const dislikes = useSetting("partner.weather.dislikes") ?? "";
-  const liked = usePartnerText("likes", "");
-  const disliked = usePartnerText("dislikes", "");
+  const liked = useText("partner_menu.likes");
+  const disliked = useText("partner_menu.dislikes");
   if (likes === "") return null;
   return (
     <>

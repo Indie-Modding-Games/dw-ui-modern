@@ -14,3 +14,10 @@
   border-radius: 2px;
   background-color: $line;
 }
+.side-start {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}

@@ -13,7 +13,7 @@ const ROWS = 8;
 const ROW_RIBBON = 36;
 const LETTERS = 26;
 /** What the name and the count share, and what the bar of a locked row takes of it. */
-const ROW_ROOM: PerSkin<number> = { pixel: 377, astra: 401 };
+const ROW_ROOM: PerSkin<number> = { pixel: 365, astra: 389 };
 const BAR_ROOM = 82;
 
 function EntryRow(props: { entry: CareRow; at: boolean; onPick: () => void }) {

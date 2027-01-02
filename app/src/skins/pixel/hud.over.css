@@ -16,8 +16,7 @@
 .plate .hud-button {
   line-height: 30px;
 }
-.plate .care-badge,
-.apart .care-badge {
+.plate .care-badge {
   color: #ff9488;
 }
 .apart .hud-button {
@@ -36,7 +35,8 @@
   background-color: transparent;
 }
 .apart .care-badge {
-  top: 72px;
+  bottom: 76px;
+  color: #e2483d;
   border-left-width: 0;
 }
 

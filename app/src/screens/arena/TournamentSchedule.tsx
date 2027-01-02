@@ -33,11 +33,7 @@ interface TextLinesProps extends Lines {
 /** Lines the game already has as words, each run with its colour. */
 function TextLines({ rows, runs, text, color, chosen = -1, onLine }: TextLinesProps) {
   return rowsOf(rows).map((row, at) => (
-    <div
-      key={row}
-      className={`cup-line ${at === chosen ? "at" : ""}`}
-      onClick={() => onLine?.(at)}
-    >
+    <div key={row} className={`cup-line ${at === chosen ? "at" : ""}`} onClick={() => onLine?.(at)}>
       <div className="entry-cursor" />
       {rowsOf(runs.number(row)).map((run) => (
         <span key={run} className={`text-color-${color.text(`${row}.${run}`)}`}>

@@ -1903,6 +1903,7 @@ declare module "@adoriona/orion-host" {
     "host.controls": string;
     "host.top": string;
     "host.map": string;
+    "host.scrolled": number;
   }
   interface HostEvents {
     "event.story.changed": { version: number; name: string; value: string };

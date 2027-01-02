@@ -6,7 +6,7 @@ import type { RowFocus, Rows } from "../../parts/use-rows";
 import { PackIcon } from "../../parts/PackIcon";
 import { ItemBox } from "./ItemBox";
 import { slotEntry } from "./pages";
-import { SideScroll, useTopRow } from "../../parts/SideScroll";
+import { SideScroll, SideStart, useTopRow } from "../../parts/SideScroll";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 import type { Bag, Slot } from "../../contract/screens/partner_menu";
 
@@ -128,7 +128,8 @@ export function ItemsPage({ bag, rows, inBattle }: ItemsPageProps) {
   return (
     <>
       <div className={`slots ${total > SHORT ? "long" : ""} ${none ? "none" : ""}`}>
-        <div className="slot-list" style={{ maxHeight: shown * row }}>
+        <div className="slot-list side-window" style={{ maxHeight: shown * row }}>
+          <SideStart />
           {slots.map((slot) => (
             <SlotButton
               key={slot.index}

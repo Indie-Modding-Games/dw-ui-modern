@@ -2,7 +2,7 @@ import { getState } from "@adoriona/orion-host";
 import { send, useSetting } from "../../contract/game";
 import { useText } from "../../contract/text";
 import { FitText } from "../../parts/FitText";
-import { SideScroll, useTopRow } from "../../parts/SideScroll";
+import { SideScroll, SideStart, useTopRow } from "../../parts/SideScroll";
 import { useStepFrom } from "../../parts/use-ring";
 import type { Rows } from "../../parts/use-rows";
 import { change, type Option, reset } from "../../contract/screens/pause_menu/options";
@@ -112,7 +112,8 @@ export function SettingsPage({ rows, asks, entry }: PageProps) {
   };
   return (
     <div className="dev-page dev-settings">
-      <div className="dev-options">
+      <div className="dev-options side-window">
+        <SideStart />
         {SWITCHES.map((name) => (
           <SwitchRow key={name} name={name} rows={rows} />
         ))}

@@ -41,6 +41,10 @@
   min-width: 66px;
   margin-right: 12px;
 }
+.field-hints.apart {
+  position: absolute;
+  inset: 0;
+}
 .apart .hud-button {
   position: absolute;
   left: 20px;
@@ -54,10 +58,10 @@
   background-color: #1c2633;
 }
 .apart .menu-button {
-  top: 20px;
+  bottom: 24px;
 }
 .apart .care-badge {
-  top: 62px;
+  bottom: 66px;
   border-left: 3px solid $focus;
   color: $focus;
 }

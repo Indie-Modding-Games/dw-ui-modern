@@ -1,3 +1,5 @@
+import type { ElementStyle, Motion } from "@adoriona/orion-dom";
+
 import { cutOf } from "../../../parts/Sprite";
 import { wrap } from "./maths";
 import type { Kind, Row, Scene } from "./scene";
@@ -21,6 +23,9 @@ const FEELS = 85;
 const OPACITY_STEPS = 64;
 const RADIAN = Math.PI / 180;
 
+type Drawn = { style: ElementStyle };
+type To = readonly [number, number, number, number, number, number];
+
 /** Three numbers of its own, from -1 to 1, the same every time. */
 const diceOf = (number: number): readonly [number, number, number] => {
   const die = (one: number) => 2 * wrap(number * (0.618 + 0.137 * one) + 0.31 * one, 1) - 1;
@@ -31,17 +36,18 @@ const diceOf = (number: number): readonly [number, number, number] => {
 const fine = (value: number, steps: number): number => Math.round(value * steps) / steps;
 
 /** Orion knows no skew: the same as a turn, a size and another turn. */
-function leant(angle: number, lean: number, wide: number, high: number): string {
+function leant(angle: number, lean: number, wide: number, high: number): Motion[] {
   const [sin, cos] = [Math.sin(angle * RADIAN), Math.cos(angle * RADIAN)];
   const tan = Math.tan(lean * RADIAN);
   const [a, b] = [cos * wide, (cos * tan - sin) * high];
   const [c, d] = [sin * wide, (sin * tan + cos) * high];
   const [whole, apart] = [Math.hypot(a + d, c - b) / 2, Math.hypot(a - d, c + b) / 2];
   const [one, other] = [Math.atan2(c + b, a - d), Math.atan2(c - b, a + d)];
-  const turn = ((other + one) / 2 / RADIAN).toFixed(3);
-  const before = ((other - one) / 2 / RADIAN).toFixed(3);
-  const size = `${(whole + apart).toFixed(4)}, ${(whole - apart).toFixed(4)}`;
-  return ` rotate(${turn}deg) scale(${size}) rotate(${before}deg)`;
+  return [
+    ["rotate", fine((other + one) / 2 / RADIAN, 1000)],
+    ["scale", fine(whole + apart, 10000), fine(whole - apart, 10000)],
+    ["rotate", fine((other - one) / 2 / RADIAN, 1000)],
+  ];
 }
 
 /** What an image of a row needs to show its part of the atlas, at the size it has on the table. */
@@ -71,12 +77,12 @@ export class Piece {
   kept = 0;
   awayX = 0;
   awayY = 0;
-  readonly #element: HTMLElement;
+  readonly #element: Drawn;
   #steps = -1;
   #drawn: readonly number[] = [];
 
   constructor(element: HTMLElement, row: Row, kind: Kind | undefined, place: number) {
-    this.#element = element;
+    this.#element = element as unknown as Drawn;
     this.row = row;
     this.kind = kind;
     this.x = (row.left + row.turnX) * DP;
@@ -113,22 +119,15 @@ export class Piece {
     ] as const;
     if (to.every((value, at) => value === this.#drawn[at])) return;
     this.#drawn = to;
-    this.#element.style.setProperty("transform", written(...to, first));
+    this.#element.style.setTransform(...written(to, first));
   }
 }
 
-function written(
-  x: number,
-  y: number,
-  angle: number,
-  lean: number,
-  wide: number,
-  high: number,
-  first: number,
-): string {
-  const place = `translate(${x}px, ${y}px)`;
-  if (lean !== 0) return place + leant(angle, lean, wide, high);
-  const turned = angle === 0 ? "" : ` rotate(${angle}deg)`;
-  const sized = wide === 1 && high === 1 ? "" : ` scale(${wide}, ${high})`;
-  return place + turned + sized + (first === 0 ? "" : ` rotate(${first.toFixed(2)}deg)`);
+function written([x, y, angle, lean, wide, high]: To, first: number): Motion[] {
+  const steps: Motion[] = [["translate", x, y]];
+  if (lean !== 0) return steps.concat(leant(angle, lean, wide, high));
+  if (angle !== 0) steps.push(["rotate", angle]);
+  if (wide !== 1 || high !== 1) steps.push(["scale", wide, high]);
+  if (first !== 0) steps.push(["rotate", fine(first, 100)]);
+  return steps;
 }

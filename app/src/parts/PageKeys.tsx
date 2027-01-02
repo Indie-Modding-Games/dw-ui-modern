@@ -18,6 +18,8 @@ export interface PageHint {
 
 /** The measures of a key and of what is round it, in letters. */
 const KEY = { least: 1.25, sides: 0.5, after: 0.12 };
+/** The two borders of a key, in px: they keep their width as the letters get smaller. */
+const BORDERS = 5.6;
 const SAYS = 0.3;
 const AFTER_HINT = 0.6;
 
@@ -74,8 +76,9 @@ export function PageKeys({ hints, room, size }: PageKeysProps) {
       sum + own.reduce((all, key) => all + keyWidth(key), 0) + SAYS + textWidth(text) + AFTER_HINT,
     -AFTER_HINT,
   );
+  const borders = shown.reduce((sum, { own }) => sum + own.length * BORDERS, 0);
   return (
-    <div className="page-keys" style={{ fontSize: Math.min(size, room / letters) }}>
+    <div className="page-keys" style={{ fontSize: Math.min(size, (room - borders) / letters) }}>
       {shown.map(({ own, text }, at) => (
         <div key={at} className={`page-hint ${at === shown.length - 1 ? "last" : ""}`}>
           {own.map((control, key) => (

@@ -12,7 +12,7 @@ The host is a static library with one entry, `dwe_ui_backend_entry_orion`. It in
 | screens | State `screen.<name>` and `host.top`; an unbuilt screen counts as open and is logged once |
 | `tick` | Menu steps become Orion's actions, and the event `host.step` for the screens. The device in use is the state `host.device`; the pad's family and the player's own controls are `host.controls`, and each change asks for the prompts again |
 | `event` | Pointer, wheel and the drag of a list. A turn of the wheel that scrolls nothing, and each step of a drag, is the event `host.wheel` |
-| `update` | Runs Orion and answers its commands, up to six rounds in a frame, then paints |
+| `update` | Runs Orion and answers its commands, up to six rounds in a frame, then paints. The state `host.scrolled` is how far a long list has gone, in pages, for the bar beside it |
 | `draw_list` | The last painted list |
 
 A command of the screens reaches the game by its prefix: `command.` and `report.` are sent, `query.` and `action.` are

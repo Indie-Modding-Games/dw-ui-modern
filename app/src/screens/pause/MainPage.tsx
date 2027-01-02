@@ -1,6 +1,6 @@
 import { useSetting } from "../../contract/game";
 import { useQuery } from "../../contract/query";
-import { type PageEntry, useEntries } from "../../contract/screens/pause_menu/entries";
+import { firstEntry, type PageEntry, useEntries } from "../../contract/screens/pause_menu/entries";
 import { useText } from "../../contract/text";
 import { useCapitals } from "../../parts/capitals";
 import { FitText } from "../../parts/FitText";
@@ -69,7 +69,7 @@ function Tile({ entry, focus }: TileProps) {
 
 export function MainPage({ left, onOpen }: PageProps) {
   const entries = useEntries(() => onOpen("player"));
-  const rows = useRows(left ?? "items");
+  const rows = useRows(left ?? firstEntry());
   return (
     <div className="field-menu">
       <SeasonPlate />

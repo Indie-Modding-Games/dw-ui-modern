@@ -80,7 +80,7 @@ const HINTS = [
   { keys: ["tab_previous", "tab_next"], text: "calendar.key_cup" },
   { keys: ["cancel"], text: "calendar.back" },
 ];
-const HINT_ROOM = 520;
+const HINT_ROOM = 528;
 
 /** Along the foot: today's and tomorrow's cups, the partner's entry and the keys. */
 export function Strips({ year }: { year: Year }) {

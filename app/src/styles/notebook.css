@@ -51,7 +51,7 @@
 
 .notebook-meter {
   position: absolute;
-  padding: 3px;
+  padding: 2px;
   border: 2px solid #8a6a45;
 }
 .notebook-meter-fill {
@@ -67,7 +67,7 @@
 .notebook-stamped {
   flex-shrink: 0;
   padding: 0 0.5em;
-  border: 4px solid #1f6b3f;
+  border: 3px solid #1f6b3f;
   line-height: 1.25em;
   white-space: nowrap;
   color: #1f6b3f;

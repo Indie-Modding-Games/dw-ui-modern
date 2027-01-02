@@ -1,7 +1,10 @@
 import { useControls } from "../../contract/game";
+import { useQuery } from "../../contract/query";
 import { useTexts } from "../../contract/text";
 import { type Face, textWidth } from "../../parts/text-width";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
+import { CHANGE_TARGET } from "./commands";
+import { INTRO_EVENTS, STATE_EVENTS } from "./use-orders";
 
 /** The letters of the hints and of the weather's names, in dp. */
 interface Letters {
@@ -34,6 +37,30 @@ export function useHintsWidth(hints: readonly Hint[]): number {
   );
   const words = texts.reduce((sum, text) => sum + textWidth(text, face) * letters, 0);
   return keys + words + HINT.between * (hints.length - 1) + HINT.sides;
+}
+
+/** The hints of a battle, as far as their width goes. */
+function hintsOf(helper: boolean, canTarget: boolean): Hint[] {
+  const bag = { actions: ["menu"], text: "battle.prompt.bag" };
+  if (helper) return [bag, { actions: ["extra"], text: "battle.prompt.cheer" }];
+  const target = { actions: ["battle_target"], text: "battle.folder.target" };
+  return [
+    { actions: ["nav_left", "nav_right"], text: "battle.prompt.choose" },
+    { actions: ["confirm"], text: "battle.prompt.command" },
+    ...(canTarget ? [target] : []),
+    bag,
+  ];
+}
+
+/** How wide the hints of the battle on show are; 0 when the partner fights alone. */
+export function useFightHints(): number {
+  const state = useQuery("battle.state", STATE_EVENTS);
+  const commands = useQuery("battle.commands", INTRO_EVENTS) ?? [];
+  const canTarget = commands.some(
+    ({ command, available }) => command === CHANGE_TARGET && available,
+  );
+  const alone = !state || (commands.length === 0 && !state.bag.available && !state.helper);
+  return useHintsWidth(alone ? [] : hintsOf(state.helper, canTarget));
 }
 
 /** How far the weather reaches from the left with the names of its two rows. */

@@ -33,7 +33,7 @@ export const HUD_LOOKS: PerSkin<HudLook> = {
 const PARTNER = { top: 42, width: 312 };
 const ALLIES_TOP = 192;
 const STRIP = { left: 51, top: 42, height: 141 };
-const PROMPTS = { side: 16, bottom: 12, width: 420, height: 34 };
+const PROMPTS = { side: 16, bottom: 12, height: 34 };
 const ORDERS_WIDTH = 480;
 
 /** A window this low has no room for every rival over the orders: the target stays alone, and then none does. */
@@ -57,6 +57,8 @@ interface Shown {
   allies: number;
   /** Whether the player leads the battle from the bar at the foot. */
   led: boolean;
+  /** How wide the row of key hints is. */
+  hints: number;
   /** How many orders the strip has. */
   orders: number;
   look: HudLook;
@@ -69,17 +71,22 @@ const box = (left: number, top: number, width: number, height: number): Box => (
   bottom: top + height,
 });
 
-export function hudBoxes({ width, height, enemies, allies, led, orders, look }: Shown): Box[] {
+export function hudBoxes({
+  width,
+  height,
+  enemies,
+  allies,
+  led,
+  hints,
+  orders,
+  look,
+}: Shown): Box[] {
   const right = width - look.side - PARTNER.width;
-  const boxes = [
-    box(right, PARTNER.top, PARTNER.width, look.partner),
-    box(
-      width - PROMPTS.side - PROMPTS.width,
-      height - PROMPTS.bottom - PROMPTS.height,
-      PROMPTS.width,
-      PROMPTS.height,
-    ),
-  ];
+  const boxes = [box(right, PARTNER.top, PARTNER.width, look.partner)];
+  if (hints > 0) {
+    const top = height - PROMPTS.bottom - PROMPTS.height;
+    boxes.push(box(width - PROMPTS.side - hints, top, hints, PROMPTS.height));
+  }
   if (allies > 0) boxes.push(box(right, ALLIES_TOP, PARTNER.width, allies * look.ally));
   if (!led) {
     if (orders > 0) boxes.push(box(STRIP.left, STRIP.top, frameWidth(orders), STRIP.height));

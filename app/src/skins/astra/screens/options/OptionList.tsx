@@ -1,6 +1,6 @@
 import type { FilledSection } from "../../../../contract/screens/pause_menu/categories";
 import { useText } from "../../../../contract/text";
-import { SideScroll, useTopRow } from "../../../../parts/SideScroll";
+import { SideScroll, SideStart, useTopRow } from "../../../../parts/SideScroll";
 import type { Rows } from "../../../../parts/use-rows";
 import { SectionTitle } from "../../../../parts/SectionTitle";
 import { SettingRow } from "./SettingRow";
@@ -38,7 +38,8 @@ export function OptionList({ sections, locked, rows, touch }: OptionListProps) {
   const top = useTopRow(rowOf(rows.focused, sections), shown, total);
   return (
     <div className="astra-settings-window value-rows">
-      <div className="astra-settings-list" style={{ height: shown * row }}>
+      <div className="astra-settings-list side-window" style={{ height: shown * row }}>
+        <SideStart />
         <div style={{ transform: `translateY(${(top % 1) * row}px)` }}>
           {sections.map(({ title, options }) => (
             <div key={title}>

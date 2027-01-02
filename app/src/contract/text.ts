@@ -120,3 +120,9 @@ export function useText(key: string, values?: TextValues): string {
   const found = useSyncExternalStore(listen, () => texts.get(counted || place)) ?? "";
   return values && counted === "" ? filled(found, values) : found;
 }
+
+/** What is left of a text such as "Seed: {value}" without its value. */
+export const bare = (text: string): string => text.replace("{value}", "").replace(/[\s:：]+$/, "");
+
+/** The name of something in a text that the game writes together with its value. */
+export const useLabel = (key: string): string => bare(useText(key));

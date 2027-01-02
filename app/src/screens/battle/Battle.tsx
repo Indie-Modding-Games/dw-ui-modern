@@ -19,9 +19,9 @@ import { Charge, Finisher } from "./Finisher";
 import { FolderNotice, FolderPanel } from "./FolderPanel";
 import { Opening } from "./Opening";
 import { OrderBar } from "./OrderBar";
-import { type Hint, useHintsWidth } from "./hint-room";
+import { useFightHints } from "./hint-room";
 import { shownEnemies } from "./hud-boxes";
-import { OverFighters, OwnerMarks, Shout } from "./OverFighters";
+import { Numbers, OwnerMarks, RivalBars, Shout } from "./OverFighters";
 import { STATE_EVENTS, useOrders } from "./use-orders";
 import { type PerSkin, useSkin } from "../../skins/use-skin";
 
@@ -46,19 +46,6 @@ function ChooseHint() {
       <span>{useText("battle.prompt.choose")}</span>
     </div>
   );
-}
-
-/** The hints of a battle, as far as their width goes. */
-function hintsOf(helper: boolean, canTarget: boolean): Hint[] {
-  const bag = { actions: ["menu"], text: "battle.prompt.bag" };
-  if (helper) return [bag, { actions: ["extra"], text: "battle.prompt.cheer" }];
-  const target = { actions: ["battle_target"], text: "battle.folder.target" };
-  return [
-    { actions: ["nav_left", "nav_right"], text: "battle.prompt.choose" },
-    { actions: ["confirm"], text: "battle.prompt.command" },
-    ...(canTarget ? [target] : []),
-    bag,
-  ];
 }
 
 function Hints({ helper, canTarget }: { helper: boolean; canTarget: boolean }) {
@@ -101,7 +88,7 @@ function Fight({ state, folder }: FightProps) {
   );
   // A partner that fights alone takes no orders and no items, so neither they nor their keys show.
   const alone = orders.commands.length === 0 && !state.bag.available && !state.helper;
-  const hints = useHintsWidth(alone ? [] : hintsOf(state.helper, canTarget));
+  const hints = useFightHints();
   const height = useWindow()?.height ?? Infinity;
   const { phase } = state;
   const opening = phase === "intro";
@@ -177,8 +164,9 @@ export function Battle() {
     <div className="battle">
       <OwnerMarks />
       <Shout />
+      <RivalBars />
       {seen && folder && commands && <Fight state={state} folder={folder} />}
-      <OverFighters />
+      <Numbers />
       <DeathCountdown />
       {opening && <Opening />}
       {phase === "end" && (
