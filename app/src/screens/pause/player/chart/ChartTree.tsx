@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { cue, useSetting, useStep } from "../../../../contract/game";
-import { usePlaces } from "../../../../contract/places";
+import { cue, useStep } from "../../../../contract/game";
 import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
 import type { Face } from "../../../../parts/text-width";
 import { type PerSkin, useSkin } from "../../../../skins/use-skin";
 import { SmallSpecies } from "../SmallSpecies";
 import { RequirementsBox } from "./RequirementsBox";
-import { outlookOf, requirementsOf, scoreOf } from "./requirements";
 import type { Branch, Tree } from "./tree";
 import type { Cell } from "./use-chart";
+import { useRequirements } from "./use-requirements";
 
 const ICON = 48;
 const OWN = { left: 420, top: 201 };
@@ -85,15 +84,9 @@ interface ChartTreeProps {
 /** What a form comes from and what it can become, with what each of those asks. */
 export function ChartTree({ source, tree, cells }: ChartTreeProps) {
   const letters = useSkin(LETTERS);
-  const asked = useSetting("evolution_requirements") === true;
-  const ready = useSetting("evoreq.ready") === true;
-  const on = asked && ready && tree.to.length > 0;
-  const hours = useSetting("evoreq.hours") ?? "";
-  const random = useSetting("evoreq.random") === true;
-  const requirements = usePlaces("evoreq.req.<id>");
-  const scores = usePlaces("evoreq.partner.<id>");
-  const partner = outlookOf(useSetting("evoreq.partner") ?? "");
-  const outlook = on && partner?.species === source.species ? partner : undefined;
+  const requirements = useRequirements(cells);
+  const on = requirements.on && tree.to.length > 0;
+  const outlook = on ? requirements.outlookFor(source) : undefined;
   const picked = tree.to.findIndex(({ cell }) => cell.species === outlook?.next);
   const [last, setLast] = useState(Math.max(0, picked));
   const [chosen, choose] = useState<number | null>(Math.max(0, picked));
@@ -109,11 +102,10 @@ export function ChartTree({ source, tree, cells }: ChartTreeProps) {
     cue("move");
   });
 
-  const scoreFor = ({ species }: Cell) =>
-    outlook ? scoreOf(scores.text(`${species}`)) : undefined;
   const verdictOf = ({ cell }: Branch): Verdict => {
-    if (!outlook) return "";
-    return scoreFor(cell)?.passes || outlook.next === cell.species ? "ready" : "far";
+    const isReady = requirements.isReady(cell, source);
+    if (isReady === undefined) return "";
+    return isReady ? "ready" : "far";
   };
 
   return (
@@ -143,17 +135,11 @@ export function ChartTree({ source, tree, cells }: ChartTreeProps) {
       </div>
       {target && (
         <RequirementsBox
-          of={requirementsOf({
-            target: target.cell,
+          of={requirements.of(
+            target.cell,
             source,
-            targets: tree.to.map(({ cell }) => cell),
-            cells,
-            requirement: requirements.text(`${target.cell.species}`),
-            hours,
-            random,
-            outlook,
-            score: scoreFor(target.cell),
-          })}
+            tree.to.map(({ cell }) => cell),
+          )}
         />
       )}
     </div>

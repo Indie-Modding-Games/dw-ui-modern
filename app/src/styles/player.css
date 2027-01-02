@@ -32,9 +32,6 @@
   display: flex;
   justify-content: center;
 }
-.player-tab.leave {
-  margin-left: auto;
-}
 
 .player-profile,
 .medals-tab,
@@ -74,9 +71,6 @@
 .medal-slot,
 .medal-text,
 .medal-large,
-.medal-shelf,
-.shelf-medal,
-.shelf-name,
 .card-cell,
 .card-large,
 .copies-box {

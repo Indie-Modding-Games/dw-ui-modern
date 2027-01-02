@@ -1,19 +1,13 @@
-import { useText } from "../../../../contract/text";
 import { FitText } from "../../../../parts/FitText";
 import { textWidth } from "../../../../parts/text-width";
 import { type PerSkin, useSkin } from "../../../../skins/use-skin";
 import type { Requirements, Row, Words } from "./requirements";
+import { useRequirementWords } from "./use-requirement-words";
 
 const ROOM = 266;
 const GAP = 8;
 const INDENTS = { title: 0, group: 24, item: 33, plain: 24 } as const;
 const SIZES: PerSkin<number> = { pixel: 15, astra: 16 };
-
-function useWords(words: Words | undefined): string {
-  const name = useText(words?.name ?? "");
-  const text = useText(words?.key ?? "", { ...words?.values, name });
-  return text + (words?.after ?? "");
-}
 
 const lookOf = (met: boolean | undefined) => (met === undefined ? "" : met ? "met" : "unmet");
 
@@ -28,8 +22,8 @@ function Mark({ met }: { met: boolean }) {
 
 function RequirementRow({ row: { look, words, value, met } }: { row: Row }) {
   const size = useSkin(SIZES);
-  const text = useWords(words);
-  const shown = useWords(value);
+  const text = useRequirementWords(words);
+  const shown = useRequirementWords(value);
   const taken = shown === "" ? 0 : textWidth(shown, "body") * size + GAP;
   return (
     <div className={`req-row of-${look}`}>
@@ -45,7 +39,7 @@ function RequirementRow({ row: { look, words, value, met } }: { row: Row }) {
 function Foot({ words, look }: { words: Words; look: string }) {
   return (
     <div className={`req-foot held-center ${look}`}>
-      <FitText text={useWords(words)} room={ROOM} size={useSkin(SIZES)} held="center" />
+      <FitText text={useRequirementWords(words)} room={ROOM} size={useSkin(SIZES)} held="center" />
     </div>
   );
 }

@@ -13,6 +13,8 @@ const MEGA_ORDER = new Map([
 ]);
 const LATER = 100;
 const MEGA = "mega";
+/** The level whose name the Megas have; the game may still count them one below. */
+const MEGA_LEVEL = 6;
 
 export interface Cell extends Place {
   at: number;
@@ -24,6 +26,8 @@ export interface Cell extends Place {
   left: number;
   top: number;
   level: number;
+  /** Its level, with the Megas after all the others. */
+  order: number;
   /** The colours of its stage. */
   stage: string | undefined;
   /** The key of the name of its stage. */
@@ -91,6 +95,7 @@ export function useChart(): Chart {
     const places = layOut(species);
     const cells = species.map(({ at, id, mega: rank }): Cell => {
       const level = Math.floor(levels.number(`${at}`));
+      const order = rank === undefined ? level : MEGA_LEVEL;
       const stage = stageOf(level);
       const canonicalStage = MEGA_ORDER.has(id) ? MEGA : stage;
       return {
@@ -103,10 +108,11 @@ export function useChart(): Chart {
         left: numbers.number(`${at}.u`),
         top: numbers.number(`${at}.v`),
         level,
+        order,
         stage: rank === undefined ? stage : MEGA,
         stageName: canonical
           ? `pause_menu.chart_stage.${canonicalStage}`
-          : `pause_menu.chart_level.${level}`,
+          : `pause_menu.chart_level.${order}`,
         raised: known.has(Math.floor(numbers.number(`${at}.index`))),
       };
     });

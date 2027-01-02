@@ -25,10 +25,12 @@ export interface OwnOptions {
 interface PauseMenuProps {
   /** The first page as a skin draws it. */
   Main?: ComponentType<PageProps>;
+  /** The pages of the player as a skin draws them. */
+  Player?: ComponentType<PageProps>;
   options?: OwnOptions;
 }
 
-export function PauseMenu({ Main = MainPage, options }: PauseMenuProps) {
+export function PauseMenu({ Main = MainPage, Player = PlayerPages, options }: PauseMenuProps) {
   const touch = useTouch();
   const atTitle = useSetting("pause_menu.at_title") === true;
   const start = useSetting("pause_menu.start_page");
@@ -71,7 +73,7 @@ export function PauseMenu({ Main = MainPage, options }: PauseMenuProps) {
     <Fitted need={page === "options" ? optionsRoom : MENU}>
       <Scrim look={`scrim pause-pages ${page === "main" ? "bare" : ""}`}>
         {page === "main" && <Main {...props} />}
-        {page === "player" && <PlayerPages {...props} />}
+        {page === "player" && <Player {...props} />}
         {page === "minimap" && <MinimapPage onBack={back} />}
         {page === "options" && (
           <Options asking={asking} ask={setAsking} atTitle={atTitle} onBack={back} />

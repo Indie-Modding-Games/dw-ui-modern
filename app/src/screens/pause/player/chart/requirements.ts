@@ -3,6 +3,9 @@ import type { Cell } from "./use-chart";
 
 const TEXT = "pause_menu.evoreq.";
 export const UNKNOWN = `${TEXT}unknown`;
+export const SPECIAL = `${TEXT}special`;
+/** What has to hold before anything else counts. */
+export const GATE = `${TEXT}gate`;
 /** The partner's next form, when the player has not discovered it. */
 const UNDISCOVERED = -2;
 const MOST_ENTRIES = 13;
@@ -44,6 +47,8 @@ export interface Outlook {
 
 export interface Score {
   points: number;
+  /** The points that are enough. */
+  pass: number;
   groups: number;
   passes: boolean;
   rows: readonly { value: string; met: boolean }[];
@@ -70,6 +75,7 @@ export function scoreOf(text: string): Score | undefined {
   const [points = 0, pass = 1, groups = 0] = numbersOf(head);
   return {
     points,
+    pass,
     groups,
     passes: points >= pass,
     rows: rows.map((row) => {
