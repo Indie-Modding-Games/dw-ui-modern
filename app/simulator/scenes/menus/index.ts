@@ -11,6 +11,9 @@ import { map } from "./map";
 import { pause } from "./pause";
 import { pauseFull } from "./pause-full";
 import { player } from "./player";
+import { playerAll } from "./player-all";
+import { playerCrowd } from "./player-crowd";
+import { playerFull } from "./player-full";
 import { status } from "./status";
 import { techniques } from "./techniques";
 
@@ -27,6 +30,9 @@ export const menus = group({
     bagFull,
     bagStart,
     player,
+    playerFull,
+    playerAll,
+    playerCrowd,
     care,
     careNeeds,
     collections,

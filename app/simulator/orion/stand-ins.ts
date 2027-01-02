@@ -1,4 +1,5 @@
 import { bridge } from "./bridge";
+import { figureAt } from "./figures";
 import medal from "./pictures/medal.svg";
 import minimap from "./pictures/minimap.svg";
 import partner from "./pictures/partner.svg";
@@ -15,5 +16,5 @@ const DRAWN: Readonly<Record<string, string>> = {
 };
 
 export function standIns(): void {
-  bridge.__simulatorPicture = (source) => DRAWN[source] ?? source;
+  bridge.__simulatorPicture = (source) => DRAWN[source] ?? figureAt(source) ?? source;
 }

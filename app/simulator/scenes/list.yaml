@@ -10,6 +10,9 @@ bag: t-items-bag
 bag-full: t-items-bag
 bag-start: t-items-bag
 player: t-player-player
+player-full: t-player-player
+player-all: t-player-player
+player-crowd: t-player-player
 care: t-shows-care-menu
 care-needs: t-shows-care-menu
 collections: t-shows-collections

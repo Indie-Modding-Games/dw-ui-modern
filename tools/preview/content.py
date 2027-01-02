@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gathers what the preview reads of the game's packs into build/preview: the texts of the languages (texts/), the
-fonts that the game lends (ui/fonts/) and the pictures (pictures/), with every colouring that the recorded states name. Run it again after recording new states.
+fonts that the game lends (ui/fonts/) and the pictures (pictures/), with every colouring that the recorded states name and the
+models of the Digimon. Run it again after recording new states.
 
   content.py --ui <UI pack> <content pack>...      the packs from the lowest to the highest
   content.py --language de,ja <content pack>...    only the texts of these languages, over those in English
@@ -12,6 +13,8 @@ from pathlib import Path
 
 import yaml
 from PIL import Image
+
+from models import models
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build/preview"
@@ -122,6 +125,7 @@ def main():
     fonts(options.packs)
     if options.ui:
         pictures(options.packs, options.ui)
+        models(options.packs, BUILD / "pictures/runtime/digimon")
 
 
 if __name__ == "__main__":

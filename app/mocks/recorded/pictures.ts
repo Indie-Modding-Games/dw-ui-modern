@@ -4,8 +4,21 @@ const MOST = 2048;
 const RECOLOURED = /\?palette=(\d+)/;
 const GREYED = /[?&]tone=grey$/;
 
-/** Which pictures of the packs are there to ask for, and whether a WebP can be drawn. The preview tries each one. */
-export const shelf = { has: (_file: string): boolean => true, webp: false };
+interface Answer {
+  src: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * Which pictures of the packs are there to ask for, whether a WebP can be drawn, and what the game lends by a name of
+ * its own. The preview tries each one and lends none.
+ */
+export const shelf = {
+  has: (_file: string): boolean => true,
+  webp: false,
+  lent: (_reference: string): Answer | null => null,
+};
 
 async function pictureAt(file: string) {
   const src = `${PICTURES}${file}${file.endsWith(".webp") ? "" : ".png"}`;
@@ -31,7 +44,9 @@ async function redrawn(picture: ImageBitmap): Promise<string> {
 }
 
 /** Grey pictures are made for the recoloured ones only; the others show in their colours. */
-export async function image({ reference }: { reference: string }) {
+export async function image({ reference }: { reference: string }): Promise<Answer> {
+  const lent = shelf.lent(reference);
+  if (lent) return lent;
   const plain = reference
     .replace(/\.png$/, "")
     .replace(GREYED, "")

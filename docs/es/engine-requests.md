@@ -16,3 +16,12 @@ Lo que su contrato de interfaz podría hacer mejor, visto al mover las pantallas
    *Mientras tanto:* Astra saca la imagen del número que hay en la clave del nombre, y solo con nuestros dibujos.
 6. **Si una tienda compra.** `shop.choice_count` es 3 también en un puesto, que solo vende y se cierra al salir.
    *Mientras tanto:* Astra ofrece cambiar entre comprar y vender cuando ya se han visto las opciones.
+7. **El modelo de cualquier Digimon.** El juego presta la figura del compañero, y el árbol de evolución enseñaría la del que
+   está abierto. `host.image` podría contestar a `/runtime/digimon/<id>` con una imagen que dibuja mientras una pantalla la
+   enseña, pues `PartnerPortrait` ya carga la especie que le digan. *Mientras tanto:* Astra pide ese nombre y, como no llega
+   ninguna imagen, enseña la pequeña ampliada. El simulador dibuja los modelos de los packs del jugador.
+8. **Cómo conseguir una forma fuera de sus requisitos.** `evoreq.req.<especie>` dice `special:` de las que da un suceso, y nada
+   de los objetos. Un ajuste por especie con su objeto y su regla especial (`evolution.yaml`, `specials` e `items`) contaría
+   también los de un pack. Y lo mismo los puntos que bastan (`pass_points`), que solo llegan con los del compañero.
+   Igual con lo que pide `gate:` y con las que despiertan en un mapa (`all_species.yaml`, `wake_up`).
+   *Mientras tanto:* `chart/other-ways.ts` tiene los de las reglas originales, y `PASSES` es 3.

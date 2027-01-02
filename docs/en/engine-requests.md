@@ -15,3 +15,12 @@ What its UI contract could do better, found while moving the screens. No screen 
    them. *Meanwhile:* Astra takes the picture from the number in the key of the name, and only our own drawings.
 6. **Whether a shop buys.** `shop.choice_count` is 3 also at a stall, which only sells and closes when it is left.
    *Meanwhile:* Astra offers to change between buying and selling once the choices have been shown.
+7. **The model of any Digimon.** The game lends the partner's figure, and the evolution chart would show the one that is
+   open. `host.image` could answer `/runtime/digimon/<id>` with a picture that it draws while a screen shows it, as
+   `PartnerPortrait` already loads the species it is told. *Meanwhile:* Astra asks for that name and, as no picture comes,
+   shows the small one enlarged. The simulator draws the models of the player's own packs.
+8. **How to get a form without its requirements.** `evoreq.req.<species>` says `special:` of those that an event gives, and
+   nothing of the items. A setting for each species with its item and its special rule (`evolution.yaml`, `specials` and
+   `items`) would also tell those of a pack. So would the points that are enough (`pass_points`), which only come with the
+   partner's own. The same goes for what `gate:` stands for, and for those that wake up on a map (`all_species.yaml`,
+   `wake_up`). *Meanwhile:* `chart/other-ways.ts` has those of the original rules, and `PASSES` is 3.

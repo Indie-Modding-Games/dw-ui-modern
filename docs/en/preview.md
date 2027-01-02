@@ -13,7 +13,7 @@ tools/preview/content.py --ui <UI packs>/ui_classic <content>/base <content>/gam
 
 `record.py` plays a route of the engine's autotest with the classic interface. At every screenshot it keeps the picture
 (`build/preview/today`) and the settings, the answers and the open screens (`build/preview/states`), which a small plugin
-prints. `content.py` gathers the texts and pictures the screens name. All of it comes from the player's own content, so
+prints. `content.py` gathers the texts and pictures the screens name, and the models that the simulator draws. All of it comes from the player's own content, so
 it stays in `build/`.
 
 ## Compare
@@ -67,6 +67,7 @@ game published then (`app/simulator/scenes/data`). To add one:
 
 ```sh
 tools/simulator/scenes.py app/simulator/scenes/list.yaml <states in English> <states in Spanish>
+tools/simulator/species.py --engine <dw-engine> --content <extracted content>
 tools/simulator/texts.py --engine <dw-engine> --content <extracted content>
 ```
 

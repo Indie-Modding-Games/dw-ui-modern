@@ -3,6 +3,7 @@ import { startDom } from "@adoriona/orion-preview";
 import { fonts, pictures } from "virtual:simulator-content";
 import { shelf } from "../mocks/recorded/pictures";
 import { player } from "../mocks/recorded/player";
+import { lentFigure } from "./orion/figures";
 import { followFocus } from "./orion/focus";
 import { fewerRules } from "./orion/rules";
 import { standIns } from "./orion/stand-ins";
@@ -35,6 +36,7 @@ async function start(): Promise<void> {
   const stage = new Stage(elementOf("stage"), elementOf("window"), elementOf("backdrop"));
   shelf.has = (file) => pictures.has(file);
   shelf.webp = true;
+  shelf.lent = (reference) => lentFigure(reference, shelf.has);
   player.window = () => stage.window();
   await startOrion(stage);
 

@@ -13,7 +13,7 @@ tools/preview/content.py --ui <packs de UI>/ui_classic <contenido>/base <conteni
 
 `record.py` recorre una ruta del autotest del motor con la interfaz clásica. En cada captura guarda la imagen
 (`build/preview/today`) y los ajustes, las respuestas y las pantallas abiertas (`build/preview/states`), que escribe un
-plugin pequeño. `content.py` junta los textos y las imágenes que nombran las pantallas. Todo sale del contenido del propio
+plugin pequeño. `content.py` junta los textos y las imágenes que nombran las pantallas, y los modelos que dibuja el simulador. Todo sale del contenido del propio
 jugador, así que se queda en `build/`.
 
 ## Comparar
@@ -68,6 +68,7 @@ publicaba el juego entonces (`app/simulator/scenes/data`). Para añadir una:
 
 ```sh
 tools/simulator/scenes.py app/simulator/scenes/list.yaml <estados en inglés> <estados en español>
+tools/simulator/species.py --engine <dw-engine> --content <contenido extraído>
 tools/simulator/texts.py --engine <dw-engine> --content <contenido extraído>
 ```
 

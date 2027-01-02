@@ -72,6 +72,8 @@
 | `duel-guide.css` | `card_duel` |
 | `duel-hub.css` | `card_duel_hub` |
 | `duel-lesson.css` | `card_duel` |
+| `duel-living-tints.css` | `card_duel` |
+| `duel-living.css` | `card_duel` |
 | `duel-panels.css` | `card_duel` |
 | `duel-sides.css` | `card_duel` |
 | `duel-table.css` | `card_duel` |
@@ -133,6 +135,7 @@
 | `player-chart.css` | `pause_menu` |
 | `player.css` | `pause_menu` |
 | `questions.css` | `dialog` |
+| `row-taps.css` | `curling_hud`, `discard_menu`, `shop_haggle`, `item_keeper`, `merit_shop`, `card_shop`, `trade_menu`, `bird_transport`, `jukebox`, `gym_stats`, `gym_slots`, `tournament_schedule`, `tournament_bracket` |
 | `safe-area.css` | `hud`, `battle`, `versus`, `partner_menu`, `world_map`, `care_hud`, `coop_hud` |
 | `save-indicator.css` | `save_indicator` |
 | `save-machine.css` | `save_machine` |
@@ -175,6 +178,7 @@
 | `arrow_end.png` | 20 x 28 | 72 x 72 |
 | `arrow_on.png` | 20 x 28 | 72 x 72 |
 | `arrow_up.png` |  | 72 x 72 |
+| `bags.png` | 96 x 48 | 192 x 96 |
 | `box.png` | 80 x 80 |  |
 | `bracket_board.png` | 256 x 135 |  |
 | `brackets.png` | 144 x 144 |  |
@@ -387,3 +391,4 @@ Over that base the common sheets do not reach them: they wear their own, which `
 | `new_game_mode` | `astra` |  |
 | `partner_menu` | `astra` |  |
 | `pause_menu` | `astra` |  |
+| `shop_menu` | `astra` |  |
