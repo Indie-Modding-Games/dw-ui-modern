@@ -5,7 +5,7 @@ import { useText } from "../../../../contract/text";
 import { useDescription } from "../../../../parts/DescriptionBox";
 import { FitText } from "../../../../parts/FitText";
 import { useRows } from "../../../../parts/use-rows";
-import { GoodIcon } from "./GoodIcon";
+import { ItemIcon } from "../parts/ItemIcon";
 import { useShopText } from "./texts";
 
 const ICON = 88;
@@ -39,7 +39,7 @@ function About({ shop, good }: { shop: Shop; good: Good }) {
     <div className="astra-counter-about">
       <div className="astra-counter-top">
         <div className="astra-counter-icon">
-          <GoodIcon name={good.name} size={ICON} />
+          <ItemIcon name={good.name} size={ICON} />
         </div>
         <div className="astra-counter-words">
           <div className="astra-counter-name">

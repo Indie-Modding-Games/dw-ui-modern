@@ -1,0 +1,63 @@
+/* What the map and the branch share. The sizes of the page are in map/layout.ts and branch/layout.ts. */
+.astra-player-box.astra-tree {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background-color: #13232ff2;
+}
+/* The map, or the branch over the same place. */
+.astra-tree-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 956px;
+  height: 572px;
+  animation: astra-tree-open 140ms ease-out;
+}
+@keyframes astra-tree-open {
+  from {
+    opacity: 0;
+  }
+}
+
+.astra-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.astra-form-unknown {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #5b7382;
+  background-color: $raised;
+}
+.astra-form-box {
+  border: 2px solid $edge;
+  background-color: #13232f;
+}
+.astra-form-box:hover {
+  border-color: $focus;
+}
+.astra-form-box.next {
+  border-color: $blue;
+}
+.astra-form-more {
+  align-self: center;
+  padding-left: 4px;
+  color: $soft;
+}
+
+.astra-way {
+  position: absolute;
+  transform-origin: 0% 50%;
+  background-color: $focus;
+}
+.astra-way.other {
+  background-color: #8a6a4d;
+}
+.astra-way.next {
+  background-color: #5c8399;
+}
+.astra-way.later {
+  background-color: #5f5046;
+}

@@ -1,0 +1,278 @@
+.astra-map-top {
+  position: absolute;
+  left: 14px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 928px;
+  height: 40px;
+}
+.astra-map-outside {
+  width: 330px;
+  font-size: 20px;
+  line-height: 26px;
+  color: $soft;
+}
+.astra-map-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  line-height: 30px;
+  white-space: nowrap;
+  color: $soft;
+}
+.astra-map-sum {
+  font-size: 33px;
+  line-height: 40px;
+  font-weight: bold;
+  color: $bright;
+}
+
+.astra-map-head {
+  position: absolute;
+  top: 58px;
+  font-size: 19px;
+  line-height: 24px;
+  white-space: nowrap;
+  color: $soft;
+}
+.astra-map-head.here {
+  color: $bright;
+}
+.astra-map-count {
+  display: flex;
+  gap: 5px;
+  height: 22px;
+  font-size: 18px;
+  line-height: 20px;
+  color: $soft;
+}
+.astra-map-known {
+  font-weight: bold;
+  color: $text;
+}
+.bar.astra-map-bar {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-image: none;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.bar.astra-map-bar .fill {
+  height: 4px;
+  border: none;
+  border-image: none;
+  border-radius: 0;
+  background-color: $blue;
+}
+.bar.astra-map-bar.fresh .fill {
+  background-color: #e08aa8;
+}
+.bar.astra-map-bar.in_training .fill {
+  background-color: #b18ae0;
+}
+.bar.astra-map-bar.champion .fill {
+  background-color: #6fce8c;
+}
+.bar.astra-map-bar.ultimate .fill {
+  background-color: #f0a868;
+}
+.bar.astra-map-bar.mega .fill {
+  background-color: #ff7f7f;
+}
+
+.astra-map-tile {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  opacity: 0.72;
+}
+.astra-map-tile:hover {
+  background-color: $tint;
+  opacity: 1;
+}
+/* The ground of a family goes across the stages. */
+.astra-map-tile.family {
+  background-color: #7fb6d329;
+  opacity: 1;
+}
+.astra-map-tile.past {
+  border-color: $focus;
+  background-color: $deepest;
+  opacity: 1;
+}
+.astra-map-tile.next {
+  border-color: $blue;
+  background-color: $deepest;
+  opacity: 1;
+}
+.astra-map-tile.hit {
+  border-color: $text;
+  background-color: $deepest;
+  opacity: 1;
+}
+.astra-map-tile.at {
+  border-color: $bright;
+  background-color: #5b4a41;
+  opacity: 1;
+}
+.astra-map-tile.out {
+  opacity: 0.13;
+}
+.astra-map-name {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 21px;
+  white-space: nowrap;
+  color: $on-focus;
+  background-color: $focus;
+}
+
+/* As high with the letters as with who is chosen. */
+.astra-map-foot {
+  position: absolute;
+  left: 0;
+  top: 484px;
+  width: 956px;
+  height: 88px;
+  border-top: 2px solid $line-soft;
+  background-color: #0d1a24c0;
+}
+.astra-chosen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 86px;
+  padding: 0 16px;
+}
+.astra-chosen-who {
+  width: 290px;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-chosen-facts {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: normal;
+  color: $soft;
+}
+.astra-chosen-next {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 20px;
+  line-height: 26px;
+  white-space: nowrap;
+  color: $soft;
+}
+.astra-chosen-open {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 21px;
+  line-height: 36px;
+  font-weight: bold;
+  white-space: nowrap;
+  color: $on-focus;
+  background-color: $focus;
+}
+.astra-chosen-open:hover {
+  background-color: $bright;
+}
+
+.astra-search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  line-height: 28px;
+  white-space: nowrap;
+  color: $soft;
+}
+.astra-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 250px;
+  height: 38px;
+  padding: 0 10px;
+  border: 2px solid $line-soft;
+  font-size: 21px;
+  line-height: 30px;
+  color: $text;
+  background-color: #0d1a24e6;
+}
+.astra-search-field:hover,
+.astra-search-field.at {
+  border-color: $focus;
+}
+.astra-search-hint {
+  color: #8299a6;
+}
+.astra-search-lens {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.astra-search-glass {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid $soft;
+  border-radius: 7px;
+}
+.astra-search-handle {
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  width: 8px;
+  height: 3px;
+  transform: rotate(45deg);
+  background-color: $soft;
+}
+
+.astra-pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 86px;
+}
+.astra-pad-keys {
+  display: flex;
+  flex-wrap: wrap;
+}
+.astra-pad-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border: 2px solid transparent;
+  font-size: 23px;
+  line-height: 32px;
+  color: $text;
+  background-color: transparent;
+}
+.astra-pad-key:hover {
+  background-color: $tint;
+}
+.astra-pad-key.off {
+  color: #4f6471;
+}
+.astra-pad-key.at {
+  border-color: $focus;
+  background-color: $tint;
+}

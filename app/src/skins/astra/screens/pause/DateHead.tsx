@@ -12,6 +12,9 @@ export function DateHead() {
   const seasonName = useText(season && `pause_menu.season.${season}`);
   const date = useText("pause_menu.date", { year: clock?.year ?? 0, day: clock?.day ?? 0 });
   const name = useText("common.bits");
+  // The bag only tells it once it has been open.
+  const inBag = useSetting("bag.money") ?? 0;
+  const money = useQuery("player.profile")?.bits ?? inBag;
   return (
     <div className="astra-pause-head">
       {seasonName !== "" && <span className="astra-pause-season">{seasonName}</span>}
@@ -22,7 +25,7 @@ export function DateHead() {
       <div className="astra-pause-money">
         <img className="astra-pause-coin" src={bits} />
         <span className="astra-pause-bits">{name}</span>
-        <span>{String(useSetting("bag.money") ?? 0)}</span>
+        <span>{String(money)}</span>
       </div>
     </div>
   );

@@ -9,13 +9,13 @@ const ADDED = /^game\.item_names\.(\w+)$/;
 /** Those that the game added with the picture of another one. */
 const LENT: Readonly<Record<string, number>> = { steel_heart: 111, blood_moon: 112 };
 
-interface GoodIconProps {
-  /** The key of its name: the game sends no picture with what a shop sells. */
+interface ItemIconProps {
+  /** The key of its name, for where the game sends no picture with the item. */
   name: string;
   size: number;
 }
 
-export function GoodIcon({ name, size }: GoodIconProps) {
+export function ItemIcon({ name, size }: ItemIconProps) {
   const added = ADDED.exec(name)?.[1] ?? "";
   const number = NUMBERED.exec(name)?.[1] ?? LENT[added];
   if (number === undefined) {

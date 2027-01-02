@@ -1,0 +1,151 @@
+.astra-obtain {
+  position: absolute;
+  left: 0;
+  top: 402px;
+  display: flex;
+  gap: 20px;
+  width: 956px;
+  height: 170px;
+  padding: 12px 16px;
+  border-top: 2px solid $line-soft;
+  font-size: 18px;
+  line-height: 24px;
+  background-color: #0d1a24d0;
+}
+.astra-obtain-who {
+  width: 184px;
+  flex-shrink: 0;
+}
+.astra-obtain-title {
+  font-size: 19px;
+  font-weight: bold;
+  color: $bright;
+}
+.astra-obtain-name {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-obtain-from {
+  margin-top: 6px;
+  color: $soft;
+}
+.astra-obtain-parents {
+  display: flex;
+  gap: 1px;
+  margin-top: 2px;
+}
+.astra-obtain-say {
+  flex: 1;
+  align-self: center;
+  font-size: 23px;
+  line-height: 32px;
+}
+.astra-obtain-say.off {
+  color: $soft;
+}
+.astra-obtain-head {
+  display: flex;
+  gap: 12px;
+  height: 30px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-obtain-head .met {
+  color: $good;
+}
+.astra-obtain-head .unmet {
+  color: $bright;
+}
+.astra-obtain-must {
+  color: $focus;
+}
+.astra-obtain-note {
+  font-weight: normal;
+  color: $soft;
+}
+
+.astra-conditions {
+  flex: 1;
+}
+.astra-conditions-row {
+  display: flex;
+  gap: 6px;
+  height: 114px;
+}
+.astra-condition {
+  flex-grow: 1;
+  padding: 4px 8px;
+  border-top: 3px solid $blue;
+  font-size: 17px;
+  line-height: 23px;
+  white-space: nowrap;
+  background-color: $raised;
+}
+.astra-condition.met {
+  border-top-color: $good;
+}
+.astra-condition.unmet {
+  border-top-color: $focus;
+}
+.astra-condition-title {
+  font-size: 16px;
+  line-height: 22px;
+  color: $soft;
+}
+.astra-condition-asks {
+  display: flex;
+  flex-direction: column;
+}
+.astra-condition-asks.two {
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 176px;
+}
+.astra-condition-asks.two .astra-ask {
+  width: 88px;
+}
+.astra-ask.met {
+  color: $good;
+}
+.astra-ask.unmet {
+  color: $bright;
+}
+
+.astra-other-ways {
+  width: 226px;
+  flex-shrink: 0;
+}
+.astra-other-ways.only {
+  flex: 1;
+}
+.astra-gift {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.astra-gift-words {
+  display: flex;
+  flex-direction: column;
+  line-height: 20px;
+}
+.astra-gift-name {
+  font-weight: bold;
+}
+.astra-gift-to {
+  color: $soft;
+}
+.astra-deed {
+  font-size: 16px;
+  line-height: 18px;
+}
+.astra-other-ways.only .astra-gift-words {
+  font-size: 22px;
+  line-height: 26px;
+}
+.astra-other-ways.only .astra-deed {
+  font-size: 22px;
+  line-height: 30px;
+}

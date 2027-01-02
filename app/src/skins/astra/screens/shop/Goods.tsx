@@ -8,7 +8,7 @@ import { SideScroll, useTopRow } from "../../../../parts/SideScroll";
 import { type RowFocus, useRows } from "../../../../parts/use-rows";
 import { pageStep } from "../../../../parts/use-pages";
 import { Counter } from "./Counter";
-import { GoodIcon } from "./GoodIcon";
+import { ItemIcon } from "../parts/ItemIcon";
 
 /** As many as the window has room for, as in shop.css. */
 const SHOWN = 8;
@@ -120,7 +120,7 @@ function GoodRow({ good, sells, dear, picked, focus, onPick }: GoodRowProps) {
   return (
     <button className={`astra-good ${look}`} {...focus} onClick={onPick}>
       <div className="astra-good-icon">
-        <GoodIcon name={name} size={ICON} />
+        <ItemIcon name={name} size={ICON} />
       </div>
       {loved && <div className="astra-good-loved" />}
       <div className="astra-good-name">

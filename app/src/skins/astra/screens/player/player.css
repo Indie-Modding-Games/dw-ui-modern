@@ -1,0 +1,359 @@
+.astra-player {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 960px;
+  height: 684px;
+  transform: translate(-50%, -50%);
+}
+.astra-player-box {
+  border: 2px solid $edge;
+  color: $text;
+  background-color: $panel;
+}
+.astra-player-box.head {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 52px;
+  padding: 0 18px;
+}
+.astra-player-heading {
+  margin-right: 24px;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: bold;
+}
+.astra-player-tab {
+  height: 48px;
+  padding: 0 18px;
+  border-bottom: 4px solid transparent;
+  font-size: 24px;
+  line-height: 44px;
+  white-space: nowrap;
+  color: $soft;
+  background-color: transparent;
+}
+.astra-player-tab:hover {
+  background-color: $tint;
+}
+.astra-player-tab.on {
+  border-bottom-color: $focus;
+  color: $bright;
+}
+/* The steps turn the pages, until they go into one. */
+.astra-player-tab.on.here {
+  background-color: $tint;
+}
+
+.astra-player-body {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  animation: astra-player-open 140ms ease-out;
+}
+@keyframes astra-player-open {
+  from {
+    opacity: 0;
+  }
+}
+.astra-player-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.astra-player-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: bold;
+  color: $bright;
+}
+
+.astra-player-box.tamer {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  padding: 14px 14px 12px 14px;
+}
+.astra-tamer-portrait {
+  position: relative;
+  width: 268px;
+  height: 372px;
+  overflow: hidden;
+  background-color: $deepest;
+}
+/* The game draws the player at the left of a wide picture. */
+.astra-tamer-picture {
+  position: absolute;
+  left: -2px;
+  top: -128px;
+  width: 720px;
+  height: 540px;
+}
+.astra-tamer-look {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 2px solid $edge;
+  font-size: 21px;
+  line-height: 28px;
+  color: $text;
+  background-color: $deep;
+}
+.astra-tamer-look:hover {
+  border-color: $focus;
+  color: $bright;
+}
+.astra-tamer-name {
+  height: 36px;
+  margin-top: 8px;
+  font-size: 31px;
+  line-height: 36px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-tamer-level {
+  display: flex;
+  justify-content: space-between;
+  height: 34px;
+  font-size: 23px;
+  line-height: 30px;
+  white-space: nowrap;
+}
+.astra-tamer-number {
+  color: $soft;
+}
+.astra-tamer-rank {
+  font-weight: bold;
+  color: $blue;
+}
+.astra-player-title.tools {
+  height: 36px;
+  border-top: 2px solid $line-soft;
+}
+.astra-tools-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: normal;
+  color: $soft;
+}
+.astra-tools-turn {
+  width: 18px;
+  height: 26px;
+  border-image: url("../../art/arrow.png") 0 fill / 0;
+}
+.astra-tools-turn.less {
+  transform: scale(-1, 1);
+}
+.astra-tools-turn.end {
+  opacity: 0.35;
+}
+.astra-tools {
+  display: flex;
+  justify-content: space-between;
+}
+.astra-tool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background-color: #0d1a2480;
+}
+.astra-tool-gauge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 18px;
+  font-weight: bold;
+  background-color: $deep;
+}
+.astra-tool-gauge.full {
+  color: $bad;
+}
+
+.astra-figures {
+  display: flex;
+  gap: 8px;
+}
+.astra-player-box.figure {
+  flex: 1;
+  height: 76px;
+  padding: 6px 14px;
+  font-size: 22px;
+  line-height: 26px;
+  white-space: nowrap;
+  color: $soft;
+}
+.astra-figure-value {
+  font-size: 31px;
+  line-height: 36px;
+  font-weight: bold;
+  color: $text;
+}
+.astra-figure-value.bits {
+  color: $bright;
+}
+
+.astra-player-box.progress {
+  display: flex;
+  height: 104px;
+  padding: 2px;
+}
+.astra-share {
+  flex: 1;
+  padding: 6px 12px;
+  font-size: 22px;
+  line-height: 26px;
+  white-space: nowrap;
+  color: $soft;
+}
+.astra-share:hover {
+  background-color: $tint;
+}
+.astra-share-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  font-size: 23px;
+  line-height: 36px;
+}
+.astra-share-had {
+  font-size: 31px;
+  font-weight: bold;
+  color: $text;
+}
+.bar.astra-share-bar {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-image: none;
+  border-radius: 0;
+  background-color: $deepest;
+}
+.bar.astra-share-bar .fill {
+  height: 8px;
+  border: none;
+  border-image: none;
+  border-radius: 0;
+  background-color: $blue;
+}
+.bar.astra-share-bar.whole .fill {
+  background-color: $good;
+}
+
+.astra-player-box.medals {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px 8px 14px;
+}
+.astra-medals-count {
+  color: $text;
+}
+.astra-medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.astra-medal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 92px;
+  border: 2px solid transparent;
+  background-color: #0d1a2459;
+  transition: background-color 110ms ease-out;
+}
+.astra-medal:hover {
+  background-color: $tint;
+}
+.astra-medal.at {
+  border-color: $focus;
+  background-color: $tint;
+}
+/* As high for the longest medal as for none. */
+.astra-medal-tells {
+  height: 124px;
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 2px solid $line-soft;
+}
+.astra-medal-told {
+  display: flex;
+  flex-direction: column;
+  animation: astra-player-open 140ms ease-out;
+}
+.astra-medal-name {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: bold;
+  white-space: nowrap;
+  color: $bright;
+}
+.astra-medal-name.off {
+  color: $soft;
+}
+.astra-medal-line {
+  font-size: 22px;
+  line-height: 26px;
+  color: $body;
+}
+
+/* The pages that are the same in every skin stand in the middle of it. */
+.astra-player-box.shared {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.astra-player-shared {
+  position: relative;
+  width: 900px;
+  height: 570px;
+  animation: astra-player-open 140ms ease-out;
+}
+
+.astra-player-foot {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 26px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: $panel;
+}
+.astra-player-space {
+  flex: 1;
+}
+.astra-player-key {
+  font-size: 23px;
+  line-height: 30px;
+  color: $text;
+  background-color: transparent;
+}

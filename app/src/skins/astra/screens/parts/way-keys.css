@@ -1,0 +1,21 @@
+.key.astra-way-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+}
+.astra-way-arrow {
+  width: 14px;
+  height: 20px;
+  border-image: url("../../art/arrow.png") 0 fill / 0;
+}
+.astra-way-arrow.left {
+  transform: rotate(180deg);
+}
+.astra-way-arrow.up {
+  transform: rotate(-90deg);
+}
+.astra-way-arrow.down {
+  transform: rotate(90deg);
+}

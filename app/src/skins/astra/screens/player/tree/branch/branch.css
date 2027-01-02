@@ -1,0 +1,121 @@
+.astra-past {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 18px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.astra-next {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  border: 2px solid transparent;
+}
+.astra-next:hover {
+  background-color: $tint;
+}
+.astra-next.at {
+  border-color: $focus;
+  background-color: #5b4a41;
+}
+.astra-next-words {
+  width: 132px;
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-next-words.off {
+  color: #8299a6;
+}
+.astra-next.close .astra-next-words {
+  font-size: 18px;
+  line-height: 20px;
+}
+.astra-points {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+}
+.astra-next.close .astra-points {
+  margin-top: 1px;
+}
+.astra-point {
+  width: 28px;
+  height: 5px;
+  background-color: $deepest;
+}
+.astra-point.met {
+  background-color: $focus;
+}
+.astra-point.pass {
+  background-color: $good;
+}
+.astra-later {
+  position: absolute;
+  opacity: 0.55;
+}
+.astra-later.at {
+  opacity: 1;
+}
+
+.astra-figure-stand {
+  position: absolute;
+}
+.astra-figure-shade {
+  position: absolute;
+  left: 33px;
+  top: 246px;
+  width: 184px;
+  height: 24px;
+  border-radius: 12px;
+  background-color: #0d1a24bf;
+}
+.astra-figure-model {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 262px;
+}
+.astra-figure-picture {
+  position: absolute;
+  left: 29px;
+  top: 64px;
+}
+.astra-branch-name {
+  position: absolute;
+  left: 195px;
+  top: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.astra-branch-name.at {
+  color: $bright;
+}
+.astra-branch-stage {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: normal;
+  color: $soft;
+}
+.astra-branch-mark {
+  width: 120px;
+  height: 4px;
+  margin-top: 4px;
+  background-color: transparent;
+}
+.astra-branch-name.at .astra-branch-mark {
+  background-color: $focus;
+}
